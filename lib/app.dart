@@ -1,0 +1,148 @@
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'core/l10n/strings.dart';
+import 'core/store/app_store.dart';
+import 'core/theme/app_theme.dart';
+import 'features/exam/exam_page.dart';
+import 'features/flashcards/flashcards_page.dart';
+import 'features/home/home_page.dart';
+import 'features/mistakes/mistakes_page.dart';
+import 'features/officials/officials_page.dart';
+import 'features/onboarding/onboarding_page.dart';
+import 'features/practice/practice_page.dart';
+import 'features/settings/settings_page.dart';
+import 'features/splash/splash_page.dart';
+import 'features/stats/stats_page.dart';
+import 'features/study/study_page.dart';
+
+final _router = GoRouter(
+  initialLocation: '/splash',
+  routes: [
+    GoRoute(path: '/splash', builder: (_, _) => const SplashPage()),
+    GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingPage()),
+    GoRoute(path: '/practice', builder: (_, _) => const PracticePage()),
+    GoRoute(path: '/flashcards', builder: (_, _) => const FlashcardsPage()),
+    GoRoute(path: '/mistakes', builder: (_, _) => const MistakesPage()),
+    GoRoute(path: '/officials', builder: (_, _) => const OfficialsPage()),
+    StatefulShellRoute.indexedStack(
+      builder: (context, state, shell) => _Shell(shell: shell),
+      branches: [
+        StatefulShellBranch(routes: [
+          GoRoute(path: '/home', builder: (_, _) => const HomePage()),
+        ]),
+        StatefulShellBranch(routes: [
+          GoRoute(path: '/study', builder: (_, _) => const StudyPage()),
+        ]),
+        StatefulShellBranch(routes: [
+          GoRoute(path: '/exam', builder: (_, _) => const ExamPage()),
+        ]),
+        StatefulShellBranch(routes: [
+          GoRoute(path: '/stats', builder: (_, _) => const StatsPage()),
+        ]),
+        StatefulShellBranch(routes: [
+          GoRoute(path: '/settings', builder: (_, _) => const SettingsPage()),
+        ]),
+      ],
+    ),
+  ],
+);
+
+class CitizenshipApp extends ConsumerWidget {
+  const CitizenshipApp({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final app = ref.watch(appProvider);
+    final mode = switch (app.themeCode) {
+      'light' => ThemeMode.light,
+      'dark' => ThemeMode.dark,
+      _ => ThemeMode.system,
+    };
+    return MaterialApp.router(
+      routerConfig: _router,
+      title: S.appName,
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.build(Brightness.light),
+      darkTheme: AppTheme.build(Brightness.dark),
+      themeMode: mode,
+      builder: (context, child) => MediaQuery(
+        data: MediaQuery.of(context)
+            .copyWith(textScaler: TextScaler.linear(app.textScale)),
+        child: child!,
+      ),
+    );
+  }
+}
+
+class _Shell extends StatefulWidget {
+  const _Shell({required this.shell});
+  final StatefulNavigationShell shell;
+
+  @override
+  State<_Shell> createState() => _ShellState();
+}
+
+class _ShellState extends State<_Shell> {
+  DateTime? _lastBack;
+
+  @override
+  Widget build(BuildContext context) {
+    final shell = widget.shell;
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) return;
+        if (shell.currentIndex != 0) {
+          shell.goBranch(0);
+          return;
+        }
+        final now = DateTime.now();
+        if (_lastBack == null ||
+            now.difference(_lastBack!) > const Duration(seconds: 2)) {
+          _lastBack = now;
+          ScaffoldMessenger.of(context)
+            ..clearSnackBars()
+            ..showSnackBar(const SnackBar(
+              content: Text(S.pressBackAgainToExit),
+              duration: Duration(seconds: 2),
+            ));
+        } else {
+          SystemNavigator.pop();
+        }
+      },
+      child: Scaffold(
+        body: shell,
+        bottomNavigationBar: NavigationBar(
+          selectedIndex: shell.currentIndex,
+          onDestinationSelected: (i) => shell.goBranch(i,
+              initialLocation: i == shell.currentIndex),
+          destinations: const [
+            NavigationDestination(
+                icon: Icon(Icons.home_outlined),
+                selectedIcon: Icon(Icons.home),
+                label: S.navHome),
+            NavigationDestination(
+                icon: Icon(Icons.menu_book_outlined),
+                selectedIcon: Icon(Icons.menu_book),
+                label: S.navStudy),
+            NavigationDestination(
+                icon: Icon(Icons.fact_check_outlined),
+                selectedIcon: Icon(Icons.fact_check),
+                label: S.navExam),
+            NavigationDestination(
+                icon: Icon(Icons.insights_outlined),
+                selectedIcon: Icon(Icons.insights),
+                label: S.navStats),
+            NavigationDestination(
+                icon: Icon(Icons.settings_outlined),
+                selectedIcon: Icon(Icons.settings),
+                label: S.navSettings),
+          ],
+        ),
+      ),
+    );
+  }
+}

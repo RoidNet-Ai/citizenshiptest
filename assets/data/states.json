@@ -1,0 +1,341 @@
+{
+ "note": "Capitals are stable. Elected officials change: verify at senate.gov, house.gov and usa.gov/state-governor before the interview.",
+ "states": [
+  {
+   "code": "AL",
+   "name": "Alabama",
+   "capital": "Montgomery",
+   "territory": false
+  },
+  {
+   "code": "AK",
+   "name": "Alaska",
+   "capital": "Juneau",
+   "territory": false
+  },
+  {
+   "code": "AZ",
+   "name": "Arizona",
+   "capital": "Phoenix",
+   "territory": false
+  },
+  {
+   "code": "AR",
+   "name": "Arkansas",
+   "capital": "Little Rock",
+   "territory": false
+  },
+  {
+   "code": "CA",
+   "name": "California",
+   "capital": "Sacramento",
+   "territory": false
+  },
+  {
+   "code": "CO",
+   "name": "Colorado",
+   "capital": "Denver",
+   "territory": false
+  },
+  {
+   "code": "CT",
+   "name": "Connecticut",
+   "capital": "Hartford",
+   "territory": false
+  },
+  {
+   "code": "DE",
+   "name": "Delaware",
+   "capital": "Dover",
+   "territory": false
+  },
+  {
+   "code": "FL",
+   "name": "Florida",
+   "capital": "Tallahassee",
+   "territory": false
+  },
+  {
+   "code": "GA",
+   "name": "Georgia",
+   "capital": "Atlanta",
+   "territory": false
+  },
+  {
+   "code": "HI",
+   "name": "Hawaii",
+   "capital": "Honolulu",
+   "territory": false
+  },
+  {
+   "code": "ID",
+   "name": "Idaho",
+   "capital": "Boise",
+   "territory": false
+  },
+  {
+   "code": "IL",
+   "name": "Illinois",
+   "capital": "Springfield",
+   "territory": false
+  },
+  {
+   "code": "IN",
+   "name": "Indiana",
+   "capital": "Indianapolis",
+   "territory": false
+  },
+  {
+   "code": "IA",
+   "name": "Iowa",
+   "capital": "Des Moines",
+   "territory": false
+  },
+  {
+   "code": "KS",
+   "name": "Kansas",
+   "capital": "Topeka",
+   "territory": false
+  },
+  {
+   "code": "KY",
+   "name": "Kentucky",
+   "capital": "Frankfort",
+   "territory": false
+  },
+  {
+   "code": "LA",
+   "name": "Louisiana",
+   "capital": "Baton Rouge",
+   "territory": false
+  },
+  {
+   "code": "ME",
+   "name": "Maine",
+   "capital": "Augusta",
+   "territory": false
+  },
+  {
+   "code": "MD",
+   "name": "Maryland",
+   "capital": "Annapolis",
+   "territory": false
+  },
+  {
+   "code": "MA",
+   "name": "Massachusetts",
+   "capital": "Boston",
+   "territory": false
+  },
+  {
+   "code": "MI",
+   "name": "Michigan",
+   "capital": "Lansing",
+   "territory": false
+  },
+  {
+   "code": "MN",
+   "name": "Minnesota",
+   "capital": "Saint Paul",
+   "territory": false
+  },
+  {
+   "code": "MS",
+   "name": "Mississippi",
+   "capital": "Jackson",
+   "territory": false
+  },
+  {
+   "code": "MO",
+   "name": "Missouri",
+   "capital": "Jefferson City",
+   "territory": false
+  },
+  {
+   "code": "MT",
+   "name": "Montana",
+   "capital": "Helena",
+   "territory": false
+  },
+  {
+   "code": "NE",
+   "name": "Nebraska",
+   "capital": "Lincoln",
+   "territory": false
+  },
+  {
+   "code": "NV",
+   "name": "Nevada",
+   "capital": "Carson City",
+   "territory": false
+  },
+  {
+   "code": "NH",
+   "name": "New Hampshire",
+   "capital": "Concord",
+   "territory": false
+  },
+  {
+   "code": "NJ",
+   "name": "New Jersey",
+   "capital": "Trenton",
+   "territory": false
+  },
+  {
+   "code": "NM",
+   "name": "New Mexico",
+   "capital": "Santa Fe",
+   "territory": false
+  },
+  {
+   "code": "NY",
+   "name": "New York",
+   "capital": "Albany",
+   "territory": false
+  },
+  {
+   "code": "NC",
+   "name": "North Carolina",
+   "capital": "Raleigh",
+   "territory": false
+  },
+  {
+   "code": "ND",
+   "name": "North Dakota",
+   "capital": "Bismarck",
+   "territory": false
+  },
+  {
+   "code": "OH",
+   "name": "Ohio",
+   "capital": "Columbus",
+   "territory": false
+  },
+  {
+   "code": "OK",
+   "name": "Oklahoma",
+   "capital": "Oklahoma City",
+   "territory": false
+  },
+  {
+   "code": "OR",
+   "name": "Oregon",
+   "capital": "Salem",
+   "territory": false
+  },
+  {
+   "code": "PA",
+   "name": "Pennsylvania",
+   "capital": "Harrisburg",
+   "territory": false
+  },
+  {
+   "code": "RI",
+   "name": "Rhode Island",
+   "capital": "Providence",
+   "territory": false
+  },
+  {
+   "code": "SC",
+   "name": "South Carolina",
+   "capital": "Columbia",
+   "territory": false
+  },
+  {
+   "code": "SD",
+   "name": "South Dakota",
+   "capital": "Pierre",
+   "territory": false
+  },
+  {
+   "code": "TN",
+   "name": "Tennessee",
+   "capital": "Nashville",
+   "territory": false
+  },
+  {
+   "code": "TX",
+   "name": "Texas",
+   "capital": "Austin",
+   "territory": false
+  },
+  {
+   "code": "UT",
+   "name": "Utah",
+   "capital": "Salt Lake City",
+   "territory": false
+  },
+  {
+   "code": "VT",
+   "name": "Vermont",
+   "capital": "Montpelier",
+   "territory": false
+  },
+  {
+   "code": "VA",
+   "name": "Virginia",
+   "capital": "Richmond",
+   "territory": false
+  },
+  {
+   "code": "WA",
+   "name": "Washington",
+   "capital": "Olympia",
+   "territory": false
+  },
+  {
+   "code": "WV",
+   "name": "West Virginia",
+   "capital": "Charleston",
+   "territory": false
+  },
+  {
+   "code": "WI",
+   "name": "Wisconsin",
+   "capital": "Madison",
+   "territory": false
+  },
+  {
+   "code": "WY",
+   "name": "Wyoming",
+   "capital": "Cheyenne",
+   "territory": false
+  },
+  {
+   "code": "DC",
+   "name": "District of Columbia",
+   "capital": "Washington",
+   "territory": true
+  },
+  {
+   "code": "AS",
+   "name": "American Samoa",
+   "capital": "Pago Pago",
+   "territory": true
+  },
+  {
+   "code": "GU",
+   "name": "Guam",
+   "capital": "Hagatna",
+   "territory": true
+  },
+  {
+   "code": "MP",
+   "name": "Northern Mariana Islands",
+   "capital": "Saipan",
+   "territory": true
+  },
+  {
+   "code": "PR",
+   "name": "Puerto Rico",
+   "capital": "San Juan",
+   "territory": true
+  },
+  {
+   "code": "VI",
+   "name": "U.S. Virgin Islands",
+   "capital": "Charlotte Amalie",
+   "territory": true
+  }
+ ]
+}

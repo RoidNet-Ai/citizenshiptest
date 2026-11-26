@@ -1,0 +1,345 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/l10n/strings.dart';
+import '../../core/store/app_store.dart';
+import '../../core/theme/app_theme.dart';
+
+class OnboardingPage extends ConsumerStatefulWidget {
+  const OnboardingPage({super.key});
+
+  @override
+  ConsumerState<OnboardingPage> createState() => _OnboardingPageState();
+}
+
+class _OnboardingPageState extends ConsumerState<OnboardingPage> {
+  int _step = 0;
+  String _testVersion = '2025';
+  bool _mode6520 = false;
+  String _stateCode = '';
+
+  void _next() => setState(() => _step++);
+  void _back() => setState(() => _step--);
+
+  Future<void> _finish() async {
+    await ref.read(appProvider.notifier).completeOnboarding(
+          testVersion: _testVersion,
+          mode6520: _mode6520,
+          stateCode: _stateCode,
+        );
+    if (mounted) context.go('/home');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final steps = [
+      _welcome(),
+      _filingDate(),
+      _senior(),
+      _statePicker(),
+      _disclaimer(),
+    ];
+    return Scaffold(
+      body: SafeArea(
+        child: Column(
+          children: [
+            if (_step > 0)
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton.icon(
+                  onPressed: _back,
+                  icon: const Icon(Icons.arrow_back),
+                  label: const Text(S.back),
+                ),
+              ),
+            Expanded(child: steps[_step]),
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: List.generate(
+                  steps.length,
+                  (i) => AnimatedContainer(
+                    duration: const Duration(milliseconds: 200),
+                    margin: const EdgeInsets.symmetric(horizontal: 3),
+                    width: i == _step ? 20 : 8,
+                    height: 8,
+                    decoration: BoxDecoration(
+                      color: i == _step
+                          ? AppColors.seed
+                          : Theme.of(context).colorScheme.outlineVariant,
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _welcome() {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            width: 110,
+            height: 110,
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                colors: [AppColors.navy, AppColors.seed],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+              borderRadius: BorderRadius.circular(28),
+            ),
+            child: const Icon(Icons.star_rounded, color: Colors.white, size: 64),
+          ),
+          const SizedBox(height: 28),
+          Text(S.welcomeTitle,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.headlineSmall
+                  ?.copyWith(fontWeight: FontWeight.w800)),
+          const SizedBox(height: 12),
+          Text(S.welcomeBody,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodyLarge
+                  ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+          const SizedBox(height: 36),
+          FilledButton(
+            onPressed: _next,
+            style: FilledButton.styleFrom(
+              minimumSize: const Size.fromHeight(52),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14)),
+            ),
+            child: const Text(S.getStarted),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _filingDate() {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(S.filingDateTitle,
+              style: theme.textTheme.titleLarge
+                  ?.copyWith(fontWeight: FontWeight.w700)),
+          const SizedBox(height: 16),
+          _option(
+            title: S.filedOnAfter,
+            subtitle: S.whichTest2025,
+            selected: _testVersion == '2025',
+            onTap: () => setState(() => _testVersion = '2025'),
+          ),
+          const SizedBox(height: 12),
+          _option(
+            title: S.filedBefore,
+            subtitle: S.whichTest2008,
+            selected: _testVersion == '2008',
+            onTap: () => setState(() => _testVersion = '2008'),
+          ),
+          const SizedBox(height: 12),
+          Text(S.notSureNote,
+              style: theme.textTheme.bodySmall
+                  ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+          const Spacer(),
+          FilledButton(
+            onPressed: _next,
+            style: FilledButton.styleFrom(
+                minimumSize: const Size.fromHeight(52),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14))),
+            child: const Text(S.next),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _senior() {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(S.seniorTitle,
+              style: theme.textTheme.titleLarge
+                  ?.copyWith(fontWeight: FontWeight.w700)),
+          const SizedBox(height: 8),
+          Text(S.seniorNote,
+              style: theme.textTheme.bodyMedium
+                  ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+          const SizedBox(height: 16),
+          _option(
+            title: 'Yes',
+            subtitle: S.mode6520sub,
+            selected: _mode6520,
+            onTap: () => setState(() => _mode6520 = true),
+          ),
+          const SizedBox(height: 12),
+          _option(
+            title: 'No',
+            subtitle: '',
+            selected: !_mode6520,
+            onTap: () => setState(() => _mode6520 = false),
+          ),
+          const Spacer(),
+          FilledButton(
+            onPressed: _next,
+            style: FilledButton.styleFrom(
+                minimumSize: const Size.fromHeight(52),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14))),
+            child: const Text(S.next),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _statePicker() {
+    final theme = Theme.of(context);
+    final statesAsync = ref.watch(statesProvider);
+    return Padding(
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(S.stateTitle,
+              style: theme.textTheme.titleLarge
+                  ?.copyWith(fontWeight: FontWeight.w700)),
+          const SizedBox(height: 8),
+          Text(S.stateNote,
+              style: theme.textTheme.bodyMedium
+                  ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+          const SizedBox(height: 16),
+          statesAsync.when(
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (e, _) => Text('$e'),
+            data: (states) => DropdownMenu<String>(
+              initialSelection: _stateCode.isEmpty ? null : _stateCode,
+              hintText: 'Select',
+              width: MediaQuery.of(context).size.width - 48,
+              menuHeight: 420,
+              onSelected: (v) => setState(() => _stateCode = v ?? ''),
+              dropdownMenuEntries: [
+                for (final s in states)
+                  DropdownMenuEntry(value: s.code, label: s.name),
+              ],
+            ),
+          ),
+          const Spacer(),
+          TextButton(
+            onPressed: () {
+              setState(() => _stateCode = '');
+              _next();
+            },
+            child: const Text(S.skip),
+          ),
+          const SizedBox(height: 8),
+          FilledButton(
+            onPressed: _next,
+            style: FilledButton.styleFrom(
+                minimumSize: const Size.fromHeight(52),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14))),
+            child: const Text(S.next),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _disclaimer() {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Icon(Icons.verified_user_outlined,
+              size: 44, color: AppColors.seed),
+          const SizedBox(height: 16),
+          Text(S.disclaimerTitle,
+              style: theme.textTheme.titleLarge
+                  ?.copyWith(fontWeight: FontWeight.w700)),
+          const SizedBox(height: 12),
+          Text(S.disclaimerBody, style: theme.textTheme.bodyLarge),
+          const Spacer(),
+          FilledButton(
+            onPressed: _finish,
+            style: FilledButton.styleFrom(
+                minimumSize: const Size.fromHeight(52),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14))),
+            child: const Text(S.agreeContinue),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _option({
+    required String title,
+    required String subtitle,
+    required bool selected,
+    required VoidCallback onTap,
+  }) {
+    final scheme = Theme.of(context).colorScheme;
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(16),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 150),
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(
+            color: selected ? AppColors.seed : scheme.outlineVariant,
+            width: selected ? 2 : 1,
+          ),
+          color: selected
+              ? AppColors.seed.withValues(alpha: 0.08)
+              : Colors.transparent,
+        ),
+        child: Row(
+          children: [
+            Icon(
+              selected ? Icons.radio_button_checked : Icons.radio_button_off,
+              color: selected ? AppColors.seed : scheme.onSurfaceVariant,
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title,
+                      style: const TextStyle(fontWeight: FontWeight.w700)),
+                  if (subtitle.isNotEmpty) ...[
+                    const SizedBox(height: 4),
+                    Text(subtitle,
+                        style: TextStyle(
+                            color: scheme.onSurfaceVariant, fontSize: 13)),
+                  ],
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

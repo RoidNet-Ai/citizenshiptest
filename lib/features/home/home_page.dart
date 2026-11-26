@@ -1,0 +1,298 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/l10n/strings.dart';
+import '../../core/models/models.dart';
+import '../../core/store/app_store.dart';
+import '../../core/theme/app_theme.dart';
+
+class HomePage extends ConsumerWidget {
+  const HomePage({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final app = ref.watch(appProvider);
+    final banksAsync = ref.watch(banksProvider);
+
+    return Scaffold(
+      appBar: AppBar(title: const Text(S.appName)),
+      body: SafeArea(
+        child: banksAsync.when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (e, _) => Center(child: Text('$e')),
+          data: (banks) {
+            final bank = banks[app.testVersion]!;
+            final pool = app.mode6520 ? bank.starred : bank.questions;
+            final mastered = app.masteredCount(app.testVersion, pool);
+            final pct = pool.isEmpty ? 0.0 : mastered / pool.length;
+            final streak = app.streakDays();
+            final next = _nextQuestion(pool, app);
+
+            return ListView(
+              padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 24),
+              children: [
+                _readinessCard(theme, mastered, pool.length, pct, bank),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    Expanded(
+                        child: _statTile(theme, Icons.local_fire_department,
+                            '$streak', S.dayStreak, AppColors.warning)),
+                    const SizedBox(width: 12),
+                    Expanded(
+                        child: _statTile(
+                            theme,
+                            Icons.fact_check_outlined,
+                            '${app.examHistory.length}',
+                            S.examsTaken,
+                            AppColors.seed)),
+                    const SizedBox(width: 12),
+                    Expanded(
+                        child: _statTile(
+                            theme,
+                            Icons.bookmark_outline,
+                            '${app.bookmarks.length}',
+                            S.bookmarks,
+                            AppColors.accent)),
+                  ],
+                ),
+                if (next != null) ...[
+                  const SizedBox(height: 12),
+                  _continueCard(context, theme, next, bank),
+                ],
+                const SizedBox(height: 12),
+                _officialsBanner(context, theme),
+                const SizedBox(height: 20),
+                Text(S.quickActions,
+                    style: theme.textTheme.titleMedium
+                        ?.copyWith(fontWeight: FontWeight.w700)),
+                const SizedBox(height: 8),
+                _actionsGrid(context),
+                const SizedBox(height: 20),
+                Text(S.categories,
+                    style: theme.textTheme.titleMedium
+                        ?.copyWith(fontWeight: FontWeight.w700)),
+                const SizedBox(height: 8),
+                for (final section in bank.sections)
+                  _categoryTile(theme, bank, section, app),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  Question? _nextQuestion(List<Question> pool, AppState app) {
+    for (final q in pool) {
+      final k = app.key(app.testVersion, q.n);
+      if ((app.correctCounts[k] ?? 0) == 0 && (app.wrongCounts[k] ?? 0) == 0) {
+        return q;
+      }
+    }
+    return null;
+  }
+
+  Widget _readinessCard(
+      ThemeData theme, int mastered, int total, double pct, QuestionBank bank) {
+    return Card(
+      child: Container(
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(
+            colors: [AppColors.navy, AppColors.seed],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
+          borderRadius: BorderRadius.circular(16),
+        ),
+        padding: const EdgeInsets.all(20),
+        child: Row(
+          children: [
+            SizedBox(
+              width: 84,
+              height: 84,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  CircularProgressIndicator(
+                    value: pct,
+                    strokeWidth: 7,
+                    backgroundColor: Colors.white24,
+                    color: Colors.white,
+                  ),
+                  Text('${(pct * 100).round()}%',
+                      style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w800,
+                          fontSize: 18)),
+                ],
+              ),
+            ),
+            const SizedBox(width: 20),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(S.readiness,
+                      style: theme.textTheme.titleMedium
+                          ?.copyWith(color: Colors.white70)),
+                  const SizedBox(height: 4),
+                  Text('$mastered / $total ${S.masteredOf}',
+                      style: theme.textTheme.titleLarge?.copyWith(
+                          color: Colors.white, fontWeight: FontWeight.w800)),
+                  const SizedBox(height: 4),
+                  Text(
+                    bank.version == '2025'
+                        ? '2025 test · 12 of 20 to pass'
+                        : '2008 test · 6 of 10 to pass',
+                    style: theme.textTheme.bodySmall
+                        ?.copyWith(color: Colors.white60),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _statTile(
+      ThemeData theme, IconData icon, String value, String label, Color color) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
+        child: Column(
+          children: [
+            Icon(icon, color: color, size: 22),
+            const SizedBox(height: 6),
+            Text(value,
+                style: theme.textTheme.titleMedium
+                    ?.copyWith(fontWeight: FontWeight.w800)),
+            Text(label,
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodySmall
+                    ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _continueCard(
+      BuildContext context, ThemeData theme, Question next, QuestionBank bank) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('${next.section} · ${S.studyAll} ${next.n}/${bank.questions.length}',
+                style: theme.textTheme.labelMedium
+                    ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+            const SizedBox(height: 6),
+            Text(next.text,
+                style: theme.textTheme.titleMedium
+                    ?.copyWith(fontWeight: FontWeight.w700)),
+            const SizedBox(height: 12),
+            FilledButton.tonalIcon(
+              onPressed: () => context.go('/study'),
+              icon: const Icon(Icons.play_arrow),
+              label: const Text(S.continueStudying),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _officialsBanner(BuildContext context, ThemeData theme) {
+    return Card(
+      child: ListTile(
+        leading: const Icon(Icons.sync_alt),
+        title: const Text(S.answersThatChange,
+            style: TextStyle(fontWeight: FontWeight.w700)),
+        subtitle: const Text(S.answersThatChangeSub),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => context.push('/officials'),
+      ),
+    );
+  }
+
+  Widget _actionsGrid(BuildContext context) {
+    final items = [
+      (Icons.quiz_outlined, S.practice, '/practice'),
+      (Icons.style_outlined, S.flashcards, '/flashcards'),
+      (Icons.fact_check_outlined, S.mockExam, '/exam'),
+      (Icons.refresh, S.mistakes, '/mistakes'),
+    ];
+    return GridView.count(
+      crossAxisCount: 2,
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      mainAxisSpacing: 12,
+      crossAxisSpacing: 12,
+      childAspectRatio: 2.4,
+      children: [
+        for (final item in items)
+          Card(
+            child: InkWell(
+              borderRadius: BorderRadius.circular(16),
+              onTap: () =>
+                  item.$3 == '/exam' ? context.go('/exam') : context.push(item.$3),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(item.$1, color: AppColors.seed),
+                  const SizedBox(width: 8),
+                  Text(item.$2,
+                      style: const TextStyle(fontWeight: FontWeight.w700)),
+                ],
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+
+  Widget _categoryTile(
+      ThemeData theme, QuestionBank bank, String section, AppState app) {
+    final qs = bank.bySection(section);
+    final seen = qs.where((q) {
+      final k = app.key(app.testVersion, q.n);
+      return (app.correctCounts[k] ?? 0) > 0;
+    }).length;
+    final pct = qs.isEmpty ? 0.0 : seen / qs.length;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(section,
+                      style: const TextStyle(fontWeight: FontWeight.w700)),
+                ),
+                Text('$seen/${qs.length}',
+                    style: theme.textTheme.bodySmall
+                        ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+              ],
+            ),
+            const SizedBox(height: 8),
+            LinearProgressIndicator(
+              value: pct,
+              minHeight: 6,
+              borderRadius: BorderRadius.circular(4),
+              backgroundColor: theme.colorScheme.outlineVariant,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+

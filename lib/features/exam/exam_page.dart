@@ -1,0 +1,336 @@
+import 'dart:math';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/l10n/strings.dart';
+import '../../core/models/models.dart';
+import '../../core/services/tts_service.dart';
+import '../../core/store/app_store.dart';
+import '../../core/theme/app_theme.dart';
+
+/// Official-rules exam simulation. The real test is oral: the question is
+/// read, the applicant answers out loud, then marks their own result here.
+class ExamPage extends ConsumerStatefulWidget {
+  const ExamPage({super.key});
+
+  @override
+  ConsumerState<ExamPage> createState() => _ExamPageState();
+}
+
+class _ExamPageState extends ConsumerState<ExamPage> {
+  List<Question> _exam = [];
+  int _index = 0;
+  int _correct = 0;
+  int _wrong = 0;
+  bool _revealed = false;
+  bool _started = false;
+  bool? _passed;
+
+  int get _maxQuestions => _is2025() ? 20 : 10;
+  int get _passAt => _is2025() ? 12 : 6;
+  int get _failAt => _is2025() ? 9 : 5;
+
+  bool _is2025() {
+    final app = ref.read(appProvider);
+    return app.testVersion == '2025' && !app.mode6520;
+  }
+
+  void _start(QuestionBank bank, AppState app) {
+    final pool = List<Question>.from(
+        app.mode6520 ? bank.starred : bank.questions)
+      ..shuffle(Random());
+    _exam = pool.take(_maxQuestions).toList();
+    _index = 0;
+    _correct = 0;
+    _wrong = 0;
+    _revealed = false;
+    _started = true;
+    _passed = null;
+  }
+
+  Future<void> _mark(bool correct, QuestionBank bank) async {
+    final q = _exam[_index];
+    setState(() {
+      if (correct) {
+        _correct++;
+      } else {
+        _wrong++;
+      }
+    });
+    await ref
+        .read(appProvider.notifier)
+        .recordAnswer(bank.version, q.n, correct);
+
+    final done = _correct >= _passAt ||
+        _wrong >= _failAt ||
+        _index + 1 >= _exam.length;
+    if (done) {
+      final passed = _correct >= _passAt;
+      setState(() => _passed = passed);
+      await ref.read(appProvider.notifier).addExamResult(ExamResult(
+            date: DateTime.now(),
+            version: bank.version,
+            asked: _index + 1,
+            correct: _correct,
+            passed: passed,
+            mode6520: ref.read(appProvider).mode6520,
+          ));
+    } else {
+      setState(() {
+        _index++;
+        _revealed = false;
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final app = ref.watch(appProvider);
+    final banksAsync = ref.watch(banksProvider);
+
+    return Scaffold(
+      appBar: AppBar(title: const Text(S.examTitle)),
+      body: SafeArea(
+        child: banksAsync.when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (e, _) => Center(child: Text('$e')),
+          data: (banks) {
+            final bank = banks[app.testVersion]!;
+            if (_passed != null) return _result(theme);
+            if (!_started) return _intro(theme, bank, app);
+            return _question(theme, bank);
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _intro(ThemeData theme, QuestionBank bank, AppState app) {
+    final rules = app.mode6520
+        ? S.examRules6520
+        : (app.testVersion == '2025'
+            ? S.examRules2025(20, 12, 9)
+            : S.examRules2008);
+    return ListView(
+      padding: const EdgeInsets.all(24),
+      children: [
+        const SizedBox(height: 8),
+        const Icon(Icons.record_voice_over_outlined,
+            size: 56, color: AppColors.seed),
+        const SizedBox(height: 16),
+        Text(S.examHowItWorks,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.headlineSmall
+                ?.copyWith(fontWeight: FontWeight.w800)),
+        const SizedBox(height: 12),
+        Text(rules,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodyLarge
+                ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+        const SizedBox(height: 12),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Row(
+              children: [
+                const Icon(Icons.volume_up_outlined, color: AppColors.seed),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    'Answer OUT LOUD, like the real interview. Then compare with the official answers and grade yourself honestly.',
+                    style: theme.textTheme.bodyMedium,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 24),
+        FilledButton(
+          onPressed: () => setState(() => _start(bank, app)),
+          style: FilledButton.styleFrom(
+              minimumSize: const Size.fromHeight(52),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14))),
+          child: const Text(S.startExam),
+        ),
+      ],
+    );
+  }
+
+  Widget _question(ThemeData theme, QuestionBank bank) {
+    final q = _exam[_index];
+    return Padding(
+      padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 24),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              _pill(theme, '${_index + 1}/$_maxQuestions', AppColors.seed),
+              const SizedBox(width: 8),
+              _pill(theme, '✓ $_correct', AppColors.success),
+              const SizedBox(width: 8),
+              _pill(theme, '✗ $_wrong', AppColors.accent),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Expanded(
+            child: Card(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text('${q.section} · #${q.n}',
+                        style: theme.textTheme.labelMedium?.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant)),
+                    const SizedBox(height: 16),
+                    Text(q.text,
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.headlineSmall
+                            ?.copyWith(fontWeight: FontWeight.w700)),
+                    const SizedBox(height: 16),
+                    IconButton(
+                      tooltip: S.readAloud,
+                      icon: const Icon(Icons.volume_up_outlined,
+                          color: AppColors.seed),
+                      onPressed: () => ref
+                          .read(ttsProvider)
+                          .speak(q.text),
+                    ),
+                    if (_revealed) ...[
+                      const Divider(height: 32),
+                      Text(S.officialAnswers,
+                          style: theme.textTheme.labelMedium
+                              ?.copyWith(color: AppColors.seed)),
+                      const SizedBox(height: 8),
+                      for (final a in q.answers)
+                        Padding(
+                          padding: const EdgeInsetsDirectional.only(bottom: 6),
+                          child: Text(a,
+                              textAlign: TextAlign.center,
+                              style: theme.textTheme.titleMedium
+                                  ?.copyWith(fontWeight: FontWeight.w700)),
+                        ),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+          if (!_revealed)
+            FilledButton.tonal(
+              onPressed: () => setState(() => _revealed = true),
+              style: FilledButton.styleFrom(
+                  minimumSize: const Size.fromHeight(52),
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14))),
+              child: const Text(S.showAnswers),
+            )
+          else
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: () => _mark(false, bank),
+                    icon: const Icon(Icons.close, color: AppColors.accent),
+                    label: const Text(S.iWasWrong),
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size.fromHeight(52),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14)),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: FilledButton.icon(
+                    onPressed: () => _mark(true, bank),
+                    icon: const Icon(Icons.check),
+                    label: const Text(S.iAnsweredCorrectly),
+                    style: FilledButton.styleFrom(
+                      backgroundColor: AppColors.success,
+                      minimumSize: const Size.fromHeight(52),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14)),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _pill(ThemeData theme, String label, Color color) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Text(label,
+          style: TextStyle(color: color, fontWeight: FontWeight.w700)),
+    );
+  }
+
+  Widget _result(ThemeData theme) {
+    final passed = _passed!;
+    final earlyStop = _index + 1 < _exam.length;
+    return Padding(
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(
+            passed ? Icons.emoji_events : Icons.refresh,
+            size: 72,
+            color: passed ? AppColors.success : AppColors.accent,
+          ),
+          const SizedBox(height: 16),
+          Text(passed ? S.youPassed : S.youFailed,
+              style: theme.textTheme.headlineMedium
+                  ?.copyWith(fontWeight: FontWeight.w800)),
+          const SizedBox(height: 8),
+          Text('$_correct ${S.correct.toLowerCase()} · $_wrong ✗ · ${_index + 1} ${S.navStudy.toLowerCase()}',
+              style: theme.textTheme.titleMedium),
+          const SizedBox(height: 12),
+          Text(
+            passed ? S.passMessage : S.failMessage,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodyMedium
+                ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+          ),
+          if (earlyStop) ...[
+            const SizedBox(height: 8),
+            Text(S.examStoppedEarly,
+                style: theme.textTheme.bodySmall
+                    ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+          ],
+          const SizedBox(height: 28),
+          FilledButton(
+            onPressed: () => setState(() {
+              _started = false;
+              _passed = null;
+            }),
+            style: FilledButton.styleFrom(
+                minimumSize: const Size.fromHeight(52),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14))),
+            child: const Text(S.tryAgain),
+          ),
+          const SizedBox(height: 12),
+          TextButton(
+            onPressed: () => context.push('/mistakes'),
+            child: const Text(S.reviewMistakes),
+          ),
+        ],
+      ),
+    );
+  }
+}

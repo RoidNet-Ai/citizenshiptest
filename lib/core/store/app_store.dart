@@ -1,0 +1,307 @@
+import 'dart:convert';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../models/models.dart';
+
+final prefsProvider = Provider<SharedPreferences>((ref) {
+  throw UnimplementedError('override in main');
+});
+
+final banksProvider = FutureProvider<Map<String, QuestionBank>>((ref) async {
+  final b2025 = await QuestionBank.load('2025');
+  final b2008 = await QuestionBank.load('2008');
+  return {'2025': b2025, '2008': b2008};
+});
+
+final statesProvider = FutureProvider<List<UsState>>((ref) => UsState.load());
+
+class ExamResult {
+  const ExamResult({
+    required this.date,
+    required this.version,
+    required this.asked,
+    required this.correct,
+    required this.passed,
+    required this.mode6520,
+  });
+
+  final DateTime date;
+  final String version;
+  final int asked;
+  final int correct;
+  final bool passed;
+  final bool mode6520;
+
+  Map<String, dynamic> toJson() => {
+        'date': date.toIso8601String(),
+        'version': version,
+        'asked': asked,
+        'correct': correct,
+        'passed': passed,
+        'mode6520': mode6520,
+      };
+
+  factory ExamResult.fromJson(Map<String, dynamic> j) => ExamResult(
+        date: DateTime.parse(j['date'] as String),
+        version: j['version'] as String,
+        asked: j['asked'] as int,
+        correct: j['correct'] as int,
+        passed: j['passed'] as bool,
+        mode6520: j['mode6520'] as bool? ?? false,
+      );
+}
+
+class AppState {
+  const AppState({
+    required this.onboarded,
+    required this.testVersion,
+    required this.mode6520,
+    required this.stateCode,
+    required this.themeCode,
+    required this.textScale,
+    required this.ttsRate,
+    required this.correctCounts,
+    required this.wrongCounts,
+    required this.bookmarks,
+    required this.examHistory,
+    required this.studyDates,
+  });
+
+  final bool onboarded;
+  final String testVersion; // '2025' | '2008'
+  final bool mode6520;
+  final String stateCode; // '' = not chosen
+  final String themeCode; // 'system' | 'light' | 'dark'
+  final double textScale; // 0.9 / 1.0 / 1.15 / 1.3
+  final double ttsRate; // speech rate 0.3 - 0.7
+  final Map<String, int> correctCounts; // 'version:n' -> times correct
+  final Map<String, int> wrongCounts; // 'version:n' -> times wrong
+  final Set<int> bookmarks; // question numbers of the ACTIVE version
+  final List<ExamResult> examHistory;
+  final Set<String> studyDates; // yyyy-mm-dd days with any study activity
+
+  static const initial = AppState(
+    onboarded: false,
+    testVersion: '2025',
+    mode6520: false,
+    stateCode: '',
+    themeCode: 'system',
+    textScale: 1.0,
+    ttsRate: 0.45,
+    correctCounts: {},
+    wrongCounts: {},
+    bookmarks: {},
+    examHistory: [],
+    studyDates: {},
+  );
+
+  AppState copyWith({
+    bool? onboarded,
+    String? testVersion,
+    bool? mode6520,
+    String? stateCode,
+    String? themeCode,
+    double? textScale,
+    double? ttsRate,
+    Map<String, int>? correctCounts,
+    Map<String, int>? wrongCounts,
+    Set<int>? bookmarks,
+    List<ExamResult>? examHistory,
+    Set<String>? studyDates,
+  }) =>
+      AppState(
+        onboarded: onboarded ?? this.onboarded,
+        testVersion: testVersion ?? this.testVersion,
+        mode6520: mode6520 ?? this.mode6520,
+        stateCode: stateCode ?? this.stateCode,
+        themeCode: themeCode ?? this.themeCode,
+        textScale: textScale ?? this.textScale,
+        ttsRate: ttsRate ?? this.ttsRate,
+        correctCounts: correctCounts ?? this.correctCounts,
+        wrongCounts: wrongCounts ?? this.wrongCounts,
+        bookmarks: bookmarks ?? this.bookmarks,
+        examHistory: examHistory ?? this.examHistory,
+        studyDates: studyDates ?? this.studyDates,
+      );
+
+  String key(String version, int n) => '$version:$n';
+
+  int get totalCorrect => correctCounts.values.fold(0, (a, b) => a + b);
+  int get totalWrong => wrongCounts.values.fold(0, (a, b) => a + b);
+
+  /// Questions answered correctly at least twice and never wrong since: "mastered".
+  int masteredCount(String version, Iterable<Question> bank) {
+    var count = 0;
+    for (final q in bank) {
+      final k = key(version, q.n);
+      if ((correctCounts[k] ?? 0) >= 2 && (wrongCounts[k] ?? 0) == 0) count++;
+    }
+    return count;
+  }
+
+  int streakDays() {
+    if (studyDates.isEmpty) return 0;
+    var streak = 0;
+    var day = DateTime.now();
+    final fmt = _dayKey(day);
+    // Allow today not yet studied: start counting from yesterday.
+    if (!studyDates.contains(fmt)) {
+      day = day.subtract(const Duration(days: 1));
+    }
+    while (studyDates.contains(_dayKey(day))) {
+      streak++;
+      day = day.subtract(const Duration(days: 1));
+    }
+    return streak;
+  }
+
+  static String _dayKey(DateTime d) =>
+      '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+}
+
+class AppStore extends Notifier<AppState> {
+  late SharedPreferences _prefs;
+
+  @override
+  AppState build() {
+    _prefs = ref.read(prefsProvider);
+    return _load();
+  }
+
+  AppState _load() {
+    Map<String, int> counts(String k) {
+      final raw = _prefs.getString(k);
+      if (raw == null) return {};
+      return (jsonDecode(raw) as Map<String, dynamic>)
+          .map((key, v) => MapEntry(key, (v as num).toInt()));
+    }
+
+    return AppState.initial.copyWith(
+      onboarded: _prefs.getBool('onboarded') ?? false,
+      testVersion: _prefs.getString('testVersion') ?? '2025',
+      mode6520: _prefs.getBool('mode6520') ?? false,
+      stateCode: _prefs.getString('stateCode') ?? '',
+      themeCode: _prefs.getString('themeCode') ?? 'system',
+      textScale: _prefs.getDouble('textScale') ?? 1.0,
+      ttsRate: _prefs.getDouble('ttsRate') ?? 0.45,
+      correctCounts: counts('correctCounts'),
+      wrongCounts: counts('wrongCounts'),
+      bookmarks:
+          (_prefs.getStringList('bookmarks') ?? []).map(int.parse).toSet(),
+      examHistory: (_prefs.getStringList('examHistory') ?? [])
+          .map((e) => ExamResult.fromJson(jsonDecode(e) as Map<String, dynamic>))
+          .toList(),
+      studyDates: (_prefs.getStringList('studyDates') ?? []).toSet(),
+    );
+  }
+
+  Future<void> _save() async {
+    await _prefs.setBool('onboarded', state.onboarded);
+    await _prefs.setString('testVersion', state.testVersion);
+    await _prefs.setBool('mode6520', state.mode6520);
+    await _prefs.setString('stateCode', state.stateCode);
+    await _prefs.setString('themeCode', state.themeCode);
+    await _prefs.setDouble('textScale', state.textScale);
+    await _prefs.setDouble('ttsRate', state.ttsRate);
+    await _prefs.setString('correctCounts', jsonEncode(state.correctCounts));
+    await _prefs.setString('wrongCounts', jsonEncode(state.wrongCounts));
+    await _prefs.setStringList(
+        'bookmarks', state.bookmarks.map((e) => e.toString()).toList());
+    await _prefs.setStringList('examHistory',
+        state.examHistory.map((e) => jsonEncode(e.toJson())).toList());
+    await _prefs.setStringList('studyDates', state.studyDates.toList());
+  }
+
+  void _touchStudyDay() {
+    final now = DateTime.now();
+    final key = AppState._dayKey(now);
+    if (!state.studyDates.contains(key)) {
+      state = state.copyWith(studyDates: {...state.studyDates, key});
+    }
+  }
+
+  Future<void> completeOnboarding({
+    required String testVersion,
+    required bool mode6520,
+    required String stateCode,
+  }) async {
+    state = state.copyWith(
+      onboarded: true,
+      testVersion: testVersion,
+      mode6520: mode6520,
+      stateCode: stateCode,
+    );
+    await _save();
+  }
+
+  Future<void> setTestVersion(String version) async {
+    state = state.copyWith(testVersion: version);
+    await _save();
+  }
+
+  Future<void> setMode6520(bool value) async {
+    state = state.copyWith(mode6520: value);
+    await _save();
+  }
+
+  Future<void> setStateCode(String code) async {
+    state = state.copyWith(stateCode: code);
+    await _save();
+  }
+
+  Future<void> setThemeCode(String code) async {
+    state = state.copyWith(themeCode: code);
+    await _save();
+  }
+
+  Future<void> setTextScale(double scale) async {
+    state = state.copyWith(textScale: scale);
+    await _save();
+  }
+
+  Future<void> setTtsRate(double rate) async {
+    state = state.copyWith(ttsRate: rate);
+    await _save();
+  }
+
+  Future<void> recordAnswer(String version, int n, bool correct) async {
+    _touchStudyDay();
+    final k = state.key(version, n);
+    if (correct) {
+      state = state.copyWith(
+          correctCounts: {...state.correctCounts, k: (state.correctCounts[k] ?? 0) + 1});
+    } else {
+      state = state.copyWith(
+          wrongCounts: {...state.wrongCounts, k: (state.wrongCounts[k] ?? 0) + 1});
+    }
+    await _save();
+  }
+
+  Future<void> toggleBookmark(int n) async {
+    final next = {...state.bookmarks};
+    if (!next.remove(n)) next.add(n);
+    state = state.copyWith(bookmarks: next);
+    await _save();
+  }
+
+  Future<void> addExamResult(ExamResult result) async {
+    _touchStudyDay();
+    state = state.copyWith(examHistory: [result, ...state.examHistory]);
+    await _save();
+  }
+
+  Future<void> resetProgress() async {
+    state = state.copyWith(
+      correctCounts: {},
+      wrongCounts: {},
+      bookmarks: {},
+      examHistory: [],
+      studyDates: {},
+    );
+    await _save();
+  }
+}
+
+final appProvider = NotifierProvider<AppStore, AppState>(AppStore.new);

@@ -1,0 +1,328 @@
+import 'dart:math';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/engine/distractors.dart';
+import '../../core/l10n/strings.dart';
+import '../../core/models/models.dart';
+import '../../core/services/tts_service.dart';
+import '../../core/store/app_store.dart';
+import '../../core/theme/app_theme.dart';
+
+class PracticePage extends ConsumerStatefulWidget {
+  const PracticePage({super.key});
+
+  @override
+  ConsumerState<PracticePage> createState() => _PracticePageState();
+}
+
+class _PracticePageState extends ConsumerState<PracticePage> {
+  static const sessionLength = 10;
+
+  List<Question> _session = [];
+  List<String> _options = [];
+  int _index = 0;
+  int _correct = 0;
+  int? _picked;
+  bool _started = false;
+
+  void _start(QuestionBank bank, AppState app) {
+    final pool = List<Question>.from(
+        app.mode6520 ? bank.starred : bank.questions);
+    // Weight unseen and previously-wrong questions first.
+    pool.sort((a, b) {
+      int score(Question q) {
+        final k = app.key(bank.version, q.n);
+        final wrong = app.wrongCounts[k] ?? 0;
+        final correct = app.correctCounts[k] ?? 0;
+        if (wrong > correct) return 0;
+        if (correct == 0 && wrong == 0) return 1;
+        return 2;
+      }
+
+      final s = score(a).compareTo(score(b));
+      return s != 0 ? s : Random().nextInt(3) - 1;
+    });
+    _session = pool.take(sessionLength).toList();
+    _index = 0;
+    _correct = 0;
+    _picked = null;
+    _started = true;
+    _dealOptions(bank);
+  }
+
+  void _dealOptions(QuestionBank bank) {
+    _options = buildOptions(_session[_index], bank);
+  }
+
+  Future<void> _pick(int i, AppState app, QuestionBank bank) async {
+    if (_picked != null) return;
+    setState(() => _picked = i);
+    final q = _session[_index];
+    final isCorrect = _options[i] == q.answers.first;
+    if (isCorrect) _correct++;
+    await ref.read(appProvider.notifier).recordAnswer(bank.version, q.n, isCorrect);
+  }
+
+  void _next(QuestionBank bank) {
+    if (_index + 1 >= _session.length) {
+      setState(() => _index++);
+      return;
+    }
+    setState(() {
+      _index++;
+      _picked = null;
+    });
+    _dealOptions(bank);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final app = ref.watch(appProvider);
+    final banksAsync = ref.watch(banksProvider);
+
+    return Scaffold(
+      appBar: AppBar(title: const Text(S.practiceTitle)),
+      body: SafeArea(
+        child: banksAsync.when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (e, _) => Center(child: Text('$e')),
+          data: (banks) {
+            final bank = banks[app.testVersion]!;
+            if (!_started) {
+              return _intro(theme, bank, app);
+            }
+            if (_index >= _session.length) {
+              return _summary(theme);
+            }
+            final q = _session[_index];
+            final answered = _picked != null;
+            return ListView(
+              padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 24),
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: LinearProgressIndicator(
+                        value: (_index + (answered ? 1 : 0)) / _session.length,
+                        minHeight: 6,
+                        borderRadius: BorderRadius.circular(4),
+                        backgroundColor: theme.colorScheme.outlineVariant,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Text('${_index + 1}/${_session.length}',
+                        style: theme.textTheme.labelLarge),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Text(q.text,
+                          style: theme.textTheme.titleLarge
+                              ?.copyWith(fontWeight: FontWeight.w700)),
+                    ),
+                    IconButton(
+                      tooltip: S.readAloud,
+                      icon: const Icon(Icons.volume_up_outlined),
+                      onPressed: () => ref
+                          .read(ttsProvider)
+                          .speak('${q.text}. ${q.answers.join(". ")}'),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                for (var i = 0; i < _options.length; i++)
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(bottom: 10),
+                    child: _optionTile(theme, q, i),
+                  ),
+                if (answered) ...[
+                  const SizedBox(height: 4),
+                  _feedback(theme, q),
+                  const SizedBox(height: 16),
+                  FilledButton(
+                    onPressed: () => _next(bank),
+                    style: FilledButton.styleFrom(
+                        minimumSize: const Size.fromHeight(52),
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14))),
+                    child: Text(_index + 1 >= _session.length
+                        ? S.finish
+                        : S.nextQuestion),
+                  ),
+                ],
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _intro(ThemeData theme, QuestionBank bank, AppState app) {
+    final count = app.mode6520 ? bank.starred.length : bank.questions.length;
+    return Padding(
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          const Icon(Icons.quiz_outlined, size: 56, color: AppColors.seed),
+          const SizedBox(height: 16),
+          Text(S.practiceTitle,
+              style: theme.textTheme.headlineSmall
+                  ?.copyWith(fontWeight: FontWeight.w800)),
+          const SizedBox(height: 8),
+          Text(
+            '$sessionLength questions · $count in your ${bank.version} bank${app.mode6520 ? ' (65/20 list)' : ''}',
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodyLarge
+                ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+          ),
+          const SizedBox(height: 28),
+          FilledButton(
+            onPressed: () => setState(() => _start(bank, app)),
+            style: FilledButton.styleFrom(
+                minimumSize: const Size.fromHeight(52),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14))),
+            child: const Text(S.getStarted),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _optionTile(ThemeData theme, Question q, int i) {
+    final scheme = theme.colorScheme;
+    final answered = _picked != null;
+    final isCorrectOption = _options[i] == q.answers.first;
+    final isPicked = _picked == i;
+
+    Color border = scheme.outlineVariant;
+    Color? bg;
+    IconData? icon;
+    Color? iconColor;
+    if (answered) {
+      if (isCorrectOption) {
+        border = AppColors.success;
+        bg = AppColors.success.withValues(alpha: 0.12);
+        icon = Icons.check_circle;
+        iconColor = AppColors.success;
+      } else if (isPicked) {
+        border = AppColors.accent;
+        bg = AppColors.accent.withValues(alpha: 0.10);
+        icon = Icons.cancel;
+        iconColor = AppColors.accent;
+      }
+    }
+
+    return InkWell(
+      onTap: answered ? null : () => _pick(i, ref.read(appProvider), _bank()),
+      borderRadius: BorderRadius.circular(14),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 150),
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: bg,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: border, width: answered && (isCorrectOption || isPicked) ? 2 : 1),
+        ),
+        child: Row(
+          children: [
+            CircleAvatar(
+              radius: 14,
+              backgroundColor: scheme.surfaceContainerHighest,
+              child: Text(String.fromCharCode(65 + i),
+                  style: const TextStyle(
+                      fontSize: 13, fontWeight: FontWeight.w700)),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+                child: Text(_options[i],
+                    style: const TextStyle(fontWeight: FontWeight.w600))),
+            if (icon != null) Icon(icon, color: iconColor),
+          ],
+        ),
+      ),
+    );
+  }
+
+  QuestionBank _bank() {
+    final app = ref.read(appProvider);
+    return ref.read(banksProvider).value![app.testVersion]!;
+  }
+
+  Widget _feedback(ThemeData theme, Question q) {
+    final isCorrect = _options[_picked!] == q.answers.first;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(isCorrect ? S.correct : S.notQuite,
+                style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                    color: isCorrect ? AppColors.success : AppColors.accent)),
+            const SizedBox(height: 8),
+            Text(S.acceptableAnswers,
+                style: theme.textTheme.labelMedium
+                    ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+            const SizedBox(height: 4),
+            for (final a in q.answers)
+              Padding(
+                padding: const EdgeInsetsDirectional.only(bottom: 2),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [const Text('•  '), Expanded(child: Text(a))],
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _summary(ThemeData theme) {
+    return Padding(
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(
+            _correct >= 8
+                ? Icons.emoji_events_outlined
+                : Icons.school_outlined,
+            size: 56,
+            color: _correct >= 8 ? AppColors.success : AppColors.warning,
+          ),
+          const SizedBox(height: 16),
+          Text(S.sessionComplete,
+              style: theme.textTheme.headlineSmall
+                  ?.copyWith(fontWeight: FontWeight.w800)),
+          const SizedBox(height: 8),
+          Text('${S.youAnswered} $_correct/${_session.length}',
+              style: theme.textTheme.titleMedium),
+          const SizedBox(height: 28),
+          FilledButton(
+            onPressed: () => setState(() => _started = false),
+            style: FilledButton.styleFrom(
+                minimumSize: const Size.fromHeight(52),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14))),
+            child: const Text(S.tryAgain),
+          ),
+          const SizedBox(height: 12),
+          TextButton(
+              onPressed: () => context.pop(), child: const Text(S.finish)),
+        ],
+      ),
+    );
+  }
+}

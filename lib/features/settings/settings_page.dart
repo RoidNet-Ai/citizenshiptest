@@ -1,0 +1,263 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:package_info_plus/package_info_plus.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import '../../core/config/app_config.dart';
+import '../../core/l10n/strings.dart';
+import '../../core/store/app_store.dart';
+import '../../core/theme/app_theme.dart';
+
+class SettingsPage extends ConsumerWidget {
+  const SettingsPage({super.key});
+
+  Future<void> _open(String url) async {
+    await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final app = ref.watch(appProvider);
+    final store = ref.read(appProvider.notifier);
+
+    return Scaffold(
+      appBar: AppBar(title: const Text(S.settingsTitle)),
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 24),
+          children: [
+            _header(theme, S.testSection),
+            Card(
+              child: Column(
+                children: [
+                  RadioGroup<String>(
+                    groupValue: app.testVersion,
+                    onChanged: (v) => store.setTestVersion(v!),
+                    child: const Column(
+                      children: [
+                        RadioListTile<String>(
+                          title: Text(S.test2025),
+                          subtitle: Text('N-400 filed on/after Oct 20, 2025'),
+                          value: '2025',
+                        ),
+                        RadioListTile<String>(
+                          title: Text(S.test2008),
+                          subtitle: Text('N-400 filed before Oct 20, 2025'),
+                          value: '2008',
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Divider(height: 1, indent: 16, endIndent: 16),
+                  SwitchListTile(
+                    title: const Text(S.mode6520label),
+                    subtitle: const Text(S.mode6520sub),
+                    value: app.mode6520,
+                    onChanged: store.setMode6520,
+                  ),
+                  const Divider(height: 1, indent: 16, endIndent: 16),
+                  _stateTile(context, ref, app),
+                ],
+              ),
+            ),
+            _header(theme, S.displaySection),
+            Card(
+              child: Column(
+                children: [
+                  ListTile(
+                    title: const Text(S.themeLabel),
+                    trailing: SegmentedButton<String>(
+                      segments: const [
+                        ButtonSegment(
+                            value: 'system',
+                            icon: Icon(Icons.brightness_auto, size: 18)),
+                        ButtonSegment(
+                            value: 'light',
+                            icon: Icon(Icons.light_mode, size: 18)),
+                        ButtonSegment(
+                            value: 'dark',
+                            icon: Icon(Icons.dark_mode, size: 18)),
+                      ],
+                      selected: {app.themeCode},
+                      onSelectionChanged: (s) => store.setThemeCode(s.first),
+                    ),
+                  ),
+                  const Divider(height: 1, indent: 16, endIndent: 16),
+                  ListTile(
+                    title: const Text(S.textSize),
+                    trailing: SegmentedButton<double>(
+                      segments: const [
+                        ButtonSegment(value: 0.9, label: Text('A-')),
+                        ButtonSegment(value: 1.0, label: Text('A')),
+                        ButtonSegment(value: 1.15, label: Text('A+')),
+                        ButtonSegment(value: 1.3, label: Text('A++')),
+                      ],
+                      selected: {app.textScale},
+                      onSelectionChanged: (s) => store.setTextScale(s.first),
+                    ),
+                  ),
+                  const Divider(height: 1, indent: 16, endIndent: 16),
+                  ListTile(
+                    title: const Text(S.speechRate),
+                    subtitle: Slider(
+                      value: app.ttsRate,
+                      min: 0.3,
+                      max: 0.7,
+                      divisions: 8,
+                      onChanged: store.setTtsRate,
+                    ),
+                    trailing: const Icon(Icons.record_voice_over_outlined),
+                  ),
+                ],
+              ),
+            ),
+            _header(theme, S.dataSection),
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.delete_outline,
+                    color: AppColors.accent),
+                title: const Text(S.resetProgress),
+                onTap: () => _confirmReset(context, store),
+              ),
+            ),
+            _header(theme, S.aboutSection),
+            Card(
+              child: Column(
+                children: [
+                  ListTile(
+                    leading: const Icon(Icons.ios_share),
+                    title: const Text(S.shareApp),
+                    onTap: () => SharePlus.instance.share(ShareParams(
+                        text: '${S.shareText}${AppConfig.playStoreUrl}')),
+                  ),
+                  const Divider(height: 1, indent: 16, endIndent: 16),
+                  ListTile(
+                    leading: const Icon(Icons.mail_outline),
+                    title: const Text(S.feedback),
+                    onTap: () => _open(
+                        'mailto:${AppConfig.supportEmail}?subject=${Uri.encodeComponent(S.feedbackSubject)}'),
+                  ),
+                  const Divider(height: 1, indent: 16, endIndent: 16),
+                  ListTile(
+                    leading: const Icon(Icons.privacy_tip_outlined),
+                    title: const Text(S.privacyPolicy),
+                    onTap: () => _open(AppConfig.privacyPolicyUrl),
+                  ),
+                  const Divider(height: 1, indent: 16, endIndent: 16),
+                  ListTile(
+                    leading: const Icon(Icons.description_outlined),
+                    title: const Text(S.termsOfUse),
+                    onTap: () => _open(AppConfig.termsOfUseUrl),
+                  ),
+                  const Divider(height: 1, indent: 16, endIndent: 16),
+                  ListTile(
+                    leading: const Icon(Icons.gavel_outlined),
+                    title: const Text(S.disclaimerEntry),
+                    onTap: () => _showSources(context),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 16),
+            FutureBuilder<PackageInfo>(
+              future: PackageInfo.fromPlatform(),
+              builder: (context, snap) => Padding(
+                padding: const EdgeInsets.all(16),
+                child: Text(
+                  '${S.version} ${snap.data?.version ?? ''} · ${AppConfig.developerName}',
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodySmall
+                      ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _header(ThemeData theme, String label) => Padding(
+        padding: const EdgeInsetsDirectional.fromSTEB(4, 20, 4, 8),
+        child: Text(label.toUpperCase(),
+            style: theme.textTheme.labelMedium?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+                letterSpacing: 1.2,
+                fontWeight: FontWeight.w700)),
+      );
+
+  Widget _stateTile(BuildContext context, WidgetRef ref, AppState app) {
+    final statesAsync = ref.watch(statesProvider);
+    return statesAsync.when(
+      loading: () => const ListTile(title: Text('...')),
+      error: (e, _) => ListTile(title: Text('$e')),
+      data: (states) {
+        final current = app.stateCode.isEmpty
+            ? null
+            : states
+                .where((s) => s.code == app.stateCode)
+                .firstOrNull;
+        return ListTile(
+          title: const Text(S.stateOfResidence),
+          trailing: DropdownMenu<String>(
+            initialSelection: current?.code,
+            hintText: 'Select',
+            onSelected: (v) =>
+                ref.read(appProvider.notifier).setStateCode(v ?? ''),
+            dropdownMenuEntries: [
+              for (final s in states)
+                DropdownMenuEntry(value: s.code, label: s.name),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> _confirmReset(BuildContext context, AppStore store) async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text(S.resetProgress),
+        content: const Text(S.resetConfirm),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text(S.cancel)),
+          FilledButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: const Text(S.reset)),
+        ],
+      ),
+    );
+    if (ok == true) await store.resetProgress();
+  }
+
+  void _showSources(BuildContext context) {
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      builder: (ctx) => Padding(
+        padding: const EdgeInsetsDirectional.fromSTEB(24, 0, 24, 32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(S.disclaimerEntry,
+                style: Theme.of(ctx)
+                    .textTheme
+                    .titleMedium
+                    ?.copyWith(fontWeight: FontWeight.w800)),
+            const SizedBox(height: 12),
+            const Text(S.sourcesBody),
+            const SizedBox(height: 12),
+            const Text('Sources: uscis.gov (M-1778, 100q)',
+                style: TextStyle(fontSize: 12)),
+          ],
+        ),
+      ),
+    );
+  }
+}

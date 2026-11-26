@@ -1,0 +1,41 @@
+/// Unified app configuration. All app-specific metadata and external links
+/// live here; nothing is hardcoded elsewhere (RoidNet standards).
+class AppConfig {
+  static const String appNameEn = 'Citizenship Test Prep 2026';
+  static const String appNameAr = 'اختبار الجنسية الأمريكية 2026';
+  static const String packageName = 'com.roidnet.citizenshiptest';
+
+  static String get packageSuffix => packageName.replaceFirst('com.roidnet.', '');
+
+  // Feature flags (hooks ready; no live third-party keys in this build).
+  static const bool supportsHuawei = false;
+  static const bool isReligiousApp = false;
+  static const bool firebaseEnabled = false; // add google-services.json to enable
+  static const bool adsEnabled = false; // AdConfig holds the hook points
+  static const bool iapEnabled = false; // IAPConfig holds the hook points
+
+  static String get privacyPolicyUrl =>
+      'https://roidnet.com/links/app-privacy.html?utm_source=$packageSuffix';
+  static String get termsOfUseUrl =>
+      'https://roidnet.com/links/app-terms.html?utm_source=$packageSuffix';
+  static String get ourAppsUrl =>
+      'https://roidnet.com/links/apps.html?utm_source=$packageSuffix';
+
+  // Branding & contacts
+  static const String roidnetUrl = 'https://roidnet.com/';
+  static const String supportEmail = 'info@roidnet.com';
+  static const String developerName = 'RoidNet';
+
+  static const String appStoreId = '';
+  static String get appStoreUrl => 'https://apps.apple.com/app/id$appStoreId';
+  static String get playStoreUrl =>
+      'https://play.google.com/store/apps/details?id=$packageName';
+
+  // Official sources surfaced inside the app.
+  static const String uscisTestUpdatesUrl = 'https://www.uscis.gov/citizenship/testupdates';
+  static const String uscis2025PageUrl =
+      'https://www.uscis.gov/citizenship-resource-center/naturalization-test-and-study-resources/2025-civics-test';
+  static const String senateUrl = 'https://www.senate.gov/senators/senators-contact.htm';
+  static const String houseUrl = 'https://www.house.gov/representatives/find-your-representative';
+  static const String governorsUrl = 'https://www.usa.gov/state-governor';
+}
