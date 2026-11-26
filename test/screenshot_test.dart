@@ -121,9 +121,19 @@ void main() {
     await expectLater(find.byType(RepaintBoundary).first,
         matchesGoldenFile('goldens/shot_study.png'));
 
-    // Practice
+    // Practice: start a session and answer one question for a graded state
     _go(tester, '/practice');
     await _settle(tester);
+    final getStarted = find.text('Get started');
+    if (getStarted.evaluate().isNotEmpty) {
+      await tester.tap(getStarted.first);
+      await _settle(tester);
+    }
+    final optionA = find.text('A');
+    if (optionA.evaluate().isNotEmpty) {
+      await tester.tap(optionA.first);
+      await _settle(tester);
+    }
     await expectLater(find.byType(RepaintBoundary).first,
         matchesGoldenFile('goldens/shot_practice.png'));
 
