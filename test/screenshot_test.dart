@@ -16,6 +16,10 @@ Future<void> _loadFonts() async {
   final loader = FontLoader('Roboto')
     ..addFont(Future.value(ByteData.sublistView(data)));
   await loader.load();
+  final icons = await File('test/fonts/MaterialIcons-Regular.otf').readAsBytes();
+  final iconLoader = FontLoader('MaterialIcons')
+    ..addFont(Future.value(ByteData.sublistView(icons)));
+  await iconLoader.load();
 }
 
 Map<String, Object> _seed({required bool onboarded}) {
@@ -26,9 +30,9 @@ Map<String, Object> _seed({required bool onboarded}) {
   });
   final correct = <String, int>{};
   final asked = <String, int>{};
-  for (var i = 1; i <= 30; i++) {
-    correct['$i'] = (i % 3) + 1;
-    asked['$i'] = (i % 3) + 2;
+  for (var i = 1; i <= 46; i++) {
+    correct['2025:$i'] = (i % 3) + 1;
+    asked['2025:$i'] = (i % 3) + 2;
   }
   final exams = [
     jsonEncode({
@@ -56,7 +60,7 @@ Map<String, Object> _seed({required bool onboarded}) {
     'themeCode': 'light',
     'correctCounts': jsonEncode(correct),
     'askedCounts': jsonEncode(asked),
-    'wrongCounts': jsonEncode({'7': 1, '12': 1, '21': 2, '45': 1}),
+    'wrongCounts': jsonEncode({'2025:7': 1, '2025:12': 1, '2025:21': 2, '2025:45': 1}),
     'bookmarks': ['3', '21', '58'],
     'examHistory': exams,
     'studyDates': dates,
@@ -76,7 +80,14 @@ Future<void> _pumpApp(WidgetTester tester,
   ));
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 2600));
-  await tester.pumpAndSettle(const Duration(milliseconds: 100));
+  await _settle(tester);
+}
+
+Future<void> _settle(WidgetTester tester) async {
+  // Onboarding loops an animation; bounded pumps instead of pumpAndSettle.
+  for (var i = 0; i < 8; i++) {
+    await tester.pump(const Duration(milliseconds: 120));
+  }
 }
 
 void _go(WidgetTester tester, String path) {
@@ -89,65 +100,78 @@ void main() {
 
   setUpAll(_loadFonts);
 
-  testWidgets('store screenshots', tags: ['screenshots'], (tester) async {
-    // 1. Onboarding welcome
-    await _pumpApp(tester, onboarded: false, extra: const {});
-    await expectLater(find.byType(RepaintBoundary).first,
-        matchesGoldenFile('goldens/shot_onboarding.png'));
-
-    // 2. Home
+  testWidgets('store screenshots - app screens', tags: ['screenshots'],
+      (tester) async {
     await _pumpApp(tester, onboarded: true, extra: const {});
+
+    // Home
+    _go(tester, '/home');
+    await _settle(tester);
     await expectLater(find.byType(RepaintBoundary).first,
         matchesGoldenFile('goldens/shot_home.png'));
 
-    // 3. Study card revealed
+    // Study card revealed
     _go(tester, '/study');
-    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await _settle(tester);
     final reveal = find.text('Tap to reveal the answers');
     if (reveal.evaluate().isNotEmpty) {
       await tester.tap(reveal.first);
-      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await _settle(tester);
     }
     await expectLater(find.byType(RepaintBoundary).first,
         matchesGoldenFile('goldens/shot_study.png'));
 
-    // 4. Practice answered
+    // Practice
     _go(tester, '/practice');
-    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await _settle(tester);
     await expectLater(find.byType(RepaintBoundary).first,
         matchesGoldenFile('goldens/shot_practice.png'));
 
-    // 5. Exam mid-run
+    // Exam mid-run: start, reveal, mark one correct
     _go(tester, '/exam');
-    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await _settle(tester);
     final start = find.text('Start exam');
     if (start.evaluate().isNotEmpty) {
       await tester.tap(start.first);
-      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await _settle(tester);
     }
-    final reveal2 = find.text('Tap to reveal the answers');
-    if (reveal2.evaluate().isNotEmpty) {
-      await tester.tap(reveal2.first);
-      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final show = find.text('Show official answers');
+    if (show.evaluate().isNotEmpty) {
+      await tester.tap(show.first);
+      await _settle(tester);
     }
-    final correctBtn = find.text('Correct');
-    if (correctBtn.evaluate().isNotEmpty) {
-      await tester.tap(correctBtn.first);
-      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final right = find.text('I answered correctly');
+    if (right.evaluate().isNotEmpty) {
+      await tester.tap(right.first);
+      await _settle(tester);
+    }
+    final show2 = find.text('Show official answers');
+    if (show2.evaluate().isNotEmpty) {
+      await tester.tap(show2.first);
+      await _settle(tester);
     }
     await expectLater(find.byType(RepaintBoundary).first,
         matchesGoldenFile('goldens/shot_exam.png'));
 
-    // 6. Stats
+    // Stats
     _go(tester, '/stats');
-    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await _settle(tester);
     await expectLater(find.byType(RepaintBoundary).first,
         matchesGoldenFile('goldens/shot_stats.png'));
 
-    // 7. Officials
+    // Officials
     _go(tester, '/officials');
-    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await _settle(tester);
     await expectLater(find.byType(RepaintBoundary).first,
         matchesGoldenFile('goldens/shot_officials.png'));
+  });
+
+  testWidgets('store screenshots - onboarding', tags: ['screenshots'],
+      (tester) async {
+    await _pumpApp(tester, onboarded: false, extra: const {});
+    _go(tester, '/onboarding');
+    await _settle(tester);
+    await expectLater(find.byType(RepaintBoundary).first,
+        matchesGoldenFile('goldens/shot_onboarding.png'));
   });
 }
