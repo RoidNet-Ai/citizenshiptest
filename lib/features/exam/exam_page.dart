@@ -171,9 +171,9 @@ class _ExamPageState extends ConsumerState<ExamPage> {
             children: [
               _pill(theme, '${_index + 1}/$_maxQuestions', AppColors.seed),
               const SizedBox(width: 8),
-              _pill(theme, '✓ $_correct', AppColors.success),
+              _pill(theme, '$_correct right', AppColors.success),
               const SizedBox(width: 8),
-              _pill(theme, '✗ $_wrong', AppColors.accent),
+              _pill(theme, '$_wrong wrong', AppColors.accent),
             ],
           ),
           const SizedBox(height: 16),
@@ -297,7 +297,7 @@ class _ExamPageState extends ConsumerState<ExamPage> {
               style: theme.textTheme.headlineMedium
                   ?.copyWith(fontWeight: FontWeight.w800)),
           const SizedBox(height: 8),
-          Text('$_correct ${S.correct.toLowerCase()} · $_wrong ✗ · ${_index + 1} ${S.navStudy.toLowerCase()}',
+          Text('$_correct ${S.correct.toLowerCase()} · $_wrong wrong · ${_index + 1} of $_maxQuestions',
               style: theme.textTheme.titleMedium),
           const SizedBox(height: 12),
           Text(

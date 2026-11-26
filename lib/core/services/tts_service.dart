@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 
@@ -5,9 +6,16 @@ import 'package:flutter_tts/flutter_tts.dart';
 /// question and its official answers can be listened to.
 class TtsService {
   TtsService() {
-    _tts.setLanguage('en-US');
-    _tts.setSpeechRate(0.45);
-    _tts.setPitch(1.0);
+    _ignoreMissing(_tts.setLanguage('en-US'));
+    _ignoreMissing(_tts.setSpeechRate(0.45));
+    _ignoreMissing(_tts.setPitch(1.0));
+  }
+
+  // Desktop/test platforms have no TTS engine; read-aloud just no-ops there.
+  void _ignoreMissing(Future<dynamic> f) {
+    f.catchError((Object e) {
+      if (e is! MissingPluginException) throw e;
+    });
   }
 
   final FlutterTts _tts = FlutterTts();
@@ -15,10 +23,15 @@ class TtsService {
 
   bool get speaking => _speaking;
 
-  Future<void> setRate(double rate) => _tts.setSpeechRate(rate);
+  Future<void> setRate(double rate) async =>
+      _ignoreMissing(_tts.setSpeechRate(rate));
 
   Future<void> speak(String text, {void Function()? onDone}) async {
-    await _tts.stop();
+    try {
+      await _tts.stop();
+    } on MissingPluginException {
+      return;
+    }
     _speaking = true;
     _tts.setCompletionHandler(() {
       _speaking = false;
@@ -31,7 +44,11 @@ class TtsService {
   }
 
   Future<void> stop() async {
-    await _tts.stop();
+    try {
+      await _tts.stop();
+    } on MissingPluginException {
+      // No engine on this platform.
+    }
     _speaking = false;
   }
 }

@@ -142,7 +142,7 @@ class _QuestionCardState extends ConsumerState<_QuestionCard> {
               children: [
                 Expanded(
                   child: Text(
-                    '${q.subsection.isEmpty ? q.section : q.subsection} · #${q.n}${q.star ? ' · ★ 65/20' : ''}',
+                    '${q.subsection.isEmpty ? q.section : q.subsection} · #${q.n}${q.star ? ' · 65/20' : ''}',
                     style: theme.textTheme.labelMedium
                         ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
                   ),
