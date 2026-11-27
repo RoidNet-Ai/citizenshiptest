@@ -449,5 +449,10 @@ void main() {
       matchesGoldenFile('goldens/shot_onboarding.png'),
     );
     await _saveShot(tester, 'onboarding');
+    // The splash keeps a min-display Future.delayed (1.8s + 0.25s) on the
+    // successful bank-load path. Long captures flush it naturally; this
+    // short one must flush it explicitly or the test ends with the timer
+    // still pending.
+    await tester.pump(const Duration(seconds: 3));
   });
 }

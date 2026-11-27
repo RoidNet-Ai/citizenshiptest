@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -14,6 +17,39 @@ import 'package:citizenship_test/core/store/app_store.dart';
 /// covered by contrast_audit_test.dart.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUpAll(() async {
+    // Real glyphs, real metrics: without registered fonts the headless
+    // renderer measures fallback boxes, which are wider than any real
+    // glyph and produce overflow failures no device ever sees.
+    final data = await File('test/fonts/InterVariable.ttf').readAsBytes();
+    final loader = FontLoader('Roboto')
+      ..addFont(Future.value(ByteData.sublistView(data)));
+    await loader.load();
+    for (final entry in const {
+      'NotoSansArabic': [
+        'NotoSansArabic-Regular.ttf',
+        'NotoSansArabic-Bold.ttf',
+      ],
+      'NotoSansDevanagari': [
+        'NotoSansDevanagari-Regular.ttf',
+        'NotoSansDevanagari-Bold.ttf',
+      ],
+      'NotoSansSC': ['NotoSansSC-Regular.ttf', 'NotoSansSC-Bold.ttf'],
+    }.entries) {
+      final scriptLoader = FontLoader(entry.key);
+      for (final file in entry.value) {
+        final bytes = await File('test/fonts/$file').readAsBytes();
+        scriptLoader.addFont(Future.value(ByteData.sublistView(bytes)));
+      }
+      await scriptLoader.load();
+    }
+    final icons =
+        await File('test/fonts/MaterialIcons-Regular.otf').readAsBytes();
+    final iconLoader = FontLoader('MaterialIcons')
+      ..addFont(Future.value(ByteData.sublistView(icons)));
+    await iconLoader.load();
+  });
 
   Future<void> pumpAtMaxScale(WidgetTester tester, String route) async {
     tester.view.physicalSize = const Size(1170, 2532);

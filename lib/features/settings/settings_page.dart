@@ -318,15 +318,22 @@ class SettingsPage extends ConsumerWidget {
             : states.where((s) => s.code == app.stateCode).firstOrNull;
         return ListTile(
           title: Text(S.stateOfResidence),
-          trailing: DropdownMenu<String>(
-            initialSelection: current?.code,
-            hintText: 'Select',
-            onSelected: (v) =>
-                ref.read(appProvider.notifier).setStateCode(v ?? ''),
-            dropdownMenuEntries: [
-              for (final s in states)
-                DropdownMenuEntry(value: s.code, label: s.name),
-            ],
+          // Full-width under the title: an unbounded DropdownMenu in the
+          // trailing slot consumes the whole tile width and trips the
+          // ListTile layout assertion at large text scales.
+          subtitle: Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: DropdownMenu<String>(
+              width: double.infinity,
+              initialSelection: current?.code,
+              hintText: 'Select',
+              onSelected: (v) =>
+                  ref.read(appProvider.notifier).setStateCode(v ?? ''),
+              dropdownMenuEntries: [
+                for (final s in states)
+                  DropdownMenuEntry(value: s.code, label: s.name),
+              ],
+            ),
           ),
         );
       },
