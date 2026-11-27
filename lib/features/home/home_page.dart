@@ -425,11 +425,13 @@ class _DailyQuestionCardState extends ConsumerState<_DailyQuestionCard> {
                 Icon(Icons.today_outlined,
                     size: 20, color: AppColors.seedOf(context)),
                 const SizedBox(width: 8),
-                Text(
-                  S.dailyQuestion,
-                  style: theme.textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.seedOf(context),
+                Flexible(
+                  child: Text(
+                    S.dailyQuestion,
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.seedOf(context),
+                    ),
                   ),
                 ),
               ],
@@ -478,7 +480,13 @@ class _DailyQuestionCardState extends ConsumerState<_DailyQuestionCard> {
                           onPressed: () => _grade(false),
                           icon: Icon(Icons.close,
                               color: AppColors.accentOf(context)),
-                          label: Text(S.iWasWrong),
+                          label: Flexible(
+                            child: Text(
+                              S.iWasWrong,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
                         ),
                       ),
                       const SizedBox(width: 12),
@@ -486,7 +494,13 @@ class _DailyQuestionCardState extends ConsumerState<_DailyQuestionCard> {
                         child: FilledButton.icon(
                           onPressed: () => _grade(true),
                           icon: const Icon(Icons.check),
-                          label: Text(S.iAnsweredCorrectly),
+                          label: Flexible(
+                            child: Text(
+                              S.iAnsweredCorrectly,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
                         ),
                       ),
                     ],

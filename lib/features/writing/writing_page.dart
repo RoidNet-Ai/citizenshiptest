@@ -202,11 +202,16 @@ class _WritingPageState extends ConsumerState<WritingPage> {
   }
 
   Widget _intro(ThemeData theme) {
-    return Padding(
-      padding: const EdgeInsets.all(24),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
+    // Centered when it fits, scrollable when large text makes it taller
+    // than the viewport (1.3x text scale).
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: constraints.maxHeight - 48),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
           Icon(Icons.edit_note, size: 56, color: AppColors.seedOf(context)),
           const SizedBox(height: 16),
           Text(S.writingTest,
@@ -224,17 +229,22 @@ class _WritingPageState extends ConsumerState<WritingPage> {
                     borderRadius: BorderRadius.circular(14))),
             child: Text(S.getStarted),
           ),
-        ],
+            ],
+          ),
+        ),
       ),
     );
   }
 
   Widget _summary(ThemeData theme) {
-    return Padding(
-      padding: const EdgeInsets.all(24),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: constraints.maxHeight - 48),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
           Icon(Icons.emoji_events_outlined,
               size: 56, color: AppColors.successOf(context)),
           const SizedBox(height: 16),
@@ -253,7 +263,9 @@ class _WritingPageState extends ConsumerState<WritingPage> {
                     borderRadius: BorderRadius.circular(14))),
             child: Text(S.finish),
           ),
-        ],
+            ],
+          ),
+        ),
       ),
     );
   }

@@ -157,15 +157,20 @@ class SettingsPage extends ConsumerWidget {
                   const Divider(height: 1, indent: 16, endIndent: 16),
                   ListTile(
                     title: Text(S.textSize),
-                    trailing: SegmentedButton<double>(
-                      segments: const [
-                        ButtonSegment(value: 0.9, label: Text('A-')),
-                        ButtonSegment(value: 1.0, label: Text('A')),
-                        ButtonSegment(value: 1.15, label: Text('A+')),
-                        ButtonSegment(value: 1.3, label: Text('A++')),
-                      ],
-                      selected: {app.textScale},
-                      onSelectionChanged: (s) => store.setTextScale(s.first),
+                    // Full-width under the title: at 1.3x text scale the
+                    // four labels no longer fit the trailing slot.
+                    subtitle: Padding(
+                      padding: const EdgeInsets.only(top: 8),
+                      child: SegmentedButton<double>(
+                        segments: const [
+                          ButtonSegment(value: 0.9, label: Text('A-')),
+                          ButtonSegment(value: 1.0, label: Text('A')),
+                          ButtonSegment(value: 1.15, label: Text('A+')),
+                          ButtonSegment(value: 1.3, label: Text('A++')),
+                        ],
+                        selected: {app.textScale},
+                        onSelectionChanged: (s) => store.setTextScale(s.first),
+                      ),
                     ),
                   ),
                   const Divider(height: 1, indent: 16, endIndent: 16),
