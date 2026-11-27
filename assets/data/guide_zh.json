@@ -1,0 +1,68 @@
+{
+  "version": "2025-09-10",
+  "title": "你的入籍之路",
+  "intro": "入籍流程共10步，根据美国移民局（USCIS）官方页面整理（每一步附有来源链接）。费用和表格会有变动，采取行动前请务必在 uscis.gov 查询最新版本。",
+  "feesNote": "N-400 表格申请费：纸质提交 $760，在线提交 $710，附证明文件可减至 $380（以 USCIS N-400 页面为准）。费用会变动，提交前请查看 USCIS 费用表。(uscis.gov)",
+  "steps": [
+    {
+      "n": 1,
+      "title": "确认你还不是公民",
+      "body": "如果你出生时不是美国公民，也没有通过父母自动获得公民身份，请进入第2步。",
+      "source": "https://www.uscis.gov/citizenship/learn-about-citizenship/10-steps-to-naturalization"
+    },
+    {
+      "n": 2,
+      "title": "确认你符合资格",
+      "body": "查看各项要求（年龄、永久居民年限、连续居住、实际居住天数、良好品行、英语和公民知识）。USCIS 资格工具可帮你判断。部分申请人符合例外和便利条件，例如本应用支持的 65/20 规则。",
+      "source": "https://www.uscis.gov/citizenship/learn-about-citizenship/10-steps-to-naturalization"
+    },
+    {
+      "n": 3,
+      "title": "准备 N-400 表格",
+      "body": "阅读说明，填写 N-400 表格，并收集证明你符合条件的文件。如果你住在美国境外，需准备 2 张护照样式照片。使用 USCIS 文件清单确保没有遗漏。你可以用免费的 USCIS 账户在线提交。",
+      "source": "https://www.uscis.gov/citizenship/learn-about-citizenship/10-steps-to-naturalization"
+    },
+    {
+      "n": 4,
+      "title": "提交 N-400 表格并缴费",
+      "body": "在线或纸质提交并缴费（支持在线支付）。USCIS 会寄出收件通知；之后你可以在线查询处理时间和案件状态。",
+      "source": "https://www.uscis.gov/citizenship/learn-about-citizenship/10-steps-to-naturalization"
+    },
+    {
+      "n": 5,
+      "title": "按时参加生物识别预约",
+      "body": "如需采集生物识别信息，USCIS 会邮寄预约通知，注明日期、时间和地点。请携带通知准时到场。USCIS 可能将现场拍摄的照片用于你的入籍证书，请注意着装。",
+      "source": "https://www.uscis.gov/n-400"
+    },
+    {
+      "n": 6,
+      "title": "完成面谈",
+      "body": "USCIS 会安排你的面谈。按预约通知上的日期和时间前往 USCIS 办公室，并携带通知。官员会询问你的 N-400 内容，并进行英语和公民知识考试，这正是本应用帮你准备的内容。",
+      "source": "https://www.uscis.gov/citizenship/learn-about-citizenship/10-steps-to-naturalization"
+    },
+    {
+      "n": 7,
+      "title": "收到决定",
+      "body": "USCIS 会邮寄决定通知（在线提交者也可在账户中查看）。批准：通过。继续：USCIS 需要更多证据，或你第一次未通过英语或公民知识考试，你还有一次机会。拒绝：证据显示你不符合条件。",
+      "source": "https://www.uscis.gov/citizenship/learn-about-citizenship/10-steps-to-naturalization"
+    },
+    {
+      "n": 8,
+      "title": "收到宣誓仪式通知",
+      "body": "如果获批，你可能在面谈当天即可宣誓。否则 USCIS 会邮寄仪式的日期、时间和地点（在线账户中同样可见）。",
+      "source": "https://www.uscis.gov/citizenship/learn-about-citizenship/10-steps-to-naturalization"
+    },
+    {
+      "n": 9,
+      "title": "进行效忠宣誓",
+      "body": "宣誓之后你才成为公民。填写 N-445 表格问卷，在仪式上签到，交回绿卡，进行效忠宣誓，然后领取入籍证书。离开前请核对证书是否有误。",
+      "source": "https://www.uscis.gov/citizenship/learn-about-citizenship/10-steps-to-naturalization"
+    },
+    {
+      "n": 10,
+      "title": "了解你的公民身份",
+      "body": "公民身份伴随权利与责任，投票、担任陪审员、积极参与社区。欢迎你来到美国。",
+      "source": "https://www.uscis.gov/citizenship/learn-about-citizenship/10-steps-to-naturalization"
+    }
+  ]
+}

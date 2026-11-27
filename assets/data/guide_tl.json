@@ -1,0 +1,68 @@
+{
+  "version": "2025-09-10",
+  "title": "Ang landas mo sa pagiging mamamayan",
+  "intro": "Ang proseso ng naturalization sa 10 hakbang, buod mula sa mga opisyal na pahina ng USCIS (may source link sa bawat hakbang). Nagbabago ang mga bayad at form - laging tingnan ang uscis.gov para sa kasalukuyang bersyon bago kumilos.",
+  "feesNote": "Bayad sa Form N-400: $760 kung papel, $710 kung online, $380 na pinababang bayad na may mga dokumentong pruweba (ayon sa N-400 page ng USCIS). Nagbabago ang mga bayad - tingnan ang USCIS Fee Schedule bago mag-file. (uscis.gov)",
+  "steps": [
+    {
+      "n": 1,
+      "title": "Siguraduhing hindi ka pa mamamayan",
+      "body": "Kung hindi ka U.S. citizen noong ipinanganak at hindi awtomatikong nagkaroon ng citizenship sa pamamagitan ng mga magulang, magpatuloy sa hakbang 2.",
+      "source": "https://www.uscis.gov/citizenship/learn-about-citizenship/10-steps-to-naturalization"
+    },
+    {
+      "n": 2,
+      "title": "Siguraduhing karapat-dapat ka",
+      "body": "Suriin ang mga kinakailangan (edad, taon bilang permanent resident, tuloy-tuloy na paninirahan, pisikal na presensya, mabuting moral na pag-uugali, Ingles at civics). Tinutulungan ka ng eligibility tool ng USCIS na magpasya. Ang ilang aplikante ay kwalipikado sa mga eksepsiyon at accommodation, tulad ng 65/20 rule na sinusuportahan ng app na ito.",
+      "source": "https://www.uscis.gov/citizenship/learn-about-citizenship/10-steps-to-naturalization"
+    },
+    {
+      "n": 3,
+      "title": "Ihanda ang Form N-400",
+      "body": "Basahin ang mga tagubilin, kumpletuhin ang Form N-400, at tipunin ang mga dokumentong nagpapatunay ng iyong eligibility. Kung nakatira ka sa labas ng Estados Unidos, kumuha ng 2 larawang pang-pasaporte. Gamitin ang document checklist ng USCIS para walang makulang. Maaari kang mag-file online gamit ang libreng USCIS account.",
+      "source": "https://www.uscis.gov/citizenship/learn-about-citizenship/10-steps-to-naturalization"
+    },
+    {
+      "n": 4,
+      "title": "I-file ang Form N-400 at bayaran ang fee",
+      "body": "Mag-file online o sa papel at bayaran ang fee (may online payment). Magpapadala ang USCIS ng receipt notice; pagkatapos ay maaari mong tingnan ang processing times at status ng kaso mo online.",
+      "source": "https://www.uscis.gov/citizenship/learn-about-citizenship/10-steps-to-naturalization"
+    },
+    {
+      "n": 5,
+      "title": "Pumunta sa biometrics appointment",
+      "body": "Kung kailangan ng biometrics, magpapadala ang USCIS ng appointment notice na may petsa, oras at lugar. Dumating nang on time kasama ang notice. Maaaring gamitin ng USCIS ang larawang kukunin doon sa iyong Certificate of Naturalization, kaya magdamit nang naaangkop.",
+      "source": "https://www.uscis.gov/n-400"
+    },
+    {
+      "n": 6,
+      "title": "Tapusin ang interview",
+      "body": "Iskedyul ng USCIS ang iyong interview. Pumunta sa opisina ng USCIS sa petsa at oras na nasa appointment notice at dalhin ang notice. Tatanungin ka ng opisyal tungkol sa iyong N-400 at ibibigay ang English at civics tests - eksaktong hinahanda ka ng app na ito.",
+      "source": "https://www.uscis.gov/citizenship/learn-about-citizenship/10-steps-to-naturalization"
+    },
+    {
+      "n": 7,
+      "title": "Tanggapin ang desisyon",
+      "body": "Magpapadala ang USCIS ng notice of decision (nasa online account mo rin kung online ka nag-file). Granted: approved. Continued: kailangan ng USCIS ng dagdag na ebidensya, o hindi ka pumasa sa English o civics test sa unang beses - may pangalawang pagkakataon ka. Denied: ipinapakita ng ebidensya na hindi ka karapat-dapat.",
+      "source": "https://www.uscis.gov/citizenship/learn-about-citizenship/10-steps-to-naturalization"
+    },
+    {
+      "n": 8,
+      "title": "Tanggapin ang notice ng oath ceremony",
+      "body": "Kung approved, maaaring makapag-oath ka sa mismong araw ng interview. Kung hindi, ipapadala ng USCIS ang petsa, oras at lugar ng seremonya (makikita rin sa online account mo).",
+      "source": "https://www.uscis.gov/citizenship/learn-about-citizenship/10-steps-to-naturalization"
+    },
+    {
+      "n": 9,
+      "title": "Manumpa sa Oath of Allegiance",
+      "body": "Hindi ka pa mamamayan hangga't hindi ka nanunumpa. Kumpletuhin ang questionnaire ng Form N-445, mag-check in sa seremonya, isurrender ang Green Card mo, manumpa sa Oath of Allegiance, saka tanggapin ang Certificate of Naturalization. Suriin kung walang mali sa sertipiko bago umalis.",
+      "source": "https://www.uscis.gov/citizenship/learn-about-citizenship/10-steps-to-naturalization"
+    },
+    {
+      "n": 10,
+      "title": "Unawain ang iyong citizenship",
+      "body": "May kaakibat na mga karapatan at responsibilidad ang citizenship - pagboto, paglilingkod sa jury, at pagiging aktibo sa komunidad. Maligayang pagdating sa Estados Unidos.",
+      "source": "https://www.uscis.gov/citizenship/learn-about-citizenship/10-steps-to-naturalization"
+    }
+  ]
+}

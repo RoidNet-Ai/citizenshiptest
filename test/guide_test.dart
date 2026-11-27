@@ -7,7 +7,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  for (final lang in ['en', 'ar']) {
+  for (final lang in ['en', 'ar', 'es', 'zh', 'vi', 'tl', 'hi']) {
     test('guide_$lang: 10 numbered steps with uscis.gov sources', () {
       final raw = jsonDecode(
           File('assets/data/guide_$lang.json').readAsStringSync());

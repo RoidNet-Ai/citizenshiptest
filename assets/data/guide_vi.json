@@ -1,0 +1,68 @@
+{
+  "version": "2025-09-10",
+  "title": "Con đường đến quốc tịch của bạn",
+  "intro": "Quy trình nhập tịch gồm 10 bước, tóm tắt từ các trang chính thức của USCIS (có liên kết nguồn ở mỗi bước). Lệ phí và mẫu đơn có thể thay đổi - hãy luôn kiểm tra uscis.gov để biết phiên bản hiện hành trước khi thực hiện.",
+  "feesNote": "Lệ phí Mẫu N-400: $760 nộp bản giấy, $710 nộp trực tuyến, $380 lệ phí giảm kèm giấy tờ chứng minh (theo trang N-400 của USCIS). Lệ phí có thể thay đổi - hãy kiểm tra Bảng lệ phí USCIS trước khi nộp. (uscis.gov)",
+  "steps": [
+    {
+      "n": 1,
+      "title": "Kiểm tra bạn chưa phải là công dân",
+      "body": "Nếu bạn không phải là công dân Hoa Kỳ ngay từ khi sinh và không tự động có quốc tịch qua cha mẹ, hãy chuyển sang bước 2.",
+      "source": "https://www.uscis.gov/citizenship/learn-about-citizenship/10-steps-to-naturalization"
+    },
+    {
+      "n": 2,
+      "title": "Kiểm tra bạn đủ điều kiện",
+      "body": "Xem lại các yêu cầu (tuổi, số năm thường trú nhân, cư trú liên tục, hiện diện thực tế, đạo đức tốt, tiếng Anh và kiến thức công dân). Công cụ đánh giá điều kiện của USCIS giúp bạn quyết định. Một số người được miễn hoặc hỗ trợ đặc biệt, như quy tắc 65/20 mà ứng dụng này hỗ trợ.",
+      "source": "https://www.uscis.gov/citizenship/learn-about-citizenship/10-steps-to-naturalization"
+    },
+    {
+      "n": 3,
+      "title": "Chuẩn bị Mẫu N-400",
+      "body": "Đọc hướng dẫn, điền Mẫu N-400 và thu thập giấy tờ chứng minh điều kiện của bạn. Nếu sống ngoài nước Mỹ, hãy chuẩn bị 2 ảnh thẻ. Dùng danh sách giấy tờ của USCIS để không thiếu gì. Bạn có thể nộp trực tuyến bằng tài khoản USCIS miễn phí.",
+      "source": "https://www.uscis.gov/citizenship/learn-about-citizenship/10-steps-to-naturalization"
+    },
+    {
+      "n": 4,
+      "title": "Nộp Mẫu N-400 và đóng lệ phí",
+      "body": "Nộp trực tuyến hoặc bản giấy và đóng lệ phí (có thanh toán trực tuyến). USCIS gửi thông báo đã nhận; sau đó bạn có thể xem thời gian xử lý và trạng thái hồ sơ trực tuyến.",
+      "source": "https://www.uscis.gov/citizenship/learn-about-citizenship/10-steps-to-naturalization"
+    },
+    {
+      "n": 5,
+      "title": "Đến buổi hẹn lấy sinh trắc học",
+      "body": "Nếu cần lấy sinh trắc học, USCIS gửi thư hẹn ghi ngày, giờ và địa điểm. Đến đúng giờ và mang theo thư hẹn. USCIS có thể dùng ảnh chụp tại đó cho Giấy chứng nhận nhập tịch, nên hãy ăn mặc phù hợp.",
+      "source": "https://www.uscis.gov/n-400"
+    },
+    {
+      "n": 6,
+      "title": "Hoàn tất buổi phỏng vấn",
+      "body": "USCIS sắp lịch phỏng vấn. Đến văn phòng USCIS đúng ngày giờ trong thư hẹn và mang theo thư hẹn. Viên chức hỏi về N-400 và tổ chức bài thi tiếng Anh và kiến thức công dân - đúng những gì ứng dụng này luyện cho bạn.",
+      "source": "https://www.uscis.gov/citizenship/learn-about-citizenship/10-steps-to-naturalization"
+    },
+    {
+      "n": 7,
+      "title": "Nhận quyết định",
+      "body": "USCIS gửi thư thông báo quyết định (cũng có trong tài khoản trực tuyến nếu bạn nộp trực tuyến). Đậu: được chấp thuận. Tiếp tục: USCIS cần thêm bằng chứng, hoặc bạn chưa đậu bài thi tiếng Anh hoặc kiến thức công dân lần đầu - bạn có cơ hội thứ hai. Từ chối: bằng chứng cho thấy bạn không đủ điều kiện.",
+      "source": "https://www.uscis.gov/citizenship/learn-about-citizenship/10-steps-to-naturalization"
+    },
+    {
+      "n": 8,
+      "title": "Nhận thông báo lễ tuyên thệ",
+      "body": "Nếu được chấp thuận, bạn có thể tuyên thệ ngay trong ngày phỏng vấn. Nếu không, USCIS gửi thư thông báo ngày, giờ và địa điểm lễ (cũng xem được trong tài khoản trực tuyến).",
+      "source": "https://www.uscis.gov/citizenship/learn-about-citizenship/10-steps-to-naturalization"
+    },
+    {
+      "n": 9,
+      "title": "Tuyên thệ trung thành",
+      "body": "Bạn chỉ trở thành công dân sau khi tuyên thệ. Hoàn thành bảng câu hỏi Mẫu N-445, điểm danh tại lễ, nộp lại Thẻ Xanh, tuyên thệ trung thành, rồi nhận Giấy chứng nhận nhập tịch. Kiểm tra giấy chứng nhận không có lỗi trước khi ra về.",
+      "source": "https://www.uscis.gov/citizenship/learn-about-citizenship/10-steps-to-naturalization"
+    },
+    {
+      "n": 10,
+      "title": "Hiểu quyền công dân của bạn",
+      "body": "Quốc tịch đi kèm quyền và trách nhiệm - bỏ phiếu, tham gia bồi thẩm đoàn và đóng góp cho cộng đồng. Chào mừng bạn đến với Hoa Kỳ.",
+      "source": "https://www.uscis.gov/citizenship/learn-about-citizenship/10-steps-to-naturalization"
+    }
+  ]
+}

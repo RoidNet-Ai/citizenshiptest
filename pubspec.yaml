@@ -54,6 +54,11 @@ flutter:
     - assets/data/n400.json
     - assets/data/guide_en.json
     - assets/data/guide_ar.json
+    - assets/data/guide_es.json
+    - assets/data/guide_zh.json
+    - assets/data/guide_vi.json
+    - assets/data/guide_tl.json
+    - assets/data/guide_hi.json
     - assets/icon/icon.png
 
 flutter_launcher_icons:

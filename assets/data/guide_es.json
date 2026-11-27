@@ -1,0 +1,68 @@
+{
+  "version": "2025-09-10",
+  "title": "Tu camino a la ciudadanía",
+  "intro": "El proceso de naturalización en 10 pasos, resumido de las páginas oficiales de USCIS (enlazadas en cada paso). Las tarifas y los formularios cambian: revisa siempre uscis.gov para la versión vigente antes de actuar.",
+  "feesNote": "Tarifa del Formulario N-400: $760 en papel, $710 en línea, $380 tarifa reducida con documentos de respaldo (según la página N-400 de USCIS). Las tarifas cambian: revisa la tabla de tarifas de USCIS antes de presentar. (uscis.gov)",
+  "steps": [
+    {
+      "n": 1,
+      "title": "Verifica que no seas ya ciudadano",
+      "body": "Si no eras ciudadano de EE. UU. al nacer y no obtuviste la ciudadanía automáticamente a través de tus padres, pasa al paso 2.",
+      "source": "https://www.uscis.gov/citizenship/learn-about-citizenship/10-steps-to-naturalization"
+    },
+    {
+      "n": 2,
+      "title": "Verifica que eres elegible",
+      "body": "Revisa los requisitos (edad, años como residente permanente, residencia continua, presencia física, buen carácter moral, inglés y civismo). La herramienta de elegibilidad de USCIS te ayuda a decidir. Algunos solicitantes califican para excepciones y adaptaciones, como la regla 65/20 que esta app apoya.",
+      "source": "https://www.uscis.gov/citizenship/learn-about-citizenship/10-steps-to-naturalization"
+    },
+    {
+      "n": 3,
+      "title": "Prepara el Formulario N-400",
+      "body": "Lee las instrucciones, completa el Formulario N-400 y reúne los documentos que demuestran tu elegibilidad. Si vives fuera de Estados Unidos, consigue 2 fotos estilo pasaporte. Usa la lista de documentos de USCIS para que no falte nada. Puedes presentar en línea con una cuenta gratuita de USCIS.",
+      "source": "https://www.uscis.gov/citizenship/learn-about-citizenship/10-steps-to-naturalization"
+    },
+    {
+      "n": 4,
+      "title": "Presenta el Formulario N-400 y paga la tarifa",
+      "body": "Presenta en línea o en papel y paga la tarifa (hay pago en línea). USCIS envía un aviso de recibo; después puedes consultar los tiempos de procesamiento y el estado de tu caso en línea.",
+      "source": "https://www.uscis.gov/citizenship/learn-about-citizenship/10-steps-to-naturalization"
+    },
+    {
+      "n": 5,
+      "title": "Ve a tu cita de biométricos",
+      "body": "Si se necesitan biométricos, USCIS envía por correo un aviso de cita con la fecha, hora y lugar. Llega a tiempo con el aviso. USCIS puede usar la foto tomada ahí en tu Certificado de Naturalización, así que viste apropiadamente.",
+      "source": "https://www.uscis.gov/n-400"
+    },
+    {
+      "n": 6,
+      "title": "Completa la entrevista",
+      "body": "USCIS programa tu entrevista. Preséntate en la oficina de USCIS en la fecha y hora de tu aviso de cita y lleva el aviso. El oficial pregunta sobre tu N-400 y aplica los exámenes de inglés y civismo: exactamente lo que esta app te entrena.",
+      "source": "https://www.uscis.gov/citizenship/learn-about-citizenship/10-steps-to-naturalization"
+    },
+    {
+      "n": 7,
+      "title": "Recibe la decisión",
+      "body": "USCIS envía por correo un aviso de decisión (también en tu cuenta en línea si presentaste en línea). Aprobado: concedido. Continuado: USCIS necesita más evidencia, o no aprobaste el examen de inglés o civismo la primera vez: tienes una segunda oportunidad. Denegado: la evidencia muestra que no eres elegible.",
+      "source": "https://www.uscis.gov/citizenship/learn-about-citizenship/10-steps-to-naturalization"
+    },
+    {
+      "n": 8,
+      "title": "Recibe el aviso de la ceremonia del juramento",
+      "body": "Si te aprueban, es posible que puedas hacer el juramento el mismo día de tu entrevista. Si no, USCIS envía por correo la fecha, hora y lugar de la ceremonia (también visible en tu cuenta en línea).",
+      "source": "https://www.uscis.gov/citizenship/learn-about-citizenship/10-steps-to-naturalization"
+    },
+    {
+      "n": 9,
+      "title": "Haz el Juramento de Lealtad",
+      "body": "No eres ciudadano hasta que haces el juramento. Completa el cuestionario del Formulario N-445, regístrate en la ceremonia, entrega tu Green Card, haz el Juramento de Lealtad y recibe tu Certificado de Naturalización. Revisa que el certificado no tenga errores antes de irte.",
+      "source": "https://www.uscis.gov/citizenship/learn-about-citizenship/10-steps-to-naturalization"
+    },
+    {
+      "n": 10,
+      "title": "Entiende tu ciudadanía",
+      "body": "La ciudadanía conlleva derechos y responsabilidades: votar, servir en jurados y participar en tu comunidad. Bienvenido a Estados Unidos.",
+      "source": "https://www.uscis.gov/citizenship/learn-about-citizenship/10-steps-to-naturalization"
+    }
+  ]
+}

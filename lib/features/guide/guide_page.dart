@@ -40,10 +40,14 @@ class Guide {
 /// The 10-step naturalization guide, summarized from official USCIS pages
 /// (each step keeps its source URL). English and Arabic assets ship today;
 /// other UI languages read the English asset until their translation lands.
+/// Locales with a shipped guide translation; everything else reads English.
+const guideLocales = {'ar', 'es', 'zh', 'vi', 'tl', 'hi'};
+
 final guideProvider = FutureProvider<Guide>((ref) async {
   final lang = ref.watch(appProvider).languageCode;
-  final path =
-      lang == 'ar' ? 'assets/data/guide_ar.json' : 'assets/data/guide_en.json';
+  final path = guideLocales.contains(lang)
+      ? 'assets/data/guide_$lang.json'
+      : 'assets/data/guide_en.json';
   final raw = jsonDecode(await rootBundle.loadString(path));
   return Guide(
     title: raw['title'] as String,

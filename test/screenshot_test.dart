@@ -472,7 +472,7 @@ void main() {
     await _saveShot(tester, 'ko2008/study');
   });
 
-  for (final code in ['en', 'ar']) {
+  for (final code in ['en', 'ar', 'es', 'zh', 'vi', 'tl', 'hi']) {
     testWidgets('process guide - $code', tags: ['screenshots'], (tester) async {
       await _pumpApp(
         tester,
