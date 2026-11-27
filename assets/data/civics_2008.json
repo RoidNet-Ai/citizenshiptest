@@ -1,1286 +1,1387 @@
 {
- "version": "2008",
- "label": "2008 Naturalization Civics Test (100 questions)",
- "source": "USCIS 100q (rev. 01/19)",
- "sourceUrl": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.pdf",
- "updatesUrl": "https://www.uscis.gov/citizenship/testupdates",
- "questions": [
-  {
-   "n": 1,
-   "q": "What is the supreme law of the land?",
-   "answers": [
-    "the Constitution"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "A: Principles of American Democracy",
-   "variable": false
-  },
-  {
-   "n": 2,
-   "q": "What does the Constitution do?",
-   "answers": [
-    "sets up the government",
-    "defines the government",
-    "protects basic rights of Americans"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "A: Principles of American Democracy",
-   "variable": false
-  },
-  {
-   "n": 3,
-   "q": "The idea of self-government is in the first three words of the Constitution. What are these words?",
-   "answers": [
-    "We the People"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "A: Principles of American Democracy",
-   "variable": false
-  },
-  {
-   "n": 4,
-   "q": "What is an amendment?",
-   "answers": [
-    "a change (to the Constitution)",
-    "an addition (to the Constitution)"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "A: Principles of American Democracy",
-   "variable": false
-  },
-  {
-   "n": 5,
-   "q": "What do we call the first ten amendments to the Constitution?",
-   "answers": [
-    "the Bill of Rights"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "A: Principles of American Democracy",
-   "variable": false
-  },
-  {
-   "n": 6,
-   "q": "What is one right or freedom from the First Amendment?",
-   "answers": [
-    "speech",
-    "religion",
-    "assembly",
-    "press",
-    "petition the government"
-   ],
-   "star": true,
-   "section": "American Government",
-   "subsection": "A: Principles of American Democracy",
-   "variable": false
-  },
-  {
-   "n": 7,
-   "q": "How many amendments does the Constitution have?",
-   "answers": [
-    "twenty-seven (27)"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "A: Principles of American Democracy",
-   "variable": false
-  },
-  {
-   "n": 8,
-   "q": "What did the Declaration of Independence do?",
-   "answers": [
-    "announced our independence (from Great Britain)",
-    "declared our independence (from Great Britain)",
-    "said that the United States is free (from Great Britain)"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "A: Principles of American Democracy",
-   "variable": false
-  },
-  {
-   "n": 9,
-   "q": "What are two rights in the Declaration of Independence?",
-   "answers": [
-    "life",
-    "liberty",
-    "pursuit of happiness"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "A: Principles of American Democracy",
-   "variable": false
-  },
-  {
-   "n": 10,
-   "q": "What is freedom of religion?",
-   "answers": [
-    "You can practice any religion, or not practice a religion."
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "A: Principles of American Democracy",
-   "variable": false
-  },
-  {
-   "n": 11,
-   "q": "What is the economic system in the United States?",
-   "answers": [
-    "capitalist economy",
-    "market economy"
-   ],
-   "star": true,
-   "section": "American Government",
-   "subsection": "A: Principles of American Democracy",
-   "variable": false
-  },
-  {
-   "n": 12,
-   "q": "What is the “rule of law”?",
-   "answers": [
-    "Everyone must follow the law.",
-    "Leaders must obey the law.",
-    "Government must obey the law.",
-    "No one is above the law."
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "A: Principles of American Democracy",
-   "variable": false
-  },
-  {
-   "n": 13,
-   "q": "Name one branch or part of the government.",
-   "answers": [
-    "Congress",
-    "legislative",
-    "President",
-    "executive",
-    "the courts",
-    "judicial"
-   ],
-   "star": true,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false
-  },
-  {
-   "n": 14,
-   "q": "What stops one branch of government from becoming too powerful?",
-   "answers": [
-    "checks and balances",
-    "separation of powers"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false
-  },
-  {
-   "n": 15,
-   "q": "Who is in charge of the executive branch?",
-   "answers": [
-    "the President"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false
-  },
-  {
-   "n": 16,
-   "q": "Who makes federal laws?",
-   "answers": [
-    "Congress",
-    "Senate and House (of Representatives)",
-    "(U.S. or national) legislature"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false
-  },
-  {
-   "n": 17,
-   "q": "What are the two parts of the U.S. Congress?",
-   "answers": [
-    "the Senate and House (of Representatives)"
-   ],
-   "star": true,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false
-  },
-  {
-   "n": 18,
-   "q": "How many U.S. Senators are there?",
-   "answers": [
-    "one hundred (100)"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false
-  },
-  {
-   "n": 19,
-   "q": "We elect a U.S. Senator for how many years?",
-   "answers": [
-    "six (6)"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false
-  },
-  {
-   "n": 20,
-   "q": "Who is one of your state’s U.S. Senators now?",
-   "answers": [
-    "Answers will vary. [District of Columbia residents and residents of U.S. territories should answer that D.C. (or the territory where the applicant lives) has no U.S. Senators.]"
-   ],
-   "star": true,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": true
-  },
-  {
-   "n": 21,
-   "q": "The House of Representatives has how many voting members?",
-   "answers": [
-    "four hundred thirty-five (435)"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false
-  },
-  {
-   "n": 22,
-   "q": "We elect a U.S. Representative for how many years?",
-   "answers": [
-    "two (2)"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false
-  },
-  {
-   "n": 23,
-   "q": "Name your U.S. Representative.",
-   "answers": [
-    "Answers will vary. [Residents of territories with nonvoting Delegates or Resident Commissioners may provide the name of that Delegate or Commissioner. Also acceptable is any statement that the territory has no (voting) Representatives in Congress.]"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": true
-  },
-  {
-   "n": 24,
-   "q": "Who does a U.S. Senator represent?",
-   "answers": [
-    "all people of the state"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false
-  },
-  {
-   "n": 25,
-   "q": "Why do some states have more Representatives than other states?",
-   "answers": [
-    "(because of) the state’s population",
-    "(because) they have more people",
-    "(because) some states have more people"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false
-  },
-  {
-   "n": 26,
-   "q": "We elect a President for how many years?",
-   "answers": [
-    "four (4)"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false
-  },
-  {
-   "n": 27,
-   "q": "In what month do we vote for President?",
-   "answers": [
-    "November"
-   ],
-   "star": true,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false
-  },
-  {
-   "n": 28,
-   "q": "What is the name of the President of the United States now?",
-   "answers": [
-    "Visit uscis.gov/citizenship/testupdates for the name of the President of the United States."
-   ],
-   "star": true,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false
-  },
-  {
-   "n": 29,
-   "q": "What is the name of the Vice President of the United States now?",
-   "answers": [
-    "Visit uscis.gov/citizenship/testupdates for the name of the Vice President of the United States."
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false
-  },
-  {
-   "n": 30,
-   "q": "If the President can no longer serve, who becomes President?",
-   "answers": [
-    "the Vice President"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false
-  },
-  {
-   "n": 31,
-   "q": "If both the President and the Vice President can no longer serve, who becomes President?",
-   "answers": [
-    "the Speaker of the House"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false
-  },
-  {
-   "n": 32,
-   "q": "Who is the Commander in Chief of the military?",
-   "answers": [
-    "the President"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false
-  },
-  {
-   "n": 33,
-   "q": "Who signs bills to become laws?",
-   "answers": [
-    "the President"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false
-  },
-  {
-   "n": 34,
-   "q": "Who vetoes bills?",
-   "answers": [
-    "the President"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false
-  },
-  {
-   "n": 35,
-   "q": "What does the President’s Cabinet do?",
-   "answers": [
-    "advises the President"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false
-  },
-  {
-   "n": 36,
-   "q": "What are two Cabinet-level positions?",
-   "answers": [
-    "Secretary of Agriculture",
-    "Secretary of Commerce",
-    "Secretary of Defense",
-    "Secretary of Education",
-    "Secretary of Energy",
-    "Secretary of Health and Human Services",
-    "Secretary of Homeland Security",
-    "Secretary of Housing and Urban Development",
-    "Secretary of the Interior",
-    "Secretary of Labor",
-    "Secretary of State",
-    "Secretary of Transportation",
-    "Secretary of the Treasury",
-    "Secretary of Veterans Affairs",
-    "Attorney General",
-    "Vice President"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false
-  },
-  {
-   "n": 37,
-   "q": "What does the judicial branch do?",
-   "answers": [
-    "reviews laws",
-    "explains laws",
-    "resolves disputes (disagreements)",
-    "decides if a law goes against the Constitution"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false
-  },
-  {
-   "n": 38,
-   "q": "What is the highest court in the United States?",
-   "answers": [
-    "the Supreme Court"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false
-  },
-  {
-   "n": 39,
-   "q": "How many justices are on the Supreme Court?",
-   "answers": [
-    "Visit uscis.gov/citizenship/testupdates for the number of justices on the Supreme Court."
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false
-  },
-  {
-   "n": 40,
-   "q": "Who is the Chief Justice of the United States now?",
-   "answers": [
-    "Visit uscis.gov/citizenship/testupdates for the name of the Chief Justice of the United States."
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false
-  },
-  {
-   "n": 41,
-   "q": "Under our Constitution, some powers belong to the federal government. What is one power of the federal government?",
-   "answers": [
-    "to print money",
-    "to declare war",
-    "to create an army",
-    "to make treaties"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false
-  },
-  {
-   "n": 42,
-   "q": "Under our Constitution, some powers belong to the states. What is one power of the states?",
-   "answers": [
-    "provide schooling and education",
-    "provide protection (police)",
-    "provide safety (fire departments)",
-    "give a driver’s license",
-    "approve zoning and land use"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false
-  },
-  {
-   "n": 43,
-   "q": "Who is the Governor of your state now?",
-   "answers": [
-    "Answers will vary. [District of Columbia residents should answer that D.C. does not have a Governor.]"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": true
-  },
-  {
-   "n": 44,
-   "q": "What is the capital of your state?",
-   "answers": [
-    "Answers will vary. [District of Columbia residents should answer that D.C. is not a state and does not have a capital. Residents of U.S. territories should name the capital of the territory.]"
-   ],
-   "star": true,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": true
-  },
-  {
-   "n": 45,
-   "q": "What are the two major political parties in the United States?",
-   "answers": [
-    "Democratic and Republican"
-   ],
-   "star": true,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false
-  },
-  {
-   "n": 46,
-   "q": "What is the political party of the President now?",
-   "answers": [
-    "Visit uscis.gov/citizenship/testupdates for the political party of the President."
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false
-  },
-  {
-   "n": 47,
-   "q": "What is the name of the Speaker of the House of Representatives now?",
-   "answers": [
-    "Visit uscis.gov/citizenship/testupdates for the name of the Speaker of the House of Representatives."
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false
-  },
-  {
-   "n": 48,
-   "q": "There are four amendments to the Constitution about who can vote. Describe one of them.",
-   "answers": [
-    "Citizens eighteen (18) and older (can vote).",
-    "You don’t have to pay (a poll tax) to vote.",
-    "Any citizen can vote. (Women and men can vote.)",
-    "A male citizen of any race (can vote)."
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "C: Rights and Responsibilities",
-   "variable": false
-  },
-  {
-   "n": 49,
-   "q": "What is one responsibility that is only for United States citizens?",
-   "answers": [
-    "serve on a jury",
-    "vote in a federal election"
-   ],
-   "star": true,
-   "section": "American Government",
-   "subsection": "C: Rights and Responsibilities",
-   "variable": false
-  },
-  {
-   "n": 50,
-   "q": "Name one right only for United States citizens.",
-   "answers": [
-    "vote in a federal election",
-    "run for federal office"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "C: Rights and Responsibilities",
-   "variable": false
-  },
-  {
-   "n": 51,
-   "q": "What are two rights of everyone living in the United States?",
-   "answers": [
-    "freedom of expression",
-    "freedom of speech",
-    "freedom of assembly",
-    "freedom to petition the government",
-    "freedom of religion",
-    "the right to bear arms"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "C: Rights and Responsibilities",
-   "variable": false
-  },
-  {
-   "n": 52,
-   "q": "What do we show loyalty to when we say the Pledge of Allegiance?",
-   "answers": [
-    "the United States",
-    "the flag"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "C: Rights and Responsibilities",
-   "variable": false
-  },
-  {
-   "n": 53,
-   "q": "What is one promise you make when you become a United States citizen?",
-   "answers": [
-    "give up loyalty to other countries",
-    "defend the Constitution and laws of the United States",
-    "obey the laws of the United States",
-    "serve in the U.S. military (if needed)",
-    "serve (do important work for) the nation (if needed)",
-    "be loyal to the United States"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "C: Rights and Responsibilities",
-   "variable": false
-  },
-  {
-   "n": 54,
-   "q": "How old do citizens have to be to vote for President?",
-   "answers": [
-    "eighteen (18) and older"
-   ],
-   "star": true,
-   "section": "American Government",
-   "subsection": "C: Rights and Responsibilities",
-   "variable": false
-  },
-  {
-   "n": 55,
-   "q": "What are two ways that Americans can participate in their democracy?",
-   "answers": [
-    "vote",
-    "join a political party",
-    "help with a campaign",
-    "join a civic group",
-    "join a community group",
-    "give an elected official your opinion on an issue",
-    "call Senators and Representatives",
-    "publicly support or oppose an issue or policy",
-    "run for office",
-    "write to a newspaper"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "C: Rights and Responsibilities",
-   "variable": false
-  },
-  {
-   "n": 56,
-   "q": "When is the last day you can send in federal income tax forms?",
-   "answers": [
-    "April 15"
-   ],
-   "star": true,
-   "section": "American Government",
-   "subsection": "C: Rights and Responsibilities",
-   "variable": false
-  },
-  {
-   "n": 57,
-   "q": "When must all men register for the Selective Service?",
-   "answers": [
-    "at age eighteen (18)",
-    "between eighteen (18) and twenty-six (26) AMERICAN HISTORY"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "C: Rights and Responsibilities",
-   "variable": false
-  },
-  {
-   "n": 58,
-   "q": "What is one reason colonists came to America?",
-   "answers": [
-    "freedom",
-    "political liberty",
-    "religious freedom",
-    "economic opportunity",
-    "practice their religion",
-    "escape persecution"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "A: Colonial Period and Independence",
-   "variable": false
-  },
-  {
-   "n": 59,
-   "q": "Who lived in America before the Europeans arrived?",
-   "answers": [
-    "American Indians",
-    "Native Americans"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "A: Colonial Period and Independence",
-   "variable": false
-  },
-  {
-   "n": 60,
-   "q": "What group of people was taken to America and sold as slaves?",
-   "answers": [
-    "Africans",
-    "people from Africa"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "A: Colonial Period and Independence",
-   "variable": false
-  },
-  {
-   "n": 61,
-   "q": "Why did the colonists fight the British?",
-   "answers": [
-    "because of high taxes (taxation without representation)",
-    "because the British army stayed in their houses (boarding, quartering)",
-    "because they didn’t have self-government"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "A: Colonial Period and Independence",
-   "variable": false
-  },
-  {
-   "n": 62,
-   "q": "Who wrote the Declaration of Independence?",
-   "answers": [
-    "(Thomas) Jefferson"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "A: Colonial Period and Independence",
-   "variable": false
-  },
-  {
-   "n": 63,
-   "q": "When was the Declaration of Independence adopted?",
-   "answers": [
-    "July 4, 1776"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "A: Colonial Period and Independence",
-   "variable": false
-  },
-  {
-   "n": 64,
-   "q": "There were 13 original states. Name three.",
-   "answers": [
-    "New Hampshire",
-    "Massachusetts",
-    "Rhode Island",
-    "Connecticut",
-    "New York",
-    "New Jersey",
-    "Pennsylvania",
-    "Delaware",
-    "Maryland",
-    "Virginia",
-    "North Carolina",
-    "South Carolina",
-    "Georgia"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "A: Colonial Period and Independence",
-   "variable": false
-  },
-  {
-   "n": 65,
-   "q": "What happened at the Constitutional Convention?",
-   "answers": [
-    "The Constitution was written.",
-    "The Founding Fathers wrote the Constitution."
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "A: Colonial Period and Independence",
-   "variable": false
-  },
-  {
-   "n": 66,
-   "q": "When was the Constitution written?",
-   "answers": [
-    "1787"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "A: Colonial Period and Independence",
-   "variable": false
-  },
-  {
-   "n": 67,
-   "q": "The Federalist Papers supported the passage of the U.S. Constitution. Name one of the writers.",
-   "answers": [
-    "(James) Madison",
-    "(Alexander) Hamilton",
-    "(John) Jay",
-    "Publius"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "A: Colonial Period and Independence",
-   "variable": false
-  },
-  {
-   "n": 68,
-   "q": "What is one thing Benjamin Franklin is famous for?",
-   "answers": [
-    "U.S. diplomat",
-    "oldest member of the Constitutional Convention",
-    "first Postmaster General of the United States",
-    "writer of “Poor Richard’s Almanac”",
-    "started the first free libraries"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "A: Colonial Period and Independence",
-   "variable": false
-  },
-  {
-   "n": 69,
-   "q": "Who is the “Father of Our Country”?",
-   "answers": [
-    "(George) Washington"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "A: Colonial Period and Independence",
-   "variable": false
-  },
-  {
-   "n": 70,
-   "q": "Who was the first President?",
-   "answers": [
-    "(George) Washington B: 1800s"
-   ],
-   "star": true,
-   "section": "American History",
-   "subsection": "A: Colonial Period and Independence",
-   "variable": false
-  },
-  {
-   "n": 71,
-   "q": "What territory did the United States buy from France in 1803?",
-   "answers": [
-    "the Louisiana Territory",
-    "Louisiana"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "A: Colonial Period and Independence",
-   "variable": false
-  },
-  {
-   "n": 72,
-   "q": "Name one war fought by the United States in the 1800s.",
-   "answers": [
-    "War of 1812",
-    "Mexican-American War",
-    "Civil War",
-    "Spanish-American War"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "A: Colonial Period and Independence",
-   "variable": false
-  },
-  {
-   "n": 73,
-   "q": "Name the U.S. war between the North and the South.",
-   "answers": [
-    "the Civil War",
-    "the War between the States"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "A: Colonial Period and Independence",
-   "variable": false
-  },
-  {
-   "n": 74,
-   "q": "Name one problem that led to the Civil War.",
-   "answers": [
-    "slavery",
-    "economic reasons",
-    "states’ rights"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "A: Colonial Period and Independence",
-   "variable": false
-  },
-  {
-   "n": 75,
-   "q": "What was one important thing that Abraham Lincoln did?",
-   "answers": [
-    "freed the slaves (Emancipation Proclamation)",
-    "saved (or preserved) the Union",
-    "led the United States during the Civil War"
-   ],
-   "star": true,
-   "section": "American History",
-   "subsection": "A: Colonial Period and Independence",
-   "variable": false
-  },
-  {
-   "n": 76,
-   "q": "What did the Emancipation Proclamation do?",
-   "answers": [
-    "freed the slaves",
-    "freed slaves in the Confederacy",
-    "freed slaves in the Confederate states",
-    "freed slaves in most Southern states"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "A: Colonial Period and Independence",
-   "variable": false
-  },
-  {
-   "n": 77,
-   "q": "What did Susan B. Anthony do?",
-   "answers": [
-    "fought for women’s rights",
-    "fought for civil rights"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "A: Colonial Period and Independence",
-   "variable": false
-  },
-  {
-   "n": 78,
-   "q": "Name one war fought by the United States in the 1900s.",
-   "answers": [
-    "World War I",
-    "World War II",
-    "Korean War",
-    "Vietnam War",
-    "(Persian) Gulf War"
-   ],
-   "star": true,
-   "section": "American History",
-   "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false
-  },
-  {
-   "n": 79,
-   "q": "Who was President during World War I?",
-   "answers": [
-    "(Woodrow) Wilson"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false
-  },
-  {
-   "n": 80,
-   "q": "Who was President during the Great Depression and World War II?",
-   "answers": [
-    "(Franklin) Roosevelt"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false
-  },
-  {
-   "n": 81,
-   "q": "Who did the United States fight in World War II?",
-   "answers": [
-    "Japan, Germany, and Italy"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false
-  },
-  {
-   "n": 82,
-   "q": "Before he was President, Eisenhower was a general. What war was he in?",
-   "answers": [
-    "World War II"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false
-  },
-  {
-   "n": 83,
-   "q": "During the Cold War, what was the main concern of the United States?",
-   "answers": [
-    "Communism"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false
-  },
-  {
-   "n": 84,
-   "q": "What movement tried to end racial discrimination?",
-   "answers": [
-    "civil rights (movement)"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false
-  },
-  {
-   "n": 85,
-   "q": "What did Martin Luther King, Jr. do?",
-   "answers": [
-    "fought for civil rights",
-    "worked for equality for all Americans"
-   ],
-   "star": true,
-   "section": "American History",
-   "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false
-  },
-  {
-   "n": 86,
-   "q": "What major event happened on September 11, 2001, in the United States?",
-   "answers": [
-    "Terrorists attacked the United States."
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false
-  },
-  {
-   "n": 87,
-   "q": "Name one American Indian tribe in the United States. [USCIS Officers will be supplied with a list of federally recognized American Indian tribes.]",
-   "answers": [
-    "Cherokee",
-    "Navajo",
-    "Sioux",
-    "Chippewa",
-    "Choctaw",
-    "Pueblo",
-    "Apache",
-    "Iroquois",
-    "Creek",
-    "Blackfeet",
-    "Seminole",
-    "Cheyenne",
-    "Arawak",
-    "Shawnee",
-    "Mohegan",
-    "Huron",
-    "Oneida",
-    "Lakota",
-    "Crow",
-    "Teton",
-    "Hopi",
-    "Inuit INTEGRATED CIVICS"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false
-  },
-  {
-   "n": 88,
-   "q": "Name one of the two longest rivers in the United States.",
-   "answers": [
-    "Missouri (River)",
-    "Mississippi (River)"
-   ],
-   "star": false,
-   "section": "Integrated Civics",
-   "subsection": "A: Geography",
-   "variable": false
-  },
-  {
-   "n": 89,
-   "q": "What ocean is on the West Coast of the United States?",
-   "answers": [
-    "Pacific (Ocean)"
-   ],
-   "star": false,
-   "section": "Integrated Civics",
-   "subsection": "A: Geography",
-   "variable": false
-  },
-  {
-   "n": 90,
-   "q": "What ocean is on the East Coast of the United States?",
-   "answers": [
-    "Atlantic (Ocean)"
-   ],
-   "star": false,
-   "section": "Integrated Civics",
-   "subsection": "A: Geography",
-   "variable": false
-  },
-  {
-   "n": 91,
-   "q": "Name one U.S. territory.",
-   "answers": [
-    "Puerto Rico",
-    "U.S. Virgin Islands",
-    "American Samoa",
-    "Northern Mariana Islands",
-    "Guam"
-   ],
-   "star": false,
-   "section": "Integrated Civics",
-   "subsection": "A: Geography",
-   "variable": false
-  },
-  {
-   "n": 92,
-   "q": "Name one state that borders Canada.",
-   "answers": [
-    "Maine",
-    "New Hampshire",
-    "Vermont",
-    "New York",
-    "Pennsylvania",
-    "Ohio",
-    "Michigan",
-    "Minnesota",
-    "North Dakota",
-    "Montana",
-    "Idaho",
-    "Washington",
-    "Alaska"
-   ],
-   "star": false,
-   "section": "Integrated Civics",
-   "subsection": "A: Geography",
-   "variable": false
-  },
-  {
-   "n": 93,
-   "q": "Name one state that borders Mexico.",
-   "answers": [
-    "California",
-    "Arizona",
-    "New Mexico",
-    "Texas"
-   ],
-   "star": false,
-   "section": "Integrated Civics",
-   "subsection": "A: Geography",
-   "variable": false
-  },
-  {
-   "n": 94,
-   "q": "What is the capital of the United States?",
-   "answers": [
-    "Washington, D.C."
-   ],
-   "star": true,
-   "section": "Integrated Civics",
-   "subsection": "A: Geography",
-   "variable": false
-  },
-  {
-   "n": 95,
-   "q": "Where is the Statue of Liberty?",
-   "answers": [
-    "New York (Harbor)",
-    "Liberty Island [Also acceptable are New Jersey, near New York City, and on the Hudson (River).]"
-   ],
-   "star": true,
-   "section": "Integrated Civics",
-   "subsection": "A: Geography",
-   "variable": false
-  },
-  {
-   "n": 96,
-   "q": "Why does the flag have 13 stripes?",
-   "answers": [
-    "because there were 13 original colonies",
-    "because the stripes represent the original colonies"
-   ],
-   "star": false,
-   "section": "Integrated Civics",
-   "subsection": "B: Symbols",
-   "variable": false
-  },
-  {
-   "n": 97,
-   "q": "Why does the flag have 50 stars?",
-   "answers": [
-    "because there is one star for each state",
-    "because each star represents a state",
-    "because there are 50 states"
-   ],
-   "star": true,
-   "section": "Integrated Civics",
-   "subsection": "B: Symbols",
-   "variable": false
-  },
-  {
-   "n": 98,
-   "q": "What is the name of the national anthem?",
-   "answers": [
-    "The Star-Spangled Banner"
-   ],
-   "star": false,
-   "section": "Integrated Civics",
-   "subsection": "B: Symbols",
-   "variable": false
-  },
-  {
-   "n": 99,
-   "q": "When do we celebrate Independence Day?",
-   "answers": [
-    "July 4"
-   ],
-   "star": true,
-   "section": "Integrated Civics",
-   "subsection": "C: Holidays",
-   "variable": false
-  },
-  {
-   "n": 100,
-   "q": "Name two national U.S. holidays.",
-   "answers": [
-    "New Year’s Day",
-    "Martin Luther King, Jr. Day",
-    "Presidents’ Day",
-    "Memorial Day",
-    "Independence Day",
-    "Labor Day",
-    "Columbus Day",
-    "Veterans Day",
-    "Thanksgiving",
-    "Christmas"
-   ],
-   "star": false,
-   "section": "Integrated Civics",
-   "subsection": "C: Holidays",
-   "variable": false
-  }
- ]
+  "version": "2008",
+  "label": "2008 Naturalization Civics Test (100 questions)",
+  "source": "USCIS 100q (rev. 01/19)",
+  "sourceUrl": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.pdf",
+  "updatesUrl": "https://www.uscis.gov/citizenship/testupdates",
+  "questions": [
+    {
+      "n": 1,
+      "q": "What is the supreme law of the land?",
+      "answers": [
+        "the Constitution"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "A: Principles of American Democracy",
+      "variable": false,
+      "explanation": "The Constitution is the highest law in the country. Every other law and every government action must agree with it."
+    },
+    {
+      "n": 2,
+      "q": "What does the Constitution do?",
+      "answers": [
+        "sets up the government",
+        "defines the government",
+        "protects basic rights of Americans"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "A: Principles of American Democracy",
+      "variable": false,
+      "explanation": "The Constitution sets up the government, defines what it can do, and protects the basic rights of Americans."
+    },
+    {
+      "n": 3,
+      "q": "The idea of self-government is in the first three words of the Constitution. What are these words?",
+      "answers": [
+        "We the People"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "A: Principles of American Democracy",
+      "variable": false,
+      "explanation": "'We the People' means the government's power comes from the people, who govern themselves."
+    },
+    {
+      "n": 4,
+      "q": "What is an amendment?",
+      "answers": [
+        "a change (to the Constitution)",
+        "an addition (to the Constitution)"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "A: Principles of American Democracy",
+      "variable": false,
+      "explanation": "An amendment is a change or an addition to the Constitution. It lets the Constitution grow without being rewritten."
+    },
+    {
+      "n": 5,
+      "q": "What do we call the first ten amendments to the Constitution?",
+      "answers": [
+        "the Bill of Rights"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "A: Principles of American Democracy",
+      "variable": false,
+      "explanation": "The first ten amendments are called the Bill of Rights. They list basic freedoms such as speech and religion."
+    },
+    {
+      "n": 6,
+      "q": "What is one right or freedom from the First Amendment?",
+      "answers": [
+        "speech",
+        "religion",
+        "assembly",
+        "press",
+        "petition the government"
+      ],
+      "star": true,
+      "section": "American Government",
+      "subsection": "A: Principles of American Democracy",
+      "variable": false,
+      "explanation": "The First Amendment protects five freedoms: speech, religion, assembly, press, and petitioning the government."
+    },
+    {
+      "n": 7,
+      "q": "How many amendments does the Constitution have?",
+      "answers": [
+        "twenty-seven (27)"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "A: Principles of American Democracy",
+      "variable": false,
+      "explanation": "The Constitution has twenty-seven (27) amendments. The first ten are the Bill of Rights."
+    },
+    {
+      "n": 8,
+      "q": "What did the Declaration of Independence do?",
+      "answers": [
+        "announced our independence (from Great Britain)",
+        "declared our independence (from Great Britain)",
+        "said that the United States is free (from Great Britain)"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "A: Principles of American Democracy",
+      "variable": false,
+      "explanation": "It announced that the American colonies were free and independent from Great Britain."
+    },
+    {
+      "n": 9,
+      "q": "What are two rights in the Declaration of Independence?",
+      "answers": [
+        "life",
+        "liberty",
+        "pursuit of happiness"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "A: Principles of American Democracy",
+      "variable": false,
+      "explanation": "The Declaration says all people have the rights to life, liberty, and the pursuit of happiness."
+    },
+    {
+      "n": 10,
+      "q": "What is freedom of religion?",
+      "answers": [
+        "You can practice any religion, or not practice a religion."
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "A: Principles of American Democracy",
+      "variable": false,
+      "explanation": "Freedom of religion means you can practice any religion, or no religion at all, without government interference."
+    },
+    {
+      "n": 11,
+      "q": "What is the economic system in the United States?",
+      "answers": [
+        "capitalist economy",
+        "market economy"
+      ],
+      "star": true,
+      "section": "American Government",
+      "subsection": "A: Principles of American Democracy",
+      "variable": false,
+      "explanation": "The United States has a capitalist, market economy: businesses and consumers, not the government, make most economic choices."
+    },
+    {
+      "n": 12,
+      "q": "What is the “rule of law”?",
+      "answers": [
+        "Everyone must follow the law.",
+        "Leaders must obey the law.",
+        "Government must obey the law.",
+        "No one is above the law."
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "A: Principles of American Democracy",
+      "variable": false,
+      "explanation": "The rule of law means everyone must obey the law, including leaders and the government itself. No one is above the law."
+    },
+    {
+      "n": 13,
+      "q": "Name one branch or part of the government.",
+      "answers": [
+        "Congress",
+        "legislative",
+        "President",
+        "executive",
+        "the courts",
+        "judicial"
+      ],
+      "star": true,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "The government has three branches: legislative (Congress), executive (the President), and judicial (the courts)."
+    },
+    {
+      "n": 14,
+      "q": "What stops one branch of government from becoming too powerful?",
+      "answers": [
+        "checks and balances",
+        "separation of powers"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "Checks and balances and the separation of powers let each branch limit the others, so no branch becomes too powerful."
+    },
+    {
+      "n": 15,
+      "q": "Who is in charge of the executive branch?",
+      "answers": [
+        "the President"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "The President leads the executive branch, which carries out and enforces federal laws."
+    },
+    {
+      "n": 16,
+      "q": "Who makes federal laws?",
+      "answers": [
+        "Congress",
+        "Senate and House (of Representatives)",
+        "(U.S. or national) legislature"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "Congress, the Senate and the House of Representatives, writes and passes federal laws."
+    },
+    {
+      "n": 17,
+      "q": "What are the two parts of the U.S. Congress?",
+      "answers": [
+        "the Senate and House (of Representatives)"
+      ],
+      "star": true,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "Congress has two chambers: the Senate, with 100 members, and the House of Representatives, with 435 voting members."
+    },
+    {
+      "n": 18,
+      "q": "How many U.S. Senators are there?",
+      "answers": [
+        "one hundred (100)"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "Each of the 50 states elects 2 senators, so the Senate has 100 members."
+    },
+    {
+      "n": 19,
+      "q": "We elect a U.S. Senator for how many years?",
+      "answers": [
+        "six (6)"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "Senators serve six-year terms. Elections are staggered so about one-third of the Senate is elected every two years."
+    },
+    {
+      "n": 20,
+      "q": "Who is one of your state’s U.S. Senators now?",
+      "answers": [
+        "Answers will vary. [District of Columbia residents and residents of U.S. territories should answer that D.C. (or the territory where the applicant lives) has no U.S. Senators.]"
+      ],
+      "star": true,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": true,
+      "explanation": "The answer depends on your state. Check the Officials screen in this app, or senate.gov, shortly before your interview."
+    },
+    {
+      "n": 21,
+      "q": "The House of Representatives has how many voting members?",
+      "answers": [
+        "four hundred thirty-five (435)"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "The House of Representatives has 435 voting members, divided among the states by population."
+    },
+    {
+      "n": 22,
+      "q": "We elect a U.S. Representative for how many years?",
+      "answers": [
+        "two (2)"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "Representatives serve two-year terms, so every House seat is up for election every two years."
+    },
+    {
+      "n": 23,
+      "q": "Name your U.S. Representative.",
+      "answers": [
+        "Answers will vary. [Residents of territories with nonvoting Delegates or Resident Commissioners may provide the name of that Delegate or Commissioner. Also acceptable is any statement that the territory has no (voting) Representatives in Congress.]"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": true,
+      "explanation": "The answer depends on where you live. Find your representative in the Officials screen, or at house.gov, before your interview."
+    },
+    {
+      "n": 24,
+      "q": "Who does a U.S. Senator represent?",
+      "answers": [
+        "all people of the state"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "A senator represents all the people of their whole state."
+    },
+    {
+      "n": 25,
+      "q": "Why do some states have more Representatives than other states?",
+      "answers": [
+        "(because of) the state’s population",
+        "(because) they have more people",
+        "(because) some states have more people"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "House seats are divided by population, so states with more people get more representatives."
+    },
+    {
+      "n": 26,
+      "q": "We elect a President for how many years?",
+      "answers": [
+        "four (4)"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "The President is elected to a four-year term and can serve at most two terms."
+    },
+    {
+      "n": 27,
+      "q": "In what month do we vote for President?",
+      "answers": [
+        "November"
+      ],
+      "star": true,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "Americans vote for President in November, on the Tuesday after the first Monday."
+    },
+    {
+      "n": 28,
+      "q": "What is the name of the President of the United States now?",
+      "answers": [
+        "Visit uscis.gov/citizenship/testupdates for the name of the President of the United States."
+      ],
+      "star": true,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": true,
+      "explanation": "The president's name changes with elections. Check uscis.gov/citizenship/testupdates shortly before your interview."
+    },
+    {
+      "n": 29,
+      "q": "What is the name of the Vice President of the United States now?",
+      "answers": [
+        "Visit uscis.gov/citizenship/testupdates for the name of the Vice President of the United States."
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": true,
+      "explanation": "The vice president's name changes with elections. Check uscis.gov/citizenship/testupdates shortly before your interview."
+    },
+    {
+      "n": 30,
+      "q": "If the President can no longer serve, who becomes President?",
+      "answers": [
+        "the Vice President"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "If the president dies, resigns, or cannot serve, the vice president becomes president. Next in line is the Speaker of the House."
+    },
+    {
+      "n": 31,
+      "q": "If both the President and the Vice President can no longer serve, who becomes President?",
+      "answers": [
+        "the Speaker of the House"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "If both the President and the Vice President can no longer serve, the Speaker of the House of Representatives becomes President."
+    },
+    {
+      "n": 32,
+      "q": "Who is the Commander in Chief of the military?",
+      "answers": [
+        "the President"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "The President is Commander in Chief: the Constitution puts the military under civilian control."
+    },
+    {
+      "n": 33,
+      "q": "Who signs bills to become laws?",
+      "answers": [
+        "the President"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "After Congress passes a bill, the president signs it to make it a law."
+    },
+    {
+      "n": 34,
+      "q": "Who vetoes bills?",
+      "answers": [
+        "the President"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "The president can veto, or reject, a bill. Congress can override a veto with a two-thirds vote in both chambers."
+    },
+    {
+      "n": 35,
+      "q": "What does the President’s Cabinet do?",
+      "answers": [
+        "advises the President"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "The Cabinet is a group of senior officials, such as department secretaries, who advise the president."
+    },
+    {
+      "n": 36,
+      "q": "What are two Cabinet-level positions?",
+      "answers": [
+        "Secretary of Agriculture",
+        "Secretary of Commerce",
+        "Secretary of Defense",
+        "Secretary of Education",
+        "Secretary of Energy",
+        "Secretary of Health and Human Services",
+        "Secretary of Homeland Security",
+        "Secretary of Housing and Urban Development",
+        "Secretary of the Interior",
+        "Secretary of Labor",
+        "Secretary of State",
+        "Secretary of Transportation",
+        "Secretary of the Treasury",
+        "Secretary of Veterans Affairs",
+        "Attorney General",
+        "Vice President"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "Cabinet-level jobs include the Attorney General and the secretaries of departments such as State, Defense, and the Treasury."
+    },
+    {
+      "n": 37,
+      "q": "What does the judicial branch do?",
+      "answers": [
+        "reviews laws",
+        "explains laws",
+        "resolves disputes (disagreements)",
+        "decides if a law goes against the Constitution"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "The courts explain and apply the laws, settle disputes, and can strike down laws that violate the Constitution."
+    },
+    {
+      "n": 38,
+      "q": "What is the highest court in the United States?",
+      "answers": [
+        "the Supreme Court"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "The Supreme Court has the final word on what the Constitution and federal laws mean."
+    },
+    {
+      "n": 39,
+      "q": "How many justices are on the Supreme Court?",
+      "answers": [
+        "Visit uscis.gov/citizenship/testupdates for the number of justices on the Supreme Court."
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": true,
+      "explanation": "The Supreme Court has nine justices: one Chief Justice and eight associate justices."
+    },
+    {
+      "n": 40,
+      "q": "Who is the Chief Justice of the United States now?",
+      "answers": [
+        "Visit uscis.gov/citizenship/testupdates for the name of the Chief Justice of the United States."
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": true,
+      "explanation": "The Chief Justice leads the Supreme Court. The name can change, so check uscis.gov/citizenship/testupdates before your interview."
+    },
+    {
+      "n": 41,
+      "q": "Under our Constitution, some powers belong to the federal government. What is one power of the federal government?",
+      "answers": [
+        "to print money",
+        "to declare war",
+        "to create an army",
+        "to make treaties"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "Only the federal government can print money, declare war, create an army, and make treaties with other countries."
+    },
+    {
+      "n": 42,
+      "q": "Under our Constitution, some powers belong to the states. What is one power of the states?",
+      "answers": [
+        "provide schooling and education",
+        "provide protection (police)",
+        "provide safety (fire departments)",
+        "give a driver’s license",
+        "approve zoning and land use"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "States run schools, police and fire departments, issue driver's licenses, and approve land use."
+    },
+    {
+      "n": 43,
+      "q": "Who is the Governor of your state now?",
+      "answers": [
+        "Answers will vary. [District of Columbia residents should answer that D.C. does not have a Governor.]"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": true,
+      "explanation": "The answer depends on your state. Check the Officials screen in this app, or your state's website, before your interview."
+    },
+    {
+      "n": 44,
+      "q": "What is the capital of your state?",
+      "answers": [
+        "Answers will vary. [District of Columbia residents should answer that D.C. is not a state and does not have a capital. Residents of U.S. territories should name the capital of the territory.]"
+      ],
+      "star": true,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": true,
+      "explanation": "The answer depends on your state. Check the Officials screen in this app before your interview."
+    },
+    {
+      "n": 45,
+      "q": "What are the two major political parties in the United States?",
+      "answers": [
+        "Democratic and Republican"
+      ],
+      "star": true,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "The two major political parties today are the Democratic and Republican parties."
+    },
+    {
+      "n": 46,
+      "q": "What is the political party of the President now?",
+      "answers": [
+        "Visit uscis.gov/citizenship/testupdates for the political party of the President."
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": true,
+      "explanation": "The President's party changes with elections. Confirm the current party before your interview."
+    },
+    {
+      "n": 47,
+      "q": "What is the name of the Speaker of the House of Representatives now?",
+      "answers": [
+        "Visit uscis.gov/citizenship/testupdates for the name of the Speaker of the House of Representatives."
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": true,
+      "explanation": "The Speaker leads the House of Representatives and is chosen by its members. The name changes, so check uscis.gov/citizenship/testupdates before your interview."
+    },
+    {
+      "n": 48,
+      "q": "There are four amendments to the Constitution about who can vote. Describe one of them.",
+      "answers": [
+        "Citizens eighteen (18) and older (can vote).",
+        "You don’t have to pay (a poll tax) to vote.",
+        "Any citizen can vote. (Women and men can vote.)",
+        "A male citizen of any race (can vote)."
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "C: Rights and Responsibilities",
+      "variable": false,
+      "explanation": "Amendments 15, 19, 24, and 26 expanded voting: race, sex, poll taxes, and age 18."
+    },
+    {
+      "n": 49,
+      "q": "What is one responsibility that is only for United States citizens?",
+      "answers": [
+        "serve on a jury",
+        "vote in a federal election"
+      ],
+      "star": true,
+      "section": "American Government",
+      "subsection": "C: Rights and Responsibilities",
+      "variable": false,
+      "explanation": "Only United States citizens can serve on a jury or vote in a federal election."
+    },
+    {
+      "n": 50,
+      "q": "Name one right only for United States citizens.",
+      "answers": [
+        "vote in a federal election",
+        "run for federal office"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "C: Rights and Responsibilities",
+      "variable": false,
+      "explanation": "Only U.S. citizens can vote in a federal election and run for federal office."
+    },
+    {
+      "n": 51,
+      "q": "What are two rights of everyone living in the United States?",
+      "answers": [
+        "freedom of expression",
+        "freedom of speech",
+        "freedom of assembly",
+        "freedom to petition the government",
+        "freedom of religion",
+        "the right to bear arms"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "C: Rights and Responsibilities",
+      "variable": false,
+      "explanation": "Everyone living in the United States has freedoms like speech, religion, assembly, and bearing arms, not just citizens."
+    },
+    {
+      "n": 52,
+      "q": "What do we show loyalty to when we say the Pledge of Allegiance?",
+      "answers": [
+        "the United States",
+        "the flag"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "C: Rights and Responsibilities",
+      "variable": false,
+      "explanation": "The Pledge of Allegiance promises loyalty to the United States and its flag."
+    },
+    {
+      "n": 53,
+      "q": "What is one promise you make when you become a United States citizen?",
+      "answers": [
+        "give up loyalty to other countries",
+        "defend the Constitution and laws of the United States",
+        "obey the laws of the United States",
+        "serve in the U.S. military (if needed)",
+        "serve (do important work for) the nation (if needed)",
+        "be loyal to the United States"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "C: Rights and Responsibilities",
+      "variable": false,
+      "explanation": "New citizens promise loyalty to the United States: to defend the Constitution, obey its laws, and serve the nation if needed."
+    },
+    {
+      "n": 54,
+      "q": "How old do citizens have to be to vote for President?",
+      "answers": [
+        "eighteen (18) and older"
+      ],
+      "star": true,
+      "section": "American Government",
+      "subsection": "C: Rights and Responsibilities",
+      "variable": false,
+      "explanation": "Citizens must be eighteen (18) or older to vote for President in federal elections."
+    },
+    {
+      "n": 55,
+      "q": "What are two ways that Americans can participate in their democracy?",
+      "answers": [
+        "vote",
+        "join a political party",
+        "help with a campaign",
+        "join a civic group",
+        "join a community group",
+        "give an elected official your opinion on an issue",
+        "call Senators and Representatives",
+        "publicly support or oppose an issue or policy",
+        "run for office",
+        "write to a newspaper"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "C: Rights and Responsibilities",
+      "variable": false,
+      "explanation": "Americans can vote, join parties or community groups, contact elected officials, run for office, and more."
+    },
+    {
+      "n": 56,
+      "q": "When is the last day you can send in federal income tax forms?",
+      "answers": [
+        "April 15"
+      ],
+      "star": true,
+      "section": "American Government",
+      "subsection": "C: Rights and Responsibilities",
+      "variable": false,
+      "explanation": "Federal income tax forms are due by April 15 each year."
+    },
+    {
+      "n": 57,
+      "q": "When must all men register for the Selective Service?",
+      "answers": [
+        "at age eighteen (18)",
+        "between eighteen (18) and twenty-six (26)"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "C: Rights and Responsibilities",
+      "variable": false,
+      "explanation": "Men must register for the Selective Service between ages 18 and 26, so the country could run a fair draft if one were ever needed."
+    },
+    {
+      "n": 58,
+      "q": "What is one reason colonists came to America?",
+      "answers": [
+        "freedom",
+        "political liberty",
+        "religious freedom",
+        "economic opportunity",
+        "practice their religion",
+        "escape persecution"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "variable": false,
+      "explanation": "Colonists came for religious freedom, political liberty, economic opportunity, and to escape persecution."
+    },
+    {
+      "n": 59,
+      "q": "Who lived in America before the Europeans arrived?",
+      "answers": [
+        "American Indians",
+        "Native Americans"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "variable": false,
+      "explanation": "American Indians (Native Americans) lived across the continent for thousands of years before Europeans arrived."
+    },
+    {
+      "n": 60,
+      "q": "What group of people was taken to America and sold as slaves?",
+      "answers": [
+        "Africans",
+        "people from Africa"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "variable": false,
+      "explanation": "Africans were taken from Africa and sold as slaves in America."
+    },
+    {
+      "n": 61,
+      "q": "Why did the colonists fight the British?",
+      "answers": [
+        "because of high taxes (taxation without representation)",
+        "because the British army stayed in their houses (boarding, quartering)",
+        "because they didn’t have self-government"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "variable": false,
+      "explanation": "The colonists fought over high taxes without representation, British soldiers quartered in their homes, and the lack of self-government."
+    },
+    {
+      "n": 62,
+      "q": "Who wrote the Declaration of Independence?",
+      "answers": [
+        "(Thomas) Jefferson"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "variable": false,
+      "explanation": "Thomas Jefferson wrote the main draft of the Declaration of Independence in 1776."
+    },
+    {
+      "n": 63,
+      "q": "When was the Declaration of Independence adopted?",
+      "answers": [
+        "July 4, 1776"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "variable": false,
+      "explanation": "The Declaration was adopted on July 4, 1776, the date Americans celebrate as Independence Day."
+    },
+    {
+      "n": 64,
+      "q": "There were 13 original states. Name three.",
+      "answers": [
+        "New Hampshire",
+        "Massachusetts",
+        "Rhode Island",
+        "Connecticut",
+        "New York",
+        "New Jersey",
+        "Pennsylvania",
+        "Delaware",
+        "Maryland",
+        "Virginia",
+        "North Carolina",
+        "South Carolina",
+        "Georgia"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "variable": false,
+      "explanation": "The 13 original states were the former colonies along the Atlantic coast, from New Hampshire to Georgia."
+    },
+    {
+      "n": 65,
+      "q": "What happened at the Constitutional Convention?",
+      "answers": [
+        "The Constitution was written.",
+        "The Founding Fathers wrote the Constitution."
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "variable": false,
+      "explanation": "Delegates met at the Constitutional Convention in 1787 and wrote the U.S. Constitution, the framework of government still used today."
+    },
+    {
+      "n": 66,
+      "q": "When was the Constitution written?",
+      "answers": [
+        "1787"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "variable": false,
+      "explanation": "The Constitution was written in 1787 at the Constitutional Convention in Philadelphia."
+    },
+    {
+      "n": 67,
+      "q": "The Federalist Papers supported the passage of the U.S. Constitution. Name one of the writers.",
+      "answers": [
+        "(James) Madison",
+        "(Alexander) Hamilton",
+        "(John) Jay",
+        "Publius"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "variable": false,
+      "explanation": "The Federalist Papers were written by James Madison, Alexander Hamilton, and John Jay."
+    },
+    {
+      "n": 68,
+      "q": "What is one thing Benjamin Franklin is famous for?",
+      "answers": [
+        "U.S. diplomat",
+        "oldest member of the Constitutional Convention",
+        "first Postmaster General of the United States",
+        "writer of “Poor Richard’s Almanac”",
+        "started the first free libraries"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "variable": false,
+      "explanation": "Franklin was a diplomat, writer, and inventor who helped found the country and started the first free libraries."
+    },
+    {
+      "n": 69,
+      "q": "Who is the “Father of Our Country”?",
+      "answers": [
+        "(George) Washington"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "variable": false,
+      "explanation": "George Washington is called the Father of Our Country for leading the Revolution and becoming the first President."
+    },
+    {
+      "n": 70,
+      "q": "Who was the first President?",
+      "answers": [
+        "(George) Washington"
+      ],
+      "star": true,
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "variable": false,
+      "explanation": "George Washington, the Revolutionary War commander, was the first President of the United States."
+    },
+    {
+      "n": 71,
+      "q": "What territory did the United States buy from France in 1803?",
+      "answers": [
+        "the Louisiana Territory",
+        "Louisiana"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "variable": false,
+      "explanation": "In 1803 the U.S. bought the Louisiana Territory from France, roughly doubling the country's size."
+    },
+    {
+      "n": 72,
+      "q": "Name one war fought by the United States in the 1800s.",
+      "answers": [
+        "War of 1812",
+        "Mexican-American War",
+        "Civil War",
+        "Spanish-American War"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "variable": false,
+      "explanation": "Wars of the 1800s include the War of 1812, the Mexican-American War, the Civil War, and the Spanish-American War."
+    },
+    {
+      "n": 73,
+      "q": "Name the U.S. war between the North and the South.",
+      "answers": [
+        "the Civil War",
+        "the War between the States"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "variable": false,
+      "explanation": "The Civil War (1861-1865) was fought between the Northern states (the Union) and the Southern states that tried to leave (the Confederacy)."
+    },
+    {
+      "n": 74,
+      "q": "Name one problem that led to the Civil War.",
+      "answers": [
+        "slavery",
+        "economic reasons",
+        "states’ rights"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "variable": false,
+      "explanation": "Disputes over slavery, economic differences, and states' rights led to the Civil War."
+    },
+    {
+      "n": 75,
+      "q": "What was one important thing that Abraham Lincoln did?",
+      "answers": [
+        "freed the slaves (Emancipation Proclamation)",
+        "saved (or preserved) the Union",
+        "led the United States during the Civil War"
+      ],
+      "star": true,
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "variable": false,
+      "explanation": "Lincoln freed the slaves with the Emancipation Proclamation, preserved the Union, and led the country through the Civil War."
+    },
+    {
+      "n": 76,
+      "q": "What did the Emancipation Proclamation do?",
+      "answers": [
+        "freed the slaves",
+        "freed slaves in the Confederacy",
+        "freed slaves in the Confederate states",
+        "freed slaves in most Southern states"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "variable": false,
+      "explanation": "In 1863 the Emancipation Proclamation declared enslaved people in the rebelling states free."
+    },
+    {
+      "n": 77,
+      "q": "What did Susan B. Anthony do?",
+      "answers": [
+        "fought for women’s rights",
+        "fought for civil rights"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "variable": false,
+      "explanation": "Susan B. Anthony fought for women's rights, especially the right to vote, and for civil rights."
+    },
+    {
+      "n": 78,
+      "q": "Name one war fought by the United States in the 1900s.",
+      "answers": [
+        "World War I",
+        "World War II",
+        "Korean War",
+        "Vietnam War",
+        "(Persian) Gulf War"
+      ],
+      "star": true,
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "variable": false,
+      "explanation": "Wars of the 1900s include World War I, World War II, Korea, Vietnam, and the Persian Gulf War."
+    },
+    {
+      "n": 79,
+      "q": "Who was President during World War I?",
+      "answers": [
+        "(Woodrow) Wilson"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "variable": false,
+      "explanation": "(Woodrow) Wilson was president during World War I."
+    },
+    {
+      "n": 80,
+      "q": "Who was President during the Great Depression and World War II?",
+      "answers": [
+        "(Franklin) Roosevelt"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "variable": false,
+      "explanation": "Franklin D. Roosevelt was president from 1933 to 1945, through both the Great Depression and most of World War II."
+    },
+    {
+      "n": 81,
+      "q": "Who did the United States fight in World War II?",
+      "answers": [
+        "Japan, Germany, and Italy"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "variable": false,
+      "explanation": "In World War II the United States fought Japan, Germany, and Italy, the Axis powers."
+    },
+    {
+      "n": 82,
+      "q": "Before he was President, Eisenhower was a general. What war was he in?",
+      "answers": [
+        "World War II"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "variable": false,
+      "explanation": "Before becoming president, Eisenhower was the top Allied general in World War II."
+    },
+    {
+      "n": 83,
+      "q": "During the Cold War, what was the main concern of the United States?",
+      "answers": [
+        "Communism"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "variable": false,
+      "explanation": "During the Cold War, the main concern was communism and the rivalry with the Soviet Union."
+    },
+    {
+      "n": 84,
+      "q": "What movement tried to end racial discrimination?",
+      "answers": [
+        "civil rights (movement)"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "variable": false,
+      "explanation": "The civil rights movement of the 1950s and 1960s fought to end racial discrimination."
+    },
+    {
+      "n": 85,
+      "q": "What did Martin Luther King, Jr. do?",
+      "answers": [
+        "fought for civil rights",
+        "worked for equality for all Americans"
+      ],
+      "star": true,
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "variable": false,
+      "explanation": "Martin Luther King, Jr. fought for civil rights and worked for equality for all Americans."
+    },
+    {
+      "n": 86,
+      "q": "What major event happened on September 11, 2001, in the United States?",
+      "answers": [
+        "Terrorists attacked the United States."
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "variable": false,
+      "explanation": "On September 11, 2001, terrorists attacked the United States."
+    },
+    {
+      "n": 87,
+      "q": "Name one American Indian tribe in the United States.",
+      "answers": [
+        "Cherokee",
+        "Navajo",
+        "Sioux",
+        "Chippewa",
+        "Choctaw",
+        "Pueblo",
+        "Apache",
+        "Iroquois",
+        "Creek",
+        "Blackfeet",
+        "Seminole",
+        "Cheyenne",
+        "Arawak",
+        "Shawnee",
+        "Mohegan",
+        "Huron",
+        "Oneida",
+        "Lakota",
+        "Crow",
+        "Teton",
+        "Hopi",
+        "Inuit"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "variable": false,
+      "explanation": "American Indian tribes include the Apache, Cherokee, Navajo, Sioux, and many others."
+    },
+    {
+      "n": 88,
+      "q": "Name one of the two longest rivers in the United States.",
+      "answers": [
+        "Missouri (River)",
+        "Mississippi (River)"
+      ],
+      "star": false,
+      "section": "Integrated Civics",
+      "subsection": "A: Geography",
+      "variable": false,
+      "explanation": "The Missouri and the Mississippi are the two longest rivers in the United States."
+    },
+    {
+      "n": 89,
+      "q": "What ocean is on the West Coast of the United States?",
+      "answers": [
+        "Pacific (Ocean)"
+      ],
+      "star": false,
+      "section": "Integrated Civics",
+      "subsection": "A: Geography",
+      "variable": false,
+      "explanation": "The Pacific Ocean is on the West Coast of the United States."
+    },
+    {
+      "n": 90,
+      "q": "What ocean is on the East Coast of the United States?",
+      "answers": [
+        "Atlantic (Ocean)"
+      ],
+      "star": false,
+      "section": "Integrated Civics",
+      "subsection": "A: Geography",
+      "variable": false,
+      "explanation": "The Atlantic Ocean is on the East Coast of the United States."
+    },
+    {
+      "n": 91,
+      "q": "Name one U.S. territory.",
+      "answers": [
+        "Puerto Rico",
+        "U.S. Virgin Islands",
+        "American Samoa",
+        "Northern Mariana Islands",
+        "Guam"
+      ],
+      "star": false,
+      "section": "Integrated Civics",
+      "subsection": "A: Geography",
+      "variable": false,
+      "explanation": "U.S. territories include Puerto Rico, Guam, the U.S. Virgin Islands, American Samoa, and the Northern Mariana Islands."
+    },
+    {
+      "n": 92,
+      "q": "Name one state that borders Canada.",
+      "answers": [
+        "Maine",
+        "New Hampshire",
+        "Vermont",
+        "New York",
+        "Pennsylvania",
+        "Ohio",
+        "Michigan",
+        "Minnesota",
+        "North Dakota",
+        "Montana",
+        "Idaho",
+        "Washington",
+        "Alaska"
+      ],
+      "star": false,
+      "section": "Integrated Civics",
+      "subsection": "A: Geography",
+      "variable": false,
+      "explanation": "States such as Maine, New York, Michigan, and Washington border Canada."
+    },
+    {
+      "n": 93,
+      "q": "Name one state that borders Mexico.",
+      "answers": [
+        "California",
+        "Arizona",
+        "New Mexico",
+        "Texas"
+      ],
+      "star": false,
+      "section": "Integrated Civics",
+      "subsection": "A: Geography",
+      "variable": false,
+      "explanation": "California, Arizona, New Mexico, and Texas border Mexico."
+    },
+    {
+      "n": 94,
+      "q": "What is the capital of the United States?",
+      "answers": [
+        "Washington, D.C."
+      ],
+      "star": true,
+      "section": "Integrated Civics",
+      "subsection": "A: Geography",
+      "variable": false,
+      "explanation": "Washington, D.C. is the nation's capital, a federal district that is not part of any state."
+    },
+    {
+      "n": 95,
+      "q": "Where is the Statue of Liberty?",
+      "answers": [
+        "New York (Harbor)",
+        "Liberty Island [Also acceptable are New Jersey, near New York City, and on the Hudson (River).]"
+      ],
+      "star": true,
+      "section": "Integrated Civics",
+      "subsection": "A: Geography",
+      "variable": false,
+      "explanation": "The Statue of Liberty stands in New York Harbor, a gift from France in 1886 and a symbol of freedom."
+    },
+    {
+      "n": 96,
+      "q": "Why does the flag have 13 stripes?",
+      "answers": [
+        "because there were 13 original colonies",
+        "because the stripes represent the original colonies"
+      ],
+      "star": false,
+      "section": "Integrated Civics",
+      "subsection": "B: Symbols",
+      "variable": false,
+      "explanation": "The 13 stripes represent the 13 original colonies."
+    },
+    {
+      "n": 97,
+      "q": "Why does the flag have 50 stars?",
+      "answers": [
+        "because there is one star for each state",
+        "because each star represents a state",
+        "because there are 50 states"
+      ],
+      "star": true,
+      "section": "Integrated Civics",
+      "subsection": "B: Symbols",
+      "variable": false,
+      "explanation": "Each star represents one of the 50 states."
+    },
+    {
+      "n": 98,
+      "q": "What is the name of the national anthem?",
+      "answers": [
+        "The Star-Spangled Banner"
+      ],
+      "star": false,
+      "section": "Integrated Civics",
+      "subsection": "B: Symbols",
+      "variable": false,
+      "explanation": "The Star-Spangled Banner, written during the War of 1812, is the national anthem."
+    },
+    {
+      "n": 99,
+      "q": "When do we celebrate Independence Day?",
+      "answers": [
+        "July 4"
+      ],
+      "star": true,
+      "section": "Integrated Civics",
+      "subsection": "C: Holidays",
+      "variable": false,
+      "explanation": "Independence Day is July 4, the day the Declaration of Independence was adopted in 1776."
+    },
+    {
+      "n": 100,
+      "q": "Name two national U.S. holidays.",
+      "answers": [
+        "New Year’s Day",
+        "Martin Luther King, Jr. Day",
+        "Presidents’ Day",
+        "Memorial Day",
+        "Juneteenth",
+        "Independence Day",
+        "Labor Day",
+        "Columbus Day",
+        "Veterans Day",
+        "Thanksgiving",
+        "Christmas"
+      ],
+      "star": false,
+      "section": "Integrated Civics",
+      "subsection": "C: Holidays",
+      "variable": false,
+      "explanation": "Federal holidays include Independence Day, Thanksgiving, Memorial Day, Juneteenth, and others."
+    }
+  ]
 }

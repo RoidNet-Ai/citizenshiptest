@@ -1,1827 +1,1827 @@
 {
- "version": "2025",
- "label": "2025 Naturalization Civics Test (128 questions)",
- "source": "USCIS M-1778",
- "sourceUrl": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf",
- "updatesUrl": "https://www.uscis.gov/citizenship/testupdates",
- "questions": [
-  {
-   "n": 1,
-   "q": "What is the form of government of the United States?",
-   "answers": [
-    "Republic",
-    "Constitution-based federal republic",
-    "Representative democracy"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "A: Principles of American Government",
-   "variable": false,
-   "explanation": "The United States is a republic: citizens choose their leaders in elections, and the Constitution limits the government's power."
-  },
-  {
-   "n": 2,
-   "q": "What is the supreme law of the land?",
-   "answers": [
-    "(U.S.) Constitution"
-   ],
-   "star": true,
-   "section": "American Government",
-   "subsection": "A: Principles of American Government",
-   "variable": false,
-   "explanation": "The Constitution is the highest law in the country. Every other law and every government action must agree with it."
-  },
-  {
-   "n": 3,
-   "q": "Name one thing the U.S. Constitution does.",
-   "answers": [
-    "Forms the government",
-    "Defines powers of government",
-    "Defines the parts of government",
-    "Protects the rights of the people"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "A: Principles of American Government",
-   "variable": false,
-   "explanation": "The Constitution sets up the government, divides its power, and protects the basic rights of the people."
-  },
-  {
-   "n": 4,
-   "q": "The U.S. Constitution starts with the words “We the People.” What does “We the People” mean?",
-   "answers": [
-    "Self-government",
-    "Popular sovereignty",
-    "Consent of the governed",
-    "People should govern themselves",
-    "(Example of) social contract"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "A: Principles of American Government",
-   "variable": false,
-   "explanation": "It means the government's power comes from the people. Americans govern themselves by choosing their leaders."
-  },
-  {
-   "n": 5,
-   "q": "How are changes made to the U.S. Constitution?",
-   "answers": [
-    "Amendments",
-    "The amendment process"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "A: Principles of American Government",
-   "variable": false,
-   "explanation": "Changes to the Constitution are called amendments. An amendment must be proposed and then approved by the states."
-  },
-  {
-   "n": 6,
-   "q": "What does the Bill of Rights protect?",
-   "answers": [
-    "(The basic) rights of Americans",
-    "(The basic) rights of people living in the United States"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "A: Principles of American Government",
-   "variable": false,
-   "explanation": "The Bill of Rights is the first ten amendments. It protects basic freedoms such as speech, religion, and a fair trial."
-  },
-  {
-   "n": 7,
-   "q": "How many amendments does the U.S. Constitution have?",
-   "answers": [
-    "Twenty-seven (27)"
-   ],
-   "star": true,
-   "section": "American Government",
-   "subsection": "A: Principles of American Government",
-   "variable": false,
-   "explanation": "The Constitution has been changed 27 times since 1787. The first ten changes are the Bill of Rights."
-  },
-  {
-   "n": 8,
-   "q": "Why is the Declaration of Independence important?",
-   "answers": [
-    "It says America is free from British control.",
-    "It says all people are created equal.",
-    "It identifies inherent rights.",
-    "It identifies individual freedoms."
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "A: Principles of American Government",
-   "variable": false,
-   "explanation": "The Declaration of Independence announced in 1776 that the colonies were separating from Britain, and it explained why."
-  },
-  {
-   "n": 9,
-   "q": "What founding document said the American colonies were free from Britain?",
-   "answers": [
-    "Declaration of Independence"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "A: Principles of American Government",
-   "variable": false,
-   "explanation": "The Declaration of Independence, adopted on July 4, 1776, said the American colonies were free from British rule."
-  },
-  {
-   "n": 10,
-   "q": "Name two important ideas from the Declaration of Independence and the U.S. Constitution.",
-   "answers": [
-    "Equality",
-    "Liberty",
-    "Social contract",
-    "Natural rights",
-    "Limited government",
-    "Self-government"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "A: Principles of American Government",
-   "variable": false,
-   "explanation": "The Declaration says all people are created equal and are born with rights no government can take away, such as life and liberty."
-  },
-  {
-   "n": 11,
-   "q": "The words “Life, Liberty, and the pursuit of Happiness” are in what founding document?",
-   "answers": [
-    "Declaration of Independence"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "A: Principles of American Government",
-   "variable": false,
-   "explanation": "These famous words come from the Declaration of Independence, written mainly by Thomas Jefferson in 1776."
-  },
-  {
-   "n": 12,
-   "q": "What is the economic system of the United States?",
-   "answers": [
-    "Capitalism",
-    "Free market economy"
-   ],
-   "star": true,
-   "section": "American Government",
-   "subsection": "A: Principles of American Government",
-   "variable": false,
-   "explanation": "The U.S. has a capitalist, or free market, economy: private businesses compete, and prices are set by supply and demand."
-  },
-  {
-   "n": 13,
-   "q": "What is the rule of law?",
-   "answers": [
-    "Everyone must follow the law.",
-    "Leaders must obey the law.",
-    "Government must obey the law.",
-    "No one is above the law."
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "A: Principles of American Government",
-   "variable": false,
-   "explanation": "The rule of law means everyone must follow the law, including leaders and the government itself. No one is above the law."
-  },
-  {
-   "n": 14,
-   "q": "Many documents influenced the U.S. Constitution. Name one.",
-   "answers": [
-    "Declaration of Independence",
-    "Articles of Confederation",
-    "Federalist Papers",
-    "Anti-Federalist Papers",
-    "Virginia Declaration of Rights",
-    "Fundamental Orders of Connecticut",
-    "Mayflower Compact",
-    "Iroquois Great Law of Peace"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "A: Principles of American Government",
-   "variable": false,
-   "explanation": "The writers of the Constitution borrowed ideas from earlier documents, such as the Declaration of Independence and the Articles of Confederation."
-  },
-  {
-   "n": 15,
-   "q": "There are three branches of government. Why?",
-   "answers": [
-    "So one part does not become too powerful",
-    "Checks and balances",
-    "Separation of powers"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "A: Principles of American Government",
-   "variable": false,
-   "explanation": "Power is divided among three branches so that no single part can become too powerful. Each branch checks the others."
-  },
-  {
-   "n": 16,
-   "q": "Name the three branches of government.",
-   "answers": [
-    "Legislative, executive, and judicial",
-    "Congress, president, and the courts"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false,
-   "explanation": "Congress makes the laws (legislative), the President carries them out (executive), and the courts interpret them (judicial)."
-  },
-  {
-   "n": 17,
-   "q": "The President of the United States is in charge of which branch of government?",
-   "answers": [
-    "Executive branch"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false,
-   "explanation": "The President leads the executive branch, which carries out and enforces federal laws."
-  },
-  {
-   "n": 18,
-   "q": "What part of the federal government writes laws?",
-   "answers": [
-    "(U.S.) Congress",
-    "(U.S. or national) legislature",
-    "Legislative branch"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false,
-   "explanation": "Congress, the legislative branch, writes federal laws. The President then signs or vetoes them."
-  },
-  {
-   "n": 19,
-   "q": "What are the two parts of the U.S. Congress?",
-   "answers": [
-    "Senate and House (of Representatives)"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false,
-   "explanation": "Congress has two chambers: the Senate, with 100 members, and the House of Representatives, with 435 voting members."
-  },
-  {
-   "n": 20,
-   "q": "Name one power of the U.S. Congress.",
-   "answers": [
-    "Writes laws",
-    "Declares war",
-    "Makes the federal budget"
-   ],
-   "star": true,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false,
-   "explanation": "Congress writes laws, declares war, and controls federal spending. These powers come from the Constitution."
-  },
-  {
-   "n": 21,
-   "q": "How many U.S. senators are there?",
-   "answers": [
-    "One hundred (100)"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false,
-   "explanation": "Each of the 50 states elects 2 senators, so the Senate has 100 members."
-  },
-  {
-   "n": 22,
-   "q": "How long is a term for a U.S. senator?",
-   "answers": [
-    "Six (6) years"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false,
-   "explanation": "Senators serve six-year terms. Elections are staggered so about one-third of the Senate is chosen every two years."
-  },
-  {
-   "n": 23,
-   "q": "Who is one of your state’s U.S. senators now?",
-   "answers": [
-    "Answers will vary. [District of Columbia residents and residents of U.S. territories should answer that D.C. (or the territory where the applicant lives) has no U.S. senators.]"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": true,
-   "explanation": "The answer depends on your state. Check the Officials screen in this app, or senate.gov, shortly before your interview."
-  },
-  {
-   "n": 24,
-   "q": "How many voting members are in the House of Representatives?",
-   "answers": [
-    "Four hundred thirty-five (435)"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false,
-   "explanation": "The House has 435 voting members. Each state's number of seats depends on its population."
-  },
-  {
-   "n": 25,
-   "q": "How long is a term for a member of the House of Representatives?",
-   "answers": [
-    "Two (2) years"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false,
-   "explanation": "House members serve two-year terms, so voters can replace the entire House every two years."
-  },
-  {
-   "n": 26,
-   "q": "Why do U.S. representatives serve shorter terms than U.S. senators?",
-   "answers": [
-    "To more closely follow public opinion"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false,
-   "explanation": "Short two-year terms keep representatives close to public opinion: unhappy voters can quickly remove them."
-  },
-  {
-   "n": 27,
-   "q": "How many senators does each state have?",
-   "answers": [
-    "Two (2)"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false,
-   "explanation": "Every state, large or small, has exactly two senators."
-  },
-  {
-   "n": 28,
-   "q": "Why does each state have two senators?",
-   "answers": [
-    "Equal representation (for small states)",
-    "The Great Compromise (Connecticut Compromise)"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false,
-   "explanation": "The founders gave every state equal power in the Senate so small states would have a fair voice. Population counts only in the House."
-  },
-  {
-   "n": 29,
-   "q": "Name your U.S. representative.",
-   "answers": [
-    "Answers will vary. [Residents of territories with nonvoting Delegates or Resident Commissioners may provide the name of that Delegate or Commissioner. Also acceptable is any statement that the territory has no (voting) representatives in Congress.]"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": true,
-   "explanation": "The answer depends on where you live. Find your representative in the Officials screen, or at house.gov, before your interview."
-  },
-  {
-   "n": 30,
-   "q": "What is the name of the Speaker of the House of Representatives now?",
-   "answers": [
-    "Visit uscis.gov/citizenship/testupdates for the name of the Speaker of the House of Representatives."
-   ],
-   "star": true,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false,
-   "explanation": "The Speaker leads the House of Representatives and is chosen by its members. The name changes, so check uscis.gov/citizenship/testupdates before your interview."
-  },
-  {
-   "n": 31,
-   "q": "Who does a U.S. senator represent?",
-   "answers": [
-    "Citizens of their state",
-    "People of their state"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false,
-   "explanation": "A senator represents all the people of their whole state."
-  },
-  {
-   "n": 32,
-   "q": "Who elects U.S. senators?",
-   "answers": [
-    "Citizens from their state"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false,
-   "explanation": "Since the 17th Amendment (1913), the citizens of each state elect their senators directly."
-  },
-  {
-   "n": 33,
-   "q": "Who does a member of the House of Representatives represent?",
-   "answers": [
-    "Citizens in their (congressional) district",
-    "Citizens in their district",
-    "People from their (congressional) district",
-    "People in their district"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false,
-   "explanation": "A House member represents the people of one congressional district within a state."
-  },
-  {
-   "n": 34,
-   "q": "Who elects members of the House of Representatives?",
-   "answers": [
-    "Citizens from their (congressional) district"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false,
-   "explanation": "Citizens in each congressional district elect their own representative."
-  },
-  {
-   "n": 35,
-   "q": "Some states have more representatives than other states. Why?",
-   "answers": [
-    "(Because of) the state’s population",
-    "(Because) they have more people",
-    "(Because) some states have more people"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false,
-   "explanation": "House seats are divided by population, so states with more people get more representatives. The census recounts the population every ten years."
-  },
-  {
-   "n": 36,
-   "q": "The President of the United States is elected for how many years?",
-   "answers": [
-    "Four (4) years"
-   ],
-   "star": true,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false,
-   "explanation": "A presidential term is four years, and a president can be elected twice."
-  },
-  {
-   "n": 37,
-   "q": "The President of the United States can serve only two terms. Why?",
-   "answers": [
-    "(Because of) the 22 nd Amendment",
-    "To keep the president from becoming too powerful"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false,
-   "explanation": "The 22nd Amendment, ratified in 1951, limits the president to two elected terms. It came after Franklin Roosevelt was elected four times."
-  },
-  {
-   "n": 38,
-   "q": "What is the name of the President of the United States now?",
-   "answers": [
-    "Visit uscis.gov/citizenship/testupdates for the name of the President of the United States."
-   ],
-   "star": true,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false,
-   "explanation": "The president's name changes with elections. Check uscis.gov/citizenship/testupdates shortly before your interview."
-  },
-  {
-   "n": 39,
-   "q": "What is the name of the Vice President of the United States now?",
-   "answers": [
-    "Visit uscis.gov/citizenship/testupdates for the name of the Vice President of the United States."
-   ],
-   "star": true,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false,
-   "explanation": "The vice president's name changes with elections. Check uscis.gov/citizenship/testupdates shortly before your interview."
-  },
-  {
-   "n": 40,
-   "q": "If the president can no longer serve, who becomes president?",
-   "answers": [
-    "The Vice President (of the United States)"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false,
-   "explanation": "If the president dies, resigns, or cannot serve, the vice president becomes president. Next in line is the Speaker of the House."
-  },
-  {
-   "n": 41,
-   "q": "Name one power of the president.",
-   "answers": [
-    "Signs bills into law",
-    "Vetoes bills",
-    "Enforces laws",
-    "Commander in Chief (of the military)",
-    "Chief diplomat",
-    "Appoints federal judges"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false,
-   "explanation": "The president signs bills into law, vetoes bills, commands the military, and appoints judges and top officials."
-  },
-  {
-   "n": 42,
-   "q": "Who is Commander in Chief of the U.S. military?",
-   "answers": [
-    "The President (of the United States)"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false,
-   "explanation": "The Constitution makes the president, a civilian, the commander in chief of the armed forces."
-  },
-  {
-   "n": 43,
-   "q": "Who signs bills to become laws?",
-   "answers": [
-    "The President (of the United States)"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false,
-   "explanation": "After Congress passes a bill, the president signs it to make it a law."
-  },
-  {
-   "n": 44,
-   "q": "Who vetoes bills?",
-   "answers": [
-    "The President (of the United States)"
-   ],
-   "star": true,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false,
-   "explanation": "The president can veto, or reject, a bill. Congress can override a veto with a two-thirds vote in both chambers."
-  },
-  {
-   "n": 45,
-   "q": "Who appoints federal judges?",
-   "answers": [
-    "The President (of the United States)"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false,
-   "explanation": "The president nominates federal judges, including Supreme Court justices. The Senate must confirm them."
-  },
-  {
-   "n": 46,
-   "q": "The executive branch has many parts. Name one.",
-   "answers": [
-    "President (of the United States)",
-    "Cabinet",
-    "Federal departments and agencies"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false,
-   "explanation": "The executive branch includes the president, the vice president, the Cabinet, and the federal departments and agencies."
-  },
-  {
-   "n": 47,
-   "q": "What does the President’s Cabinet do?",
-   "answers": [
-    "Advises the President (of the United States)"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false,
-   "explanation": "The Cabinet is a group of senior officials, such as department secretaries, who advise the president."
-  },
-  {
-   "n": 48,
-   "q": "What are two Cabinet-level positions?",
-   "answers": [
-    "Attorney General",
-    "Secretary of Agriculture",
-    "Secretary of Commerce",
-    "Secretary of Education",
-    "Secretary of Energy",
-    "Secretary of Health and Human Services",
-    "Secretary of Homeland Security",
-    "Secretary of Housing and Urban Development",
-    "Secretary of the Interior",
-    "Secretary of Labor",
-    "Secretary of State",
-    "Secretary of Transportation",
-    "Secretary of the Treasury",
-    "Secretary of Veterans Affairs",
-    "Secretary of War (Defense)",
-    "Vice-President",
-    "Administrator of the Environmental Protection Agency",
-    "Administrator of the Small Business Administration",
-    "Director of the Central Intelligence Agency",
-    "Director of the Office of Management and Budget",
-    "Director of National Intelligence",
-    "United States Trade Representative"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false,
-   "explanation": "Cabinet-level jobs include the Attorney General and the secretaries of departments such as State, Defense, and the Treasury."
-  },
-  {
-   "n": 49,
-   "q": "Why is the Electoral College important?",
-   "answers": [
-    "It decides who is elected president.",
-    "It provides a compromise between the popular election of the president and congressional selection."
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false,
-   "explanation": "Voters in each state actually choose electors, and those electors cast the official votes for president. A state's electors equal its senators plus representatives."
-  },
-  {
-   "n": 50,
-   "q": "What is one part of the judicial branch?",
-   "answers": [
-    "Supreme Court",
-    "Federal Courts"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false,
-   "explanation": "The judicial branch is the system of federal courts, led by the Supreme Court."
-  },
-  {
-   "n": 51,
-   "q": "What does the judicial branch do?",
-   "answers": [
-    "Reviews laws",
-    "Explains laws",
-    "Resolves disputes (disagreements) about the law",
-    "Decides if a law goes against the (U.S.) Constitution"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false,
-   "explanation": "The courts explain and apply the laws, settle disputes, and can strike down laws that violate the Constitution."
-  },
-  {
-   "n": 52,
-   "q": "What is the highest court in the United States?",
-   "answers": [
-    "Supreme Court"
-   ],
-   "star": true,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false,
-   "explanation": "The Supreme Court has the final word on what the Constitution and federal laws mean."
-  },
-  {
-   "n": 53,
-   "q": "How many seats are on the Supreme Court?",
-   "answers": [
-    "Nine (9)"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false,
-   "explanation": "The Supreme Court has nine justices: one chief justice and eight associate justices."
-  },
-  {
-   "n": 54,
-   "q": "How many Supreme Court justices are usually needed to decide a case?",
-   "answers": [
-    "Five (5)"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false,
-   "explanation": "A majority of the nine justices, at least five, must agree to decide a case."
-  },
-  {
-   "n": 55,
-   "q": "How long do Supreme Court justices serve?",
-   "answers": [
-    "(For) life",
-    "Lifetime appointment",
-    "(Until) retirement"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false,
-   "explanation": "Justices serve until they die, retire, or are removed, so each appointment shapes the court for decades."
-  },
-  {
-   "n": 56,
-   "q": "Supreme Court justices serve for life. Why?",
-   "answers": [
-    "To be independent (of politics)",
-    "To limit outside (political) influence"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false,
-   "explanation": "Life terms let justices make independent decisions without fearing elections or political pressure."
-  },
-  {
-   "n": 57,
-   "q": "Who is the Chief Justice of the United States now?",
-   "answers": [
-    "Visit uscis.gov/citizenship/testupdates for the name of the Chief Justice of the United States."
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false,
-   "explanation": "The Chief Justice leads the Supreme Court. The name can change, so check uscis.gov/citizenship/testupdates before your interview."
-  },
-  {
-   "n": 58,
-   "q": "Name one power that is only for the federal government.",
-   "answers": [
-    "Print paper money",
-    "Mint coins",
-    "Declare war",
-    "Create an army",
-    "Make treaties",
-    "Set foreign policy"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false,
-   "explanation": "Some powers belong only to the national government, such as printing money, declaring war, and making treaties."
-  },
-  {
-   "n": 59,
-   "q": "Name one power that is only for the states.",
-   "answers": [
-    "Provide schooling and education",
-    "Provide protection (police)",
-    "Provide safety (fire departments)",
-    "Give a driver’s license",
-    "Approve zoning and land use"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false,
-   "explanation": "States handle local matters, such as schools, marriage, police, and driver licenses."
-  },
-  {
-   "n": 60,
-   "q": "What is the purpose of the 10 th Amendment?",
-   "answers": [
-    "(It states that the) powers not given to the federal government belong to the states or to the people."
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": false,
-   "explanation": "The 10th Amendment says powers the Constitution does not give to the federal government stay with the states or the people."
-  },
-  {
-   "n": 61,
-   "q": "Who is the governor of your state now?",
-   "answers": [
-    "Answers will vary. [District of Columbia residents should answer that D.C. does not have a governor.]"
-   ],
-   "star": true,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": true,
-   "explanation": "The answer depends on your state. Check the Officials screen in this app, or your state's website, before your interview."
-  },
-  {
-   "n": 62,
-   "q": "What is the capital of your state?",
-   "answers": [
-    "Answers will vary. [District of Columbia residents should answer that D.C. is not a state and does not have a capital. Residents of U.S. territories should name the capital of the territory.]"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "B: System of Government",
-   "variable": true,
-   "explanation": "The answer depends on your state. Check the Officials screen in this app before your interview."
-  },
-  {
-   "n": 63,
-   "q": "There are four amendments to the U.S. Constitution about who can vote. Describe one of them.",
-   "answers": [
-    "Citizens eighteen (18) and older (can vote).",
-    "You don’t have to pay (a poll tax) to vote.",
-    "Any citizen can vote. (Women and men can vote.)",
-    "A male citizen of any race (can vote)."
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "C: Rights and Responsibilities",
-   "variable": false,
-   "explanation": "Four amendments protect voting rights: the 15th (race), the 19th (women), the 24th (no poll tax), and the 26th (age 18)."
-  },
-  {
-   "n": 64,
-   "q": "Who can vote in federal elections, run for federal office, and serve on a jury in the United States?",
-   "answers": [
-    "Citizens",
-    "Citizens of the United States",
-    "U.S. citizens"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "C: Rights and Responsibilities",
-   "variable": false,
-   "explanation": "Only U.S. citizens can vote in federal elections, run for federal office, and serve on juries. These are key benefits of citizenship."
-  },
-  {
-   "n": 65,
-   "q": "What are three rights of everyone living in the United States?",
-   "answers": [
-    "Freedom of expression",
-    "Freedom of speech",
-    "Freedom of assembly",
-    "Freedom to petition the government",
-    "Freedom of religion",
-    "The right to bear arms"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "C: Rights and Responsibilities",
-   "variable": false,
-   "explanation": "These rights, such as free expression and freedom of religion, belong to everyone living in the United States, not only citizens."
-  },
-  {
-   "n": 66,
-   "q": "What do we show loyalty to when we say the Pledge of Allegiance?",
-   "answers": [
-    "The United States",
-    "The flag"
-   ],
-   "star": true,
-   "section": "American Government",
-   "subsection": "C: Rights and Responsibilities",
-   "variable": false,
-   "explanation": "The Pledge of Allegiance promises loyalty to the United States and its flag."
-  },
-  {
-   "n": 67,
-   "q": "Name two promises that new citizens make in the Oath of Allegiance.",
-   "answers": [
-    "Give up loyalty to other countries",
-    "Defend the (U.S.) Constitution",
-    "Obey the laws of the United States",
-    "Serve in the military (if needed)",
-    "Serve (help, do important work for) the nation (if needed)",
-    "Be loyal to the United States"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "C: Rights and Responsibilities",
-   "variable": false,
-   "explanation": "New citizens promise to give up loyalty to other countries, support the Constitution, obey the law, and serve the country if needed."
-  },
-  {
-   "n": 68,
-   "q": "How can people become United States citizens?",
-   "answers": [
-    "Be born in the United States, under the conditions set by the 14th Amendment",
-    "Naturalize",
-    "Derive citizenship (under conditions set by Congress)"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "C: Rights and Responsibilities",
-   "variable": false,
-   "explanation": "People become citizens by birth (under the 14th Amendment) or by naturalization, the process you are completing."
-  },
-  {
-   "n": 69,
-   "q": "What are two examples of civic participation in the United States?",
-   "answers": [
-    "Vote",
-    "Run for office",
-    "Join a political party",
-    "Help with a campaign",
-    "Join a civic group",
-    "Join a community group",
-    "Give an elected official your opinion (on an issue)",
-    "Contact elected officials",
-    "Support or oppose an issue or policy",
-    "Write to a newspaper"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "C: Rights and Responsibilities",
-   "variable": false,
-   "explanation": "Civic participation means taking part in public life: voting, joining a community group, or running for office."
-  },
-  {
-   "n": 70,
-   "q": "What is one way Americans can serve their country?",
-   "answers": [
-    "Vote",
-    "Pay taxes",
-    "Obey the law",
-    "Serve in the military",
-    "Run for office",
-    "Work for local, state, or federal government"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "C: Rights and Responsibilities",
-   "variable": false,
-   "explanation": "Americans can serve by voting, serving on a jury, joining the military, or helping their community."
-  },
-  {
-   "n": 71,
-   "q": "Why is it important to pay federal taxes?",
-   "answers": [
-    "Required by law",
-    "All people pay to fund the federal government",
-    "Required by the (U.S.) Constitution (16 th Amendment)",
-    "Civic duty"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "C: Rights and Responsibilities",
-   "variable": false,
-   "explanation": "Taxes pay for services everyone uses, like the military, roads, and schools. Paying them is required by law, and honest tax filing matters for your naturalization."
-  },
-  {
-   "n": 72,
-   "q": "It is important for all men age 18 through 25 to register for the Selective Service. Name one reason why.",
-   "answers": [
-    "Required by law",
-    "Civic duty",
-    "Makes the draft fair, if needed AMERICAN HISTORY"
-   ],
-   "star": false,
-   "section": "American Government",
-   "subsection": "C: Rights and Responsibilities",
-   "variable": false,
-   "explanation": "The law requires men aged 18 through 25 to register, so the country could call people to serve in a national emergency."
-  },
-  {
-   "n": 73,
-   "q": "The colonists came to America for many reasons. Name one.",
-   "answers": [
-    "Freedom",
-    "Political liberty",
-    "Religious freedom",
-    "Economic opportunity",
-    "Escape persecution"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "A: Colonial Period and Independence",
-   "variable": false,
-   "explanation": "Colonists came seeking freedom, religious liberty, economic opportunity, and escape from persecution."
-  },
-  {
-   "n": 74,
-   "q": "Who lived in America before the Europeans arrived?",
-   "answers": [
-    "American Indians",
-    "Native Americans"
-   ],
-   "star": true,
-   "section": "American History",
-   "subsection": "A: Colonial Period and Independence",
-   "variable": false,
-   "explanation": "American Indians (Native Americans) lived across the continent for thousands of years before Europeans arrived."
-  },
-  {
-   "n": 75,
-   "q": "What group of people was taken and sold as slaves?",
-   "answers": [
-    "Africans",
-    "People from Africa"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "A: Colonial Period and Independence",
-   "variable": false,
-   "explanation": "Africans were captured, brought to America by force, and sold into slavery, beginning in the 1600s."
-  },
-  {
-   "n": 76,
-   "q": "What war did the Americans fight to win independence from Britain?",
-   "answers": [
-    "American Revolution",
-    "The (American) Revolutionary War",
-    "War for (American) Independence"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "A: Colonial Period and Independence",
-   "variable": false,
-   "explanation": "The American Revolution (1775-1783) won independence from Britain."
-  },
-  {
-   "n": 77,
-   "q": "Name one reason why the Americans declared independence from Britain.",
-   "answers": [
-    "High taxes",
-    "Taxation without representation",
-    "British soldiers stayed in Americans’ houses (boarding, quartering)",
-    "They did not have self-government",
-    "Boston Massacre",
-    "Boston Tea Party (Tea Act)",
-    "Stamp Act",
-    "Sugar Act",
-    "Townshend Acts",
-    "Intolerable (Coercive) Acts"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "A: Colonial Period and Independence",
-   "variable": false,
-   "explanation": "Colonists protested high taxes, British soldiers in their towns, and having no vote in the British government: 'taxation without representation.'"
-  },
-  {
-   "n": 78,
-   "q": "Who wrote the Declaration of Independence?",
-   "answers": [
-    "(Thomas) Jefferson"
-   ],
-   "star": true,
-   "section": "American History",
-   "subsection": "A: Colonial Period and Independence",
-   "variable": false,
-   "explanation": "Thomas Jefferson wrote the main draft of the Declaration of Independence in 1776."
-  },
-  {
-   "n": 79,
-   "q": "When was the Declaration of Independence adopted?",
-   "answers": [
-    "July 4, 1776"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "A: Colonial Period and Independence",
-   "variable": false,
-   "explanation": "The Declaration was adopted on July 4, 1776, the date Americans celebrate as Independence Day."
-  },
-  {
-   "n": 80,
-   "q": "The American Revolution had many important events. Name one.",
-   "answers": [
-    "(Battle of) Bunker Hill",
-    "Declaration of Independence",
-    "Washington Crossing the Delaware (Battle of Trenton)",
-    "(Battle of) Saratoga",
-    "Valley Forge (Encampment)",
-    "(Battle of) Yorktown (British surrender at Yorktown)"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "A: Colonial Period and Independence",
-   "variable": false,
-   "explanation": "Key events include the Battles of Lexington and Concord, Bunker Hill, and the final victory at Yorktown."
-  },
-  {
-   "n": 81,
-   "q": "There were 13 original states. Name five.",
-   "answers": [
-    "New Hampshire",
-    "Massachusetts",
-    "Rhode Island",
-    "Connecticut",
-    "New York",
-    "New Jersey",
-    "Pennsylvania",
-    "Delaware",
-    "Maryland",
-    "Virginia",
-    "North Carolina",
-    "South Carolina",
-    "Georgia"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "A: Colonial Period and Independence",
-   "variable": false,
-   "explanation": "The 13 original states were the former colonies along the Atlantic coast. Any five are accepted, such as New York, Virginia, Massachusetts, Pennsylvania, and Georgia."
-  },
-  {
-   "n": 82,
-   "q": "What founding document was written in 1787?",
-   "answers": [
-    "(U.S.) Constitution"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "A: Colonial Period and Independence",
-   "variable": false,
-   "explanation": "The Constitution was written at the Constitutional Convention in Philadelphia in 1787."
-  },
-  {
-   "n": 83,
-   "q": "The Federalist Papers supported the passage of the U.S. Constitution. Name one of the writers.",
-   "answers": [
-    "(James) Madison",
-    "(Alexander) Hamilton",
-    "(John) Jay",
-    "Publius"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "A: Colonial Period and Independence",
-   "variable": false,
-   "explanation": "The Federalist Papers were written by James Madison, Alexander Hamilton, and John Jay."
-  },
-  {
-   "n": 84,
-   "q": "Why were the Federalist Papers important?",
-   "answers": [
-    "They helped people understand the (U.S.) Constitution.",
-    "They supported passing the (U.S.) Constitution."
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "A: Colonial Period and Independence",
-   "variable": false,
-   "explanation": "These 85 essays explained the new Constitution and persuaded the states to approve it."
-  },
-  {
-   "n": 85,
-   "q": "Benjamin Franklin is famous for many things. Name one.",
-   "answers": [
-    "Founded the first free public libraries",
-    "First Postmaster General of the United States",
-    "Helped write the Declaration of Independence",
-    "Inventor",
-    "U.S. diplomat"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "A: Colonial Period and Independence",
-   "variable": false,
-   "explanation": "Benjamin Franklin was a writer, inventor, and diplomat who helped win French support during the Revolution."
-  },
-  {
-   "n": 86,
-   "q": "George Washington is famous for many things. Name one.",
-   "answers": [
-    "“Father of Our Country”",
-    "First president of the United States",
-    "General of the Continental Army",
-    "President of the Constitutional Convention"
-   ],
-   "star": true,
-   "section": "American History",
-   "subsection": "A: Colonial Period and Independence",
-   "variable": false,
-   "explanation": "George Washington led the Revolutionary army and became the first president, earning the name 'Father of Our Country.'"
-  },
-  {
-   "n": 87,
-   "q": "Thomas Jefferson is famous for many things. Name one.",
-   "answers": [
-    "Writer of the Declaration of Independence",
-    "Third president of the United States",
-    "Doubled the size of the United States (Louisiana Purchase)",
-    "First Secretary of State",
-    "Founded the University of Virginia",
-    "Writer of the Virginia Statute on Religious Freedom"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "A: Colonial Period and Independence",
-   "variable": false,
-   "explanation": "Thomas Jefferson wrote the Declaration of Independence, doubled the country's size with the Louisiana Purchase, and became the third president."
-  },
-  {
-   "n": 88,
-   "q": "James Madison is famous for many things. Name one.",
-   "answers": [
-    "“Father of the Constitution”",
-    "Fourth president of the United States",
-    "President during the War of 1812",
-    "One of the writers of the Federalist Papers"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "A: Colonial Period and Independence",
-   "variable": false,
-   "explanation": "James Madison shaped the Constitution and the Bill of Rights, so he is called the 'Father of the Constitution.'"
-  },
-  {
-   "n": 89,
-   "q": "Alexander Hamilton is famous for many things. Name one.",
-   "answers": [
-    "First Secretary of the Treasury",
-    "One of the writers of the Federalist Papers",
-    "Helped establish the First Bank of the United States",
-    "Aide to General George Washington",
-    "Member of the Continental Congress B: 1800s"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "A: Colonial Period and Independence",
-   "variable": false,
-   "explanation": "Alexander Hamilton built the nation's early financial system as the first Secretary of the Treasury."
-  },
-  {
-   "n": 90,
-   "q": "What territory did the United States buy from France in 1803?",
-   "answers": [
-    "Louisiana Territory",
-    "Louisiana"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "B: 1800s",
-   "variable": false,
-   "explanation": "In 1803 the U.S. bought the Louisiana Territory from France, roughly doubling the country's size."
-  },
-  {
-   "n": 91,
-   "q": "Name one war fought by the United States in the 1800s.",
-   "answers": [
-    "War of 1812",
-    "Mexican-American War",
-    "Civil War",
-    "Spanish-American War"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "B: 1800s 90. What territory did the United States buy from France in 1803?",
-   "variable": false,
-   "explanation": "Wars of the 1800s include the War of 1812, the Mexican-American War, the Civil War, and the Spanish-American War."
-  },
-  {
-   "n": 92,
-   "q": "Name the U.S. war between the North and the South.",
-   "answers": [
-    "The Civil War"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "B: 1800s 90. What territory did the United States buy from France in 1803?",
-   "variable": false,
-   "explanation": "The Civil War (1861-1865) was fought between the Northern states (the Union) and the Southern states that tried to leave (the Confederacy)."
-  },
-  {
-   "n": 93,
-   "q": "The Civil War had many important events. Name one.",
-   "answers": [
-    "(Battle of) Fort Sumter",
-    "Emancipation Proclamation",
-    "(Battle of) Vicksburg",
-    "(Battle of) Gettysburg",
-    "Sherman’s March",
-    "(Surrender at) Appomattox",
-    "(Battle of) Antietam/Sharpsburg",
-    "Lincoln was assassinated."
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "B: 1800s 90. What territory did the United States buy from France in 1803?",
-   "variable": false,
-   "explanation": "The war began at Fort Sumter in 1861, Gettysburg was its turning point, and it ended at Appomattox in 1865."
-  },
-  {
-   "n": 94,
-   "q": "Abraham Lincoln is famous for many things. Name one.",
-   "answers": [
-    "Freed the slaves (Emancipation Proclamation)",
-    "Saved (or preserved) the Union",
-    "Led the United States during the Civil War",
-    "16th president of the United States",
-    "Delivered the Gettysburg Address"
-   ],
-   "star": true,
-   "section": "American History",
-   "subsection": "B: 1800s 90. What territory did the United States buy from France in 1803?",
-   "variable": false,
-   "explanation": "Abraham Lincoln led the country through the Civil War and freed the slaves with the Emancipation Proclamation."
-  },
-  {
-   "n": 95,
-   "q": "What did the Emancipation Proclamation do?",
-   "answers": [
-    "Freed the slaves",
-    "Freed slaves in the Confederacy",
-    "Freed slaves in the Confederate states",
-    "Freed slaves in most Southern states"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "B: 1800s 90. What territory did the United States buy from France in 1803?",
-   "variable": false,
-   "explanation": "In 1863 the Emancipation Proclamation declared enslaved people in the rebelling states free."
-  },
-  {
-   "n": 96,
-   "q": "What U.S. war ended slavery?",
-   "answers": [
-    "The Civil War"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "B: 1800s 90. What territory did the United States buy from France in 1803?",
-   "variable": false,
-   "explanation": "The Civil War ended slavery, and the 13th Amendment (1865) then banned it everywhere in the United States."
-  },
-  {
-   "n": 97,
-   "q": "What amendment says all persons born or naturalized in the United States, and subject to the jurisdiction thereof, are U.S. citizens?",
-   "answers": [
-    "14th Amendment"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "B: 1800s 90. What territory did the United States buy from France in 1803?",
-   "variable": false,
-   "explanation": "The 14th Amendment (1868) says anyone born or naturalized in the United States is a citizen."
-  },
-  {
-   "n": 98,
-   "q": "When did all men get the right to vote?",
-   "answers": [
-    "After the Civil War",
-    "During Reconstruction",
-    "(With the) 15 th Amendment",
-    "1870"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "B: 1800s 90. What territory did the United States buy from France in 1803?",
-   "variable": false,
-   "explanation": "After the Civil War, the 15th Amendment (1870) said the right to vote cannot be denied because of race."
-  },
-  {
-   "n": 99,
-   "q": "Name one leader of the women’s rights movement in the 1800s.",
-   "answers": [
-    "Susan B. Anthony",
-    "Elizabeth Cady Stanton",
-    "Sojourner Truth",
-    "Harriet Tubman",
-    "Lucretia Mott",
-    "Lucy Stone"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "B: 1800s 90. What territory did the United States buy from France in 1803?",
-   "variable": false,
-   "explanation": "Susan B. Anthony campaigned for women's right to vote in the 1800s."
-  },
-  {
-   "n": 100,
-   "q": "Name one war fought by the United States in the 1900s.",
-   "answers": [
-    "World War I",
-    "World War II",
-    "Korean War",
-    "Vietnam War",
-    "(Persian) Gulf War"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false,
-   "explanation": "Wars of the 1900s include World War I, World War II, Korea, Vietnam, and the Persian Gulf War."
-  },
-  {
-   "n": 101,
-   "q": "Why did the United States enter World War I?",
-   "answers": [
-    "Because Germany attacked U.S. (civilian) ships",
-    "To support the Allied Powers (England, France, Italy, and Russia)",
-    "To oppose the Central Powers (Germany, Austria-Hungary, the Ottoman Empire, and Bulgaria)"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false,
-   "explanation": "The U.S. entered World War I in 1917 after Germany attacked American civilian ships."
-  },
-  {
-   "n": 102,
-   "q": "When did all women get the right to vote?",
-   "answers": [
-    "1920",
-    "After World War I",
-    "(With the) 19 th Amendment"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false,
-   "explanation": "The 19th Amendment (1920) gave women the right to vote nationwide."
-  },
-  {
-   "n": 103,
-   "q": "What was the Great Depression?",
-   "answers": [
-    "Longest economic recession in modern history"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false,
-   "explanation": "The Great Depression was the longest economic crisis in modern history; millions lost jobs, savings, and homes."
-  },
-  {
-   "n": 104,
-   "q": "When did the Great Depression start?",
-   "answers": [
-    "The Great Crash (1929)",
-    "Stock market crash of 1929"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false,
-   "explanation": "It began with the stock market crash of October 1929, called the Great Crash."
-  },
-  {
-   "n": 105,
-   "q": "Who was president during the Great Depression and World War II?",
-   "answers": [
-    "(Franklin) Roosevelt"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false,
-   "explanation": "Franklin D. Roosevelt was president from 1933 to 1945, through both the Great Depression and most of World War II."
-  },
-  {
-   "n": 106,
-   "q": "Why did the United States enter World War II?",
-   "answers": [
-    "(Bombing of) Pearl Harbor",
-    "Japanese attacked Pearl Harbor",
-    "To support the Allied Powers (England, France, and Russia)",
-    "To oppose the Axis Powers (Germany, Italy, and Japan)"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false,
-   "explanation": "Japan's surprise attack on Pearl Harbor, Hawaii, on December 7, 1941, brought the United States into World War II."
-  },
-  {
-   "n": 107,
-   "q": "Dwight Eisenhower is famous for many things. Name one.",
-   "answers": [
-    "General during World War II",
-    "President at the end of (during) the Korean War",
-    "34 th president of the United States",
-    "Signed the Federal-Aid Highway Act of 1956 (Created the Interstate System)"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false,
-   "explanation": "Dwight Eisenhower commanded the Allied forces in Europe in World War II and later became the 34th president."
-  },
-  {
-   "n": 108,
-   "q": "Who was the United States’ main rival during the Cold War?",
-   "answers": [
-    "Soviet Union",
-    "USSR",
-    "Russia"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false,
-   "explanation": "The Soviet Union was the main rival of the United States during the Cold War."
-  },
-  {
-   "n": 109,
-   "q": "During the Cold War, what was one main concern of the United States?",
-   "answers": [
-    "Communism",
-    "Nuclear war"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false,
-   "explanation": "The main concerns were communism and the threat of nuclear war."
-  },
-  {
-   "n": 110,
-   "q": "Why did the United States enter the Korean War?",
-   "answers": [
-    "To stop the spread of communism"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false,
-   "explanation": "The U.S. fought in Korea (1950-1953) to stop communist North Korea from taking over South Korea."
-  },
-  {
-   "n": 111,
-   "q": "Why did the United States enter the Vietnam War?",
-   "answers": [
-    "To stop the spread of communism"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false,
-   "explanation": "The U.S. fought in Vietnam to stop the spread of communism in Southeast Asia."
-  },
-  {
-   "n": 112,
-   "q": "What did the civil rights movement do?",
-   "answers": [
-    "Fought to end racial discrimination"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false,
-   "explanation": "The civil rights movement of the 1950s and 1960s fought to end racial discrimination and segregation."
-  },
-  {
-   "n": 113,
-   "q": "Martin Luther King, Jr. is famous for many things. Name one.",
-   "answers": [
-    "Fought for civil rights",
-    "Worked for equality for all Americans",
-    "Worked to ensure that people would “not be judged by the color of their skin, but by the content of their character”"
-   ],
-   "star": true,
-   "section": "American History",
-   "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false,
-   "explanation": "Martin Luther King, Jr. led the civil rights movement with nonviolent protest, fighting for equal rights for all Americans."
-  },
-  {
-   "n": 114,
-   "q": "Why did the United States enter the Persian Gulf War?",
-   "answers": [
-    "To force the Iraqi military from Kuwait"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false,
-   "explanation": "Iraq invaded Kuwait in 1990; the U.S. led a coalition in 1991 to force the Iraqi military out."
-  },
-  {
-   "n": 115,
-   "q": "What major event happened on September 11, 2001 in the United States?",
-   "answers": [
-    "Terrorists attacked the United States",
-    "Terrorists took over two planes and crashed them into the World Trade Center in New York City",
-    "Terrorists took over a plane and crashed into the Pentagon in Arlington, Virginia",
-    "Terrorists took over a plane originally aimed at Washington, D.C., and crashed in a field in Pennsylvania"
-   ],
-   "star": true,
-   "section": "American History",
-   "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false,
-   "explanation": "On September 11, 2001, terrorists hijacked airplanes and attacked the World Trade Center and the Pentagon."
-  },
-  {
-   "n": 116,
-   "q": "Name one U.S. military conflict after the September 11, 2001 attacks.",
-   "answers": [
-    "(Global) War on Terror",
-    "War in Afghanistan",
-    "War in Iraq"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false,
-   "explanation": "After 9/11 the U.S. fought the War on Terror, including the wars in Afghanistan and Iraq."
-  },
-  {
-   "n": 117,
-   "q": "Name one American Indian tribe in the United States.",
-   "answers": [
-    "Apache",
-    "Blackfeet",
-    "Cayuga",
-    "Cherokee",
-    "Cheyenne",
-    "Chippewa",
-    "Choctaw",
-    "Creek",
-    "Crow",
-    "Hopi",
-    "Huron",
-    "Inupiat",
-    "Lakota",
-    "Mohawk",
-    "Mohegan",
-    "Navajo",
-    "Oneida",
-    "Onondaga",
-    "Pueblo",
-    "Seminole",
-    "Seneca",
-    "Shawnee",
-    "Sioux",
-    "Teton",
-    "Tuscarora For a complete list of tribes, please visit bia.gov."
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false,
-   "explanation": "American Indian tribes include the Apache, Cherokee, Navajo, Sioux, and many others."
-  },
-  {
-   "n": 118,
-   "q": "Name one example of an American innovation.",
-   "answers": [
-    "Light bulb",
-    "Automobile (cars, internal combustion engine)",
-    "Skyscrapers",
-    "Airplane",
-    "Assembly line",
-    "Landing on the moon",
-    "Integrated circuit (IC) SYMBOLS AND HOLIDAYS"
-   ],
-   "star": false,
-   "section": "American History",
-   "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false,
-   "explanation": "American innovations include the light bulb, the airplane, and the internet."
-  },
-  {
-   "n": 119,
-   "q": "What is the capital of the United States?",
-   "answers": [
-    "Washington, D.C."
-   ],
-   "star": false,
-   "section": "Symbols And Holidays",
-   "subsection": "A: Symbols",
-   "variable": false,
-   "explanation": "Washington, D.C. is the nation's capital, a federal district that is not part of any state."
-  },
-  {
-   "n": 120,
-   "q": "Where is the Statue of Liberty?",
-   "answers": [
-    "New York (Harbor)",
-    "Liberty Island [Also acceptable are New Jersey, near New York City, and on the Hudson (River).]"
-   ],
-   "star": false,
-   "section": "Symbols And Holidays",
-   "subsection": "A: Symbols",
-   "variable": false,
-   "explanation": "The Statue of Liberty stands in New York Harbor, a gift from France in 1886 and a symbol of freedom."
-  },
-  {
-   "n": 121,
-   "q": "Why does the flag have 13 stripes?",
-   "answers": [
-    "(Because there were) 13 original colonies",
-    "(Because the stripes) represent the original colonies"
-   ],
-   "star": true,
-   "section": "Symbols And Holidays",
-   "subsection": "A: Symbols",
-   "variable": false,
-   "explanation": "The 13 stripes represent the 13 original colonies."
-  },
-  {
-   "n": 122,
-   "q": "Why does the flag have 50 stars?",
-   "answers": [
-    "(Because there is) one star for each state",
-    "(Because) each star represents a state",
-    "(Because there are) 50 states"
-   ],
-   "star": false,
-   "section": "Symbols And Holidays",
-   "subsection": "A: Symbols",
-   "variable": false,
-   "explanation": "Each star represents one of the 50 states."
-  },
-  {
-   "n": 123,
-   "q": "What is the name of the national anthem?",
-   "answers": [
-    "The Star-Spangled Banner"
-   ],
-   "star": false,
-   "section": "Symbols And Holidays",
-   "subsection": "A: Symbols",
-   "variable": false,
-   "explanation": "The Star-Spangled Banner, written during the War of 1812, is the national anthem."
-  },
-  {
-   "n": 124,
-   "q": "The Nation’s first motto was “E Pluribus Unum.” What does that mean?",
-   "answers": [
-    "Out of many, one",
-    "We all become one"
-   ],
-   "star": false,
-   "section": "Symbols And Holidays",
-   "subsection": "A: Symbols",
-   "variable": false,
-   "explanation": "The Latin phrase means 'Out of many, one': one nation formed from many states and many peoples."
-  },
-  {
-   "n": 125,
-   "q": "What is Independence Day?",
-   "answers": [
-    "A holiday to celebrate U.S. independence (from Britain)",
-    "The country’s birthday"
-   ],
-   "star": false,
-   "section": "Symbols And Holidays",
-   "subsection": "B: Holidays",
-   "variable": false,
-   "explanation": "July 4 celebrates the adoption of the Declaration of Independence in 1776."
-  },
-  {
-   "n": 126,
-   "q": "Name three national U.S. holidays.",
-   "answers": [
-    "New Year’s Day",
-    "Martin Luther King, Jr. Day",
-    "Presidents Day (Washington’s Birthday)",
-    "Memorial Day",
-    "Juneteenth",
-    "Independence Day",
-    "Labor Day",
-    "Columbus Day",
-    "Veterans Day",
-    "Thanksgiving Day",
-    "Christmas Day"
-   ],
-   "star": true,
-   "section": "Symbols And Holidays",
-   "subsection": "B: Holidays",
-   "variable": false,
-   "explanation": "National holidays include New Year's Day, Independence Day, Thanksgiving, and Christmas, among others."
-  },
-  {
-   "n": 127,
-   "q": "What is Memorial Day?",
-   "answers": [
-    "A holiday to honor soldiers who died in military service"
-   ],
-   "star": false,
-   "section": "Symbols And Holidays",
-   "subsection": "B: Holidays",
-   "variable": false,
-   "explanation": "Memorial Day honors members of the military who died in service to the country."
-  },
-  {
-   "n": 128,
-   "q": "What is Veterans Day?",
-   "answers": [
-    "A holiday to honor people in the (U.S.) military",
-    "A holiday to honor people who have served (in the U.S. military)"
-   ],
-   "star": false,
-   "section": "Symbols And Holidays",
-   "subsection": "B: Holidays",
-   "variable": false,
-   "explanation": "Veterans Day honors all people who have served in the U.S. military."
-  }
- ]
+  "version": "2025",
+  "label": "2025 Naturalization Civics Test (128 questions)",
+  "source": "USCIS M-1778",
+  "sourceUrl": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf",
+  "updatesUrl": "https://www.uscis.gov/citizenship/testupdates",
+  "questions": [
+    {
+      "n": 1,
+      "q": "What is the form of government of the United States?",
+      "answers": [
+        "Republic",
+        "Constitution-based federal republic",
+        "Representative democracy"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "A: Principles of American Government",
+      "variable": false,
+      "explanation": "The United States is a republic: citizens choose their leaders in elections, and the Constitution limits the government's power."
+    },
+    {
+      "n": 2,
+      "q": "What is the supreme law of the land?",
+      "answers": [
+        "(U.S.) Constitution"
+      ],
+      "star": true,
+      "section": "American Government",
+      "subsection": "A: Principles of American Government",
+      "variable": false,
+      "explanation": "The Constitution is the highest law in the country. Every other law and every government action must agree with it."
+    },
+    {
+      "n": 3,
+      "q": "Name one thing the U.S. Constitution does.",
+      "answers": [
+        "Forms the government",
+        "Defines powers of government",
+        "Defines the parts of government",
+        "Protects the rights of the people"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "A: Principles of American Government",
+      "variable": false,
+      "explanation": "The Constitution sets up the government, divides its power, and protects the basic rights of the people."
+    },
+    {
+      "n": 4,
+      "q": "The U.S. Constitution starts with the words “We the People.” What does “We the People” mean?",
+      "answers": [
+        "Self-government",
+        "Popular sovereignty",
+        "Consent of the governed",
+        "People should govern themselves",
+        "(Example of) social contract"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "A: Principles of American Government",
+      "variable": false,
+      "explanation": "It means the government's power comes from the people. Americans govern themselves by choosing their leaders."
+    },
+    {
+      "n": 5,
+      "q": "How are changes made to the U.S. Constitution?",
+      "answers": [
+        "Amendments",
+        "The amendment process"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "A: Principles of American Government",
+      "variable": false,
+      "explanation": "Changes to the Constitution are called amendments. An amendment must be proposed and then approved by the states."
+    },
+    {
+      "n": 6,
+      "q": "What does the Bill of Rights protect?",
+      "answers": [
+        "(The basic) rights of Americans",
+        "(The basic) rights of people living in the United States"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "A: Principles of American Government",
+      "variable": false,
+      "explanation": "The Bill of Rights is the first ten amendments. It protects basic freedoms such as speech, religion, and a fair trial."
+    },
+    {
+      "n": 7,
+      "q": "How many amendments does the U.S. Constitution have?",
+      "answers": [
+        "Twenty-seven (27)"
+      ],
+      "star": true,
+      "section": "American Government",
+      "subsection": "A: Principles of American Government",
+      "variable": false,
+      "explanation": "The Constitution has been changed 27 times since 1787. The first ten changes are the Bill of Rights."
+    },
+    {
+      "n": 8,
+      "q": "Why is the Declaration of Independence important?",
+      "answers": [
+        "It says America is free from British control.",
+        "It says all people are created equal.",
+        "It identifies inherent rights.",
+        "It identifies individual freedoms."
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "A: Principles of American Government",
+      "variable": false,
+      "explanation": "The Declaration of Independence announced in 1776 that the colonies were separating from Britain, and it explained why."
+    },
+    {
+      "n": 9,
+      "q": "What founding document said the American colonies were free from Britain?",
+      "answers": [
+        "Declaration of Independence"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "A: Principles of American Government",
+      "variable": false,
+      "explanation": "The Declaration of Independence, adopted on July 4, 1776, said the American colonies were free from British rule."
+    },
+    {
+      "n": 10,
+      "q": "Name two important ideas from the Declaration of Independence and the U.S. Constitution.",
+      "answers": [
+        "Equality",
+        "Liberty",
+        "Social contract",
+        "Natural rights",
+        "Limited government",
+        "Self-government"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "A: Principles of American Government",
+      "variable": false,
+      "explanation": "The Declaration says all people are created equal and are born with rights no government can take away, such as life and liberty."
+    },
+    {
+      "n": 11,
+      "q": "The words “Life, Liberty, and the pursuit of Happiness” are in what founding document?",
+      "answers": [
+        "Declaration of Independence"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "A: Principles of American Government",
+      "variable": false,
+      "explanation": "These famous words come from the Declaration of Independence, written mainly by Thomas Jefferson in 1776."
+    },
+    {
+      "n": 12,
+      "q": "What is the economic system of the United States?",
+      "answers": [
+        "Capitalism",
+        "Free market economy"
+      ],
+      "star": true,
+      "section": "American Government",
+      "subsection": "A: Principles of American Government",
+      "variable": false,
+      "explanation": "The U.S. has a capitalist, or free market, economy: private businesses compete, and prices are set by supply and demand."
+    },
+    {
+      "n": 13,
+      "q": "What is the rule of law?",
+      "answers": [
+        "Everyone must follow the law.",
+        "Leaders must obey the law.",
+        "Government must obey the law.",
+        "No one is above the law."
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "A: Principles of American Government",
+      "variable": false,
+      "explanation": "The rule of law means everyone must follow the law, including leaders and the government itself. No one is above the law."
+    },
+    {
+      "n": 14,
+      "q": "Many documents influenced the U.S. Constitution. Name one.",
+      "answers": [
+        "Declaration of Independence",
+        "Articles of Confederation",
+        "Federalist Papers",
+        "Anti-Federalist Papers",
+        "Virginia Declaration of Rights",
+        "Fundamental Orders of Connecticut",
+        "Mayflower Compact",
+        "Iroquois Great Law of Peace"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "A: Principles of American Government",
+      "variable": false,
+      "explanation": "The writers of the Constitution borrowed ideas from earlier documents, such as the Declaration of Independence and the Articles of Confederation."
+    },
+    {
+      "n": 15,
+      "q": "There are three branches of government. Why?",
+      "answers": [
+        "So one part does not become too powerful",
+        "Checks and balances",
+        "Separation of powers"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "A: Principles of American Government",
+      "variable": false,
+      "explanation": "Power is divided among three branches so that no single part can become too powerful. Each branch checks the others."
+    },
+    {
+      "n": 16,
+      "q": "Name the three branches of government.",
+      "answers": [
+        "Legislative, executive, and judicial",
+        "Congress, president, and the courts"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "Congress makes the laws (legislative), the President carries them out (executive), and the courts interpret them (judicial)."
+    },
+    {
+      "n": 17,
+      "q": "The President of the United States is in charge of which branch of government?",
+      "answers": [
+        "Executive branch"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "The President leads the executive branch, which carries out and enforces federal laws."
+    },
+    {
+      "n": 18,
+      "q": "What part of the federal government writes laws?",
+      "answers": [
+        "(U.S.) Congress",
+        "(U.S. or national) legislature",
+        "Legislative branch"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "Congress, the legislative branch, writes federal laws. The President then signs or vetoes them."
+    },
+    {
+      "n": 19,
+      "q": "What are the two parts of the U.S. Congress?",
+      "answers": [
+        "Senate and House (of Representatives)"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "Congress has two chambers: the Senate, with 100 members, and the House of Representatives, with 435 voting members."
+    },
+    {
+      "n": 20,
+      "q": "Name one power of the U.S. Congress.",
+      "answers": [
+        "Writes laws",
+        "Declares war",
+        "Makes the federal budget"
+      ],
+      "star": true,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "Congress writes laws, declares war, and controls federal spending. These powers come from the Constitution."
+    },
+    {
+      "n": 21,
+      "q": "How many U.S. senators are there?",
+      "answers": [
+        "One hundred (100)"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "Each of the 50 states elects 2 senators, so the Senate has 100 members."
+    },
+    {
+      "n": 22,
+      "q": "How long is a term for a U.S. senator?",
+      "answers": [
+        "Six (6) years"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "Senators serve six-year terms. Elections are staggered so about one-third of the Senate is chosen every two years."
+    },
+    {
+      "n": 23,
+      "q": "Who is one of your state’s U.S. senators now?",
+      "answers": [
+        "Answers will vary. [District of Columbia residents and residents of U.S. territories should answer that D.C. (or the territory where the applicant lives) has no U.S. senators.]"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": true,
+      "explanation": "The answer depends on your state. Check the Officials screen in this app, or senate.gov, shortly before your interview."
+    },
+    {
+      "n": 24,
+      "q": "How many voting members are in the House of Representatives?",
+      "answers": [
+        "Four hundred thirty-five (435)"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "The House has 435 voting members. Each state's number of seats depends on its population."
+    },
+    {
+      "n": 25,
+      "q": "How long is a term for a member of the House of Representatives?",
+      "answers": [
+        "Two (2) years"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "House members serve two-year terms, so voters can replace the entire House every two years."
+    },
+    {
+      "n": 26,
+      "q": "Why do U.S. representatives serve shorter terms than U.S. senators?",
+      "answers": [
+        "To more closely follow public opinion"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "Short two-year terms keep representatives close to public opinion: unhappy voters can quickly remove them."
+    },
+    {
+      "n": 27,
+      "q": "How many senators does each state have?",
+      "answers": [
+        "Two (2)"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "Every state, large or small, has exactly two senators."
+    },
+    {
+      "n": 28,
+      "q": "Why does each state have two senators?",
+      "answers": [
+        "Equal representation (for small states)",
+        "The Great Compromise (Connecticut Compromise)"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "The founders gave every state equal power in the Senate so small states would have a fair voice. Population counts only in the House."
+    },
+    {
+      "n": 29,
+      "q": "Name your U.S. representative.",
+      "answers": [
+        "Answers will vary. [Residents of territories with nonvoting Delegates or Resident Commissioners may provide the name of that Delegate or Commissioner. Also acceptable is any statement that the territory has no (voting) representatives in Congress.]"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": true,
+      "explanation": "The answer depends on where you live. Find your representative in the Officials screen, or at house.gov, before your interview."
+    },
+    {
+      "n": 30,
+      "q": "What is the name of the Speaker of the House of Representatives now?",
+      "answers": [
+        "Visit uscis.gov/citizenship/testupdates for the name of the Speaker of the House of Representatives."
+      ],
+      "star": true,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": true,
+      "explanation": "The Speaker leads the House of Representatives and is chosen by its members. The name changes, so check uscis.gov/citizenship/testupdates before your interview."
+    },
+    {
+      "n": 31,
+      "q": "Who does a U.S. senator represent?",
+      "answers": [
+        "Citizens of their state",
+        "People of their state"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "A senator represents all the people of their whole state."
+    },
+    {
+      "n": 32,
+      "q": "Who elects U.S. senators?",
+      "answers": [
+        "Citizens from their state"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "Since the 17th Amendment (1913), the citizens of each state elect their senators directly."
+    },
+    {
+      "n": 33,
+      "q": "Who does a member of the House of Representatives represent?",
+      "answers": [
+        "Citizens in their (congressional) district",
+        "Citizens in their district",
+        "People from their (congressional) district",
+        "People in their district"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "A House member represents the people of one congressional district within a state."
+    },
+    {
+      "n": 34,
+      "q": "Who elects members of the House of Representatives?",
+      "answers": [
+        "Citizens from their (congressional) district"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "Citizens in each congressional district elect their own representative."
+    },
+    {
+      "n": 35,
+      "q": "Some states have more representatives than other states. Why?",
+      "answers": [
+        "(Because of) the state’s population",
+        "(Because) they have more people",
+        "(Because) some states have more people"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "House seats are divided by population, so states with more people get more representatives. The census recounts the population every ten years."
+    },
+    {
+      "n": 36,
+      "q": "The President of the United States is elected for how many years?",
+      "answers": [
+        "Four (4) years"
+      ],
+      "star": true,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "A presidential term is four years, and a president can be elected twice."
+    },
+    {
+      "n": 37,
+      "q": "The President of the United States can serve only two terms. Why?",
+      "answers": [
+        "(Because of) the 22nd Amendment",
+        "To keep the president from becoming too powerful"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "The 22nd Amendment, ratified in 1951, limits the president to two elected terms. It came after Franklin Roosevelt was elected four times."
+    },
+    {
+      "n": 38,
+      "q": "What is the name of the President of the United States now?",
+      "answers": [
+        "Visit uscis.gov/citizenship/testupdates for the name of the President of the United States."
+      ],
+      "star": true,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": true,
+      "explanation": "The president's name changes with elections. Check uscis.gov/citizenship/testupdates shortly before your interview."
+    },
+    {
+      "n": 39,
+      "q": "What is the name of the Vice President of the United States now?",
+      "answers": [
+        "Visit uscis.gov/citizenship/testupdates for the name of the Vice President of the United States."
+      ],
+      "star": true,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": true,
+      "explanation": "The vice president's name changes with elections. Check uscis.gov/citizenship/testupdates shortly before your interview."
+    },
+    {
+      "n": 40,
+      "q": "If the president can no longer serve, who becomes president?",
+      "answers": [
+        "The Vice President (of the United States)"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "If the president dies, resigns, or cannot serve, the vice president becomes president. Next in line is the Speaker of the House."
+    },
+    {
+      "n": 41,
+      "q": "Name one power of the president.",
+      "answers": [
+        "Signs bills into law",
+        "Vetoes bills",
+        "Enforces laws",
+        "Commander in Chief (of the military)",
+        "Chief diplomat",
+        "Appoints federal judges"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "The president signs bills into law, vetoes bills, commands the military, and appoints judges and top officials."
+    },
+    {
+      "n": 42,
+      "q": "Who is Commander in Chief of the U.S. military?",
+      "answers": [
+        "The President (of the United States)"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "The Constitution makes the president, a civilian, the commander in chief of the armed forces."
+    },
+    {
+      "n": 43,
+      "q": "Who signs bills to become laws?",
+      "answers": [
+        "The President (of the United States)"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "After Congress passes a bill, the president signs it to make it a law."
+    },
+    {
+      "n": 44,
+      "q": "Who vetoes bills?",
+      "answers": [
+        "The President (of the United States)"
+      ],
+      "star": true,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "The president can veto, or reject, a bill. Congress can override a veto with a two-thirds vote in both chambers."
+    },
+    {
+      "n": 45,
+      "q": "Who appoints federal judges?",
+      "answers": [
+        "The President (of the United States)"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "The president nominates federal judges, including Supreme Court justices. The Senate must confirm them."
+    },
+    {
+      "n": 46,
+      "q": "The executive branch has many parts. Name one.",
+      "answers": [
+        "President (of the United States)",
+        "Cabinet",
+        "Federal departments and agencies"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "The executive branch includes the president, the vice president, the Cabinet, and the federal departments and agencies."
+    },
+    {
+      "n": 47,
+      "q": "What does the President’s Cabinet do?",
+      "answers": [
+        "Advises the President (of the United States)"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "The Cabinet is a group of senior officials, such as department secretaries, who advise the president."
+    },
+    {
+      "n": 48,
+      "q": "What are two Cabinet-level positions?",
+      "answers": [
+        "Attorney General",
+        "Secretary of Agriculture",
+        "Secretary of Commerce",
+        "Secretary of Education",
+        "Secretary of Energy",
+        "Secretary of Health and Human Services",
+        "Secretary of Homeland Security",
+        "Secretary of Housing and Urban Development",
+        "Secretary of the Interior",
+        "Secretary of Labor",
+        "Secretary of State",
+        "Secretary of Transportation",
+        "Secretary of the Treasury",
+        "Secretary of Veterans Affairs",
+        "Secretary of War (Defense)",
+        "Vice-President",
+        "Administrator of the Environmental Protection Agency",
+        "Administrator of the Small Business Administration",
+        "Director of the Central Intelligence Agency",
+        "Director of the Office of Management and Budget",
+        "Director of National Intelligence",
+        "United States Trade Representative"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "Cabinet-level jobs include the Attorney General and the secretaries of departments such as State, Defense, and the Treasury."
+    },
+    {
+      "n": 49,
+      "q": "Why is the Electoral College important?",
+      "answers": [
+        "It decides who is elected president.",
+        "It provides a compromise between the popular election of the president and congressional selection."
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "Voters in each state actually choose electors, and those electors cast the official votes for president. A state's electors equal its senators plus representatives."
+    },
+    {
+      "n": 50,
+      "q": "What is one part of the judicial branch?",
+      "answers": [
+        "Supreme Court",
+        "Federal Courts"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "The judicial branch is the system of federal courts, led by the Supreme Court."
+    },
+    {
+      "n": 51,
+      "q": "What does the judicial branch do?",
+      "answers": [
+        "Reviews laws",
+        "Explains laws",
+        "Resolves disputes (disagreements) about the law",
+        "Decides if a law goes against the (U.S.) Constitution"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "The courts explain and apply the laws, settle disputes, and can strike down laws that violate the Constitution."
+    },
+    {
+      "n": 52,
+      "q": "What is the highest court in the United States?",
+      "answers": [
+        "Supreme Court"
+      ],
+      "star": true,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "The Supreme Court has the final word on what the Constitution and federal laws mean."
+    },
+    {
+      "n": 53,
+      "q": "How many seats are on the Supreme Court?",
+      "answers": [
+        "Nine (9)"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "The Supreme Court has nine justices: one chief justice and eight associate justices."
+    },
+    {
+      "n": 54,
+      "q": "How many Supreme Court justices are usually needed to decide a case?",
+      "answers": [
+        "Five (5)"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "A majority of the nine justices, at least five, must agree to decide a case."
+    },
+    {
+      "n": 55,
+      "q": "How long do Supreme Court justices serve?",
+      "answers": [
+        "(For) life",
+        "Lifetime appointment",
+        "(Until) retirement"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "Justices serve until they die, retire, or are removed, so each appointment shapes the court for decades."
+    },
+    {
+      "n": 56,
+      "q": "Supreme Court justices serve for life. Why?",
+      "answers": [
+        "To be independent (of politics)",
+        "To limit outside (political) influence"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "Life terms let justices make independent decisions without fearing elections or political pressure."
+    },
+    {
+      "n": 57,
+      "q": "Who is the Chief Justice of the United States now?",
+      "answers": [
+        "Visit uscis.gov/citizenship/testupdates for the name of the Chief Justice of the United States."
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": true,
+      "explanation": "The Chief Justice leads the Supreme Court. The name can change, so check uscis.gov/citizenship/testupdates before your interview."
+    },
+    {
+      "n": 58,
+      "q": "Name one power that is only for the federal government.",
+      "answers": [
+        "Print paper money",
+        "Mint coins",
+        "Declare war",
+        "Create an army",
+        "Make treaties",
+        "Set foreign policy"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "Some powers belong only to the national government, such as printing money, declaring war, and making treaties."
+    },
+    {
+      "n": 59,
+      "q": "Name one power that is only for the states.",
+      "answers": [
+        "Provide schooling and education",
+        "Provide protection (police)",
+        "Provide safety (fire departments)",
+        "Give a driver’s license",
+        "Approve zoning and land use"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "States handle local matters, such as schools, marriage, police, and driver licenses."
+    },
+    {
+      "n": 60,
+      "q": "What is the purpose of the 10th Amendment?",
+      "answers": [
+        "(It states that the) powers not given to the federal government belong to the states or to the people."
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": false,
+      "explanation": "The 10th Amendment says powers the Constitution does not give to the federal government stay with the states or the people."
+    },
+    {
+      "n": 61,
+      "q": "Who is the governor of your state now?",
+      "answers": [
+        "Answers will vary. [District of Columbia residents should answer that D.C. does not have a governor.]"
+      ],
+      "star": true,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": true,
+      "explanation": "The answer depends on your state. Check the Officials screen in this app, or your state's website, before your interview."
+    },
+    {
+      "n": 62,
+      "q": "What is the capital of your state?",
+      "answers": [
+        "Answers will vary. [District of Columbia residents should answer that D.C. is not a state and does not have a capital. Residents of U.S. territories should name the capital of the territory.]"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "variable": true,
+      "explanation": "The answer depends on your state. Check the Officials screen in this app before your interview."
+    },
+    {
+      "n": 63,
+      "q": "There are four amendments to the U.S. Constitution about who can vote. Describe one of them.",
+      "answers": [
+        "Citizens eighteen (18) and older (can vote).",
+        "You don’t have to pay (a poll tax) to vote.",
+        "Any citizen can vote. (Women and men can vote.)",
+        "A male citizen of any race (can vote)."
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "C: Rights and Responsibilities",
+      "variable": false,
+      "explanation": "Four amendments protect voting rights: the 15th (race), the 19th (women), the 24th (no poll tax), and the 26th (age 18)."
+    },
+    {
+      "n": 64,
+      "q": "Who can vote in federal elections, run for federal office, and serve on a jury in the United States?",
+      "answers": [
+        "Citizens",
+        "Citizens of the United States",
+        "U.S. citizens"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "C: Rights and Responsibilities",
+      "variable": false,
+      "explanation": "Only U.S. citizens can vote in federal elections, run for federal office, and serve on juries. These are key benefits of citizenship."
+    },
+    {
+      "n": 65,
+      "q": "What are three rights of everyone living in the United States?",
+      "answers": [
+        "Freedom of expression",
+        "Freedom of speech",
+        "Freedom of assembly",
+        "Freedom to petition the government",
+        "Freedom of religion",
+        "The right to bear arms"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "C: Rights and Responsibilities",
+      "variable": false,
+      "explanation": "These rights, such as free expression and freedom of religion, belong to everyone living in the United States, not only citizens."
+    },
+    {
+      "n": 66,
+      "q": "What do we show loyalty to when we say the Pledge of Allegiance?",
+      "answers": [
+        "The United States",
+        "The flag"
+      ],
+      "star": true,
+      "section": "American Government",
+      "subsection": "C: Rights and Responsibilities",
+      "variable": false,
+      "explanation": "The Pledge of Allegiance promises loyalty to the United States and its flag."
+    },
+    {
+      "n": 67,
+      "q": "Name two promises that new citizens make in the Oath of Allegiance.",
+      "answers": [
+        "Give up loyalty to other countries",
+        "Defend the (U.S.) Constitution",
+        "Obey the laws of the United States",
+        "Serve in the military (if needed)",
+        "Serve (help, do important work for) the nation (if needed)",
+        "Be loyal to the United States"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "C: Rights and Responsibilities",
+      "variable": false,
+      "explanation": "New citizens promise to give up loyalty to other countries, support the Constitution, obey the law, and serve the country if needed."
+    },
+    {
+      "n": 68,
+      "q": "How can people become United States citizens?",
+      "answers": [
+        "Be born in the United States, under the conditions set by the 14th Amendment",
+        "Naturalize",
+        "Derive citizenship (under conditions set by Congress)"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "C: Rights and Responsibilities",
+      "variable": false,
+      "explanation": "People become citizens by birth (under the 14th Amendment) or by naturalization, the process you are completing."
+    },
+    {
+      "n": 69,
+      "q": "What are two examples of civic participation in the United States?",
+      "answers": [
+        "Vote",
+        "Run for office",
+        "Join a political party",
+        "Help with a campaign",
+        "Join a civic group",
+        "Join a community group",
+        "Give an elected official your opinion (on an issue)",
+        "Contact elected officials",
+        "Support or oppose an issue or policy",
+        "Write to a newspaper"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "C: Rights and Responsibilities",
+      "variable": false,
+      "explanation": "Civic participation means taking part in public life: voting, joining a community group, or running for office."
+    },
+    {
+      "n": 70,
+      "q": "What is one way Americans can serve their country?",
+      "answers": [
+        "Vote",
+        "Pay taxes",
+        "Obey the law",
+        "Serve in the military",
+        "Run for office",
+        "Work for local, state, or federal government"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "C: Rights and Responsibilities",
+      "variable": false,
+      "explanation": "Americans can serve by voting, serving on a jury, joining the military, or helping their community."
+    },
+    {
+      "n": 71,
+      "q": "Why is it important to pay federal taxes?",
+      "answers": [
+        "Required by law",
+        "All people pay to fund the federal government",
+        "Required by the (U.S.) Constitution (16th Amendment)",
+        "Civic duty"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "C: Rights and Responsibilities",
+      "variable": false,
+      "explanation": "Taxes pay for services everyone uses, like the military, roads, and schools. Paying them is required by law, and honest tax filing matters for your naturalization."
+    },
+    {
+      "n": 72,
+      "q": "It is important for all men age 18 through 25 to register for the Selective Service. Name one reason why.",
+      "answers": [
+        "Required by law",
+        "Civic duty",
+        "Makes the draft fair, if needed"
+      ],
+      "star": false,
+      "section": "American Government",
+      "subsection": "C: Rights and Responsibilities",
+      "variable": false,
+      "explanation": "The law requires men aged 18 through 25 to register, so the country could call people to serve in a national emergency."
+    },
+    {
+      "n": 73,
+      "q": "The colonists came to America for many reasons. Name one.",
+      "answers": [
+        "Freedom",
+        "Political liberty",
+        "Religious freedom",
+        "Economic opportunity",
+        "Escape persecution"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "variable": false,
+      "explanation": "Colonists came seeking freedom, religious liberty, economic opportunity, and escape from persecution."
+    },
+    {
+      "n": 74,
+      "q": "Who lived in America before the Europeans arrived?",
+      "answers": [
+        "American Indians",
+        "Native Americans"
+      ],
+      "star": true,
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "variable": false,
+      "explanation": "American Indians (Native Americans) lived across the continent for thousands of years before Europeans arrived."
+    },
+    {
+      "n": 75,
+      "q": "What group of people was taken and sold as slaves?",
+      "answers": [
+        "Africans",
+        "People from Africa"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "variable": false,
+      "explanation": "Africans were captured, brought to America by force, and sold into slavery, beginning in the 1600s."
+    },
+    {
+      "n": 76,
+      "q": "What war did the Americans fight to win independence from Britain?",
+      "answers": [
+        "American Revolution",
+        "The (American) Revolutionary War",
+        "War for (American) Independence"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "variable": false,
+      "explanation": "The American Revolution (1775-1783) won independence from Britain."
+    },
+    {
+      "n": 77,
+      "q": "Name one reason why the Americans declared independence from Britain.",
+      "answers": [
+        "High taxes",
+        "Taxation without representation",
+        "British soldiers stayed in Americans’ houses (boarding, quartering)",
+        "They did not have self-government",
+        "Boston Massacre",
+        "Boston Tea Party (Tea Act)",
+        "Stamp Act",
+        "Sugar Act",
+        "Townshend Acts",
+        "Intolerable (Coercive) Acts"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "variable": false,
+      "explanation": "Colonists protested high taxes, British soldiers in their towns, and having no vote in the British government: 'taxation without representation.'"
+    },
+    {
+      "n": 78,
+      "q": "Who wrote the Declaration of Independence?",
+      "answers": [
+        "(Thomas) Jefferson"
+      ],
+      "star": true,
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "variable": false,
+      "explanation": "Thomas Jefferson wrote the main draft of the Declaration of Independence in 1776."
+    },
+    {
+      "n": 79,
+      "q": "When was the Declaration of Independence adopted?",
+      "answers": [
+        "July 4, 1776"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "variable": false,
+      "explanation": "The Declaration was adopted on July 4, 1776, the date Americans celebrate as Independence Day."
+    },
+    {
+      "n": 80,
+      "q": "The American Revolution had many important events. Name one.",
+      "answers": [
+        "(Battle of) Bunker Hill",
+        "Declaration of Independence",
+        "Washington Crossing the Delaware (Battle of Trenton)",
+        "(Battle of) Saratoga",
+        "Valley Forge (Encampment)",
+        "(Battle of) Yorktown (British surrender at Yorktown)"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "variable": false,
+      "explanation": "Key events include the Battles of Lexington and Concord, Bunker Hill, and the final victory at Yorktown."
+    },
+    {
+      "n": 81,
+      "q": "There were 13 original states. Name five.",
+      "answers": [
+        "New Hampshire",
+        "Massachusetts",
+        "Rhode Island",
+        "Connecticut",
+        "New York",
+        "New Jersey",
+        "Pennsylvania",
+        "Delaware",
+        "Maryland",
+        "Virginia",
+        "North Carolina",
+        "South Carolina",
+        "Georgia"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "variable": false,
+      "explanation": "The 13 original states were the former colonies along the Atlantic coast. Any five are accepted, such as New York, Virginia, Massachusetts, Pennsylvania, and Georgia."
+    },
+    {
+      "n": 82,
+      "q": "What founding document was written in 1787?",
+      "answers": [
+        "(U.S.) Constitution"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "variable": false,
+      "explanation": "The Constitution was written at the Constitutional Convention in Philadelphia in 1787."
+    },
+    {
+      "n": 83,
+      "q": "The Federalist Papers supported the passage of the U.S. Constitution. Name one of the writers.",
+      "answers": [
+        "(James) Madison",
+        "(Alexander) Hamilton",
+        "(John) Jay",
+        "Publius"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "variable": false,
+      "explanation": "The Federalist Papers were written by James Madison, Alexander Hamilton, and John Jay."
+    },
+    {
+      "n": 84,
+      "q": "Why were the Federalist Papers important?",
+      "answers": [
+        "They helped people understand the (U.S.) Constitution.",
+        "They supported passing the (U.S.) Constitution."
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "variable": false,
+      "explanation": "These 85 essays explained the new Constitution and persuaded the states to approve it."
+    },
+    {
+      "n": 85,
+      "q": "Benjamin Franklin is famous for many things. Name one.",
+      "answers": [
+        "Founded the first free public libraries",
+        "First Postmaster General of the United States",
+        "Helped write the Declaration of Independence",
+        "Inventor",
+        "U.S. diplomat"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "variable": false,
+      "explanation": "Benjamin Franklin was a writer, inventor, and diplomat who helped win French support during the Revolution."
+    },
+    {
+      "n": 86,
+      "q": "George Washington is famous for many things. Name one.",
+      "answers": [
+        "“Father of Our Country”",
+        "First president of the United States",
+        "General of the Continental Army",
+        "President of the Constitutional Convention"
+      ],
+      "star": true,
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "variable": false,
+      "explanation": "George Washington led the Revolutionary army and became the first president, earning the name 'Father of Our Country.'"
+    },
+    {
+      "n": 87,
+      "q": "Thomas Jefferson is famous for many things. Name one.",
+      "answers": [
+        "Writer of the Declaration of Independence",
+        "Third president of the United States",
+        "Doubled the size of the United States (Louisiana Purchase)",
+        "First Secretary of State",
+        "Founded the University of Virginia",
+        "Writer of the Virginia Statute on Religious Freedom"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "variable": false,
+      "explanation": "Thomas Jefferson wrote the Declaration of Independence, doubled the country's size with the Louisiana Purchase, and became the third president."
+    },
+    {
+      "n": 88,
+      "q": "James Madison is famous for many things. Name one.",
+      "answers": [
+        "“Father of the Constitution”",
+        "Fourth president of the United States",
+        "President during the War of 1812",
+        "One of the writers of the Federalist Papers"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "variable": false,
+      "explanation": "James Madison shaped the Constitution and the Bill of Rights, so he is called the 'Father of the Constitution.'"
+    },
+    {
+      "n": 89,
+      "q": "Alexander Hamilton is famous for many things. Name one.",
+      "answers": [
+        "First Secretary of the Treasury",
+        "One of the writers of the Federalist Papers",
+        "Helped establish the First Bank of the United States",
+        "Aide to General George Washington",
+        "Member of the Continental Congress"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "variable": false,
+      "explanation": "Alexander Hamilton built the nation's early financial system as the first Secretary of the Treasury."
+    },
+    {
+      "n": 90,
+      "q": "What territory did the United States buy from France in 1803?",
+      "answers": [
+        "Louisiana Territory",
+        "Louisiana"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "B: 1800s",
+      "variable": false,
+      "explanation": "In 1803 the U.S. bought the Louisiana Territory from France, roughly doubling the country's size."
+    },
+    {
+      "n": 91,
+      "q": "Name one war fought by the United States in the 1800s.",
+      "answers": [
+        "War of 1812",
+        "Mexican-American War",
+        "Civil War",
+        "Spanish-American War"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "B: 1800s 90. What territory did the United States buy from France in 1803?",
+      "variable": false,
+      "explanation": "Wars of the 1800s include the War of 1812, the Mexican-American War, the Civil War, and the Spanish-American War."
+    },
+    {
+      "n": 92,
+      "q": "Name the U.S. war between the North and the South.",
+      "answers": [
+        "The Civil War"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "B: 1800s 90. What territory did the United States buy from France in 1803?",
+      "variable": false,
+      "explanation": "The Civil War (1861-1865) was fought between the Northern states (the Union) and the Southern states that tried to leave (the Confederacy)."
+    },
+    {
+      "n": 93,
+      "q": "The Civil War had many important events. Name one.",
+      "answers": [
+        "(Battle of) Fort Sumter",
+        "Emancipation Proclamation",
+        "(Battle of) Vicksburg",
+        "(Battle of) Gettysburg",
+        "Sherman’s March",
+        "(Surrender at) Appomattox",
+        "(Battle of) Antietam/Sharpsburg",
+        "Lincoln was assassinated."
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "B: 1800s 90. What territory did the United States buy from France in 1803?",
+      "variable": false,
+      "explanation": "The war began at Fort Sumter in 1861, Gettysburg was its turning point, and it ended at Appomattox in 1865."
+    },
+    {
+      "n": 94,
+      "q": "Abraham Lincoln is famous for many things. Name one.",
+      "answers": [
+        "Freed the slaves (Emancipation Proclamation)",
+        "Saved (or preserved) the Union",
+        "Led the United States during the Civil War",
+        "16th president of the United States",
+        "Delivered the Gettysburg Address"
+      ],
+      "star": true,
+      "section": "American History",
+      "subsection": "B: 1800s 90. What territory did the United States buy from France in 1803?",
+      "variable": false,
+      "explanation": "Abraham Lincoln led the country through the Civil War and freed the slaves with the Emancipation Proclamation."
+    },
+    {
+      "n": 95,
+      "q": "What did the Emancipation Proclamation do?",
+      "answers": [
+        "Freed the slaves",
+        "Freed slaves in the Confederacy",
+        "Freed slaves in the Confederate states",
+        "Freed slaves in most Southern states"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "B: 1800s 90. What territory did the United States buy from France in 1803?",
+      "variable": false,
+      "explanation": "In 1863 the Emancipation Proclamation declared enslaved people in the rebelling states free."
+    },
+    {
+      "n": 96,
+      "q": "What U.S. war ended slavery?",
+      "answers": [
+        "The Civil War"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "B: 1800s 90. What territory did the United States buy from France in 1803?",
+      "variable": false,
+      "explanation": "The Civil War ended slavery, and the 13th Amendment (1865) then banned it everywhere in the United States."
+    },
+    {
+      "n": 97,
+      "q": "What amendment says all persons born or naturalized in the United States, and subject to the jurisdiction thereof, are U.S. citizens?",
+      "answers": [
+        "14th Amendment"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "B: 1800s 90. What territory did the United States buy from France in 1803?",
+      "variable": false,
+      "explanation": "The 14th Amendment (1868) says anyone born or naturalized in the United States is a citizen."
+    },
+    {
+      "n": 98,
+      "q": "When did all men get the right to vote?",
+      "answers": [
+        "After the Civil War",
+        "During Reconstruction",
+        "(With the) 15th Amendment",
+        "1870"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "B: 1800s 90. What territory did the United States buy from France in 1803?",
+      "variable": false,
+      "explanation": "After the Civil War, the 15th Amendment (1870) said the right to vote cannot be denied because of race."
+    },
+    {
+      "n": 99,
+      "q": "Name one leader of the women’s rights movement in the 1800s.",
+      "answers": [
+        "Susan B. Anthony",
+        "Elizabeth Cady Stanton",
+        "Sojourner Truth",
+        "Harriet Tubman",
+        "Lucretia Mott",
+        "Lucy Stone"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "B: 1800s 90. What territory did the United States buy from France in 1803?",
+      "variable": false,
+      "explanation": "Susan B. Anthony campaigned for women's right to vote in the 1800s."
+    },
+    {
+      "n": 100,
+      "q": "Name one war fought by the United States in the 1900s.",
+      "answers": [
+        "World War I",
+        "World War II",
+        "Korean War",
+        "Vietnam War",
+        "(Persian) Gulf War"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "variable": false,
+      "explanation": "Wars of the 1900s include World War I, World War II, Korea, Vietnam, and the Persian Gulf War."
+    },
+    {
+      "n": 101,
+      "q": "Why did the United States enter World War I?",
+      "answers": [
+        "Because Germany attacked U.S. (civilian) ships",
+        "To support the Allied Powers (England, France, Italy, and Russia)",
+        "To oppose the Central Powers (Germany, Austria-Hungary, the Ottoman Empire, and Bulgaria)"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "variable": false,
+      "explanation": "The U.S. entered World War I in 1917 after Germany attacked American civilian ships."
+    },
+    {
+      "n": 102,
+      "q": "When did all women get the right to vote?",
+      "answers": [
+        "1920",
+        "After World War I",
+        "(With the) 19th Amendment"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "variable": false,
+      "explanation": "The 19th Amendment (1920) gave women the right to vote nationwide."
+    },
+    {
+      "n": 103,
+      "q": "What was the Great Depression?",
+      "answers": [
+        "Longest economic recession in modern history"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "variable": false,
+      "explanation": "The Great Depression was the longest economic crisis in modern history; millions lost jobs, savings, and homes."
+    },
+    {
+      "n": 104,
+      "q": "When did the Great Depression start?",
+      "answers": [
+        "The Great Crash (1929)",
+        "Stock market crash of 1929"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "variable": false,
+      "explanation": "It began with the stock market crash of October 1929, called the Great Crash."
+    },
+    {
+      "n": 105,
+      "q": "Who was president during the Great Depression and World War II?",
+      "answers": [
+        "(Franklin) Roosevelt"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "variable": false,
+      "explanation": "Franklin D. Roosevelt was president from 1933 to 1945, through both the Great Depression and most of World War II."
+    },
+    {
+      "n": 106,
+      "q": "Why did the United States enter World War II?",
+      "answers": [
+        "(Bombing of) Pearl Harbor",
+        "Japanese attacked Pearl Harbor",
+        "To support the Allied Powers (England, France, and Russia)",
+        "To oppose the Axis Powers (Germany, Italy, and Japan)"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "variable": false,
+      "explanation": "Japan's surprise attack on Pearl Harbor, Hawaii, on December 7, 1941, brought the United States into World War II."
+    },
+    {
+      "n": 107,
+      "q": "Dwight Eisenhower is famous for many things. Name one.",
+      "answers": [
+        "General during World War II",
+        "President at the end of (during) the Korean War",
+        "34th president of the United States",
+        "Signed the Federal-Aid Highway Act of 1956 (Created the Interstate System)"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "variable": false,
+      "explanation": "Dwight Eisenhower commanded the Allied forces in Europe in World War II and later became the 34th president."
+    },
+    {
+      "n": 108,
+      "q": "Who was the United States’ main rival during the Cold War?",
+      "answers": [
+        "Soviet Union",
+        "USSR",
+        "Russia"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "variable": false,
+      "explanation": "The Soviet Union was the main rival of the United States during the Cold War."
+    },
+    {
+      "n": 109,
+      "q": "During the Cold War, what was one main concern of the United States?",
+      "answers": [
+        "Communism",
+        "Nuclear war"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "variable": false,
+      "explanation": "The main concerns were communism and the threat of nuclear war."
+    },
+    {
+      "n": 110,
+      "q": "Why did the United States enter the Korean War?",
+      "answers": [
+        "To stop the spread of communism"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "variable": false,
+      "explanation": "The U.S. fought in Korea (1950-1953) to stop communist North Korea from taking over South Korea."
+    },
+    {
+      "n": 111,
+      "q": "Why did the United States enter the Vietnam War?",
+      "answers": [
+        "To stop the spread of communism"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "variable": false,
+      "explanation": "The U.S. fought in Vietnam to stop the spread of communism in Southeast Asia."
+    },
+    {
+      "n": 112,
+      "q": "What did the civil rights movement do?",
+      "answers": [
+        "Fought to end racial discrimination"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "variable": false,
+      "explanation": "The civil rights movement of the 1950s and 1960s fought to end racial discrimination and segregation."
+    },
+    {
+      "n": 113,
+      "q": "Martin Luther King, Jr. is famous for many things. Name one.",
+      "answers": [
+        "Fought for civil rights",
+        "Worked for equality for all Americans",
+        "Worked to ensure that people would “not be judged by the color of their skin, but by the content of their character”"
+      ],
+      "star": true,
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "variable": false,
+      "explanation": "Martin Luther King, Jr. led the civil rights movement with nonviolent protest, fighting for equal rights for all Americans."
+    },
+    {
+      "n": 114,
+      "q": "Why did the United States enter the Persian Gulf War?",
+      "answers": [
+        "To force the Iraqi military from Kuwait"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "variable": false,
+      "explanation": "Iraq invaded Kuwait in 1990; the U.S. led a coalition in 1991 to force the Iraqi military out."
+    },
+    {
+      "n": 115,
+      "q": "What major event happened on September 11, 2001 in the United States?",
+      "answers": [
+        "Terrorists attacked the United States",
+        "Terrorists took over two planes and crashed them into the World Trade Center in New York City",
+        "Terrorists took over a plane and crashed into the Pentagon in Arlington, Virginia",
+        "Terrorists took over a plane originally aimed at Washington, D.C., and crashed in a field in Pennsylvania"
+      ],
+      "star": true,
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "variable": false,
+      "explanation": "On September 11, 2001, terrorists hijacked airplanes and attacked the World Trade Center and the Pentagon."
+    },
+    {
+      "n": 116,
+      "q": "Name one U.S. military conflict after the September 11, 2001 attacks.",
+      "answers": [
+        "(Global) War on Terror",
+        "War in Afghanistan",
+        "War in Iraq"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "variable": false,
+      "explanation": "After 9/11 the U.S. fought the War on Terror, including the wars in Afghanistan and Iraq."
+    },
+    {
+      "n": 117,
+      "q": "Name one American Indian tribe in the United States.",
+      "answers": [
+        "Apache",
+        "Blackfeet",
+        "Cayuga",
+        "Cherokee",
+        "Cheyenne",
+        "Chippewa",
+        "Choctaw",
+        "Creek",
+        "Crow",
+        "Hopi",
+        "Huron",
+        "Inupiat",
+        "Lakota",
+        "Mohawk",
+        "Mohegan",
+        "Navajo",
+        "Oneida",
+        "Onondaga",
+        "Pueblo",
+        "Seminole",
+        "Seneca",
+        "Shawnee",
+        "Sioux",
+        "Teton",
+        "Tuscarora For a complete list of tribes, please visit bia.gov."
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "variable": false,
+      "explanation": "American Indian tribes include the Apache, Cherokee, Navajo, Sioux, and many others."
+    },
+    {
+      "n": 118,
+      "q": "Name one example of an American innovation.",
+      "answers": [
+        "Light bulb",
+        "Automobile (cars, internal combustion engine)",
+        "Skyscrapers",
+        "Airplane",
+        "Assembly line",
+        "Landing on the moon",
+        "Integrated circuit (IC)"
+      ],
+      "star": false,
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "variable": false,
+      "explanation": "American innovations include the light bulb, the airplane, and the internet."
+    },
+    {
+      "n": 119,
+      "q": "What is the capital of the United States?",
+      "answers": [
+        "Washington, D.C."
+      ],
+      "star": false,
+      "section": "Symbols And Holidays",
+      "subsection": "A: Symbols",
+      "variable": false,
+      "explanation": "Washington, D.C. is the nation's capital, a federal district that is not part of any state."
+    },
+    {
+      "n": 120,
+      "q": "Where is the Statue of Liberty?",
+      "answers": [
+        "New York (Harbor)",
+        "Liberty Island [Also acceptable are New Jersey, near New York City, and on the Hudson (River).]"
+      ],
+      "star": false,
+      "section": "Symbols And Holidays",
+      "subsection": "A: Symbols",
+      "variable": false,
+      "explanation": "The Statue of Liberty stands in New York Harbor, a gift from France in 1886 and a symbol of freedom."
+    },
+    {
+      "n": 121,
+      "q": "Why does the flag have 13 stripes?",
+      "answers": [
+        "(Because there were) 13 original colonies",
+        "(Because the stripes) represent the original colonies"
+      ],
+      "star": true,
+      "section": "Symbols And Holidays",
+      "subsection": "A: Symbols",
+      "variable": false,
+      "explanation": "The 13 stripes represent the 13 original colonies."
+    },
+    {
+      "n": 122,
+      "q": "Why does the flag have 50 stars?",
+      "answers": [
+        "(Because there is) one star for each state",
+        "(Because) each star represents a state",
+        "(Because there are) 50 states"
+      ],
+      "star": false,
+      "section": "Symbols And Holidays",
+      "subsection": "A: Symbols",
+      "variable": false,
+      "explanation": "Each star represents one of the 50 states."
+    },
+    {
+      "n": 123,
+      "q": "What is the name of the national anthem?",
+      "answers": [
+        "The Star-Spangled Banner"
+      ],
+      "star": false,
+      "section": "Symbols And Holidays",
+      "subsection": "A: Symbols",
+      "variable": false,
+      "explanation": "The Star-Spangled Banner, written during the War of 1812, is the national anthem."
+    },
+    {
+      "n": 124,
+      "q": "The Nation’s first motto was “E Pluribus Unum.” What does that mean?",
+      "answers": [
+        "Out of many, one",
+        "We all become one"
+      ],
+      "star": false,
+      "section": "Symbols And Holidays",
+      "subsection": "A: Symbols",
+      "variable": false,
+      "explanation": "The Latin phrase means 'Out of many, one': one nation formed from many states and many peoples."
+    },
+    {
+      "n": 125,
+      "q": "What is Independence Day?",
+      "answers": [
+        "A holiday to celebrate U.S. independence (from Britain)",
+        "The country’s birthday"
+      ],
+      "star": false,
+      "section": "Symbols And Holidays",
+      "subsection": "B: Holidays",
+      "variable": false,
+      "explanation": "July 4 celebrates the adoption of the Declaration of Independence in 1776."
+    },
+    {
+      "n": 126,
+      "q": "Name three national U.S. holidays.",
+      "answers": [
+        "New Year’s Day",
+        "Martin Luther King, Jr. Day",
+        "Presidents Day (Washington’s Birthday)",
+        "Memorial Day",
+        "Juneteenth",
+        "Independence Day",
+        "Labor Day",
+        "Columbus Day",
+        "Veterans Day",
+        "Thanksgiving Day",
+        "Christmas Day"
+      ],
+      "star": true,
+      "section": "Symbols And Holidays",
+      "subsection": "B: Holidays",
+      "variable": false,
+      "explanation": "National holidays include New Year's Day, Independence Day, Thanksgiving, and Christmas, among others."
+    },
+    {
+      "n": 127,
+      "q": "What is Memorial Day?",
+      "answers": [
+        "A holiday to honor soldiers who died in military service"
+      ],
+      "star": false,
+      "section": "Symbols And Holidays",
+      "subsection": "B: Holidays",
+      "variable": false,
+      "explanation": "Memorial Day honors members of the military who died in service to the country."
+    },
+    {
+      "n": 128,
+      "q": "What is Veterans Day?",
+      "answers": [
+        "A holiday to honor people in the (U.S.) military",
+        "A holiday to honor people who have served (in the U.S. military)"
+      ],
+      "star": false,
+      "section": "Symbols And Holidays",
+      "subsection": "B: Holidays",
+      "variable": false,
+      "explanation": "Veterans Day honors all people who have served in the U.S. military."
+    }
+  ]
 }
