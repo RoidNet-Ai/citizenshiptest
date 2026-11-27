@@ -1,8 +1,8 @@
 /// Unified app configuration. All app-specific metadata and external links
 /// live here; nothing is hardcoded elsewhere (RoidNet standards).
 class AppConfig {
-  static const String appNameEn = 'Citizenship Test Prep 2026';
-  static const String appNameAr = 'اختبار الجنسية الأمريكية 2026';
+  static const String appNameEn = 'Citizenship Test Prep 2027';
+  static const String appNameAr = 'اختبار الجنسية الأمريكية 2027';
   static const String packageName = 'com.roidnet.citizenshiptest';
 
   static String get packageSuffix =>
@@ -13,7 +13,10 @@ class AppConfig {
   static const bool isReligiousApp = false;
   static const bool firebaseEnabled =
       false; // add google-services.json to enable
-  static const bool adsEnabled = false; // AdConfig holds the hook points
+  // Ads: AdMob IDs wired (AdConfig). Real IDs in release, Google test IDs
+  // in debug/profile. Placements: app open on start/resume; interstitial and
+  // rewarded are loaded but need placement decisions before going live.
+  static const bool adsEnabled = true;
   static const bool iapEnabled = false; // IAPConfig holds the hook points
 
   static String get privacyPolicyUrl =>

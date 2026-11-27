@@ -192,7 +192,7 @@ def build_frame(shot, eyebrow, head_lines, sub, out_path, rtl=False):
 
 
 FRAMES_EN = [
-    ('home.png', 'US CITIZENSHIP TEST 2026',
+    ('home.png', 'US CITIZENSHIP TEST 2027',
      [('Pass the', 'civics test')], 'All 128 official USCIS questions'),
     ('study.png', 'STUDY CARDS',
      [('Master every', 'answer')], 'Official answers, one card at a time'),
@@ -205,7 +205,7 @@ FRAMES_EN = [
 ]
 
 FRAMES_AR = [
-    ('home.png', 'اختبار الجنسية الأمريكية 2026',
+    ('home.png', 'اختبار الجنسية الأمريكية 2027',
      [('اجتز', 'اختبار الجنسية')], 'كل أسئلة USCIS الرسمية الـ128'),
     ('study.png', 'بطاقات الدراسة',
      [('أتقن كل', 'إجابة')], 'الإجابات الرسمية، بطاقة بعد بطاقة'),
@@ -225,7 +225,7 @@ def feature_graphic():
     f_title = font_en(64, 'Black')
     f_sub = font_en(30, 'Regular')
     d.text((56, 150), 'Citizenship Test', font=f_title, fill=WHITE)
-    d.text((56, 228), 'Prep 2026', font=f_title, fill=GOLD)
+    d.text((56, 228), 'Prep 2027', font=f_title, fill=GOLD)
     d.text((56, 330), 'All 128 official USCIS questions,\nsmart practice and exam simulation',
            font=f_sub, fill=SUB)
     mock = phone_mockup(os.path.join(SHOTS, 'home.png'), screen_w=330)
@@ -247,7 +247,7 @@ def feature_graphic_ar():
     xr = fw - 56
     d.text((xr, 150), 'اختبار الجنسية', font=f_title, fill=WHITE,
            anchor='ra', **RTL_KW)
-    d.text((xr, 228), 'الأمريكية 2026', font=f_title, fill=GOLD,
+    d.text((xr, 228), 'الأمريكية 2027', font=f_title, fill=GOLD,
            anchor='ra', **RTL_KW)
     d.text((xr, 330), 'كل الأسئلة الرسمية الـ128،', font=f_sub, fill=SUB,
            anchor='ra', **RTL_KW)

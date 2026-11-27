@@ -1,14 +1,23 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:in_app_review/in_app_review.dart';
 
 import 'app.dart';
+import 'core/config/app_config.dart';
+import 'core/services/ad_service.dart';
 import 'core/store/app_store.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final prefs = await SharedPreferences.getInstance();
+  if (AppConfig.adsEnabled) {
+    // UMP consent runs inside init; the cold-start app open ad shows once
+    // consent and the first load complete. No-op in widget tests.
+    unawaited(AdService.init().then((_) => AdService.showAppOpenAd()));
+  }
   final opens = (prefs.getInt('open_count') ?? 0) + 1;
   await prefs.setInt('open_count', opens);
   if (opens == 3) {

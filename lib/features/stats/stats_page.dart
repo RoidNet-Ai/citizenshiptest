@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/banner_ad_widget.dart';
 
 class StatsPage extends ConsumerWidget {
   const StatsPage({super.key});
@@ -17,6 +18,7 @@ class StatsPage extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(title: const Text(S.statsTitle)),
+      bottomNavigationBar: const BannerAdWidget(),
       body: SafeArea(
         child: banksAsync.when(
           loading: () => const Center(child: CircularProgressIndicator()),

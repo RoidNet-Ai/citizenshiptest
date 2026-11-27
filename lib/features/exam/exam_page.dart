@@ -2,12 +2,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/config/app_config.dart';
+import '../../core/config/random_factory.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/models.dart';
+import '../../core/services/ad_service.dart';
 import '../../core/services/tts_service.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
-import '../../core/config/random_factory.dart';
 
 /// Official-rules exam simulation. The real test is oral: the question is
 /// read, the applicant answers out loud, then marks their own result here.
@@ -67,6 +69,13 @@ class _ExamPageState extends ConsumerState<ExamPage> {
     if (done) {
       final passed = _correct >= _passAt;
       setState(() => _passed = passed);
+      if (AppConfig.adsEnabled) {
+        // After the result is shown, never mid-quiz. The service enforces
+        // the once-per-3-minutes cap.
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          AdService.showInterstitial();
+        });
+      }
       await ref
           .read(appProvider.notifier)
           .addExamResult(

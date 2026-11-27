@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/config/app_config.dart';
 import '../../core/l10n/strings.dart';
+import '../../core/services/ad_service.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
 
@@ -154,6 +155,28 @@ class SettingsPage extends ConsumerWidget {
                     title: const Text(S.privacyPolicy),
                     onTap: () => _open(AppConfig.privacyPolicyUrl),
                   ),
+                  // UMP consent revocation: visible only where the consent
+                  // framework requires offering privacy options (EEA/UK).
+                  if (AppConfig.adsEnabled)
+                    FutureBuilder<bool>(
+                      future: AdService.isConsentPrivacySettingsRequired,
+                      builder: (context, snap) {
+                        if (snap.data != true) {
+                          return const SizedBox.shrink();
+                        }
+                        return Column(
+                          children: [
+                            const Divider(height: 1, indent: 16, endIndent: 16),
+                            ListTile(
+                              leading: const Icon(Icons.tune_outlined),
+                              title: const Text(S.adsPrivacyOptions),
+                              onTap: () =>
+                                  AdService.showConsentRevocationForm(context),
+                            ),
+                          ],
+                        );
+                      },
+                    ),
                   const Divider(height: 1, indent: 16, endIndent: 16),
                   ListTile(
                     leading: const Icon(Icons.description_outlined),
@@ -170,19 +193,7 @@ class SettingsPage extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: 16),
-            FutureBuilder<PackageInfo>(
-              future: PackageInfo.fromPlatform(),
-              builder: (context, snap) => Padding(
-                padding: const EdgeInsets.all(16),
-                child: Text(
-                  '${S.version} ${snap.data?.version ?? ''} · ${AppConfig.developerName}',
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
-                ),
-              ),
-            ),
+            const _VersionFooter(),
           ],
         ),
       ),
@@ -271,6 +282,49 @@ class SettingsPage extends ConsumerWidget {
               style: TextStyle(fontSize: 12),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Version footer. Seven taps open the AdMob ad inspector (RoidNet standard).
+class _VersionFooter extends StatefulWidget {
+  const _VersionFooter();
+
+  @override
+  State<_VersionFooter> createState() => _VersionFooterState();
+}
+
+class _VersionFooterState extends State<_VersionFooter> {
+  int _taps = 0;
+
+  void _onTap() {
+    if (!AppConfig.adsEnabled) return;
+    _taps++;
+    if (_taps >= 7) {
+      _taps = 0;
+      AdService.openAdInspector();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return FutureBuilder<PackageInfo>(
+      future: PackageInfo.fromPlatform(),
+      builder: (context, snap) => GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: _onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Text(
+            '${S.version} ${snap.data?.version ?? ''} · ${AppConfig.developerName}',
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
         ),
       ),
     );

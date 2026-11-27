@@ -223,7 +223,7 @@ def build_frame(shot, eyebrow, head_lines, sub, out_path, rtl=False,
 # ---------------------------------------------------------------- copy
 # 8 shared frames (Play). Apple adds frames 9-10.
 FRAMES_EN = [
-    ('home.png', 'US CITIZENSHIP TEST 2026',
+    ('home.png', 'US CITIZENSHIP TEST 2027',
      [('Pass the', 'civics test')], 'All 128 official USCIS questions'),
     ('study.png', 'OFFICIAL USCIS QUESTIONS',
      [('Every official', 'question')], 'The full 2025 and 2008 question banks'),
@@ -247,7 +247,7 @@ FRAMES_EN = [
 ]
 
 FRAMES_AR = [
-    ('home.png', 'اختبار الجنسية الأمريكية 2026',
+    ('home.png', 'اختبار الجنسية الأمريكية 2027',
      [('اجتز', 'اختبار الجنسية')], 'كل أسئلة USCIS الرسمية الـ128'),
     ('study.png', 'أسئلة USCIS الرسمية',
      [('كل سؤال', 'رسمي')], 'بنكا أسئلة 2025 و2008 كاملين'),
@@ -287,7 +287,7 @@ def creative_asset(rtl, out_path):
     f_tag = font_ar(88, 'Regular') if rtl else font_en(88, 'Regular')
 
     if rtl:
-        lines = ['اختبار الجنسية', 'الأمريكية 2026']
+        lines = ['اختبار الجنسية', 'الأمريكية 2027']
         tag = 'استعد لاجتياز اختبار الجنسية بثقة'
         xr = SAFE_X1 - 120
         y = 980
@@ -298,7 +298,7 @@ def creative_asset(rtl, out_path):
                        tag, f_tag, font_en(88), SUB, center=False)
         mx = SAFE_X0 + 260
     else:
-        lines = ['Citizenship Test', 'Prep 2026']
+        lines = ['Citizenship Test', 'Prep 2027']
         tag = 'Pass the USCIS civics test with confidence'
         x = SAFE_X0 + 160
         y = 980

@@ -3,7 +3,7 @@
 class S {
   S._();
 
-  static const appName = 'Citizenship Test Prep 2026';
+  static const appName = 'Citizenship Test Prep 2027';
 
   // Onboarding
   static const welcomeTitle = 'Pass your U.S. citizenship test';
@@ -181,6 +181,7 @@ class S {
   static const rateApp = 'Rate this app';
   static const feedback = 'Send feedback';
   static const privacyPolicy = 'Privacy policy';
+  static const adsPrivacyOptions = 'Ad privacy options';
   static const termsOfUse = 'Terms of use';
   static const disclaimerEntry = 'Legal disclaimer & sources';
   static const version = 'Version';

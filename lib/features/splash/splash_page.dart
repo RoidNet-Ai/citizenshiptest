@@ -88,7 +88,7 @@ class _SplashPageState extends ConsumerState<SplashPage> {
                   ),
                 ),
                 Text(
-                  'PREP 2026',
+                  'PREP 2027',
                   style: theme.textTheme.titleMedium?.copyWith(
                     color: Colors.white70,
                     letterSpacing: 4,

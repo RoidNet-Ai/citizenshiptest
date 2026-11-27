@@ -6,6 +6,7 @@ import '../../core/models/models.dart';
 import '../../core/services/tts_service.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/banner_ad_widget.dart';
 
 class StudyPage extends ConsumerStatefulWidget {
   const StudyPage({super.key});
@@ -27,6 +28,7 @@ class _StudyPageState extends ConsumerState<StudyPage> {
 
     return Scaffold(
       appBar: AppBar(title: const Text(S.navStudy)),
+      bottomNavigationBar: const BannerAdWidget(),
       body: SafeArea(
         child: banksAsync.when(
           loading: () => const Center(child: CircularProgressIndicator()),

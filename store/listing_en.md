@@ -1,4 +1,4 @@
-# Google Play Listing - Citizenship Test Prep 2026 (EN)
+# Google Play Listing - Citizenship Test Prep 2027 (EN)
 # Package: com.roidnet.citizenshiptest | Repo: RoidNet-Ai/citizenship-test
 # Keyword base (keywords.roidnet.com, US, Nov 2026, all LOW competition):
 # citizenship test 22.2K | citizenship exam 22.2K | american test for citizenship 40.5K
@@ -7,13 +7,13 @@
 # uscis civics practice test 2.4K | 128 questions for citizenship 880 | 100 naturalization questions 1.9K
 
 == 1. App Title (26/30) ==
-Citizenship Test Prep 2026
+Citizenship Test Prep 2027
 
 == 2. Short Description (77/80) ==
 Pass the citizenship test: 2025 USCIS civics test questions & practice exam
 
 == 3. Full Description ==
-🌟 Citizenship Test Prep 2026 - the civics test practice app for your US citizenship test
+🌟 Citizenship Test Prep 2027 - the civics test practice app for your US citizenship test
 
 Preparing for the US citizenship test? This citizenship test prep app gives you every official USCIS civics test question, the real citizenship exam rules, and smart study tools built for the naturalization interview. Whether you take the new 2025 civics test (128 questions) or the 2008 citizenship test (100 questions), the app picks the right version from your N-400 filing date.
 
