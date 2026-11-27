@@ -295,6 +295,25 @@ void main() {
       matchesGoldenFile('goldens/shot_listen.png'),
     );
     await _saveShot(tester, 'listen');
+
+    // Spoken interview: start, reveal official answers for the grading state
+    _go(tester, '/interview');
+    await _settle(tester);
+    final startInterview = find.text('Start exam');
+    if (startInterview.evaluate().isNotEmpty) {
+      await tester.tap(startInterview.first);
+      await _settle(tester);
+    }
+    final hear = find.text('Hear the official answers');
+    if (hear.evaluate().isNotEmpty) {
+      await tester.tap(hear.first);
+      await _settle(tester);
+    }
+    await expectLater(
+      find.byType(RepaintBoundary).first,
+      matchesGoldenFile('goldens/shot_interview.png'),
+    );
+    await _saveShot(tester, 'interview');
   });
 
   testWidgets('store screenshots - onboarding', tags: ['screenshots'], (

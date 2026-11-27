@@ -228,6 +228,14 @@ class S {
 
   // Listen mode
   static const listenTitle = 'Listen mode';
+
+  // Spoken mock interview
+  static const spokenInterview = 'Spoken interview';
+  static const spokenIntro =
+      'The closest practice to the real thing: the app asks each question out loud, you answer with your voice, then you hear the official answers and grade yourself honestly.';
+  static const yourTurn = 'Your turn - answer out loud';
+  static const hearOfficialAnswers = 'Hear the official answers';
+  static const question = 'Question';
   static const listenIntro =
       'Hands-free practice: every question and its official answers read out loud, one after another. The real interview is spoken, so training your ear matters.';
   static const playAll = 'Play all questions';
