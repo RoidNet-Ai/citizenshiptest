@@ -74,7 +74,7 @@ class _WritingPageState extends ConsumerState<WritingPage> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text(S.writingTest)),
+      appBar: AppBar(title: Text(S.writingTest)),
       body: SafeArea(
         child: Builder(
           builder: (context) {
@@ -117,7 +117,7 @@ class _WritingPageState extends ConsumerState<WritingPage> {
                         FilledButton.tonalIcon(
                           onPressed: () => ref.read(ttsProvider).speak(s),
                           icon: const Icon(Icons.volume_up_outlined),
-                          label: const Text(S.playSentence),
+                          label: Text(S.playSentence),
                           style: FilledButton.styleFrom(
                               minimumSize: const Size.fromHeight(48),
                               shape: RoundedRectangleBorder(
@@ -147,7 +147,7 @@ class _WritingPageState extends ConsumerState<WritingPage> {
                         minimumSize: const Size.fromHeight(52),
                         shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(14))),
-                    child: const Text(S.checkAnswer),
+                    child: Text(S.checkAnswer),
                   )
                 else ...[
                   Card(
@@ -222,7 +222,7 @@ class _WritingPageState extends ConsumerState<WritingPage> {
                 minimumSize: const Size.fromHeight(52),
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14))),
-            child: const Text(S.getStarted),
+            child: Text(S.getStarted),
           ),
         ],
       ),
@@ -251,7 +251,7 @@ class _WritingPageState extends ConsumerState<WritingPage> {
                 minimumSize: const Size.fromHeight(52),
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14))),
-            child: const Text(S.finish),
+            child: Text(S.finish),
           ),
         ],
       ),

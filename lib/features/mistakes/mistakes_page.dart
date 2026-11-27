@@ -16,7 +16,7 @@ class MistakesPage extends ConsumerWidget {
     final banksAsync = ref.watch(banksProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text(S.mistakesTitle)),
+      appBar: AppBar(title: Text(S.mistakesTitle)),
       body: SafeArea(
         child: banksAsync.when(
           loading: () => const Center(child: CircularProgressIndicator()),
@@ -107,7 +107,7 @@ class MistakesPage extends ConsumerWidget {
                 FilledButton.icon(
                   onPressed: () => context.push('/practice'),
                   icon: const Icon(Icons.quiz_outlined),
-                  label: const Text(S.practice),
+                  label: Text(S.practice),
                   style: FilledButton.styleFrom(
                     minimumSize: const Size.fromHeight(52),
                     shape: RoundedRectangleBorder(

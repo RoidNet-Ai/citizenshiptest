@@ -36,7 +36,7 @@ class SettingsPage extends ConsumerWidget {
                   RadioGroup<String>(
                     groupValue: app.testVersion,
                     onChanged: (v) => store.setTestVersion(v!),
-                    child: const Column(
+                    child: Column(
                       children: [
                         RadioListTile<String>(
                           title: Text(S.test2025),
@@ -67,6 +67,19 @@ class SettingsPage extends ConsumerWidget {
             Card(
               child: Column(
                 children: [
+                  ListTile(
+                    leading: const Icon(Icons.language_outlined),
+                    title: Text(S.appLanguage),
+                    trailing: Text(
+                      S.languageNames[app.languageCode] ?? 'English',
+                      style: TextStyle(
+                        color: AppColors.accentOf(context),
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    onTap: () => _pickLanguage(context, store, app),
+                  ),
+                  const Divider(height: 1, indent: 16, endIndent: 16),
                   ListTile(
                     title: Text(S.themeLabel),
                     trailing: SegmentedButton<String>(
@@ -124,7 +137,7 @@ class SettingsPage extends ConsumerWidget {
                   Icons.delete_outline,
                   color: AppColors.accentOf(context),
                 ),
-                title: const Text(S.resetProgress),
+                title: Text(S.resetProgress),
                 onTap: () => _confirmReset(context, store),
               ),
             ),
@@ -134,7 +147,7 @@ class SettingsPage extends ConsumerWidget {
                 children: [
                   ListTile(
                     leading: const Icon(Icons.ios_share),
-                    title: const Text(S.shareApp),
+                    title: Text(S.shareApp),
                     onTap: () => SharePlus.instance.share(
                       ShareParams(
                         text: '${S.shareText}${AppConfig.playStoreUrl}',
@@ -144,7 +157,7 @@ class SettingsPage extends ConsumerWidget {
                   const Divider(height: 1, indent: 16, endIndent: 16),
                   ListTile(
                     leading: const Icon(Icons.mail_outline),
-                    title: const Text(S.feedback),
+                    title: Text(S.feedback),
                     onTap: () => _open(
                       'mailto:${AppConfig.supportEmail}?subject=${Uri.encodeComponent(S.feedbackSubject)}',
                     ),
@@ -152,7 +165,7 @@ class SettingsPage extends ConsumerWidget {
                   const Divider(height: 1, indent: 16, endIndent: 16),
                   ListTile(
                     leading: const Icon(Icons.privacy_tip_outlined),
-                    title: const Text(S.privacyPolicy),
+                    title: Text(S.privacyPolicy),
                     onTap: () => _open(AppConfig.privacyPolicyUrl),
                   ),
                   // UMP consent revocation: visible only where the consent
@@ -169,7 +182,7 @@ class SettingsPage extends ConsumerWidget {
                             const Divider(height: 1, indent: 16, endIndent: 16),
                             ListTile(
                               leading: const Icon(Icons.tune_outlined),
-                              title: const Text(S.adsPrivacyOptions),
+                              title: Text(S.adsPrivacyOptions),
                               onTap: () =>
                                   AdService.showConsentRevocationForm(context),
                             ),
@@ -180,13 +193,13 @@ class SettingsPage extends ConsumerWidget {
                   const Divider(height: 1, indent: 16, endIndent: 16),
                   ListTile(
                     leading: const Icon(Icons.description_outlined),
-                    title: const Text(S.termsOfUse),
+                    title: Text(S.termsOfUse),
                     onTap: () => _open(AppConfig.termsOfUseUrl),
                   ),
                   const Divider(height: 1, indent: 16, endIndent: 16),
                   ListTile(
                     leading: const Icon(Icons.gavel_outlined),
-                    title: const Text(S.disclaimerEntry),
+                    title: Text(S.disclaimerEntry),
                     onTap: () => _showSources(context),
                   ),
                 ],
@@ -222,7 +235,7 @@ class SettingsPage extends ConsumerWidget {
             ? null
             : states.where((s) => s.code == app.stateCode).firstOrNull;
         return ListTile(
-          title: const Text(S.stateOfResidence),
+          title: Text(S.stateOfResidence),
           trailing: DropdownMenu<String>(
             initialSelection: current?.code,
             hintText: 'Select',
@@ -238,20 +251,48 @@ class SettingsPage extends ConsumerWidget {
     );
   }
 
+  void _pickLanguage(BuildContext context, AppStore store, AppState app) {
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      builder: (sheetContext) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final code in S.supportedCodes)
+              ListTile(
+                title: Text(S.languageNames[code] ?? code),
+                trailing: app.languageCode == code
+                    ? Icon(
+                        Icons.check_circle,
+                        color: AppColors.accentOf(sheetContext),
+                      )
+                    : null,
+                onTap: () {
+                  store.setLanguageCode(code);
+                  Navigator.of(sheetContext).pop();
+                },
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
   Future<void> _confirmReset(BuildContext context, AppStore store) async {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text(S.resetProgress),
-        content: const Text(S.resetConfirm),
+        title: Text(S.resetProgress),
+        content: Text(S.resetConfirm),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text(S.cancel),
+            child: Text(S.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text(S.reset),
+            child: Text(S.reset),
           ),
         ],
       ),
@@ -275,7 +316,7 @@ class SettingsPage extends ConsumerWidget {
                   ?.copyWith(fontWeight: FontWeight.w800),
             ),
             const SizedBox(height: 12),
-            const Text(S.sourcesBody),
+            Text(S.sourcesBody),
             const SizedBox(height: 12),
             const Text(
               'Sources: uscis.gov (M-1778, 100q)',

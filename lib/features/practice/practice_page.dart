@@ -87,7 +87,7 @@ class _PracticePageState extends ConsumerState<PracticePage> {
     final banksAsync = ref.watch(banksProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text(S.practiceTitle)),
+      appBar: AppBar(title: Text(S.practiceTitle)),
       body: SafeArea(
         child: banksAsync.when(
           loading: () => const Center(child: CircularProgressIndicator()),
@@ -207,7 +207,7 @@ class _PracticePageState extends ConsumerState<PracticePage> {
                 borderRadius: BorderRadius.circular(14),
               ),
             ),
-            child: const Text(S.getStarted),
+            child: Text(S.getStarted),
           ),
         ],
       ),
@@ -376,12 +376,12 @@ class _PracticePageState extends ConsumerState<PracticePage> {
                 borderRadius: BorderRadius.circular(14),
               ),
             ),
-            child: const Text(S.tryAgain),
+            child: Text(S.tryAgain),
           ),
           const SizedBox(height: 12),
           TextButton(
             onPressed: () => context.pop(),
-            child: const Text(S.finish),
+            child: Text(S.finish),
           ),
         ],
       ),

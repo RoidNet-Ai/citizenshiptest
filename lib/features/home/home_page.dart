@@ -17,7 +17,7 @@ class HomePage extends ConsumerWidget {
     final banksAsync = ref.watch(banksProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text(S.appName)),
+      appBar: AppBar(title: Text(S.appName)),
       body: SafeArea(
         child: banksAsync.when(
           loading: () => const Center(child: CircularProgressIndicator()),
@@ -253,7 +253,7 @@ class HomePage extends ConsumerWidget {
             FilledButton.tonalIcon(
               onPressed: () => context.go('/study'),
               icon: const Icon(Icons.play_arrow),
-              label: const Text(S.continueStudying),
+              label: Text(S.continueStudying),
             ),
           ],
         ),
@@ -265,11 +265,11 @@ class HomePage extends ConsumerWidget {
     return Card(
       child: ListTile(
         leading: const Icon(Icons.sync_alt),
-        title: const Text(
+        title: Text(
           S.answersThatChange,
-          style: TextStyle(fontWeight: FontWeight.w700),
+          style: const TextStyle(fontWeight: FontWeight.w700),
         ),
-        subtitle: const Text(S.answersThatChangeSub),
+        subtitle: Text(S.answersThatChangeSub),
         trailing: const Icon(Icons.chevron_right),
         onTap: () => context.push('/officials'),
       ),

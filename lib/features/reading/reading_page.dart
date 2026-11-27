@@ -52,7 +52,7 @@ class _ReadingPageState extends ConsumerState<ReadingPage> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text(S.readingTest)),
+      appBar: AppBar(title: Text(S.readingTest)),
       body: SafeArea(
         child: Builder(
           builder: (context) {
@@ -114,7 +114,7 @@ class _ReadingPageState extends ConsumerState<ReadingPage> {
                         onPressed: () => _grade(false),
                         icon: Icon(Icons.refresh,
                             color: AppColors.accentOf(context)),
-                        label: const Text(S.needsPractice),
+                        label: Text(S.needsPractice),
                         style: OutlinedButton.styleFrom(
                           minimumSize: const Size.fromHeight(52),
                           shape: RoundedRectangleBorder(
@@ -127,7 +127,7 @@ class _ReadingPageState extends ConsumerState<ReadingPage> {
                       child: FilledButton.icon(
                         onPressed: () => _grade(true),
                         icon: const Icon(Icons.check),
-                        label: const Text(S.iReadIt),
+                        label: Text(S.iReadIt),
                         style: FilledButton.styleFrom(
                           backgroundColor: AppColors.successLight,
                           minimumSize: const Size.fromHeight(52),
@@ -168,7 +168,7 @@ class _ReadingPageState extends ConsumerState<ReadingPage> {
                 minimumSize: const Size.fromHeight(52),
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14))),
-            child: const Text(S.getStarted),
+            child: Text(S.getStarted),
           ),
         ],
       ),
@@ -197,7 +197,7 @@ class _ReadingPageState extends ConsumerState<ReadingPage> {
                 minimumSize: const Size.fromHeight(52),
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14))),
-            child: const Text(S.finish),
+            child: Text(S.finish),
           ),
         ],
       ),

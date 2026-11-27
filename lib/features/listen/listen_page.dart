@@ -97,7 +97,7 @@ class _ListenPageState extends ConsumerState<ListenPage> {
     final app = ref.watch(appProvider);
     final banksAsync = ref.watch(banksProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text(S.listenTitle)),
+      appBar: AppBar(title: Text(S.listenTitle)),
       body: SafeArea(
         child: banksAsync.when(
           loading: () => const Center(child: CircularProgressIndicator()),
@@ -251,7 +251,7 @@ class _ListenPageState extends ConsumerState<ListenPage> {
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14))),
             icon: const Icon(Icons.play_arrow),
-            label: const Text(S.playAll),
+            label: Text(S.playAll),
           ),
         ],
       ),

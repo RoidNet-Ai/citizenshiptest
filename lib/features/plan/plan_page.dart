@@ -26,7 +26,7 @@ class PlanPage extends ConsumerWidget {
       if (!granted) {
         if (context.mounted) {
           ScaffoldMessenger.of(context)
-              .showSnackBar(const SnackBar(content: Text(S.reminderDenied)));
+              .showSnackBar(SnackBar(content: Text(S.reminderDenied)));
         }
         return;
       }
@@ -68,7 +68,7 @@ class PlanPage extends ConsumerWidget {
       minute: app.reminderMinutes % 60,
     );
     return Scaffold(
-      appBar: AppBar(title: const Text(S.studyPlan)),
+      appBar: AppBar(title: Text(S.studyPlan)),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 24),
@@ -124,8 +124,8 @@ class PlanPage extends ConsumerWidget {
               child: Column(
                 children: [
                   SwitchListTile(
-                    title: const Text(S.dailyReminder),
-                    subtitle: const Text(S.reminderSubtitle),
+                    title: Text(S.dailyReminder),
+                    subtitle: Text(S.reminderSubtitle),
                     value: app.reminderEnabled,
                     onChanged: (v) => _onReminderToggle(context, ref, v),
                   ),

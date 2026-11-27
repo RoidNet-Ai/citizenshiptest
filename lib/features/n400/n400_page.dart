@@ -65,7 +65,7 @@ class _N400PageState extends ConsumerState<N400Page> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text(S.n400Title)),
+      appBar: AppBar(title: Text(S.n400Title)),
       body: SafeArea(
         child: Builder(
           builder: (context) {
@@ -85,7 +85,7 @@ class _N400PageState extends ConsumerState<N400Page> {
                       Padding(
                         padding: const EdgeInsetsDirectional.only(end: 8),
                         child: ChoiceChip(
-                          label: const Text(S.allParts),
+                          label: Text(S.allParts),
                           selected: _part == null,
                           onSelected: (_) => _selectPart(null),
                         ),
@@ -207,7 +207,7 @@ class _N400PageState extends ConsumerState<N400Page> {
                           shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(14)),
                         ),
-                        child: const Text(S.previousQuestion),
+                        child: Text(S.previousQuestion),
                       ),
                     ),
                     const SizedBox(width: 12),
@@ -221,7 +221,7 @@ class _N400PageState extends ConsumerState<N400Page> {
                           shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(14)),
                         ),
-                        child: const Text(S.nextQuestion),
+                        child: Text(S.nextQuestion),
                       ),
                     ),
                   ],

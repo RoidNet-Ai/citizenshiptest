@@ -7,12 +7,23 @@ import 'package:in_app_review/in_app_review.dart';
 
 import 'app.dart';
 import 'core/config/app_config.dart';
+import 'core/l10n/strings.dart';
 import 'core/services/ad_service.dart';
 import 'core/store/app_store.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final prefs = await SharedPreferences.getInstance();
+  // Strings follow the stored language; first run uses the device language.
+  final storedLang = prefs.getString('languageCode');
+  if (storedLang == null) {
+    final device = WidgetsBinding.instance.platformDispatcher.locale
+        .languageCode;
+    S.setLocale(S.supportedCodes.contains(device) ? device : 'en');
+    await prefs.setString('languageCode', S.locale);
+  } else {
+    S.setLocale(storedLang);
+  }
   if (AppConfig.adsEnabled) {
     // UMP consent runs inside init; the cold-start app open ad shows once
     // consent and the first load complete. No-op in widget tests.

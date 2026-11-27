@@ -52,7 +52,7 @@ class _FlashcardsPageState extends ConsumerState<FlashcardsPage> {
     final banksAsync = ref.watch(banksProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text(S.flashcards)),
+      appBar: AppBar(title: Text(S.flashcards)),
       body: SafeArea(
         child: banksAsync.when(
           loading: () => const Center(child: CircularProgressIndicator()),
@@ -94,7 +94,7 @@ class _FlashcardsPageState extends ConsumerState<FlashcardsPage> {
                             borderRadius: BorderRadius.circular(14),
                           ),
                         ),
-                        child: const Text(S.getStarted),
+                        child: Text(S.getStarted),
                       ),
                     ],
                   ),
@@ -134,12 +134,12 @@ class _FlashcardsPageState extends ConsumerState<FlashcardsPage> {
                             borderRadius: BorderRadius.circular(14),
                           ),
                         ),
-                        child: const Text(S.restartDeck),
+                        child: Text(S.restartDeck),
                       ),
                       const SizedBox(height: 12),
                       TextButton(
                         onPressed: () => context.pop(),
-                        child: const Text(S.finish),
+                        child: Text(S.finish),
                       ),
                     ],
                   ),
@@ -206,7 +206,7 @@ class _FlashcardsPageState extends ConsumerState<FlashcardsPage> {
                             Icons.close,
                             color: AppColors.accentOf(context),
                           ),
-                          label: const Text(S.didntKnow),
+                          label: Text(S.didntKnow),
                           style: OutlinedButton.styleFrom(
                             minimumSize: const Size.fromHeight(50),
                             shape: RoundedRectangleBorder(
@@ -220,7 +220,7 @@ class _FlashcardsPageState extends ConsumerState<FlashcardsPage> {
                         child: FilledButton.icon(
                           onPressed: () => _mark(true, bank),
                           icon: const Icon(Icons.check),
-                          label: const Text(S.knewIt),
+                          label: Text(S.knewIt),
                           style: FilledButton.styleFrom(
                             backgroundColor: AppColors.successLight,
                             minimumSize: const Size.fromHeight(50),

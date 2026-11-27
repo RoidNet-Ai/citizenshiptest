@@ -1,0 +1,262 @@
+/// Filipino strings. Keys must match stringsEn.
+/// Pinapanatili sa English ang mga opisyal na termino: USCIS, N-400, 65/20.
+const stringsTl = <String, String>{
+  'appName': 'US Citizenship Test 2027',
+
+  // Onboarding
+  'welcomeTitle': 'Ipasa ang iyong U.S. citizenship test',
+  'welcomeBody':
+      'Bawat opisyal na USCIS civics question, ang totoong rules ng exam, at mga tool na ginawa para sa oral interview.',
+  'filingDateTitle': 'Kailan ka nag-file (o magfa-file) ng Form N-400?',
+  'filedBefore': 'Bago ang October 20, 2025',
+  'filedOnAfter': 'Noong o pagkatapos ng October 20, 2025',
+  'whichTest2025':
+      'Ang 2025 test ang sa iyo: 20 tanong nang pasalita mula sa 128, kailangan ng 12 tamang sagot para pumasa.',
+  'whichTest2008':
+      'Ang 2008 test ang sa iyo: 10 tanong nang pasalita mula sa 100, kailangan ng 6 tamang sagot para pumasa.',
+  'notSureYet': 'Hindi sigurado / hindi pa naka-file',
+  'notSureNote':
+      'Karamihan ng mga bagong applicant ay 2025 test ang kukunin. Puwede mo itong palitan anumang oras sa Settings.',
+  'seniorTitle':
+      '65 taong gulang ka ba o mas matanda, at 20+ taon nang permanent resident?',
+  'seniorNote':
+      'Puwede kang mag-aral ng mas maikling listahan na 20 tanong at kumuha ng test sa wikang pipiliin mo.',
+  'stateTitle': 'Saang state o territory ka nakatira?',
+  'stateNote':
+      'Ginagamit para sa mga sagot na nakadepende sa kung saan ka nakatira, tulad ng state capital mo. Puwede mo itong palitan mamaya.',
+  'disclaimerTitle': 'Magandang malaman',
+  'disclaimerBody':
+      'Ang app na ito ay hindi kaanib ng USCIS o ng anumang ahensya ng gobyerno. '
+      'Lahat ng tanong at sagot ay opisyal na study materials ng USCIS, na pampublikong impormasyon. '
+      'May mga sagot na nagbabago pagkatapos ng mga eleksyon o appointment - laging kumpirmahin ang kasalukuyang mga opisyal sa iyong interview. '
+      'Ipapakita ng app kung saan puwedeng mag-check.',
+  'agreeContinue': 'Naiintindihan ko - magpatuloy',
+  'getStarted': 'Magsimula',
+  'next': 'Susunod',
+  'back': 'Bumalik',
+  'skip': 'Laktawan muna',
+
+  // Navigation
+  'navHome': 'Home',
+  'navStudy': 'Aral',
+  'navExam': 'Exam',
+  'navStats': 'Progress',
+  'navSettings': 'Settings',
+
+  // Home
+  'readiness': 'Kahandaan',
+  'masteredOf': 'na-master',
+  'continueStudying': 'Ituloy ang pag-aaral',
+  'practice': 'Practice',
+  'flashcards': 'Flashcards',
+  'mockExam': 'Mock exam',
+  'mistakes': 'Mga mali',
+  'bookmarks': 'Naka-save',
+  'listenMode': 'Pakikinig',
+  'categories': 'Mga kategorya',
+  'dayStreak': 'araw na sunod-sunod',
+  'examsTaken': 'exam na nagawa',
+  'passRate': 'passing rate',
+  'quickActions': 'Mga mabilisang aksyon',
+  'answersThatChange': 'Mga sagot na nagbabago',
+  'answersThatChangeSub':
+      'Mga opisyal, senador, gobernador mo - i-check bago ang interview',
+
+  // Study
+  'studyAll': 'Lahat ng tanong',
+  'searchQuestions': 'Maghanap ng tanong',
+  'officialAnswers': 'Mga opisyal na sagot',
+  'tapToReveal': 'I-tap para makita ang mga sagot',
+  'starredOnly': '65/20 list',
+  'variableAnswer':
+      'Ang sagot na ito ay nakadepende sa iyo o nagbabago sa paglipas ng panahon',
+
+  // Practice
+  'practiceTitle': 'Practice',
+  'correct': 'Tama!',
+  'notQuite': 'Hindi pa tama',
+  'acceptableAnswers': 'Tinatanggap ng USCIS ang mga sagot na ito:',
+  'nextQuestion': 'Susunod na tanong',
+  'finish': 'Tapos na',
+  'sessionComplete': 'Tapos na ang session',
+  'youAnswered': 'Sinagutan mo ang',
+
+  // Flashcards
+  'knewIt': 'Alam ko ito',
+  'didntKnow': 'Hindi ko alam',
+  'tapToFlip': 'I-tap ang card para makita ang mga sagot',
+  'deckFinished': 'Tapos na ang deck',
+  'restartDeck': 'Simulan ulit ang deck',
+
+  // Exam
+  'examTitle': 'Mock exam',
+  'examHowItWorks': 'Kapareho ng totoong interview',
+  'examRules2025':
+      'Magtatanong ang officer ng hanggang {0} tanong. Pasado sa {1} tamang sagot, bagsak sa {2} maling sagot. Humihinto ang interview sa sandaling pumasa o bumagsak ka.',
+  'examRules2008':
+      'Magtatanong ang officer ng hanggang 10 tanong. Pasado ka sa 6 tamang sagot.',
+  'examRules6520':
+      'Tatanungin ka ng hanggang 10 tanong mula sa iyong espesyal na listahan na 20 tanong. Pasado ka sa 6 tamang sagot.',
+  'startExam': 'Simulan ang exam',
+  'readAloud': 'Basahin nang malakas',
+  'showAnswers': 'Ipakita ang mga opisyal na sagot',
+  'iAnsweredCorrectly': 'Tama ang sagot ko',
+  'iWasWrong': 'Mali ako',
+  'youPassed': 'Pumasa ka!',
+  'youFailed': 'Hindi sa ngayon',
+  'passMessage':
+      'Papasa ka sana sa totoong civics test ngayong araw. Ituloy lang hanggang sa interview mo.',
+  'failMessage':
+      'Sa totoong test, dito rin humihinto. I-review ang mga mali mo at subukan ulit - malapit ka na.',
+  'examStoppedEarly':
+      'Maagang natapos ang interview, gaya ng nangyayari sa totoo.',
+  'tryAgain': 'Subukan ulit',
+  'reviewMistakes': 'I-review ang mga mali',
+
+  // Mistakes
+  'mistakesTitle': 'Mga maling dapat i-review',
+  'noMistakes': 'Walang mga mali ngayon. Magaling.',
+  'clearWhenMastered':
+      'Aalis ang tanong sa listahang ito kapag nasagutan mo ito nang tama nang dalawang beses.',
+
+  // Stats
+  'statsTitle': 'Progress mo',
+  'byCategory': 'Ayos sa kategorya',
+  'examHistory': 'History ng exam',
+  'noExamsYet': 'Wala pang mock exam. Magsagawa ng isa sa Exam tab.',
+  'accuracy': 'Accuracy',
+  'questionsSeen': 'Mga tanong na nakita',
+  'passed': 'PASADO',
+  'failed': 'BAGSAK',
+
+  // Officials page
+  'officialsTitle': 'Mga sagot na nagbabago',
+  'officialsIntro':
+      'Tinatanong ng USCIS ang mga opisyal na nakaupo sa araw ng IYONG interview. Nagbabago ang mga ito pagkatapos ng mga eleksyon at appointment. Laging mag-verify bago ang interview mo:',
+  'federalNow': 'Mga pederal na opisyal (USCIS update page, Sept 2025)',
+  'president': 'Pangulo',
+  'vicePresident': 'Pangalawang Pangulo',
+  'speaker': 'Speaker of the House',
+  'chiefJustice': 'Chief Justice',
+  'inYourState': 'Sa state mo',
+  'stateCapital': 'State capital',
+  'yourSenators': 'Ang mga U.S. senator mo',
+  'yourRepresentative': 'Ang kinatawan mo',
+  'yourGovernor': 'Ang gobernador mo',
+  'checkAt': 'Mag-check sa',
+  'chooseStateFirst':
+      'Piliin ang state mo sa Settings para makita ang mga lokal na sagot dito.',
+  'dcNote':
+      'Ang Washington, D.C. ay walang mga U.S. senator at walang voting representative.',
+  'territoryNote':
+      'Ang mga territory ay walang mga U.S. senator; may ilan na may nonvoting delegate.',
+  'officialUpdates': 'USCIS: tingnan ang mga update sa test',
+
+  // Settings
+  'appLanguage': 'Wika ng app',
+  'settingsTitle': 'Settings',
+  'testSection': 'Ang test mo',
+  'testVersion': 'Bersyon ng test',
+  'test2025': '2025 test (128 tanong)',
+  'test2008': '2008 test (100 tanong)',
+  'mode6520label': '65/20 na mas maikling listahan',
+  'mode6520sub': 'Pag-aralan lang ang 20 may star na tanong',
+  'stateOfResidence': 'State / territory',
+  'displaySection': 'Display',
+  'themeLabel': 'Tema',
+  'themeSystem': 'System',
+  'themeLight': 'Maliwanag',
+  'themeDark': 'Madilim',
+  'textSize': 'Laki ng text',
+  'speechRate': 'Bilis ng pagbasa',
+  'dataSection': 'Ang data mo',
+  'resetProgress': 'I-reset ang lahat ng progress',
+  'resetConfirm':
+      'Buburahin nito ang stats, naka-save na tanong, at exam history mo sa device na ito. Magpatuloy?',
+  'cancel': 'Kanselahin',
+  'reset': 'I-reset',
+  'aboutSection': 'Tungkol dito',
+  'shareApp': 'I-share ang app na ito',
+  'rateApp': 'I-rate ang app na ito',
+  'feedback': 'Magpadala ng feedback',
+  'privacyPolicy': 'Privacy policy',
+  'adsPrivacyOptions': 'Mga privacy option ng ads',
+  'termsOfUse': 'Terms of use',
+  'disclaimerEntry': 'Legal disclaimer at mga source',
+  'version': 'Bersyon',
+  'shareText':
+      'Nag-aaral ka ba para sa U.S. citizenship test? Ang app na ito ay may bawat opisyal na USCIS question at ang totoong rules ng exam: ',
+  'feedbackSubject': 'US Citizenship Test - feedback',
+  'sourcesBody':
+      'Mga tanong at sagot: opisyal na USCIS civics study materials (pampublikong impormasyon ayon sa mga polisiya ng uscis.gov). '
+      'Ang app na ito ay hindi kaanib, iniendorso, o konektado sa USCIS, DHS, o anumang ahensya ng gobyerno. '
+      'Walang ginagamit na mga imahe, logo, o seal ng USCIS. Laging kumpirmahin sa interview mo ang mga sagot na nagbabago.',
+
+  // Splash
+  'loading': 'Inihahanda ang mga tanong mo...',
+  'ready': 'Handa na',
+
+  // Reading test
+  'readingTest': 'Reading test',
+  'readingIntro':
+      'Sa totoong interview, ipapakita ng officer sa iyo ang isang pangungusap sa tablet at ipababasa ito nang malakas. Kailangan mong basahin nang tama ang 1 sa 3 pangungusap. Mag-practice sa mga pangungusap na gawa lang sa opisyal na vocabulary list ng USCIS.',
+  'readThisSentence':
+      'Basahin nang malakas ang pangungusap na ito, tapos i-grade ang sarili nang tapat:',
+  'iReadIt': 'Nabasa ko nang tama',
+  'needsPractice': 'Kailangan ng practice',
+
+  // Writing test
+  'writingTest': 'Writing test',
+  'writingIntro':
+      'Sa totoong interview, babasahin ng officer nang malakas ang isang pangungusap at ipasusulat ito sa iyo sa tablet. Kailangan mong isulat nang tama ang 1 sa 3 pangungusap. Pakinggan ang bawat pangungusap at i-type ang naririnig mo. Lahat ng pangungusap ay gawa lang sa opisyal na vocabulary list ng USCIS.',
+  'listenAndWrite': 'Pakinggan ang pangungusap at isulat ang naririnig mo.',
+  'playSentence': 'I-play ang pangungusap',
+  'typeWhatYouHear': 'I-type ang naririnig mo',
+  'checkAnswer': 'I-check ang sagot',
+
+  // N-400 interview practice
+  'n400Title': 'N-400 interview practice',
+  'n400Short': 'N-400 interview',
+  'whyOfficerAsks': 'Bakit ito tinatanong ng officer',
+  'hearQuestion': 'Pakinggan ang tanong',
+  'allParts': 'Lahat ng bahagi',
+  'practiceAnswering':
+      'Sumagot nang malakas gamit ang SARILI mong totoong impormasyon, gaya sa interview.',
+  'previousQuestion': 'Nakaraan',
+
+  // Explanations
+  'whyThisAnswer': 'Bakit ito ang sagot',
+
+  // Listen mode
+  'listenTitle': 'Listen mode',
+
+  // Daily plan + reminders
+  'studyPlan': 'Study plan',
+  'dailyGoalLabel': 'Araw-araw na goal',
+  'questionsPerDay': '{0} tanong kada araw',
+  'dailyReminder': 'Araw-araw na reminder',
+  'reminderSubtitle':
+      'Isang lokal na notification kada araw. Walang umaalis sa telepono mo.',
+  'reminderOff': 'Naka-off',
+  'reminderDenied':
+      'Naka-off ang notifications para sa app na ito. I-enable sa system settings para makatanggap ng reminders.',
+  'reminderTitle': 'Oras na ng civics practice mo',
+  'reminderBody':
+      'Mag-aral ng {0} tanong ngayon para hindi maputol ang streak mo.',
+
+  // Spoken mock interview
+  'spokenInterview': 'Spoken interview',
+  'spokenIntro':
+      'Pinakamalapit sa totohanan: binabasa ng app nang malakas ang bawat tanong, sasagot ka gamit ang boses mo, tapos maririnig mo ang mga opisyal na sagot at ie-grade mo ang sarili nang tapat.',
+  'yourTurn': 'Ikaw naman - sumagot nang malakas',
+  'hearOfficialAnswers': 'Pakinggan ang mga opisyal na sagot',
+  'question': 'Tanong',
+  'listenIntro':
+      'Hands-free na practice: bawat tanong at mga opisyal na sagot nito ay binabasa nang malakas, isa-isa. Pasalita ang totoong interview, kaya mahalaga ang pag-ensayo ng tainga.',
+  'playAll': 'I-play lahat ng tanong',
+  'speechSpeed': 'Bilis',
+  'listenFinished': 'Natapos mo ang buong bank. Magaling!',
+
+  // Misc
+  'pressBackAgainToExit': 'I-press ulit ang back para lumabas',
+};

@@ -25,7 +25,7 @@ class OfficialsPage extends ConsumerWidget {
     final statesAsync = ref.watch(statesProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text(S.officialsTitle)),
+      appBar: AppBar(title: Text(S.officialsTitle)),
       body: SafeArea(
         child: statesAsync.when(
           loading: () => const Center(child: CircularProgressIndicator()),
@@ -47,7 +47,7 @@ class OfficialsPage extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(height: 8),
-                const Card(
+                Card(
                   child: Column(
                     children: [
                       ListTile(
@@ -122,7 +122,7 @@ class OfficialsPage extends ConsumerWidget {
                         if (!mine.territory) ...[
                           const Divider(height: 1, indent: 16, endIndent: 16),
                           ListTile(
-                            title: const Text(S.stateCapital),
+                            title: Text(S.stateCapital),
                             trailing: Text(
                               mine.capital,
                               style: const TextStyle(

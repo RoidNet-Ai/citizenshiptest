@@ -103,7 +103,7 @@ class _ExamPageState extends ConsumerState<ExamPage> {
     final banksAsync = ref.watch(banksProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text(S.examTitle)),
+      appBar: AppBar(title: Text(S.examTitle)),
       body: SafeArea(
         child: banksAsync.when(
           loading: () => const Center(child: CircularProgressIndicator()),
@@ -180,7 +180,7 @@ class _ExamPageState extends ConsumerState<ExamPage> {
               borderRadius: BorderRadius.circular(14),
             ),
           ),
-          child: const Text(S.startExam),
+          child: Text(S.startExam),
         ),
       ],
     );
@@ -309,7 +309,7 @@ class _ExamPageState extends ConsumerState<ExamPage> {
                   child: OutlinedButton.icon(
                     onPressed: () => _mark(false, bank),
                     icon: Icon(Icons.close, color: AppColors.accentOf(context)),
-                    label: const Text(S.iWasWrong),
+                    label: Text(S.iWasWrong),
                     style: OutlinedButton.styleFrom(
                       minimumSize: const Size.fromHeight(52),
                       shape: RoundedRectangleBorder(
@@ -323,7 +323,7 @@ class _ExamPageState extends ConsumerState<ExamPage> {
                   child: FilledButton.icon(
                     onPressed: () => _mark(true, bank),
                     icon: const Icon(Icons.check),
-                    label: const Text(S.iAnsweredCorrectly),
+                    label: Text(S.iAnsweredCorrectly),
                     style: FilledButton.styleFrom(
                       backgroundColor: AppColors.successLight,
                       minimumSize: const Size.fromHeight(52),
@@ -416,12 +416,12 @@ class _ExamPageState extends ConsumerState<ExamPage> {
                 borderRadius: BorderRadius.circular(14),
               ),
             ),
-            child: const Text(S.tryAgain),
+            child: Text(S.tryAgain),
           ),
           const SizedBox(height: 12),
           TextButton(
             onPressed: () => context.push('/mistakes'),
-            child: const Text(S.reviewMistakes),
+            child: Text(S.reviewMistakes),
           ),
         ],
       ),

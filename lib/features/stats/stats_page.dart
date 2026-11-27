@@ -17,7 +17,7 @@ class StatsPage extends ConsumerWidget {
     final banksAsync = ref.watch(banksProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text(S.statsTitle)),
+      appBar: AppBar(title: Text(S.statsTitle)),
       bottomNavigationBar: const BannerAdWidget(),
       body: SafeArea(
         child: banksAsync.when(

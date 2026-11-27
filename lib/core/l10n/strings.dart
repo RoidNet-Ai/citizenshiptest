@@ -1,262 +1,242 @@
-/// English-first strings (architecture ready for more locales later).
-/// Kept as one class so every user-facing string is easy to find and audit.
+/// Locale-aware strings. One class so every user-facing string is easy to
+/// find and audit; call sites stay `S.xxx`. The active locale map is chosen
+/// with [S.setLocale]; missing keys fall back to English.
+library;
+
+import 'strings_en.dart';
+import 'strings_ar.dart';
+import 'strings_es.dart';
+import 'strings_zh.dart';
+import 'strings_vi.dart';
+import 'strings_tl.dart';
+import 'strings_hi.dart';
+
 class S {
   S._();
 
-  static const appName = 'Citizenship Test Prep 2027';
+  /// Supported UI languages (store listings match these).
+  static const supportedCodes = ['en', 'ar', 'es', 'zh', 'vi', 'tl', 'hi'];
 
-  // Onboarding
-  static const welcomeTitle = 'Pass your U.S. citizenship test';
-  static const welcomeBody =
-      'Every official USCIS civics question, the real exam rules, and tools built for the oral interview.';
-  static const filingDateTitle = 'When did you (or will you) file Form N-400?';
-  static const filedBefore = 'Before October 20, 2025';
-  static const filedOnAfter = 'On or after October 20, 2025';
-  static const whichTest2025 =
-      'You will take the 2025 test: 20 spoken questions from 128, 12 correct to pass.';
-  static const whichTest2008 =
-      'You will take the 2008 test: 10 spoken questions from 100, 6 correct to pass.';
-  static const notSureYet = 'Not sure / not filed yet';
-  static const notSureNote =
-      'Most new applicants take the 2025 test. You can switch any time in Settings.';
-  static const seniorTitle =
-      'Are you 65 or older and a 20+ year permanent resident?';
-  static const seniorNote =
-      'You may study a shorter list of 20 questions and take the test in the language of your choice.';
-  static const stateTitle = 'Which state or territory do you live in?';
-  static const stateNote =
-      'Used for answers that depend on where you live, like your state capital. You can change it later.';
-  static const disclaimerTitle = 'Good to know';
-  static const disclaimerBody =
-      'This app is not affiliated with USCIS or any government agency. '
-      'All questions and answers are the official USCIS study materials, which are public information. '
-      'Some answers change after elections or appointments - always confirm the current officials at your interview. '
-      'The app shows you where to check.';
-  static const agreeContinue = 'I understand - continue';
-  static const getStarted = 'Get started';
-  static const next = 'Next';
-  static const back = 'Back';
-  static const skip = 'Skip for now';
+  /// Native names for the settings language picker, keyed by code.
+  static const languageNames = {
+    'en': 'English',
+    'ar': 'العربية',
+    'es': 'Español',
+    'zh': '中文（简体）',
+    'vi': 'Tiếng Việt',
+    'tl': 'Filipino',
+    'hi': 'हिन्दी',
+  };
 
-  // Navigation
-  static const navHome = 'Home';
-  static const navStudy = 'Study';
-  static const navExam = 'Exam';
-  static const navStats = 'Stats';
-  static const navSettings = 'Settings';
+  static const _maps = <String, Map<String, String>>{
+    'en': stringsEn,
+    'ar': stringsAr,
+    'es': stringsEs,
+    'zh': stringsZh,
+    'vi': stringsVi,
+    'tl': stringsTl,
+    'hi': stringsHi,
+  };
 
-  // Home
-  static const readiness = 'Readiness';
-  static const masteredOf = 'mastered';
-  static const continueStudying = 'Continue studying';
-  static const practice = 'Practice';
-  static const flashcards = 'Flashcards';
-  static const mockExam = 'Mock exam';
-  static const mistakes = 'Mistakes';
-  static const bookmarks = 'Saved';
-  static const listenMode = 'Listen';
-  static const categories = 'Categories';
-  static const dayStreak = 'day streak';
-  static const examsTaken = 'exams taken';
-  static const passRate = 'pass rate';
-  static const quickActions = 'Quick actions';
-  static const answersThatChange = 'Answers that change';
-  static const answersThatChangeSub =
-      'Officials, senators, your governor - check before the interview';
+  static String _locale = 'en';
+  static Map<String, String> _t = stringsEn;
 
-  // Study
-  static const studyAll = 'All questions';
-  static const searchQuestions = 'Search questions';
-  static const officialAnswers = 'Official answers';
-  static const tapToReveal = 'Tap to reveal the answers';
-  static const starredOnly = '65/20 list';
-  static const variableAnswer =
-      'This answer depends on you or changes over time';
+  static String get locale => _locale;
+  static bool get isRtl => _locale == 'ar';
 
-  // Practice
-  static const practiceTitle = 'Practice';
-  static const correct = 'Correct!';
-  static const notQuite = 'Not quite';
-  static const acceptableAnswers = 'USCIS accepts these answers:';
-  static const nextQuestion = 'Next question';
-  static const finish = 'Finish';
-  static const sessionComplete = 'Session complete';
-  static const youAnswered = 'You answered';
+  static void setLocale(String code) {
+    _locale = _maps.containsKey(code) ? code : 'en';
+    _t = _maps[_locale]!;
+  }
 
-  // Flashcards
-  static const knewIt = 'I knew it';
-  static const didntKnow = 'I didn\'t know';
-  static const tapToFlip = 'Tap the card to see the answers';
-  static const deckFinished = 'Deck finished';
-  static const restartDeck = 'Restart deck';
+  static String _v(String key) => _t[key] ?? stringsEn[key] ?? key;
 
-  // Exam
-  static const examTitle = 'Mock exam';
-  static const examHowItWorks = 'Just like the real interview';
-  static String examRules2025(int asked, int pass, int fail) =>
-      'The officer asks up to $asked questions. $pass correct answers pass, $fail wrong answers fail. The interview stops as soon as you pass or fail.';
-  static const examRules2008 =
-      'The officer asks up to 10 questions. You pass with 6 correct answers.';
-  static const examRules6520 =
-      'You will be asked up to 10 questions from your special list of 20. You pass with 6 correct answers.';
-  static const startExam = 'Start exam';
-  static const readAloud = 'Read aloud';
-  static const showAnswers = 'Show official answers';
-  static const iAnsweredCorrectly = 'I answered correctly';
-  static const iWasWrong = 'I got it wrong';
-  static const youPassed = 'You passed!';
-  static const youFailed = 'Not this time';
-  static const passMessage =
-      'You would have passed the real civics test today. Keep the streak going until your interview.';
-  static const failMessage =
-      'The real test stops here too. Review your mistakes and try again - you are getting closer.';
-  static const examStoppedEarly =
-      'The interview ended early, exactly like the real one.';
-  static const tryAgain = 'Try again';
-  static const reviewMistakes = 'Review mistakes';
+  static String _f(String key, List<Object> args) {
+    var s = _v(key);
+    for (var i = 0; i < args.length; i++) {
+      s = s.replaceAll('{$i}', '${args[i]}');
+    }
+    return s;
+  }
 
-  // Mistakes
-  static const mistakesTitle = 'Mistakes to review';
-  static const noMistakes = 'No mistakes right now. Great work.';
-  static const clearWhenMastered =
-      'A question leaves this list once you answer it correctly twice.';
-
-  // Stats
-  static const statsTitle = 'Your progress';
-  static const byCategory = 'By category';
-  static const examHistory = 'Exam history';
-  static const noExamsYet = 'No mock exams yet. Take one from the Exam tab.';
-  static const accuracy = 'Accuracy';
-  static const questionsSeen = 'Questions seen';
-  static const passed = 'PASSED';
-  static const failed = 'FAILED';
-
-  // Officials page
-  static const officialsTitle = 'Answers that change';
-  static const officialsIntro =
-      'USCIS asks for the officials serving at the time of YOUR interview. These change after elections and appointments. Always verify before your interview:';
-  static const federalNow = 'Federal officials (USCIS update page, Sept 2025)';
-  static const president = 'President';
-  static const vicePresident = 'Vice President';
-  static const speaker = 'Speaker of the House';
-  static const chiefJustice = 'Chief Justice';
-  static const inYourState = 'In your state';
-  static const stateCapital = 'State capital';
-  static const yourSenators = 'Your U.S. senators';
-  static const yourRepresentative = 'Your U.S. representative';
-  static const yourGovernor = 'Your governor';
-  static const checkAt = 'Check at';
-  static const chooseStateFirst =
-      'Choose your state in Settings to see local answers here.';
-  static const dcNote =
-      'Washington, D.C. has no U.S. senators and no voting representative.';
-  static const territoryNote =
-      'Territories have no U.S. senators; some have a nonvoting delegate.';
-  static const officialUpdates = 'USCIS: check for test updates';
-
-  // Settings
-  static const settingsTitle = 'Settings';
-  static const testSection = 'Your test';
-  static const testVersion = 'Test version';
-  static const test2025 = '2025 test (128 questions)';
-  static const test2008 = '2008 test (100 questions)';
-  static const mode6520label = '65/20 shorter list';
-  static const mode6520sub = 'Study only the 20 starred questions';
-  static const stateOfResidence = 'State / territory';
-  static const displaySection = 'Display';
-  static const themeLabel = 'Theme';
-  static const themeSystem = 'System';
-  static const themeLight = 'Light';
-  static const themeDark = 'Dark';
-  static const textSize = 'Text size';
-  static const speechRate = 'Reading speed';
-  static const dataSection = 'Your data';
-  static const resetProgress = 'Reset all progress';
-  static const resetConfirm =
-      'This clears your stats, saved questions and exam history on this device. Continue?';
-  static const cancel = 'Cancel';
-  static const reset = 'Reset';
-  static const aboutSection = 'About';
-  static const shareApp = 'Share this app';
-  static const rateApp = 'Rate this app';
-  static const feedback = 'Send feedback';
-  static const privacyPolicy = 'Privacy policy';
-  static const adsPrivacyOptions = 'Ad privacy options';
-  static const termsOfUse = 'Terms of use';
-  static const disclaimerEntry = 'Legal disclaimer & sources';
-  static const version = 'Version';
-  static const shareText =
-      'Studying for the U.S. citizenship test? This app has every official USCIS question with the real exam rules: ';
-  static const feedbackSubject = 'Citizenship Test Prep - feedback';
-  static const sourcesBody =
-      'Questions and answers: official USCIS civics study materials (public information per uscis.gov website policies). '
-      'This app is not affiliated with, endorsed by, or connected to USCIS, DHS, or any government agency. '
-      'No USCIS images, logos, or seals are used. Always confirm answers that change at your interview.';
-
-  // Splash
-  static const loading = 'Preparing your questions...';
-  static const ready = 'Ready';
-
-  // Reading test (USCIS reading vocabulary, M-1122)
-  static const readingTest = 'Reading test';
-  static const readingIntro =
-      'In the real interview the officer shows you a sentence on a tablet and asks you to read it out loud. You must read 1 of 3 sentences correctly. Practice with sentences built only from the official USCIS vocabulary list.';
-  static const readThisSentence = 'Read this sentence out loud, then grade yourself honestly:';
-  static const iReadIt = 'I read it correctly';
-  static const needsPractice = 'Needs practice';
-
-  // Writing test (USCIS writing vocabulary, M-1122)
-  static const writingTest = 'Writing test';
-  static const writingIntro =
-      'In the real interview the officer reads a sentence out loud and asks you to write it on a tablet. You must write 1 of 3 sentences correctly. Listen to each sentence and type what you hear. All sentences use only the official USCIS vocabulary list.';
-  static const listenAndWrite = 'Listen to the sentence and write what you hear.';
-  static const playSentence = 'Play sentence';
-  static const typeWhatYouHear = 'Type what you hear';
-  static const checkAnswer = 'Check answer';
-
-  // N-400 interview practice
-  static const n400Title = 'N-400 interview practice';
-  static const n400Short = 'N-400 interview';
-  static const whyOfficerAsks = 'Why the officer asks this';
-  static const hearQuestion = 'Hear the question';
-  static const allParts = 'All parts';
-  static const practiceAnswering =
-      'Answer out loud with YOUR real information, like in the interview.';
-  static const previousQuestion = 'Previous';
-
-  // Explanations
-  static const whyThisAnswer = 'Why this is the answer';
-
-  // Listen mode
-  static const listenTitle = 'Listen mode';
-
-  // Daily plan + reminders (local notifications only)
-  static const studyPlan = 'Study plan';
-  static const dailyGoalLabel = 'Daily goal';
-  static String questionsPerDay(int n) => '$n questions per day';
-  static const dailyReminder = 'Daily reminder';
-  static const reminderSubtitle =
-      'One local notification per day. Nothing leaves your phone.';
-  static const reminderOff = 'Off';
-  static const reminderDenied =
-      'Notifications are off for this app. Enable them in system settings to get reminders.';
-  static const reminderTitle = 'Time for your civics practice';
-  static String reminderBody(int goal) =>
-      'Study $goal questions today to keep your streak going.';
-
-  // Spoken mock interview
-  static const spokenInterview = 'Spoken interview';
-  static const spokenIntro =
-      'The closest practice to the real thing: the app asks each question out loud, you answer with your voice, then you hear the official answers and grade yourself honestly.';
-  static const yourTurn = 'Your turn - answer out loud';
-  static const hearOfficialAnswers = 'Hear the official answers';
-  static const question = 'Question';
-  static const listenIntro =
-      'Hands-free practice: every question and its official answers read out loud, one after another. The real interview is spoken, so training your ear matters.';
-  static const playAll = 'Play all questions';
-  static const speechSpeed = 'Speed';
-  static const listenFinished = 'Finished the whole bank. Well done!';
-
-  // Misc
-  static const pressBackAgainToExit = 'Press back again to exit';
+  static String get appName => _v('appName');
+  static String get welcomeTitle => _v('welcomeTitle');
+  static String get welcomeBody => _v('welcomeBody');
+  static String get filingDateTitle => _v('filingDateTitle');
+  static String get filedBefore => _v('filedBefore');
+  static String get filedOnAfter => _v('filedOnAfter');
+  static String get whichTest2025 => _v('whichTest2025');
+  static String get whichTest2008 => _v('whichTest2008');
+  static String get notSureYet => _v('notSureYet');
+  static String get notSureNote => _v('notSureNote');
+  static String get seniorTitle => _v('seniorTitle');
+  static String get seniorNote => _v('seniorNote');
+  static String get stateTitle => _v('stateTitle');
+  static String get stateNote => _v('stateNote');
+  static String get disclaimerTitle => _v('disclaimerTitle');
+  static String get disclaimerBody => _v('disclaimerBody');
+  static String get agreeContinue => _v('agreeContinue');
+  static String get getStarted => _v('getStarted');
+  static String get next => _v('next');
+  static String get back => _v('back');
+  static String get skip => _v('skip');
+  static String get navHome => _v('navHome');
+  static String get navStudy => _v('navStudy');
+  static String get navExam => _v('navExam');
+  static String get navStats => _v('navStats');
+  static String get navSettings => _v('navSettings');
+  static String get readiness => _v('readiness');
+  static String get masteredOf => _v('masteredOf');
+  static String get continueStudying => _v('continueStudying');
+  static String get practice => _v('practice');
+  static String get flashcards => _v('flashcards');
+  static String get mockExam => _v('mockExam');
+  static String get mistakes => _v('mistakes');
+  static String get bookmarks => _v('bookmarks');
+  static String get listenMode => _v('listenMode');
+  static String get categories => _v('categories');
+  static String get dayStreak => _v('dayStreak');
+  static String get examsTaken => _v('examsTaken');
+  static String get passRate => _v('passRate');
+  static String get quickActions => _v('quickActions');
+  static String get answersThatChange => _v('answersThatChange');
+  static String get answersThatChangeSub => _v('answersThatChangeSub');
+  static String get studyAll => _v('studyAll');
+  static String get searchQuestions => _v('searchQuestions');
+  static String get officialAnswers => _v('officialAnswers');
+  static String get tapToReveal => _v('tapToReveal');
+  static String get starredOnly => _v('starredOnly');
+  static String get variableAnswer => _v('variableAnswer');
+  static String get practiceTitle => _v('practiceTitle');
+  static String get correct => _v('correct');
+  static String get notQuite => _v('notQuite');
+  static String get acceptableAnswers => _v('acceptableAnswers');
+  static String get nextQuestion => _v('nextQuestion');
+  static String get finish => _v('finish');
+  static String get sessionComplete => _v('sessionComplete');
+  static String get youAnswered => _v('youAnswered');
+  static String get knewIt => _v('knewIt');
+  static String get didntKnow => _v('didntKnow');
+  static String get tapToFlip => _v('tapToFlip');
+  static String get deckFinished => _v('deckFinished');
+  static String get restartDeck => _v('restartDeck');
+  static String get examTitle => _v('examTitle');
+  static String get examHowItWorks => _v('examHowItWorks');
+  static String get examRules2008 => _v('examRules2008');
+  static String get examRules6520 => _v('examRules6520');
+  static String get startExam => _v('startExam');
+  static String get readAloud => _v('readAloud');
+  static String get showAnswers => _v('showAnswers');
+  static String get iAnsweredCorrectly => _v('iAnsweredCorrectly');
+  static String get iWasWrong => _v('iWasWrong');
+  static String get youPassed => _v('youPassed');
+  static String get youFailed => _v('youFailed');
+  static String get passMessage => _v('passMessage');
+  static String get failMessage => _v('failMessage');
+  static String get examStoppedEarly => _v('examStoppedEarly');
+  static String get tryAgain => _v('tryAgain');
+  static String get reviewMistakes => _v('reviewMistakes');
+  static String get mistakesTitle => _v('mistakesTitle');
+  static String get noMistakes => _v('noMistakes');
+  static String get clearWhenMastered => _v('clearWhenMastered');
+  static String get statsTitle => _v('statsTitle');
+  static String get byCategory => _v('byCategory');
+  static String get examHistory => _v('examHistory');
+  static String get noExamsYet => _v('noExamsYet');
+  static String get accuracy => _v('accuracy');
+  static String get questionsSeen => _v('questionsSeen');
+  static String get passed => _v('passed');
+  static String get failed => _v('failed');
+  static String get officialsTitle => _v('officialsTitle');
+  static String get officialsIntro => _v('officialsIntro');
+  static String get federalNow => _v('federalNow');
+  static String get president => _v('president');
+  static String get vicePresident => _v('vicePresident');
+  static String get speaker => _v('speaker');
+  static String get chiefJustice => _v('chiefJustice');
+  static String get inYourState => _v('inYourState');
+  static String get stateCapital => _v('stateCapital');
+  static String get yourSenators => _v('yourSenators');
+  static String get yourRepresentative => _v('yourRepresentative');
+  static String get yourGovernor => _v('yourGovernor');
+  static String get checkAt => _v('checkAt');
+  static String get chooseStateFirst => _v('chooseStateFirst');
+  static String get dcNote => _v('dcNote');
+  static String get territoryNote => _v('territoryNote');
+  static String get officialUpdates => _v('officialUpdates');
+  static String get appLanguage => _v('appLanguage');
+  static String get settingsTitle => _v('settingsTitle');
+  static String get testSection => _v('testSection');
+  static String get testVersion => _v('testVersion');
+  static String get test2025 => _v('test2025');
+  static String get test2008 => _v('test2008');
+  static String get mode6520label => _v('mode6520label');
+  static String get mode6520sub => _v('mode6520sub');
+  static String get stateOfResidence => _v('stateOfResidence');
+  static String get displaySection => _v('displaySection');
+  static String get themeLabel => _v('themeLabel');
+  static String get themeSystem => _v('themeSystem');
+  static String get themeLight => _v('themeLight');
+  static String get themeDark => _v('themeDark');
+  static String get textSize => _v('textSize');
+  static String get speechRate => _v('speechRate');
+  static String get dataSection => _v('dataSection');
+  static String get resetProgress => _v('resetProgress');
+  static String get resetConfirm => _v('resetConfirm');
+  static String get cancel => _v('cancel');
+  static String get reset => _v('reset');
+  static String get aboutSection => _v('aboutSection');
+  static String get shareApp => _v('shareApp');
+  static String get rateApp => _v('rateApp');
+  static String get feedback => _v('feedback');
+  static String get privacyPolicy => _v('privacyPolicy');
+  static String get adsPrivacyOptions => _v('adsPrivacyOptions');
+  static String get termsOfUse => _v('termsOfUse');
+  static String get disclaimerEntry => _v('disclaimerEntry');
+  static String get version => _v('version');
+  static String get shareText => _v('shareText');
+  static String get feedbackSubject => _v('feedbackSubject');
+  static String get sourcesBody => _v('sourcesBody');
+  static String get loading => _v('loading');
+  static String get ready => _v('ready');
+  static String get readingTest => _v('readingTest');
+  static String get readingIntro => _v('readingIntro');
+  static String get readThisSentence => _v('readThisSentence');
+  static String get iReadIt => _v('iReadIt');
+  static String get needsPractice => _v('needsPractice');
+  static String get writingTest => _v('writingTest');
+  static String get writingIntro => _v('writingIntro');
+  static String get listenAndWrite => _v('listenAndWrite');
+  static String get playSentence => _v('playSentence');
+  static String get typeWhatYouHear => _v('typeWhatYouHear');
+  static String get checkAnswer => _v('checkAnswer');
+  static String get n400Title => _v('n400Title');
+  static String get n400Short => _v('n400Short');
+  static String get whyOfficerAsks => _v('whyOfficerAsks');
+  static String get hearQuestion => _v('hearQuestion');
+  static String get allParts => _v('allParts');
+  static String get practiceAnswering => _v('practiceAnswering');
+  static String get previousQuestion => _v('previousQuestion');
+  static String get whyThisAnswer => _v('whyThisAnswer');
+  static String get listenTitle => _v('listenTitle');
+  static String get studyPlan => _v('studyPlan');
+  static String get dailyGoalLabel => _v('dailyGoalLabel');
+  static String get dailyReminder => _v('dailyReminder');
+  static String get reminderSubtitle => _v('reminderSubtitle');
+  static String get reminderOff => _v('reminderOff');
+  static String get reminderDenied => _v('reminderDenied');
+  static String get reminderTitle => _v('reminderTitle');
+  static String get spokenInterview => _v('spokenInterview');
+  static String get spokenIntro => _v('spokenIntro');
+  static String get yourTurn => _v('yourTurn');
+  static String get hearOfficialAnswers => _v('hearOfficialAnswers');
+  static String get question => _v('question');
+  static String get listenIntro => _v('listenIntro');
+  static String get playAll => _v('playAll');
+  static String get speechSpeed => _v('speechSpeed');
+  static String get listenFinished => _v('listenFinished');
+  static String get pressBackAgainToExit => _v('pressBackAgainToExit');
+  static String examRules2025(int asked, int pass, int fail) => _f('examRules2025', [asked, pass, fail]);
+  static String questionsPerDay(int n) => _f('questionsPerDay', [n]);
+  static String reminderBody(int goal) => _f('reminderBody', [goal]);
 }

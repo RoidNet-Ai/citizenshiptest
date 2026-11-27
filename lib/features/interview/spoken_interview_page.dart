@@ -137,7 +137,7 @@ class _SpokenInterviewPageState extends ConsumerState<SpokenInterviewPage> {
     final banksAsync = ref.watch(banksProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text(S.spokenInterview)),
+      appBar: AppBar(title: Text(S.spokenInterview)),
       body: SafeArea(
         child: banksAsync.when(
           loading: () => const Center(child: CircularProgressIndicator()),
@@ -194,7 +194,7 @@ class _SpokenInterviewPageState extends ConsumerState<SpokenInterviewPage> {
               ),
             ),
             icon: const Icon(Icons.play_arrow),
-            label: const Text(S.startExam),
+            label: Text(S.startExam),
           ),
         ],
       ),
@@ -296,7 +296,7 @@ class _SpokenInterviewPageState extends ConsumerState<SpokenInterviewPage> {
               ),
             ),
             icon: const Icon(Icons.hearing),
-            label: const Text(S.hearOfficialAnswers),
+            label: Text(S.hearOfficialAnswers),
           )
         else
           Row(
@@ -305,7 +305,7 @@ class _SpokenInterviewPageState extends ConsumerState<SpokenInterviewPage> {
                 child: OutlinedButton.icon(
                   onPressed: () => _mark(false, bank),
                   icon: Icon(Icons.close, color: AppColors.accentOf(context)),
-                  label: const Text(S.iWasWrong),
+                  label: Text(S.iWasWrong),
                   style: OutlinedButton.styleFrom(
                     minimumSize: const Size.fromHeight(52),
                     shape: RoundedRectangleBorder(
@@ -319,7 +319,7 @@ class _SpokenInterviewPageState extends ConsumerState<SpokenInterviewPage> {
                 child: FilledButton.icon(
                   onPressed: () => _mark(true, bank),
                   icon: const Icon(Icons.check),
-                  label: const Text(S.iAnsweredCorrectly),
+                  label: Text(S.iAnsweredCorrectly),
                   style: FilledButton.styleFrom(
                     backgroundColor: AppColors.successLight,
                     minimumSize: const Size.fromHeight(52),
@@ -395,7 +395,7 @@ class _SpokenInterviewPageState extends ConsumerState<SpokenInterviewPage> {
                 borderRadius: BorderRadius.circular(14),
               ),
             ),
-            child: const Text(S.finish),
+            child: Text(S.finish),
           ),
         ],
       ),

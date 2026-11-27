@@ -61,6 +61,7 @@ class AppState {
     required this.mode6520,
     required this.stateCode,
     required this.themeCode,
+    required this.languageCode,
     required this.textScale,
     required this.ttsRate,
     required this.correctCounts,
@@ -78,6 +79,7 @@ class AppState {
   final bool mode6520;
   final String stateCode; // '' = not chosen
   final String themeCode; // 'system' | 'light' | 'dark'
+  final String languageCode; // 'en' | 'ar' | 'es' | 'zh' | 'vi' | 'tl' | 'hi'
   final double textScale; // 0.9 / 1.0 / 1.15 / 1.3
   final double ttsRate; // speech rate 0.3 - 0.7
   final Map<String, int> correctCounts; // 'version:n' -> times correct
@@ -95,6 +97,7 @@ class AppState {
     mode6520: false,
     stateCode: '',
     themeCode: 'system',
+    languageCode: 'en',
     textScale: 1.0,
     ttsRate: 0.45,
     correctCounts: {},
@@ -113,6 +116,7 @@ class AppState {
     bool? mode6520,
     String? stateCode,
     String? themeCode,
+    String? languageCode,
     double? textScale,
     double? ttsRate,
     Map<String, int>? correctCounts,
@@ -129,6 +133,7 @@ class AppState {
     mode6520: mode6520 ?? this.mode6520,
     stateCode: stateCode ?? this.stateCode,
     themeCode: themeCode ?? this.themeCode,
+    languageCode: languageCode ?? this.languageCode,
     textScale: textScale ?? this.textScale,
     ttsRate: ttsRate ?? this.ttsRate,
     correctCounts: correctCounts ?? this.correctCounts,
@@ -200,6 +205,7 @@ class AppStore extends Notifier<AppState> {
       mode6520: _prefs.getBool('mode6520') ?? false,
       stateCode: _prefs.getString('stateCode') ?? '',
       themeCode: _prefs.getString('themeCode') ?? 'system',
+      languageCode: _prefs.getString('languageCode') ?? 'en',
       textScale: _prefs.getDouble('textScale') ?? 1.0,
       ttsRate: _prefs.getDouble('ttsRate') ?? 0.45,
       correctCounts: counts('correctCounts'),
@@ -225,6 +231,7 @@ class AppStore extends Notifier<AppState> {
     await _prefs.setBool('mode6520', state.mode6520);
     await _prefs.setString('stateCode', state.stateCode);
     await _prefs.setString('themeCode', state.themeCode);
+    await _prefs.setString('languageCode', state.languageCode);
     await _prefs.setDouble('textScale', state.textScale);
     await _prefs.setDouble('ttsRate', state.ttsRate);
     await _prefs.setString('correctCounts', jsonEncode(state.correctCounts));
@@ -282,6 +289,11 @@ class AppStore extends Notifier<AppState> {
 
   Future<void> setThemeCode(String code) async {
     state = state.copyWith(themeCode: code);
+    await _save();
+  }
+
+  Future<void> setLanguageCode(String code) async {
+    state = state.copyWith(languageCode: code);
     await _save();
   }
 

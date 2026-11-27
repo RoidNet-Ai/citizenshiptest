@@ -27,7 +27,7 @@ class _StudyPageState extends ConsumerState<StudyPage> {
     final banksAsync = ref.watch(banksProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text(S.navStudy)),
+      appBar: AppBar(title: Text(S.navStudy)),
       bottomNavigationBar: const BannerAdWidget(),
       body: SafeArea(
         child: banksAsync.when(
@@ -77,7 +77,7 @@ class _StudyPageState extends ConsumerState<StudyPage> {
                     ),
                     children: [
                       FilterChip(
-                        label: const Text(S.bookmarks),
+                        label: Text(S.bookmarks),
                         avatar: const Icon(Icons.bookmark_outline, size: 18),
                         selected: _bookmarkedOnly,
                         onSelected: (v) => setState(() => _bookmarkedOnly = v),
