@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
+import '../paywall/paywall_page.dart';
 
 class OnboardingPage extends ConsumerStatefulWidget {
   const OnboardingPage({super.key});
@@ -18,18 +19,24 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
   String _testVersion = '2025';
   bool _mode6520 = false;
   String _stateCode = '';
+  int _dailyGoal = 20;
+  String _interviewDate = ''; // yyyy-mm-dd, '' = not set
 
   void _next() => setState(() => _step++);
   void _back() => setState(() => _step--);
 
   Future<void> _finish() async {
-    await ref
-        .read(appProvider.notifier)
-        .completeOnboarding(
-          testVersion: _testVersion,
-          mode6520: _mode6520,
-          stateCode: _stateCode,
-        );
+    final store = ref.read(appProvider.notifier);
+    await store.setDailyGoal(_dailyGoal);
+    await store.setInterviewDate(_interviewDate);
+    await store.completeOnboarding(
+      testVersion: _testVersion,
+      mode6520: _mode6520,
+      stateCode: _stateCode,
+    );
+    if (!mounted) return;
+    // Value onboarding ends with the full-screen paywall (closable via X).
+    await PaywallPage.show(context, source: 'onboarding');
     if (mounted) context.go('/home');
   }
 
@@ -40,6 +47,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
       _filingDate(),
       _senior(),
       _statePicker(),
+      _goal(),
       _disclaimer(),
     ];
     return Scaffold(
@@ -286,6 +294,83 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
             child: Text(S.skip),
           ),
           const SizedBox(height: 8),
+          FilledButton(
+            onPressed: _next,
+            style: FilledButton.styleFrom(
+              minimumSize: const Size.fromHeight(52),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+              ),
+            ),
+            child: Text(S.next),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _goal() {
+    final theme = Theme.of(context);
+    String fmt(DateTime d) =>
+        '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+    return Padding(
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(
+            Icons.flag_outlined,
+            size: 44,
+            color: AppColors.seedOf(context),
+          ),
+          const SizedBox(height: 16),
+          Text(
+            S.goalTitle,
+            style: theme.textTheme.titleLarge?.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(S.goalSubtitle, style: theme.textTheme.bodyLarge),
+          const SizedBox(height: 16),
+          for (final g in const [10, 20, 30]) ...[
+            _option(
+              title: S.questionsPerDay(g),
+              subtitle: '',
+              selected: _dailyGoal == g,
+              onTap: () => setState(() => _dailyGoal = g),
+            ),
+            const SizedBox(height: 10),
+          ],
+          const SizedBox(height: 8),
+          Text(
+            S.interviewDateTitle,
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(S.interviewDateHint, style: theme.textTheme.bodySmall),
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            icon: const Icon(Icons.event_outlined),
+            label: Text(
+              _interviewDate.isEmpty ? S.interviewDateTitle : _interviewDate,
+            ),
+            onPressed: () async {
+              final now = DateTime.now();
+              final picked = await showDatePicker(
+                context: context,
+                initialDate: now.add(const Duration(days: 60)),
+                firstDate: now,
+                lastDate: now.add(const Duration(days: 730)),
+              );
+              if (picked != null) {
+                setState(() => _interviewDate = fmt(picked));
+              }
+            },
+          ),
+          const Spacer(),
           FilledButton(
             onPressed: _next,
             style: FilledButton.styleFrom(

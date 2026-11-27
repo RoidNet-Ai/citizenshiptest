@@ -9,6 +9,7 @@ import 'app.dart';
 import 'core/config/app_config.dart';
 import 'core/l10n/strings.dart';
 import 'core/services/ad_service.dart';
+import 'core/services/pro_service.dart';
 import 'core/store/app_store.dart';
 
 Future<void> main() async {
@@ -24,6 +25,8 @@ Future<void> main() async {
   } else {
     S.setLocale(storedLang);
   }
+  // RevenueCat / Pro state (no-op without dart-define keys, e.g. tests).
+  unawaited(ProService.init());
   if (AppConfig.adsEnabled) {
     // UMP consent runs inside init; the cold-start app open ad shows once
     // consent and the first load complete. No-op in widget tests.

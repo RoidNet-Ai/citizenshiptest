@@ -7,8 +7,10 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../core/config/app_config.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/services/ad_service.dart';
+import '../../core/services/pro_service.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
+import '../paywall/paywall_page.dart';
 
 class SettingsPage extends ConsumerWidget {
   const SettingsPage({super.key});
@@ -29,6 +31,57 @@ class SettingsPage extends ConsumerWidget {
         child: ListView(
           padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 24),
           children: [
+            _header(theme, S.proSection),
+            Card(
+              child: ValueListenableBuilder<bool>(
+                valueListenable: ProService.proNotifier,
+                builder: (context, isPro, _) {
+                  if (isPro) {
+                    return ListTile(
+                      leading: Icon(
+                        Icons.workspace_premium,
+                        color: AppColors.seedOf(context),
+                      ),
+                      title: Text(S.proActive),
+                      subtitle: _ProExpiryText(),
+                    );
+                  }
+                  return Column(
+                    children: [
+                      ListTile(
+                        leading: Icon(
+                          Icons.workspace_premium_outlined,
+                          color: AppColors.seedOf(context),
+                        ),
+                        title: Text(S.upgradeToPro),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: () => PaywallPage.show(
+                          context,
+                          source: 'settings',
+                        ),
+                      ),
+                      const Divider(height: 1),
+                      ListTile(
+                        leading: const Icon(Icons.history),
+                        title: Text(S.restorePurchases),
+                        onTap: () async {
+                          final ok = await ProService.restore();
+                          if (context.mounted) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                  ok ? S.proActive : S.restoreNoneFound,
+                                ),
+                              ),
+                            );
+                          }
+                        },
+                      ),
+                    ],
+                  );
+                },
+              ),
+            ),
             _header(theme, S.testSection),
             Card(
               child: Column(
@@ -368,6 +421,24 @@ class _VersionFooterState extends State<_VersionFooter> {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Shows the active pass expiry ("Pro until DATE") under the Pro status
+/// tile. Lifetime/yearly Pro has no pass expiry: renders nothing then.
+class _ProExpiryText extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<DateTime?>(
+      future: ProService.activePassExpiry(),
+      builder: (context, snap) {
+        final expiry = snap.data;
+        if (expiry == null) return const SizedBox.shrink();
+        final d =
+            '${expiry.year.toString().padLeft(4, '0')}-${expiry.month.toString().padLeft(2, '0')}-${expiry.day.toString().padLeft(2, '0')}';
+        return Text(S.proPassUntil(d));
+      },
     );
   }
 }

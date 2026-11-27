@@ -7,9 +7,12 @@ import '../../core/config/random_factory.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/models.dart';
 import '../../core/services/ad_service.dart';
+import '../../core/services/mock_quota.dart';
+import '../../core/services/pro_service.dart';
 import '../../core/services/tts_service.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
+import '../paywall/paywall_page.dart';
 
 /// Official-rules exam simulation. The real test is oral: the question is
 /// read, the applicant answers out loud, then marks their own result here.
@@ -38,17 +41,27 @@ class _ExamPageState extends ConsumerState<ExamPage> {
     return app.testVersion == '2025' && !app.mode6520;
   }
 
-  void _start(QuestionBank bank, AppState app) {
+  Future<void> _start(QuestionBank bank, AppState app) async {
+    // Free tier: one full mock start per day; Pro is unlimited.
+    if (!ProService.isPro && !await MockQuota.canStartFree()) {
+      if (!mounted) return;
+      final upgraded = await ensurePro(context, source: 'mock_limit');
+      if (!upgraded || !mounted) return;
+    }
+    await MockQuota.recordStart();
+    if (!mounted) return;
     final pool = List<Question>.from(
       app.mode6520 ? bank.starred : bank.questions,
     )..shuffle(randomFactory());
-    _exam = pool.take(_maxQuestions).toList();
-    _index = 0;
-    _correct = 0;
-    _wrong = 0;
-    _revealed = false;
-    _started = true;
-    _passed = null;
+    setState(() {
+      _exam = pool.take(_maxQuestions).toList();
+      _index = 0;
+      _correct = 0;
+      _wrong = 0;
+      _revealed = false;
+      _started = true;
+      _passed = null;
+    });
   }
 
   Future<void> _mark(bool correct, QuestionBank bank) async {
@@ -173,7 +186,7 @@ class _ExamPageState extends ConsumerState<ExamPage> {
         ),
         const SizedBox(height: 24),
         FilledButton(
-          onPressed: () => setState(() => _start(bank, app)),
+          onPressed: () => _start(bank, app),
           style: FilledButton.styleFrom(
             minimumSize: const Size.fromHeight(52),
             shape: RoundedRectangleBorder(

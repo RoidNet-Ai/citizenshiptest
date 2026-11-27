@@ -72,6 +72,7 @@ class AppState {
     required this.dailyGoal,
     required this.reminderEnabled,
     required this.reminderMinutes,
+    required this.interviewDate,
   });
 
   final bool onboarded;
@@ -90,6 +91,7 @@ class AppState {
   final int dailyGoal; // questions per day: 10, 20 or 30
   final bool reminderEnabled; // local-only daily reminder
   final int reminderMinutes; // reminder time, minutes since midnight
+  final String interviewDate; // yyyy-mm-dd, '' = not set
 
   static const initial = AppState(
     onboarded: false,
@@ -108,6 +110,7 @@ class AppState {
     dailyGoal: 20,
     reminderEnabled: false,
     reminderMinutes: 19 * 60,
+    interviewDate: '',
   );
 
   AppState copyWith({
@@ -127,6 +130,7 @@ class AppState {
     int? dailyGoal,
     bool? reminderEnabled,
     int? reminderMinutes,
+    String? interviewDate,
   }) => AppState(
     onboarded: onboarded ?? this.onboarded,
     testVersion: testVersion ?? this.testVersion,
@@ -144,6 +148,7 @@ class AppState {
     dailyGoal: dailyGoal ?? this.dailyGoal,
     reminderEnabled: reminderEnabled ?? this.reminderEnabled,
     reminderMinutes: reminderMinutes ?? this.reminderMinutes,
+    interviewDate: interviewDate ?? this.interviewDate,
   );
 
   String key(String version, int n) => '$version:$n';
@@ -222,6 +227,7 @@ class AppStore extends Notifier<AppState> {
       dailyGoal: _prefs.getInt('dailyGoal') ?? 20,
       reminderEnabled: _prefs.getBool('reminderEnabled') ?? false,
       reminderMinutes: _prefs.getInt('reminderMinutes') ?? 19 * 60,
+      interviewDate: _prefs.getString('interviewDate') ?? '',
     );
   }
 
@@ -248,6 +254,7 @@ class AppStore extends Notifier<AppState> {
     await _prefs.setInt('dailyGoal', state.dailyGoal);
     await _prefs.setBool('reminderEnabled', state.reminderEnabled);
     await _prefs.setInt('reminderMinutes', state.reminderMinutes);
+    await _prefs.setString('interviewDate', state.interviewDate);
   }
 
   void _touchStudyDay() {
@@ -309,6 +316,11 @@ class AppStore extends Notifier<AppState> {
 
   Future<void> setDailyGoal(int goal) async {
     state = state.copyWith(dailyGoal: goal);
+    await _save();
+  }
+
+  Future<void> setInterviewDate(String isoDate) async {
+    state = state.copyWith(interviewDate: isoDate);
     await _save();
   }
 
