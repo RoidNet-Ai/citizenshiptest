@@ -275,6 +275,11 @@ class _FlashcardsPageState extends ConsumerState<FlashcardsPage> {
     // centered when it fits. The user's pinned answer leads and is starred.
     final app = ref.read(appProvider);
     final preferred = app.preferredAnswers[app.key(app.testVersion, q.n)];
+    final translation = ref
+        .read(banksProvider)
+        .asData
+        ?.value[app.testVersion]
+        ?.i18n[app.languageCode]?[q.n];
     final ordered = [
       if (preferred != null && q.answers.contains(preferred)) preferred,
       ...q.answers.where((a) => a != preferred),
@@ -305,6 +310,38 @@ class _FlashcardsPageState extends ConsumerState<FlashcardsPage> {
                     ),
                   ),
                 ),
+              if (translation != null) ...[
+                const SizedBox(height: 16),
+                const Divider(color: Colors.white24, height: 1),
+                const SizedBox(height: 12),
+                Text(
+                  S.officialTranslation,
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    color: Colors.white70,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  translation.q,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                for (final a in translation.answers)
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(bottom: 4),
+                    child: Text(
+                      a,
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: Colors.white70,
+                      ),
+                    ),
+                  ),
+              ],
             ],
           ),
         ),
