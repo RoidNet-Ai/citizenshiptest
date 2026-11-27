@@ -57,6 +57,29 @@ void main() {
     }
   });
 
+  test('no distractor is another accepted answer of the same question', () {
+    // Madison/Hamilton both accept "One of the writers of the Federalist
+    // Papers"; a shared accepted answer must never appear as a distractor.
+    String norm(String a) =>
+        a.toLowerCase().replaceAll(RegExp(r'[^a-z0-9 ]'), '').trim();
+    for (final path in ['assets/data/civics_2008.json', 'assets/data/civics_2025.json']) {
+      final bank = _load(path);
+      for (final q in bank.questions) {
+        if (q.variable) continue;
+        final accepted = q.answers.map(norm).toSet();
+        final firstNorm = norm(q.answers.first);
+        for (var seed = 0; seed < 10; seed++) {
+          final options = buildOptions(q, bank, random: Random(seed));
+          // Options are shuffled, so exclude the correct answer by value.
+          for (final o in options.where((o) => norm(o) != firstNorm)) {
+            expect(accepted.contains(norm(o)), isFalse,
+                reason: '${bank.version} #${q.n}: distractor "$o" is accepted');
+          }
+        }
+      }
+    }
+  });
+
   test('every question still produces 4 options', () {
     for (final q in bank2025.questions) {
       final options = buildOptions(q, bank2025, random: Random(q.n * 7));

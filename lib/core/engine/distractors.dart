@@ -17,14 +17,20 @@ List<String> buildOptions(
 }) {
   final rnd = random ?? randomFactory();
   final correct = q.answers.first;
-  final norm = _norm(correct);
+  // A distractor must never be an accepted answer for THIS question, not
+  // just the first one: shared answers exist ("One of the writers of the
+  // Federalist Papers" is accepted for both Madison and Hamilton), and
+  // marking a USCIS-correct tap wrong fails the correctness bar.
+  final acceptedNorms = q.answers.map(_norm).toSet();
   final type = _typeOf(correct);
 
   bool clashes(String a) {
     final na = _norm(a);
-    if (na == norm) return true;
-    if (na.length > 3 && norm.contains(na)) return true;
-    if (norm.length > 3 && na.contains(norm)) return true;
+    if (acceptedNorms.contains(na)) return true;
+    for (final acc in acceptedNorms) {
+      if (na.length > 3 && acc.contains(na)) return true;
+      if (acc.length > 3 && na.contains(acc)) return true;
+    }
     return false;
   }
 
