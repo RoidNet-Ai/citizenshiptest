@@ -73,6 +73,7 @@ class AppState {
     required this.reminderEnabled,
     required this.reminderMinutes,
     required this.interviewDate,
+    required this.preferredAnswers,
   });
 
   final bool onboarded;
@@ -92,6 +93,7 @@ class AppState {
   final bool reminderEnabled; // local-only daily reminder
   final int reminderMinutes; // reminder time, minutes since midnight
   final String interviewDate; // yyyy-mm-dd, '' = not set
+  final Map<String, String> preferredAnswers; // 'version:n' -> the answer the user chose to memorize
 
   static const initial = AppState(
     onboarded: false,
@@ -111,6 +113,7 @@ class AppState {
     reminderEnabled: false,
     reminderMinutes: 19 * 60,
     interviewDate: '',
+    preferredAnswers: {},
   );
 
   AppState copyWith({
@@ -131,6 +134,7 @@ class AppState {
     bool? reminderEnabled,
     int? reminderMinutes,
     String? interviewDate,
+    Map<String, String>? preferredAnswers,
   }) => AppState(
     onboarded: onboarded ?? this.onboarded,
     testVersion: testVersion ?? this.testVersion,
@@ -149,6 +153,7 @@ class AppState {
     reminderEnabled: reminderEnabled ?? this.reminderEnabled,
     reminderMinutes: reminderMinutes ?? this.reminderMinutes,
     interviewDate: interviewDate ?? this.interviewDate,
+    preferredAnswers: preferredAnswers ?? this.preferredAnswers,
   );
 
   String key(String version, int n) => '$version:$n';
@@ -228,6 +233,11 @@ class AppStore extends Notifier<AppState> {
       reminderEnabled: _prefs.getBool('reminderEnabled') ?? false,
       reminderMinutes: _prefs.getInt('reminderMinutes') ?? 19 * 60,
       interviewDate: _prefs.getString('interviewDate') ?? '',
+      preferredAnswers: (_prefs.getString('preferredAnswers') == null)
+          ? {}
+          : (jsonDecode(_prefs.getString('preferredAnswers')!)
+                    as Map<String, dynamic>)
+                .map((k, v) => MapEntry(k, v as String)),
     );
   }
 
@@ -255,6 +265,10 @@ class AppStore extends Notifier<AppState> {
     await _prefs.setBool('reminderEnabled', state.reminderEnabled);
     await _prefs.setInt('reminderMinutes', state.reminderMinutes);
     await _prefs.setString('interviewDate', state.interviewDate);
+    await _prefs.setString(
+      'preferredAnswers',
+      jsonEncode(state.preferredAnswers),
+    );
   }
 
   void _touchStudyDay() {
@@ -347,6 +361,24 @@ class AppStore extends Notifier<AppState> {
         wrongCounts: {...state.wrongCounts, k: (state.wrongCounts[k] ?? 0) + 1},
       );
     }
+    await _save();
+  }
+
+  /// Pins [answer] as the one the user will say for question [n]; passing
+  /// null (or re-pinning the same answer) clears the pin.
+  Future<void> setPreferredAnswer(
+    String version,
+    int n,
+    String? answer,
+  ) async {
+    final k = state.key(version, n);
+    final next = {...state.preferredAnswers};
+    if (answer == null || next[k] == answer) {
+      next.remove(k);
+    } else {
+      next[k] = answer;
+    }
+    state = state.copyWith(preferredAnswers: next);
     await _save();
   }
 

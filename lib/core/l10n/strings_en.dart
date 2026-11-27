@@ -45,6 +45,8 @@ const stringsEn = <String, String>{
   'studyAll': 'All questions',
   'searchQuestions': 'Search questions',
   'officialAnswers': 'Official answers',
+  'myAnswer': 'My answer',
+  'chooseYourAnswer': 'Tap an answer to make it yours - it shows first and the interview reads it first.',
   'tapToReveal': 'Tap to reveal the answers',
   'starredOnly': '65/20 list',
   'variableAnswer': 'This answer depends on you or changes over time',

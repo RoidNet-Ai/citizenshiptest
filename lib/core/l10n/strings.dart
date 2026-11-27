@@ -104,6 +104,8 @@ class S {
   static String get studyAll => _v('studyAll');
   static String get searchQuestions => _v('searchQuestions');
   static String get officialAnswers => _v('officialAnswers');
+  static String get myAnswer => _v('myAnswer');
+  static String get chooseYourAnswer => _v('chooseYourAnswer');
   static String get tapToReveal => _v('tapToReveal');
   static String get starredOnly => _v('starredOnly');
   static String get variableAnswer => _v('variableAnswer');

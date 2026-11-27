@@ -142,6 +142,11 @@ class _QuestionCardState extends ConsumerState<_QuestionCard> {
     final k = app.key(app.testVersion, q.n);
     final correct = app.correctCounts[k] ?? 0;
     final wrong = app.wrongCounts[k] ?? 0;
+    final preferred = app.preferredAnswers[k];
+    final orderedAnswers = [
+      if (preferred != null && q.answers.contains(preferred)) preferred,
+      ...q.answers.where((a) => a != preferred),
+    ];
 
     return Card(
       child: Padding(
@@ -225,16 +230,69 @@ class _QuestionCardState extends ConsumerState<_QuestionCard> {
                   color: AppColors.seedOf(context),
                 ),
               ),
+              if (q.answers.length > 1) ...[
+                const SizedBox(height: 4),
+                Text(
+                  S.chooseYourAnswer,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
               const SizedBox(height: 6),
-              for (final a in q.answers)
+              for (final a in orderedAnswers)
                 Padding(
                   padding: const EdgeInsetsDirectional.only(bottom: 4),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text('•  '),
-                      Expanded(child: Text(a)),
-                    ],
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(8),
+                    onTap: q.answers.length > 1
+                        ? () => ref
+                              .read(appProvider.notifier)
+                              .setPreferredAnswer(app.testVersion, q.n, a)
+                        : null,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 2,
+                        horizontal: 4,
+                      ),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          if (a == preferred)
+                            Icon(
+                              Icons.check_circle,
+                              size: 18,
+                              color: AppColors.accentOf(context),
+                            )
+                          else
+                            const Text('•  '),
+                          if (a == preferred) const SizedBox(width: 4),
+                          Expanded(
+                            child: Text.rich(
+                              TextSpan(
+                                text: a,
+                                style: a == preferred
+                                    ? const TextStyle(
+                                        fontWeight: FontWeight.w700,
+                                      )
+                                    : null,
+                                children: [
+                                  if (a == preferred)
+                                    TextSpan(
+                                      text: '  ·  ${S.myAnswer}',
+                                      style: theme.textTheme.labelSmall
+                                          ?.copyWith(
+                                            color: AppColors.accentOf(context),
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                    ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
               if (q.explanation.isNotEmpty) ...[

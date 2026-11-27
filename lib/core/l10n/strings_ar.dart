@@ -64,6 +64,8 @@ const stringsAr = <String, String>{
   'studyAll': 'كل الأسئلة',
   'searchQuestions': 'ابحث في الأسئلة',
   'officialAnswers': 'الأجوبة الرسمية',
+  'myAnswer': 'إجابتي',
+  'chooseYourAnswer': 'اضغط على جواب لجعله إجابتك - يظهر أولاً وتقرأه المقابلة أولاً.',
   'tapToReveal': 'اضغط لإظهار الأجوبة',
   'starredOnly': 'قائمة 65/20',
   'variableAnswer': 'هذه الإجابة تعتمد عليك أو تتغير بمرور الوقت',

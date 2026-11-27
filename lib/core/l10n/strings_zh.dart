@@ -58,6 +58,8 @@ const stringsZh = <String, String>{
   'studyAll': '全部题目',
   'searchQuestions': '搜索题目',
   'officialAnswers': '官方答案',
+  'myAnswer': '我的答案',
+  'chooseYourAnswer': '轻点一个答案设为您的答案 - 它会优先显示，面试也会先读它。',
   'tapToReveal': '点击查看答案',
   'starredOnly': '65/20 清单',
   'variableAnswer': '此答案因您而异或会随时间变化',

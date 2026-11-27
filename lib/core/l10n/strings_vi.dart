@@ -65,6 +65,8 @@ const stringsVi = <String, String>{
   'studyAll': 'Tất cả câu hỏi',
   'searchQuestions': 'Tìm câu hỏi',
   'officialAnswers': 'Đáp án chính thức',
+  'myAnswer': 'Đáp án của tôi',
+  'chooseYourAnswer': 'Chạm vào một đáp án để chọn nó - nó hiển thị trước và phần phỏng vấn đọc nó trước.',
   'tapToReveal': 'Chạm để xem đáp án',
   'starredOnly': 'Danh sách 65/20',
   'variableAnswer': 'Câu trả lời này tùy thuộc vào bạn hoặc thay đổi theo thời gian',

@@ -91,7 +91,7 @@ class _SpokenInterviewPageState extends ConsumerState<SpokenInterviewPage> {
       } else {
         // Close/wrong: show transcript + official answers, user decides.
         setState(() => _phase = _Phase.grading);
-        _tts.speak(q.answers.join('. '));
+        _tts.speak(_orderedAnswers(q).join('. '));
       }
       return;
     }
@@ -158,7 +158,18 @@ class _SpokenInterviewPageState extends ConsumerState<SpokenInterviewPage> {
       _listening = false;
       _voiceResult = null;
     });
-    _tts.speak(q.answers.join('. '));
+    _tts.speak(_orderedAnswers(q).join('. '));
+  }
+
+  /// Official answers with the user's pinned answer first, so they hear and
+  /// see the one they chose to memorize before the alternatives.
+  List<String> _orderedAnswers(Question q) {
+    final app = ref.read(appProvider);
+    final preferred = app.preferredAnswers[app.key(app.testVersion, q.n)];
+    return [
+      if (preferred != null && q.answers.contains(preferred)) preferred,
+      ...q.answers.where((a) => a != preferred),
+    ];
   }
 
   Future<void> _mark(bool correct, QuestionBank bank) async {
@@ -444,7 +455,7 @@ class _SpokenInterviewPageState extends ConsumerState<SpokenInterviewPage> {
                     child: SingleChildScrollView(
                       child: Column(
                         children: [
-                          for (final a in q.answers)
+                          for (final a in _orderedAnswers(q))
                             Padding(
                               padding: const EdgeInsetsDirectional.only(
                                 bottom: 6,

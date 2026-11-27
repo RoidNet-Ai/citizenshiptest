@@ -272,7 +272,13 @@ class _FlashcardsPageState extends ConsumerState<FlashcardsPage> {
 
   Widget _back(ThemeData theme, Question q) {
     // Scrollable when a long official answer list exceeds the card;
-    // centered when it fits.
+    // centered when it fits. The user's pinned answer leads and is starred.
+    final app = ref.read(appProvider);
+    final preferred = app.preferredAnswers[app.key(app.testVersion, q.n)];
+    final ordered = [
+      if (preferred != null && q.answers.contains(preferred)) preferred,
+      ...q.answers.where((a) => a != preferred),
+    ];
     return LayoutBuilder(
       builder: (context, constraints) => SingleChildScrollView(
         child: ConstrainedBox(
@@ -287,11 +293,11 @@ class _FlashcardsPageState extends ConsumerState<FlashcardsPage> {
                 ),
               ),
               const SizedBox(height: 12),
-              for (final a in q.answers)
+              for (final a in ordered)
                 Padding(
                   padding: const EdgeInsetsDirectional.only(bottom: 6),
                   child: Text(
-                    a,
+                    a == preferred ? '★ $a' : a,
                     textAlign: TextAlign.center,
                     style: theme.textTheme.titleMedium?.copyWith(
                       color: Colors.white,

@@ -65,6 +65,8 @@ const stringsEs = <String, String>{
   'studyAll': 'Todas las preguntas',
   'searchQuestions': 'Buscar preguntas',
   'officialAnswers': 'Respuestas oficiales',
+  'myAnswer': 'Mi respuesta',
+  'chooseYourAnswer': 'Toca una respuesta para elegirla: aparece primero y la entrevista la lee primero.',
   'tapToReveal': 'Toca para ver las respuestas',
   'starredOnly': 'Lista 65/20',
   'variableAnswer': 'Esta respuesta depende de ti o cambia con el tiempo',

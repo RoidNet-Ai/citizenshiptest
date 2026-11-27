@@ -66,6 +66,8 @@ const stringsTl = <String, String>{
   'studyAll': 'Lahat ng tanong',
   'searchQuestions': 'Maghanap ng tanong',
   'officialAnswers': 'Mga opisyal na sagot',
+  'myAnswer': 'Ang sagot ko',
+  'chooseYourAnswer': 'I-tap ang isang sagot para gawin itong sa iyo - muna itong ipapakita at muna itong babasahin ng interview.',
   'tapToReveal': 'I-tap para makita ang mga sagot',
   'starredOnly': '65/20 list',
   'variableAnswer':
