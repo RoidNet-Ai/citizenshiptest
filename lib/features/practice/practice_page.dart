@@ -325,6 +325,17 @@ class _PracticePageState extends ConsumerState<PracticePage> {
                   ],
                 ),
               ),
+            if (q.explanation.isNotEmpty) ...[
+              const SizedBox(height: 10),
+              Text(
+                S.whyThisAnswer,
+                style: theme.textTheme.labelMedium?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(q.explanation, style: theme.textTheme.bodyMedium),
+            ],
           ],
         ),
       ),

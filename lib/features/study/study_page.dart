@@ -235,6 +235,17 @@ class _QuestionCardState extends ConsumerState<_QuestionCard> {
                     ],
                   ),
                 ),
+              if (q.explanation.isNotEmpty) ...[
+                const SizedBox(height: 10),
+                Text(
+                  S.whyThisAnswer,
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(q.explanation, style: theme.textTheme.bodyMedium),
+              ],
               if (q.variable)
                 Padding(
                   padding: const EdgeInsetsDirectional.only(top: 6),

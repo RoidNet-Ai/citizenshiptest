@@ -16,7 +16,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "A: Principles of American Government",
-   "variable": false
+   "variable": false,
+   "explanation": "The United States is a republic: citizens choose their leaders in elections, and the Constitution limits the government's power."
   },
   {
    "n": 2,
@@ -27,7 +28,8 @@
    "star": true,
    "section": "American Government",
    "subsection": "A: Principles of American Government",
-   "variable": false
+   "variable": false,
+   "explanation": "The Constitution is the highest law in the country. Every other law and every government action must agree with it."
   },
   {
    "n": 3,
@@ -41,7 +43,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "A: Principles of American Government",
-   "variable": false
+   "variable": false,
+   "explanation": "The Constitution sets up the government, divides its power, and protects the basic rights of the people."
   },
   {
    "n": 4,
@@ -56,7 +59,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "A: Principles of American Government",
-   "variable": false
+   "variable": false,
+   "explanation": "It means the government's power comes from the people. Americans govern themselves by choosing their leaders."
   },
   {
    "n": 5,
@@ -68,7 +72,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "A: Principles of American Government",
-   "variable": false
+   "variable": false,
+   "explanation": "Changes to the Constitution are called amendments. An amendment must be proposed and then approved by the states."
   },
   {
    "n": 6,
@@ -80,7 +85,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "A: Principles of American Government",
-   "variable": false
+   "variable": false,
+   "explanation": "The Bill of Rights is the first ten amendments. It protects basic freedoms such as speech, religion, and a fair trial."
   },
   {
    "n": 7,
@@ -91,7 +97,8 @@
    "star": true,
    "section": "American Government",
    "subsection": "A: Principles of American Government",
-   "variable": false
+   "variable": false,
+   "explanation": "The Constitution has been changed 27 times since 1787. The first ten changes are the Bill of Rights."
   },
   {
    "n": 8,
@@ -105,7 +112,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "A: Principles of American Government",
-   "variable": false
+   "variable": false,
+   "explanation": "The Declaration of Independence announced in 1776 that the colonies were separating from Britain, and it explained why."
   },
   {
    "n": 9,
@@ -116,7 +124,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "A: Principles of American Government",
-   "variable": false
+   "variable": false,
+   "explanation": "The Declaration of Independence, adopted on July 4, 1776, said the American colonies were free from British rule."
   },
   {
    "n": 10,
@@ -132,7 +141,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "A: Principles of American Government",
-   "variable": false
+   "variable": false,
+   "explanation": "The Declaration says all people are created equal and are born with rights no government can take away, such as life and liberty."
   },
   {
    "n": 11,
@@ -143,7 +153,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "A: Principles of American Government",
-   "variable": false
+   "variable": false,
+   "explanation": "These famous words come from the Declaration of Independence, written mainly by Thomas Jefferson in 1776."
   },
   {
    "n": 12,
@@ -155,7 +166,8 @@
    "star": true,
    "section": "American Government",
    "subsection": "A: Principles of American Government",
-   "variable": false
+   "variable": false,
+   "explanation": "The U.S. has a capitalist, or free market, economy: private businesses compete, and prices are set by supply and demand."
   },
   {
    "n": 13,
@@ -169,7 +181,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "A: Principles of American Government",
-   "variable": false
+   "variable": false,
+   "explanation": "The rule of law means everyone must follow the law, including leaders and the government itself. No one is above the law."
   },
   {
    "n": 14,
@@ -187,7 +200,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "A: Principles of American Government",
-   "variable": false
+   "variable": false,
+   "explanation": "The writers of the Constitution borrowed ideas from earlier documents, such as the Declaration of Independence and the Articles of Confederation."
   },
   {
    "n": 15,
@@ -200,7 +214,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "A: Principles of American Government",
-   "variable": false
+   "variable": false,
+   "explanation": "Power is divided among three branches so that no single part can become too powerful. Each branch checks the others."
   },
   {
    "n": 16,
@@ -212,7 +227,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "B: System of Government",
-   "variable": false
+   "variable": false,
+   "explanation": "Congress makes the laws (legislative), the President carries them out (executive), and the courts interpret them (judicial)."
   },
   {
    "n": 17,
@@ -223,7 +239,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "B: System of Government",
-   "variable": false
+   "variable": false,
+   "explanation": "The President leads the executive branch, which carries out and enforces federal laws."
   },
   {
    "n": 18,
@@ -236,7 +253,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "B: System of Government",
-   "variable": false
+   "variable": false,
+   "explanation": "Congress, the legislative branch, writes federal laws. The President then signs or vetoes them."
   },
   {
    "n": 19,
@@ -247,7 +265,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "B: System of Government",
-   "variable": false
+   "variable": false,
+   "explanation": "Congress has two chambers: the Senate, with 100 members, and the House of Representatives, with 435 voting members."
   },
   {
    "n": 20,
@@ -260,7 +279,8 @@
    "star": true,
    "section": "American Government",
    "subsection": "B: System of Government",
-   "variable": false
+   "variable": false,
+   "explanation": "Congress writes laws, declares war, and controls federal spending. These powers come from the Constitution."
   },
   {
    "n": 21,
@@ -271,7 +291,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "B: System of Government",
-   "variable": false
+   "variable": false,
+   "explanation": "Each of the 50 states elects 2 senators, so the Senate has 100 members."
   },
   {
    "n": 22,
@@ -282,7 +303,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "B: System of Government",
-   "variable": false
+   "variable": false,
+   "explanation": "Senators serve six-year terms. Elections are staggered so about one-third of the Senate is chosen every two years."
   },
   {
    "n": 23,
@@ -293,7 +315,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "B: System of Government",
-   "variable": true
+   "variable": true,
+   "explanation": "The answer depends on your state. Check the Officials screen in this app, or senate.gov, shortly before your interview."
   },
   {
    "n": 24,
@@ -304,7 +327,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "B: System of Government",
-   "variable": false
+   "variable": false,
+   "explanation": "The House has 435 voting members. Each state's number of seats depends on its population."
   },
   {
    "n": 25,
@@ -315,7 +339,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "B: System of Government",
-   "variable": false
+   "variable": false,
+   "explanation": "House members serve two-year terms, so voters can replace the entire House every two years."
   },
   {
    "n": 26,
@@ -326,7 +351,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "B: System of Government",
-   "variable": false
+   "variable": false,
+   "explanation": "Short two-year terms keep representatives close to public opinion: unhappy voters can quickly remove them."
   },
   {
    "n": 27,
@@ -337,7 +363,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "B: System of Government",
-   "variable": false
+   "variable": false,
+   "explanation": "Every state, large or small, has exactly two senators."
   },
   {
    "n": 28,
@@ -349,7 +376,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "B: System of Government",
-   "variable": false
+   "variable": false,
+   "explanation": "The founders gave every state equal power in the Senate so small states would have a fair voice. Population counts only in the House."
   },
   {
    "n": 29,
@@ -360,7 +388,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "B: System of Government",
-   "variable": true
+   "variable": true,
+   "explanation": "The answer depends on where you live. Find your representative in the Officials screen, or at house.gov, before your interview."
   },
   {
    "n": 30,
@@ -371,7 +400,8 @@
    "star": true,
    "section": "American Government",
    "subsection": "B: System of Government",
-   "variable": false
+   "variable": false,
+   "explanation": "The Speaker leads the House of Representatives and is chosen by its members. The name changes, so check uscis.gov/citizenship/testupdates before your interview."
   },
   {
    "n": 31,
@@ -383,7 +413,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "B: System of Government",
-   "variable": false
+   "variable": false,
+   "explanation": "A senator represents all the people of their whole state."
   },
   {
    "n": 32,
@@ -394,7 +425,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "B: System of Government",
-   "variable": false
+   "variable": false,
+   "explanation": "Since the 17th Amendment (1913), the citizens of each state elect their senators directly."
   },
   {
    "n": 33,
@@ -408,7 +440,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "B: System of Government",
-   "variable": false
+   "variable": false,
+   "explanation": "A House member represents the people of one congressional district within a state."
   },
   {
    "n": 34,
@@ -419,7 +452,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "B: System of Government",
-   "variable": false
+   "variable": false,
+   "explanation": "Citizens in each congressional district elect their own representative."
   },
   {
    "n": 35,
@@ -432,7 +466,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "B: System of Government",
-   "variable": false
+   "variable": false,
+   "explanation": "House seats are divided by population, so states with more people get more representatives. The census recounts the population every ten years."
   },
   {
    "n": 36,
@@ -443,7 +478,8 @@
    "star": true,
    "section": "American Government",
    "subsection": "B: System of Government",
-   "variable": false
+   "variable": false,
+   "explanation": "A presidential term is four years, and a president can be elected twice."
   },
   {
    "n": 37,
@@ -455,7 +491,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "B: System of Government",
-   "variable": false
+   "variable": false,
+   "explanation": "The 22nd Amendment, ratified in 1951, limits the president to two elected terms. It came after Franklin Roosevelt was elected four times."
   },
   {
    "n": 38,
@@ -466,7 +503,8 @@
    "star": true,
    "section": "American Government",
    "subsection": "B: System of Government",
-   "variable": false
+   "variable": false,
+   "explanation": "The president's name changes with elections. Check uscis.gov/citizenship/testupdates shortly before your interview."
   },
   {
    "n": 39,
@@ -477,7 +515,8 @@
    "star": true,
    "section": "American Government",
    "subsection": "B: System of Government",
-   "variable": false
+   "variable": false,
+   "explanation": "The vice president's name changes with elections. Check uscis.gov/citizenship/testupdates shortly before your interview."
   },
   {
    "n": 40,
@@ -488,7 +527,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "B: System of Government",
-   "variable": false
+   "variable": false,
+   "explanation": "If the president dies, resigns, or cannot serve, the vice president becomes president. Next in line is the Speaker of the House."
   },
   {
    "n": 41,
@@ -504,7 +544,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "B: System of Government",
-   "variable": false
+   "variable": false,
+   "explanation": "The president signs bills into law, vetoes bills, commands the military, and appoints judges and top officials."
   },
   {
    "n": 42,
@@ -515,7 +556,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "B: System of Government",
-   "variable": false
+   "variable": false,
+   "explanation": "The Constitution makes the president, a civilian, the commander in chief of the armed forces."
   },
   {
    "n": 43,
@@ -526,7 +568,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "B: System of Government",
-   "variable": false
+   "variable": false,
+   "explanation": "After Congress passes a bill, the president signs it to make it a law."
   },
   {
    "n": 44,
@@ -537,7 +580,8 @@
    "star": true,
    "section": "American Government",
    "subsection": "B: System of Government",
-   "variable": false
+   "variable": false,
+   "explanation": "The president can veto, or reject, a bill. Congress can override a veto with a two-thirds vote in both chambers."
   },
   {
    "n": 45,
@@ -548,7 +592,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "B: System of Government",
-   "variable": false
+   "variable": false,
+   "explanation": "The president nominates federal judges, including Supreme Court justices. The Senate must confirm them."
   },
   {
    "n": 46,
@@ -561,7 +606,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "B: System of Government",
-   "variable": false
+   "variable": false,
+   "explanation": "The executive branch includes the president, the vice president, the Cabinet, and the federal departments and agencies."
   },
   {
    "n": 47,
@@ -572,7 +618,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "B: System of Government",
-   "variable": false
+   "variable": false,
+   "explanation": "The Cabinet is a group of senior officials, such as department secretaries, who advise the president."
   },
   {
    "n": 48,
@@ -604,7 +651,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "B: System of Government",
-   "variable": false
+   "variable": false,
+   "explanation": "Cabinet-level jobs include the Attorney General and the secretaries of departments such as State, Defense, and the Treasury."
   },
   {
    "n": 49,
@@ -616,7 +664,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "B: System of Government",
-   "variable": false
+   "variable": false,
+   "explanation": "Voters in each state actually choose electors, and those electors cast the official votes for president. A state's electors equal its senators plus representatives."
   },
   {
    "n": 50,
@@ -628,7 +677,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "B: System of Government",
-   "variable": false
+   "variable": false,
+   "explanation": "The judicial branch is the system of federal courts, led by the Supreme Court."
   },
   {
    "n": 51,
@@ -642,7 +692,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "B: System of Government",
-   "variable": false
+   "variable": false,
+   "explanation": "The courts explain and apply the laws, settle disputes, and can strike down laws that violate the Constitution."
   },
   {
    "n": 52,
@@ -653,7 +704,8 @@
    "star": true,
    "section": "American Government",
    "subsection": "B: System of Government",
-   "variable": false
+   "variable": false,
+   "explanation": "The Supreme Court has the final word on what the Constitution and federal laws mean."
   },
   {
    "n": 53,
@@ -664,7 +716,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "B: System of Government",
-   "variable": false
+   "variable": false,
+   "explanation": "The Supreme Court has nine justices: one chief justice and eight associate justices."
   },
   {
    "n": 54,
@@ -675,7 +728,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "B: System of Government",
-   "variable": false
+   "variable": false,
+   "explanation": "A majority of the nine justices, at least five, must agree to decide a case."
   },
   {
    "n": 55,
@@ -688,7 +742,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "B: System of Government",
-   "variable": false
+   "variable": false,
+   "explanation": "Justices serve until they die, retire, or are removed, so each appointment shapes the court for decades."
   },
   {
    "n": 56,
@@ -700,7 +755,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "B: System of Government",
-   "variable": false
+   "variable": false,
+   "explanation": "Life terms let justices make independent decisions without fearing elections or political pressure."
   },
   {
    "n": 57,
@@ -711,7 +767,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "B: System of Government",
-   "variable": false
+   "variable": false,
+   "explanation": "The Chief Justice leads the Supreme Court. The name can change, so check uscis.gov/citizenship/testupdates before your interview."
   },
   {
    "n": 58,
@@ -727,7 +784,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "B: System of Government",
-   "variable": false
+   "variable": false,
+   "explanation": "Some powers belong only to the national government, such as printing money, declaring war, and making treaties."
   },
   {
    "n": 59,
@@ -742,7 +800,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "B: System of Government",
-   "variable": false
+   "variable": false,
+   "explanation": "States handle local matters, such as schools, marriage, police, and driver licenses."
   },
   {
    "n": 60,
@@ -753,7 +812,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "B: System of Government",
-   "variable": false
+   "variable": false,
+   "explanation": "The 10th Amendment says powers the Constitution does not give to the federal government stay with the states or the people."
   },
   {
    "n": 61,
@@ -764,7 +824,8 @@
    "star": true,
    "section": "American Government",
    "subsection": "B: System of Government",
-   "variable": true
+   "variable": true,
+   "explanation": "The answer depends on your state. Check the Officials screen in this app, or your state's website, before your interview."
   },
   {
    "n": 62,
@@ -775,7 +836,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "B: System of Government",
-   "variable": true
+   "variable": true,
+   "explanation": "The answer depends on your state. Check the Officials screen in this app before your interview."
   },
   {
    "n": 63,
@@ -789,7 +851,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "C: Rights and Responsibilities",
-   "variable": false
+   "variable": false,
+   "explanation": "Four amendments protect voting rights: the 15th (race), the 19th (women), the 24th (no poll tax), and the 26th (age 18)."
   },
   {
    "n": 64,
@@ -802,7 +865,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "C: Rights and Responsibilities",
-   "variable": false
+   "variable": false,
+   "explanation": "Only U.S. citizens can vote in federal elections, run for federal office, and serve on juries. These are key benefits of citizenship."
   },
   {
    "n": 65,
@@ -818,7 +882,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "C: Rights and Responsibilities",
-   "variable": false
+   "variable": false,
+   "explanation": "These rights, such as free expression and freedom of religion, belong to everyone living in the United States, not only citizens."
   },
   {
    "n": 66,
@@ -830,7 +895,8 @@
    "star": true,
    "section": "American Government",
    "subsection": "C: Rights and Responsibilities",
-   "variable": false
+   "variable": false,
+   "explanation": "The Pledge of Allegiance promises loyalty to the United States and its flag."
   },
   {
    "n": 67,
@@ -846,7 +912,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "C: Rights and Responsibilities",
-   "variable": false
+   "variable": false,
+   "explanation": "New citizens promise to give up loyalty to other countries, support the Constitution, obey the law, and serve the country if needed."
   },
   {
    "n": 68,
@@ -859,7 +926,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "C: Rights and Responsibilities",
-   "variable": false
+   "variable": false,
+   "explanation": "People become citizens by birth (under the 14th Amendment) or by naturalization, the process you are completing."
   },
   {
    "n": 69,
@@ -879,7 +947,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "C: Rights and Responsibilities",
-   "variable": false
+   "variable": false,
+   "explanation": "Civic participation means taking part in public life: voting, joining a community group, or running for office."
   },
   {
    "n": 70,
@@ -895,7 +964,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "C: Rights and Responsibilities",
-   "variable": false
+   "variable": false,
+   "explanation": "Americans can serve by voting, serving on a jury, joining the military, or helping their community."
   },
   {
    "n": 71,
@@ -909,7 +979,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "C: Rights and Responsibilities",
-   "variable": false
+   "variable": false,
+   "explanation": "Taxes pay for services everyone uses, like the military, roads, and schools. Paying them is required by law, and honest tax filing matters for your naturalization."
   },
   {
    "n": 72,
@@ -922,7 +993,8 @@
    "star": false,
    "section": "American Government",
    "subsection": "C: Rights and Responsibilities",
-   "variable": false
+   "variable": false,
+   "explanation": "The law requires men aged 18 through 25 to register, so the country could call people to serve in a national emergency."
   },
   {
    "n": 73,
@@ -937,7 +1009,8 @@
    "star": false,
    "section": "American History",
    "subsection": "A: Colonial Period and Independence",
-   "variable": false
+   "variable": false,
+   "explanation": "Colonists came seeking freedom, religious liberty, economic opportunity, and escape from persecution."
   },
   {
    "n": 74,
@@ -949,7 +1022,8 @@
    "star": true,
    "section": "American History",
    "subsection": "A: Colonial Period and Independence",
-   "variable": false
+   "variable": false,
+   "explanation": "American Indians (Native Americans) lived across the continent for thousands of years before Europeans arrived."
   },
   {
    "n": 75,
@@ -961,7 +1035,8 @@
    "star": false,
    "section": "American History",
    "subsection": "A: Colonial Period and Independence",
-   "variable": false
+   "variable": false,
+   "explanation": "Africans were captured, brought to America by force, and sold into slavery, beginning in the 1600s."
   },
   {
    "n": 76,
@@ -974,7 +1049,8 @@
    "star": false,
    "section": "American History",
    "subsection": "A: Colonial Period and Independence",
-   "variable": false
+   "variable": false,
+   "explanation": "The American Revolution (1775-1783) won independence from Britain."
   },
   {
    "n": 77,
@@ -994,7 +1070,8 @@
    "star": false,
    "section": "American History",
    "subsection": "A: Colonial Period and Independence",
-   "variable": false
+   "variable": false,
+   "explanation": "Colonists protested high taxes, British soldiers in their towns, and having no vote in the British government: 'taxation without representation.'"
   },
   {
    "n": 78,
@@ -1005,7 +1082,8 @@
    "star": true,
    "section": "American History",
    "subsection": "A: Colonial Period and Independence",
-   "variable": false
+   "variable": false,
+   "explanation": "Thomas Jefferson wrote the main draft of the Declaration of Independence in 1776."
   },
   {
    "n": 79,
@@ -1016,7 +1094,8 @@
    "star": false,
    "section": "American History",
    "subsection": "A: Colonial Period and Independence",
-   "variable": false
+   "variable": false,
+   "explanation": "The Declaration was adopted on July 4, 1776, the date Americans celebrate as Independence Day."
   },
   {
    "n": 80,
@@ -1032,7 +1111,8 @@
    "star": false,
    "section": "American History",
    "subsection": "A: Colonial Period and Independence",
-   "variable": false
+   "variable": false,
+   "explanation": "Key events include the Battles of Lexington and Concord, Bunker Hill, and the final victory at Yorktown."
   },
   {
    "n": 81,
@@ -1055,7 +1135,8 @@
    "star": false,
    "section": "American History",
    "subsection": "A: Colonial Period and Independence",
-   "variable": false
+   "variable": false,
+   "explanation": "The 13 original states were the former colonies along the Atlantic coast. Any five are accepted, such as New York, Virginia, Massachusetts, Pennsylvania, and Georgia."
   },
   {
    "n": 82,
@@ -1066,7 +1147,8 @@
    "star": false,
    "section": "American History",
    "subsection": "A: Colonial Period and Independence",
-   "variable": false
+   "variable": false,
+   "explanation": "The Constitution was written at the Constitutional Convention in Philadelphia in 1787."
   },
   {
    "n": 83,
@@ -1080,7 +1162,8 @@
    "star": false,
    "section": "American History",
    "subsection": "A: Colonial Period and Independence",
-   "variable": false
+   "variable": false,
+   "explanation": "The Federalist Papers were written by James Madison, Alexander Hamilton, and John Jay."
   },
   {
    "n": 84,
@@ -1092,7 +1175,8 @@
    "star": false,
    "section": "American History",
    "subsection": "A: Colonial Period and Independence",
-   "variable": false
+   "variable": false,
+   "explanation": "These 85 essays explained the new Constitution and persuaded the states to approve it."
   },
   {
    "n": 85,
@@ -1107,7 +1191,8 @@
    "star": false,
    "section": "American History",
    "subsection": "A: Colonial Period and Independence",
-   "variable": false
+   "variable": false,
+   "explanation": "Benjamin Franklin was a writer, inventor, and diplomat who helped win French support during the Revolution."
   },
   {
    "n": 86,
@@ -1121,7 +1206,8 @@
    "star": true,
    "section": "American History",
    "subsection": "A: Colonial Period and Independence",
-   "variable": false
+   "variable": false,
+   "explanation": "George Washington led the Revolutionary army and became the first president, earning the name 'Father of Our Country.'"
   },
   {
    "n": 87,
@@ -1137,7 +1223,8 @@
    "star": false,
    "section": "American History",
    "subsection": "A: Colonial Period and Independence",
-   "variable": false
+   "variable": false,
+   "explanation": "Thomas Jefferson wrote the Declaration of Independence, doubled the country's size with the Louisiana Purchase, and became the third president."
   },
   {
    "n": 88,
@@ -1151,7 +1238,8 @@
    "star": false,
    "section": "American History",
    "subsection": "A: Colonial Period and Independence",
-   "variable": false
+   "variable": false,
+   "explanation": "James Madison shaped the Constitution and the Bill of Rights, so he is called the 'Father of the Constitution.'"
   },
   {
    "n": 89,
@@ -1166,7 +1254,8 @@
    "star": false,
    "section": "American History",
    "subsection": "A: Colonial Period and Independence",
-   "variable": false
+   "variable": false,
+   "explanation": "Alexander Hamilton built the nation's early financial system as the first Secretary of the Treasury."
   },
   {
    "n": 90,
@@ -1178,7 +1267,8 @@
    "star": false,
    "section": "American History",
    "subsection": "B: 1800s",
-   "variable": false
+   "variable": false,
+   "explanation": "In 1803 the U.S. bought the Louisiana Territory from France, roughly doubling the country's size."
   },
   {
    "n": 91,
@@ -1192,7 +1282,8 @@
    "star": false,
    "section": "American History",
    "subsection": "B: 1800s 90. What territory did the United States buy from France in 1803?",
-   "variable": false
+   "variable": false,
+   "explanation": "Wars of the 1800s include the War of 1812, the Mexican-American War, the Civil War, and the Spanish-American War."
   },
   {
    "n": 92,
@@ -1203,7 +1294,8 @@
    "star": false,
    "section": "American History",
    "subsection": "B: 1800s 90. What territory did the United States buy from France in 1803?",
-   "variable": false
+   "variable": false,
+   "explanation": "The Civil War (1861-1865) was fought between the Northern states (the Union) and the Southern states that tried to leave (the Confederacy)."
   },
   {
    "n": 93,
@@ -1221,7 +1313,8 @@
    "star": false,
    "section": "American History",
    "subsection": "B: 1800s 90. What territory did the United States buy from France in 1803?",
-   "variable": false
+   "variable": false,
+   "explanation": "The war began at Fort Sumter in 1861, Gettysburg was its turning point, and it ended at Appomattox in 1865."
   },
   {
    "n": 94,
@@ -1236,7 +1329,8 @@
    "star": true,
    "section": "American History",
    "subsection": "B: 1800s 90. What territory did the United States buy from France in 1803?",
-   "variable": false
+   "variable": false,
+   "explanation": "Abraham Lincoln led the country through the Civil War and freed the slaves with the Emancipation Proclamation."
   },
   {
    "n": 95,
@@ -1250,7 +1344,8 @@
    "star": false,
    "section": "American History",
    "subsection": "B: 1800s 90. What territory did the United States buy from France in 1803?",
-   "variable": false
+   "variable": false,
+   "explanation": "In 1863 the Emancipation Proclamation declared enslaved people in the rebelling states free."
   },
   {
    "n": 96,
@@ -1261,7 +1356,8 @@
    "star": false,
    "section": "American History",
    "subsection": "B: 1800s 90. What territory did the United States buy from France in 1803?",
-   "variable": false
+   "variable": false,
+   "explanation": "The Civil War ended slavery, and the 13th Amendment (1865) then banned it everywhere in the United States."
   },
   {
    "n": 97,
@@ -1272,7 +1368,8 @@
    "star": false,
    "section": "American History",
    "subsection": "B: 1800s 90. What territory did the United States buy from France in 1803?",
-   "variable": false
+   "variable": false,
+   "explanation": "The 14th Amendment (1868) says anyone born or naturalized in the United States is a citizen."
   },
   {
    "n": 98,
@@ -1286,7 +1383,8 @@
    "star": false,
    "section": "American History",
    "subsection": "B: 1800s 90. What territory did the United States buy from France in 1803?",
-   "variable": false
+   "variable": false,
+   "explanation": "After the Civil War, the 15th Amendment (1870) said the right to vote cannot be denied because of race."
   },
   {
    "n": 99,
@@ -1302,7 +1400,8 @@
    "star": false,
    "section": "American History",
    "subsection": "B: 1800s 90. What territory did the United States buy from France in 1803?",
-   "variable": false
+   "variable": false,
+   "explanation": "Susan B. Anthony campaigned for women's right to vote in the 1800s."
   },
   {
    "n": 100,
@@ -1317,7 +1416,8 @@
    "star": false,
    "section": "American History",
    "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false
+   "variable": false,
+   "explanation": "Wars of the 1900s include World War I, World War II, Korea, Vietnam, and the Persian Gulf War."
   },
   {
    "n": 101,
@@ -1330,7 +1430,8 @@
    "star": false,
    "section": "American History",
    "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false
+   "variable": false,
+   "explanation": "The U.S. entered World War I in 1917 after Germany attacked American civilian ships."
   },
   {
    "n": 102,
@@ -1343,7 +1444,8 @@
    "star": false,
    "section": "American History",
    "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false
+   "variable": false,
+   "explanation": "The 19th Amendment (1920) gave women the right to vote nationwide."
   },
   {
    "n": 103,
@@ -1354,7 +1456,8 @@
    "star": false,
    "section": "American History",
    "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false
+   "variable": false,
+   "explanation": "The Great Depression was the longest economic crisis in modern history; millions lost jobs, savings, and homes."
   },
   {
    "n": 104,
@@ -1366,7 +1469,8 @@
    "star": false,
    "section": "American History",
    "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false
+   "variable": false,
+   "explanation": "It began with the stock market crash of October 1929, called the Great Crash."
   },
   {
    "n": 105,
@@ -1377,7 +1481,8 @@
    "star": false,
    "section": "American History",
    "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false
+   "variable": false,
+   "explanation": "Franklin D. Roosevelt was president from 1933 to 1945, through both the Great Depression and most of World War II."
   },
   {
    "n": 106,
@@ -1391,7 +1496,8 @@
    "star": false,
    "section": "American History",
    "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false
+   "variable": false,
+   "explanation": "Japan's surprise attack on Pearl Harbor, Hawaii, on December 7, 1941, brought the United States into World War II."
   },
   {
    "n": 107,
@@ -1405,7 +1511,8 @@
    "star": false,
    "section": "American History",
    "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false
+   "variable": false,
+   "explanation": "Dwight Eisenhower commanded the Allied forces in Europe in World War II and later became the 34th president."
   },
   {
    "n": 108,
@@ -1418,7 +1525,8 @@
    "star": false,
    "section": "American History",
    "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false
+   "variable": false,
+   "explanation": "The Soviet Union was the main rival of the United States during the Cold War."
   },
   {
    "n": 109,
@@ -1430,7 +1538,8 @@
    "star": false,
    "section": "American History",
    "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false
+   "variable": false,
+   "explanation": "The main concerns were communism and the threat of nuclear war."
   },
   {
    "n": 110,
@@ -1441,7 +1550,8 @@
    "star": false,
    "section": "American History",
    "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false
+   "variable": false,
+   "explanation": "The U.S. fought in Korea (1950-1953) to stop communist North Korea from taking over South Korea."
   },
   {
    "n": 111,
@@ -1452,7 +1562,8 @@
    "star": false,
    "section": "American History",
    "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false
+   "variable": false,
+   "explanation": "The U.S. fought in Vietnam to stop the spread of communism in Southeast Asia."
   },
   {
    "n": 112,
@@ -1463,7 +1574,8 @@
    "star": false,
    "section": "American History",
    "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false
+   "variable": false,
+   "explanation": "The civil rights movement of the 1950s and 1960s fought to end racial discrimination and segregation."
   },
   {
    "n": 113,
@@ -1476,7 +1588,8 @@
    "star": true,
    "section": "American History",
    "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false
+   "variable": false,
+   "explanation": "Martin Luther King, Jr. led the civil rights movement with nonviolent protest, fighting for equal rights for all Americans."
   },
   {
    "n": 114,
@@ -1487,7 +1600,8 @@
    "star": false,
    "section": "American History",
    "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false
+   "variable": false,
+   "explanation": "Iraq invaded Kuwait in 1990; the U.S. led a coalition in 1991 to force the Iraqi military out."
   },
   {
    "n": 115,
@@ -1501,7 +1615,8 @@
    "star": true,
    "section": "American History",
    "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false
+   "variable": false,
+   "explanation": "On September 11, 2001, terrorists hijacked airplanes and attacked the World Trade Center and the Pentagon."
   },
   {
    "n": 116,
@@ -1514,7 +1629,8 @@
    "star": false,
    "section": "American History",
    "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false
+   "variable": false,
+   "explanation": "After 9/11 the U.S. fought the War on Terror, including the wars in Afghanistan and Iraq."
   },
   {
    "n": 117,
@@ -1549,7 +1665,8 @@
    "star": false,
    "section": "American History",
    "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false
+   "variable": false,
+   "explanation": "American Indian tribes include the Apache, Cherokee, Navajo, Sioux, and many others."
   },
   {
    "n": 118,
@@ -1566,7 +1683,8 @@
    "star": false,
    "section": "American History",
    "subsection": "C: Recent American History and Other Important Historical Information",
-   "variable": false
+   "variable": false,
+   "explanation": "American innovations include the light bulb, the airplane, and the internet."
   },
   {
    "n": 119,
@@ -1577,7 +1695,8 @@
    "star": false,
    "section": "Symbols And Holidays",
    "subsection": "A: Symbols",
-   "variable": false
+   "variable": false,
+   "explanation": "Washington, D.C. is the nation's capital, a federal district that is not part of any state."
   },
   {
    "n": 120,
@@ -1589,7 +1708,8 @@
    "star": false,
    "section": "Symbols And Holidays",
    "subsection": "A: Symbols",
-   "variable": false
+   "variable": false,
+   "explanation": "The Statue of Liberty stands in New York Harbor, a gift from France in 1886 and a symbol of freedom."
   },
   {
    "n": 121,
@@ -1601,7 +1721,8 @@
    "star": true,
    "section": "Symbols And Holidays",
    "subsection": "A: Symbols",
-   "variable": false
+   "variable": false,
+   "explanation": "The 13 stripes represent the 13 original colonies."
   },
   {
    "n": 122,
@@ -1614,7 +1735,8 @@
    "star": false,
    "section": "Symbols And Holidays",
    "subsection": "A: Symbols",
-   "variable": false
+   "variable": false,
+   "explanation": "Each star represents one of the 50 states."
   },
   {
    "n": 123,
@@ -1625,7 +1747,8 @@
    "star": false,
    "section": "Symbols And Holidays",
    "subsection": "A: Symbols",
-   "variable": false
+   "variable": false,
+   "explanation": "The Star-Spangled Banner, written during the War of 1812, is the national anthem."
   },
   {
    "n": 124,
@@ -1637,7 +1760,8 @@
    "star": false,
    "section": "Symbols And Holidays",
    "subsection": "A: Symbols",
-   "variable": false
+   "variable": false,
+   "explanation": "The Latin phrase means 'Out of many, one': one nation formed from many states and many peoples."
   },
   {
    "n": 125,
@@ -1649,7 +1773,8 @@
    "star": false,
    "section": "Symbols And Holidays",
    "subsection": "B: Holidays",
-   "variable": false
+   "variable": false,
+   "explanation": "July 4 celebrates the adoption of the Declaration of Independence in 1776."
   },
   {
    "n": 126,
@@ -1670,7 +1795,8 @@
    "star": true,
    "section": "Symbols And Holidays",
    "subsection": "B: Holidays",
-   "variable": false
+   "variable": false,
+   "explanation": "National holidays include New Year's Day, Independence Day, Thanksgiving, and Christmas, among others."
   },
   {
    "n": 127,
@@ -1681,7 +1807,8 @@
    "star": false,
    "section": "Symbols And Holidays",
    "subsection": "B: Holidays",
-   "variable": false
+   "variable": false,
+   "explanation": "Memorial Day honors members of the military who died in service to the country."
   },
   {
    "n": 128,
@@ -1693,7 +1820,8 @@
    "star": false,
    "section": "Symbols And Holidays",
    "subsection": "B: Holidays",
-   "variable": false
+   "variable": false,
+   "explanation": "Veterans Day honors all people who have served in the U.S. military."
   }
  ]
 }

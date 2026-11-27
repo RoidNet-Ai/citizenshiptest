@@ -258,6 +258,20 @@ class _ExamPageState extends ConsumerState<ExamPage> {
                                   ),
                                 ),
                               ),
+                            if (q.explanation.isNotEmpty) ...[
+                              const SizedBox(height: 8),
+                              Text(
+                                S.whyThisAnswer,
+                                style: theme.textTheme.labelMedium?.copyWith(
+                                  color: theme.colorScheme.onSurfaceVariant,
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                q.explanation,
+                                style: theme.textTheme.bodyMedium,
+                              ),
+                            ],
                           ],
                         ],
                       ),

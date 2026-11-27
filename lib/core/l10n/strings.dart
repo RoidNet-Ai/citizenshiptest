@@ -223,6 +223,9 @@ class S {
       'Answer out loud with YOUR real information, like in the interview.';
   static const previousQuestion = 'Previous';
 
+  // Explanations
+  static const whyThisAnswer = 'Why this is the answer';
+
   // Misc
   static const pressBackAgainToExit = 'Press back again to exit';
 }

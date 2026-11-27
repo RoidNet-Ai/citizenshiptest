@@ -11,6 +11,7 @@ class Question {
     required this.section,
     required this.subsection,
     required this.variable,
+    this.explanation = '',
   });
 
   final int n;
@@ -20,6 +21,7 @@ class Question {
   final String section;
   final String subsection;
   final bool variable; // answers change with elections/appointments/state
+  final String explanation; // why this is the answer, in plain English
 
   factory Question.fromJson(Map<String, dynamic> j) => Question(
     n: j['n'] as int,
@@ -29,6 +31,7 @@ class Question {
     section: j['section'] as String,
     subsection: j['subsection'] as String,
     variable: j['variable'] as bool,
+    explanation: (j['explanation'] as String?) ?? '',
   );
 }
 
