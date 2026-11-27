@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/engine/distractors.dart';
+import '../../core/engine/srs.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/models.dart';
 import '../../core/services/tts_service.dart';
@@ -32,21 +33,22 @@ class _PracticePageState extends ConsumerState<PracticePage> {
     final pool = List<Question>.from(
       app.mode6520 ? bank.starred : bank.questions,
     );
-    // Weight unseen and previously-wrong questions first.
-    pool.sort((a, b) {
-      int score(Question q) {
+    // Spaced repetition: missed questions come back soonest, then unseen,
+    // then reviews whose interval elapsed (see engine/srs.dart).
+    final ordered = orderForPractice(
+      pool,
+      statsOf: (q) {
         final k = app.key(bank.version, q.n);
-        final wrong = app.wrongCounts[k] ?? 0;
-        final correct = app.correctCounts[k] ?? 0;
-        if (wrong > correct) return 0;
-        if (correct == 0 && wrong == 0) return 1;
-        return 2;
-      }
-
-      final s = score(a).compareTo(score(b));
-      return s != 0 ? s : randomFactory().nextInt(3) - 1;
-    });
-    _session = pool.take(sessionLength).toList();
+        return SrsStats(
+          correct: app.correctCounts[k] ?? 0,
+          wrong: app.wrongCounts[k] ?? 0,
+          lastSeenMs: app.lastSeenAt[k] ?? 0,
+        );
+      },
+      now: DateTime.now(),
+      random: randomFactory(),
+    );
+    _session = ordered.take(sessionLength).toList();
     _index = 0;
     _correct = 0;
     _picked = null;

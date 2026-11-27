@@ -65,6 +65,7 @@ class AppState {
     required this.textScale,
     required this.ttsRate,
     required this.correctCounts,
+    required this.lastSeenAt,
     required this.wrongCounts,
     required this.bookmarks,
     required this.examHistory,
@@ -86,6 +87,7 @@ class AppState {
   final double ttsRate; // speech rate 0.3 - 0.7
   final Map<String, int> correctCounts; // 'version:n' -> times correct
   final Map<String, int> wrongCounts; // 'version:n' -> times wrong
+  final Map<String, int> lastSeenAt; // 'version:n' -> epoch ms of last answer
   final Set<int> bookmarks; // question numbers of the ACTIVE version
   final List<ExamResult> examHistory;
   final Set<String> studyDates; // yyyy-mm-dd days with any study activity
@@ -106,6 +108,7 @@ class AppState {
     ttsRate: 0.45,
     correctCounts: {},
     wrongCounts: {},
+    lastSeenAt: {},
     bookmarks: {},
     examHistory: [],
     studyDates: {},
@@ -126,6 +129,7 @@ class AppState {
     double? textScale,
     double? ttsRate,
     Map<String, int>? correctCounts,
+    Map<String, int>? lastSeenAt,
     Map<String, int>? wrongCounts,
     Set<int>? bookmarks,
     List<ExamResult>? examHistory,
@@ -145,6 +149,7 @@ class AppState {
     textScale: textScale ?? this.textScale,
     ttsRate: ttsRate ?? this.ttsRate,
     correctCounts: correctCounts ?? this.correctCounts,
+    lastSeenAt: lastSeenAt ?? this.lastSeenAt,
     wrongCounts: wrongCounts ?? this.wrongCounts,
     bookmarks: bookmarks ?? this.bookmarks,
     examHistory: examHistory ?? this.examHistory,
@@ -220,6 +225,7 @@ class AppStore extends Notifier<AppState> {
       ttsRate: _prefs.getDouble('ttsRate') ?? 0.45,
       correctCounts: counts('correctCounts'),
       wrongCounts: counts('wrongCounts'),
+      lastSeenAt: counts('lastSeenAt'),
       bookmarks: (_prefs.getStringList('bookmarks') ?? [])
           .map(int.parse)
           .toSet(),
@@ -252,6 +258,7 @@ class AppStore extends Notifier<AppState> {
     await _prefs.setDouble('ttsRate', state.ttsRate);
     await _prefs.setString('correctCounts', jsonEncode(state.correctCounts));
     await _prefs.setString('wrongCounts', jsonEncode(state.wrongCounts));
+    await _prefs.setString('lastSeenAt', jsonEncode(state.lastSeenAt));
     await _prefs.setStringList(
       'bookmarks',
       state.bookmarks.map((e) => e.toString()).toList(),
@@ -349,16 +356,19 @@ class AppStore extends Notifier<AppState> {
   Future<void> recordAnswer(String version, int n, bool correct) async {
     _touchStudyDay();
     final k = state.key(version, n);
+    final seen = {...state.lastSeenAt, k: DateTime.now().millisecondsSinceEpoch};
     if (correct) {
       state = state.copyWith(
         correctCounts: {
           ...state.correctCounts,
           k: (state.correctCounts[k] ?? 0) + 1,
         },
+        lastSeenAt: seen,
       );
     } else {
       state = state.copyWith(
         wrongCounts: {...state.wrongCounts, k: (state.wrongCounts[k] ?? 0) + 1},
+        lastSeenAt: seen,
       );
     }
     await _save();
