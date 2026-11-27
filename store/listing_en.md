@@ -55,6 +55,6 @@ Track mastery across all 128 citizenship test questions, keep your study streak 
 
 🔒 Private and offline
 
-Your progress stays on your phone. No account, no tracking, works fully offline - study for your citizenship test anywhere.
+Everything you study stays on your device: progress, bookmarks, mistakes and exam history are stored locally on your phone. No account is needed and the app works fully offline - study for your citizenship test anywhere.
 
 Disclaimer: This is a study app, not a government app, and it is not affiliated with USCIS or any government agency. All civics questions and answers are public information published by USCIS. Elected officials change - always verify current officeholders at the official sources linked in the app before your interview.
