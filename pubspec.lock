@@ -273,10 +273,10 @@ packages:
     dependency: "direct main"
     description:
       name: google_mobile_ads
-      sha256: "0d4a3744b5e8ed1b8be6a1b452d309f811688855a497c6113fc4400f922db603"
+      sha256: "439e018d73b47565d1cf21410e893a8f46d5fb95110c41c266a6fb78449d7106"
       url: "https://pub.dev"
     source: hosted
-    version: "5.3.1"
+    version: "9.2.0"
   hooks:
     dependency: transitive
     description:
@@ -581,6 +581,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.2.1"
+  purchases_flutter:
+    dependency: "direct main"
+    description:
+      name: purchases_flutter
+      sha256: d2f3fd34fc6ff79a44f126ca963b0cf060d5b650e1a261cc400d6803a58b7859
+      url: "https://pub.dev"
+    source: hosted
+    version: "12.0.0"
   record_use:
     dependency: transitive
     description:

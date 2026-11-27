@@ -43,7 +43,7 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
 
     final width = MediaQuery.sizeOf(context).width.truncate();
     final size =
-        await AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(width);
+        await AdSize.getLargeAnchoredAdaptiveBannerAdSize(width);
     if (!mounted || size == null) return;
 
     final banner = BannerAd(
