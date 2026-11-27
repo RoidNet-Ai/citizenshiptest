@@ -1,8 +1,10 @@
 {
- "source": "Form N-400 (public) standard interview topics; officers also review your actual application",
+ "source": "Form N-400, Edition 01/20/25 (uscis.gov) field and Part 9 items; officers also review your actual application",
  "note": "Practice only. Answer every question truthfully with YOUR information - these are not answers to memorize.",
  "parts": [
   "About you",
+  "Family",
+  "Work and school",
   "Background",
   "Eligibility",
   "English check",
@@ -291,6 +293,391 @@
    "part": "English check",
    "q": "The officer speaks with you in English during the whole interview.",
    "note": "Your answers themselves are the speaking test - there is no separate speaking score."
+  },
+  {
+   "n": 48,
+   "part": "About you",
+   "q": "What is your Alien Registration Number (A-Number)?",
+   "note": "The nine-digit number on your green card. The officer checks it against your application.",
+   "src": "Part 1 header"
+  },
+  {
+   "n": 49,
+   "part": "About you",
+   "q": "What is your Social Security number?",
+   "note": "Say it digit by digit, the way you wrote it on your N-400.",
+   "src": "Part 2, Item 7"
+  },
+  {
+   "n": 50,
+   "part": "About you",
+   "q": "Have you used any other names, such as a maiden name or a nickname?",
+   "note": "List every name you have used since birth, exactly as you listed them on the form.",
+   "src": "Part 2, Item 3"
+  },
+  {
+   "n": 51,
+   "part": "About you",
+   "q": "Do you want to legally change your name?",
+   "note": "The form offers a legal name change at the oath ceremony. Answer the same way you did on the form.",
+   "src": "Part 2, Item 2"
+  },
+  {
+   "n": 52,
+   "part": "About you",
+   "q": "What is your country of nationality or citizenship?",
+   "note": "If you are a citizen of more than one country, name them all.",
+   "src": "Part 2, Item 10"
+  },
+  {
+   "n": 53,
+   "part": "About you",
+   "q": "What is your height and your eye color?",
+   "note": "The officer may check biographic details against your green card photo and application.",
+   "src": "Part 3"
+  },
+  {
+   "n": 54,
+   "part": "About you",
+   "q": "What are all the addresses where you have lived in the last 5 years?",
+   "note": "List every address with dates, most recent first, exactly as on your N-400.",
+   "src": "Part 4"
+  },
+  {
+   "n": 55,
+   "part": "About you",
+   "q": "When did you move to your current home address?",
+   "note": "Give the month and year you wrote on the form.",
+   "src": "Part 4"
+  },
+  {
+   "n": 56,
+   "part": "About you",
+   "q": "Have you moved since you filed your application?",
+   "note": "You must report every address change. If you moved after filing, say so before the officer asks.",
+   "src": "Part 4 / AR-11 duty"
+  },
+  {
+   "n": 57,
+   "part": "About you",
+   "q": "What is your email address?",
+   "note": "The one you gave in the contact section of your application.",
+   "src": "Part 11"
+  },
+  {
+   "n": 58,
+   "part": "Family",
+   "q": "Is your spouse a U.S. citizen?",
+   "note": "If yes, know how and when your spouse became a citizen - it matters for the 3-year rule.",
+   "src": "Part 5"
+  },
+  {
+   "n": 59,
+   "part": "Family",
+   "q": "When and where did you get married?",
+   "note": "Give the date and the city and country of the marriage.",
+   "src": "Part 5, Item 3"
+  },
+  {
+   "n": 60,
+   "part": "Family",
+   "q": "What is your spouse's date of birth?",
+   "note": "Officers often ask this to check the application against your answers.",
+   "src": "Part 5, Item 5"
+  },
+  {
+   "n": 61,
+   "part": "Family",
+   "q": "How many times has your current spouse been married?",
+   "note": "Count your spouse's prior marriages too, and know how each one ended.",
+   "src": "Part 5, Item 6"
+  },
+  {
+   "n": 62,
+   "part": "Family",
+   "q": "How did your previous marriages end?",
+   "note": "Divorce, annulment, or death - and be ready to show the documents.",
+   "src": "Part 5, Item 4"
+  },
+  {
+   "n": 63,
+   "part": "Family",
+   "q": "What are your children's names and dates of birth?",
+   "note": "All children count: sons, daughters, stepchildren, adopted children, and children who live abroad.",
+   "src": "Part 6"
+  },
+  {
+   "n": 64,
+   "part": "Family",
+   "q": "Where do your children live now?",
+   "note": "Name the city and country for each child, matching Part 6 of your form.",
+   "src": "Part 6"
+  },
+  {
+   "n": 65,
+   "part": "Work and school",
+   "q": "Where have you worked during the last 5 years?",
+   "note": "List every employer with dates, most recent first, exactly as on your form.",
+   "src": "Part 7"
+  },
+  {
+   "n": 66,
+   "part": "Work and school",
+   "q": "When did you start your current job?",
+   "note": "Give the month and year from your application.",
+   "src": "Part 7"
+  },
+  {
+   "n": 67,
+   "part": "Work and school",
+   "q": "What schools have you attended in the last 5 years?",
+   "note": "Include any school, college, or training program, with dates.",
+   "src": "Part 7"
+  },
+  {
+   "n": 68,
+   "part": "Travel",
+   "q": "How many total days have you spent outside the United States in the last 5 years?",
+   "note": "Add up every trip. The officer compares your total with the physical presence requirement.",
+   "src": "Part 8"
+  },
+  {
+   "n": 69,
+   "part": "Travel",
+   "q": "Which countries did you visit in the last 5 years?",
+   "note": "Name every country on every trip, in the same order as your application.",
+   "src": "Part 8"
+  },
+  {
+   "n": 70,
+   "part": "Travel",
+   "q": "What were the exact dates you left and returned on your last trip?",
+   "note": "Officers often pick one trip and ask for exact dates. Know them from your form.",
+   "src": "Part 8"
+  },
+  {
+   "n": 71,
+   "part": "Eligibility",
+   "q": "Are you applying based on 5 years as a permanent resident, or 3 years married to a U.S. citizen?",
+   "note": "Know which eligibility category you selected in Part 1 of your N-400.",
+   "src": "Part 1, Item 1"
+  },
+  {
+   "n": 72,
+   "part": "Eligibility",
+   "q": "Have you lived in your current state for at least 3 months?",
+   "note": "You must live in the state or USCIS district where you file for at least 3 months.",
+   "src": "INA 316(a) / filing rule"
+  },
+  {
+   "n": 73,
+   "part": "Eligibility",
+   "q": "Have you been physically present in the United States for at least half of the required years?",
+   "note": "That is 30 months out of 5 years, or 18 months out of 3 years if applying through a U.S. citizen spouse.",
+   "src": "INA 316(a)"
+  },
+  {
+   "n": 74,
+   "part": "Eligibility",
+   "q": "Have you kept continuous residence in the United States since becoming a permanent resident?",
+   "note": "Trips over 6 months can break continuous residence. Be ready to explain any long trip.",
+   "src": "INA 316(a)"
+  },
+  {
+   "n": 75,
+   "part": "Background",
+   "q": "Since you became a permanent resident, have you ever called yourself a nonresident alien on a tax return, or skipped filing because you considered yourself a nonresident?",
+   "note": "This checks whether your tax history matches your claimed residence. Answer exactly as your returns read.",
+   "src": "Part 9, Item 4"
+  },
+  {
+   "n": 76,
+   "part": "Background",
+   "q": "Have you ever advocated the overthrow of the U.S. government by force or violence?",
+   "note": "EVER means anywhere in the world, at any time in your life.",
+   "src": "Part 9, Item 5.b"
+  },
+  {
+   "n": 77,
+   "part": "Background",
+   "q": "Have you ever been involved with a group that used weapons or explosives to harm people or property?",
+   "note": "This covers giving money, services, or any other support to such a group.",
+   "src": "Part 9, Item 6.a"
+  },
+  {
+   "n": 78,
+   "part": "Background",
+   "q": "Have you ever been involved in kidnapping, assassination, or hijacking?",
+   "note": "Planning, threatening, or helping others do it counts too.",
+   "src": "Part 9, Item 6.b-6.c"
+  },
+  {
+   "n": 79,
+   "part": "Background",
+   "q": "Have you ever forced anyone into sexual contact, or stopped anyone from practicing their religion?",
+   "note": "Two separate grounds in the form; both are lifetime questions.",
+   "src": "Part 9, Items 7.e-7.f"
+  },
+  {
+   "n": 80,
+   "part": "Background",
+   "q": "Have you ever been part of a paramilitary, vigilante, rebel, or guerrilla group?",
+   "note": "Any armed group counts, even if it was not an official military.",
+   "src": "Part 9, Item 8.b"
+  },
+  {
+   "n": 81,
+   "part": "Background",
+   "q": "Have you ever worked or volunteered in a prison, jail, detention facility, or labor camp?",
+   "note": "This includes directing or taking part in detaining people, anywhere in the world.",
+   "src": "Part 9, Item 9"
+  },
+  {
+   "n": 82,
+   "part": "Background",
+   "q": "Have you ever sold, provided, or transported weapons?",
+   "note": "If you knew or believed the weapons would be used against another person, say so.",
+   "src": "Part 9, Item 11"
+  },
+  {
+   "n": 83,
+   "part": "Background",
+   "q": "Have you ever received weapons training, paramilitary training, or other military-type training?",
+   "note": "Any country, any time in your life.",
+   "src": "Part 9, Item 12"
+  },
+  {
+   "n": 84,
+   "part": "Background",
+   "q": "Have you ever recruited or used a child under 15 to serve in or help an armed group?",
+   "note": "This includes using children as messengers or to carry supplies in a conflict.",
+   "src": "Part 9, Items 13-14"
+  },
+  {
+   "n": 85,
+   "part": "Background",
+   "q": "Have you ever committed a crime or offense for which you were NOT arrested?",
+   "note": "The form asks this directly. An officer may ask the same question aloud.",
+   "src": "Part 9, Item 15.a"
+  },
+  {
+   "n": 86,
+   "part": "Background",
+   "q": "Have you ever been on probation or parole, or received a suspended sentence?",
+   "note": "If yes, be ready to confirm you completed it and to show the court records.",
+   "src": "Part 9, Item 16"
+  },
+  {
+   "n": 87,
+   "part": "Background",
+   "q": "Have you ever made, sold, or smuggled illegal drugs?",
+   "note": "Any controlled substance, in any country, at any time.",
+   "src": "Part 9, Item 17.b"
+  },
+  {
+   "n": 88,
+   "part": "Background",
+   "q": "Have you ever married someone in order to obtain an immigration benefit?",
+   "note": "Marriage fraud is a permanent bar. Answer truthfully - the officer has your file.",
+   "src": "Part 9, Item 17.d"
+  },
+  {
+   "n": 89,
+   "part": "Background",
+   "q": "Have you ever helped anyone enter or try to enter the United States illegally?",
+   "note": "This includes helping a family member cross without inspection.",
+   "src": "Part 9, Item 17.e"
+  },
+  {
+   "n": 90,
+   "part": "Background",
+   "q": "Have you ever made a misrepresentation to get any public benefit in the United States?",
+   "note": "Benefits fraud - for example using benefits you were not eligible for - must be disclosed.",
+   "src": "Part 9, Item 17.h"
+  },
+  {
+   "n": 91,
+   "part": "Background",
+   "q": "Have you ever given false, fraudulent, or misleading information or documents to the U.S. government?",
+   "note": "This covers every agency and every application, not only immigration.",
+   "src": "Part 9, Item 18"
+  },
+  {
+   "n": 92,
+   "part": "Background",
+   "q": "Have you ever been placed in removal, rescission, or deportation proceedings?",
+   "note": "Proceedings count even if you were never actually removed.",
+   "src": "Part 9, Item 20"
+  },
+  {
+   "n": 93,
+   "part": "Background",
+   "q": "Have you ever served in the U.S. armed forces?",
+   "note": "U.S. military service can speed up naturalization. Bring your service records if this applies.",
+   "src": "Part 9, Item 25"
+  },
+  {
+   "n": 94,
+   "part": "Background",
+   "q": "Have you ever been court-martialed or received a discharge that was not honorable?",
+   "note": "Bad-conduct and dishonorable discharges must be disclosed and explained.",
+   "src": "Part 9, Item 27"
+  },
+  {
+   "n": 95,
+   "part": "Background",
+   "q": "Have you ever deserted from the U.S. armed forces?",
+   "note": "Desertion is a permanent bar to naturalization.",
+   "src": "Part 9, Item 29"
+  },
+  {
+   "n": 96,
+   "part": "Background",
+   "q": "Have you ever applied for an exemption from U.S. military service?",
+   "note": "If you were exempted as an alien, the officer will ask follow-up questions.",
+   "src": "Part 9, Item 24"
+  },
+  {
+   "n": 97,
+   "part": "Background",
+   "q": "Do you now have, or did you ever have, a hereditary title or an order of nobility in any foreign country?",
+   "note": "Titles like prince or duke must be formally given up at the oath ceremony.",
+   "src": "Part 9, Item 30.a"
+  },
+  {
+   "n": 98,
+   "part": "Background",
+   "q": "If you have a foreign title of nobility, are you willing to give it up?",
+   "note": "You renounce it as part of the Oath of Allegiance.",
+   "src": "Part 9, Item 30.b"
+  },
+  {
+   "n": 99,
+   "part": "Oath",
+   "q": "Are you unable to take the Oath of Allegiance because of a disability or mental impairment?",
+   "note": "If yes, a legal guardian or designated representative can act for you - see the form instructions.",
+   "src": "Part 9, Item 33"
+  },
+  {
+   "n": 100,
+   "part": "Oath",
+   "q": "What does the Oath of Allegiance promise?",
+   "note": "In your own words: loyalty to the United States, giving up loyalty to other countries, and defending the Constitution.",
+   "src": "Part 16"
+  },
+  {
+   "n": 101,
+   "part": "English check",
+   "q": "The officer will ask you to read one sentence in English out loud.",
+   "note": "Practice reading simple civics sentences from the official reading vocabulary list.",
+   "src": "English test"
+  },
+  {
+   "n": 102,
+   "part": "English check",
+   "q": "The officer will ask you to write one sentence in English.",
+   "note": "Practice spelling the official writing vocabulary - one of three tries must be correct.",
+   "src": "English test"
   }
  ]
 }
