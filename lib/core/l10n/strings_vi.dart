@@ -170,6 +170,9 @@ const stringsVi = <String, String>{
   'themeDark': 'Tối',
   'textSize': 'Cỡ chữ',
   'speechRate': 'Tốc độ đọc',
+  'voice': 'Giọng đọc',
+  'voiceFemale': 'Nữ',
+  'voiceMale': 'Nam',
   'dataSection': 'Dữ liệu của bạn',
   'resetProgress': 'Xóa toàn bộ tiến độ',
   'resetConfirm':

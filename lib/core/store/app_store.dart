@@ -64,6 +64,7 @@ class AppState {
     required this.languageCode,
     required this.textScale,
     required this.ttsRate,
+    required this.voiceGender,
     required this.correctCounts,
     required this.lastSeenAt,
     required this.wrongCounts,
@@ -85,6 +86,7 @@ class AppState {
   final String languageCode; // 'en' | 'ar' | 'es' | 'zh' | 'vi' | 'tl' | 'hi' | 'ko'
   final double textScale; // 0.9 / 1.0 / 1.15 / 1.3
   final double ttsRate; // speech rate 0.3 - 0.7
+  final String voiceGender; // 'female' | 'male' - read-aloud voice preference
   final Map<String, int> correctCounts; // 'version:n' -> times correct
   final Map<String, int> wrongCounts; // 'version:n' -> times wrong
   final Map<String, int> lastSeenAt; // 'version:n' -> epoch ms of last answer
@@ -106,6 +108,7 @@ class AppState {
     languageCode: 'en',
     textScale: 1.0,
     ttsRate: 0.45,
+    voiceGender: 'female',
     correctCounts: {},
     wrongCounts: {},
     lastSeenAt: {},
@@ -128,6 +131,7 @@ class AppState {
     String? languageCode,
     double? textScale,
     double? ttsRate,
+    String? voiceGender,
     Map<String, int>? correctCounts,
     Map<String, int>? lastSeenAt,
     Map<String, int>? wrongCounts,
@@ -148,6 +152,7 @@ class AppState {
     languageCode: languageCode ?? this.languageCode,
     textScale: textScale ?? this.textScale,
     ttsRate: ttsRate ?? this.ttsRate,
+    voiceGender: voiceGender ?? this.voiceGender,
     correctCounts: correctCounts ?? this.correctCounts,
     lastSeenAt: lastSeenAt ?? this.lastSeenAt,
     wrongCounts: wrongCounts ?? this.wrongCounts,
@@ -223,6 +228,7 @@ class AppStore extends Notifier<AppState> {
       languageCode: _prefs.getString('languageCode') ?? 'en',
       textScale: _prefs.getDouble('textScale') ?? 1.0,
       ttsRate: _prefs.getDouble('ttsRate') ?? 0.45,
+      voiceGender: _prefs.getString('voiceGender') ?? 'female',
       correctCounts: counts('correctCounts'),
       wrongCounts: counts('wrongCounts'),
       lastSeenAt: counts('lastSeenAt'),
@@ -256,6 +262,7 @@ class AppStore extends Notifier<AppState> {
     await _prefs.setString('languageCode', state.languageCode);
     await _prefs.setDouble('textScale', state.textScale);
     await _prefs.setDouble('ttsRate', state.ttsRate);
+    await _prefs.setString('voiceGender', state.voiceGender);
     await _prefs.setString('correctCounts', jsonEncode(state.correctCounts));
     await _prefs.setString('wrongCounts', jsonEncode(state.wrongCounts));
     await _prefs.setString('lastSeenAt', jsonEncode(state.lastSeenAt));
@@ -332,6 +339,11 @@ class AppStore extends Notifier<AppState> {
 
   Future<void> setTtsRate(double rate) async {
     state = state.copyWith(ttsRate: rate);
+    await _save();
+  }
+
+  Future<void> setVoiceGender(String gender) async {
+    state = state.copyWith(voiceGender: gender);
     await _save();
   }
 

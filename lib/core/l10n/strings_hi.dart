@@ -170,6 +170,9 @@ const stringsHi = <String, String>{
   'themeDark': 'डार्क',
   'textSize': 'टेक्स्ट आकार',
   'speechRate': 'पढ़ने की गति',
+  'voice': 'आवाज़',
+  'voiceFemale': 'महिला',
+  'voiceMale': 'पुरुष',
   'dataSection': 'आपका डेटा',
   'resetProgress': 'सारी प्रगति रीसेट करें',
   'resetConfirm':

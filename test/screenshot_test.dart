@@ -493,6 +493,23 @@ void main() {
     });
   }
 
+  testWidgets('settings voice toggle - en', tags: ['screenshots'], (tester) async {
+    await _pumpApp(
+      tester,
+      onboarded: true,
+      extra: const {},
+      scopeKey: const ValueKey('settings-voice'),
+    );
+    _go(tester, '/settings');
+    await _settle(tester);
+    await tester.drag(find.byType(ListView).last, const Offset(0, -500));
+    await _settle(tester);
+    await tester.drag(find.byType(ListView).last, const Offset(0, -500));
+    await _settle(tester);
+    await _saveShot(tester, 'settings-voice/settings');
+    await tester.pump(const Duration(seconds: 3)); // splash min-display timer
+  });
+
   testWidgets('store screenshots - onboarding', tags: ['screenshots'], (
     tester,
   ) async {

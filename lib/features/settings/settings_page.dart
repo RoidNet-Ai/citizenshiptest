@@ -187,6 +187,28 @@ class SettingsPage extends ConsumerWidget {
                     ),
                     trailing: Icon(Icons.record_voice_over_outlined),
                   ),
+                  const Divider(height: 1, indent: 16, endIndent: 16),
+                  ListTile(
+                    title: Text(S.voice),
+                    subtitle: Padding(
+                      padding: const EdgeInsets.only(top: 8),
+                      child: SegmentedButton<String>(
+                        segments: [
+                          ButtonSegment(
+                              value: 'female',
+                              icon: const Icon(Icons.female),
+                              label: Text(S.voiceFemale)),
+                          ButtonSegment(
+                              value: 'male',
+                              icon: const Icon(Icons.male),
+                              label: Text(S.voiceMale)),
+                        ],
+                        selected: {app.voiceGender},
+                        onSelectionChanged: (s) =>
+                            store.setVoiceGender(s.first),
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),

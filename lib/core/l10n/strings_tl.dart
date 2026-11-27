@@ -173,6 +173,9 @@ const stringsTl = <String, String>{
   'themeDark': 'Madilim',
   'textSize': 'Laki ng text',
   'speechRate': 'Bilis ng pagbasa',
+  'voice': 'Boses',
+  'voiceFemale': 'Babae',
+  'voiceMale': 'Lalaki',
   'dataSection': 'Ang data mo',
   'resetProgress': 'I-reset ang lahat ng progress',
   'resetConfirm':

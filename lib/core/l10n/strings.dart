@@ -188,6 +188,9 @@ class S {
   static String get themeDark => _v('themeDark');
   static String get textSize => _v('textSize');
   static String get speechRate => _v('speechRate');
+  static String get voice => _v('voice');
+  static String get voiceFemale => _v('voiceFemale');
+  static String get voiceMale => _v('voiceMale');
   static String get dataSection => _v('dataSection');
   static String get resetProgress => _v('resetProgress');
   static String get resetConfirm => _v('resetConfirm');

@@ -168,6 +168,9 @@ const stringsAr = <String, String>{
   'themeDark': 'داكن',
   'textSize': 'حجم النص',
   'speechRate': 'سرعة القراءة',
+  'voice': 'الصوت',
+  'voiceFemale': 'أنثى',
+  'voiceMale': 'ذكر',
   'dataSection': 'بياناتك',
   'resetProgress': 'إعادة تعيين كل التقدم',
   'resetConfirm':

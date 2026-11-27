@@ -173,6 +173,9 @@ const stringsEs = <String, String>{
   'themeDark': 'Oscuro',
   'textSize': 'Tamaño del texto',
   'speechRate': 'Velocidad de lectura',
+  'voice': 'Voz',
+  'voiceFemale': 'Femenina',
+  'voiceMale': 'Masculina',
   'dataSection': 'Tus datos',
   'resetProgress': 'Borrar todo el progreso',
   'resetConfirm':
