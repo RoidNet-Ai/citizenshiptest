@@ -44,9 +44,11 @@ class _StudyPageState extends ConsumerState<StudyPage> {
             if (_query.trim().isNotEmpty) {
               final needle = _query.toLowerCase();
               pool = pool
-                  .where((q) =>
-                      q.text.toLowerCase().contains(needle) ||
-                      q.answers.any((a) => a.toLowerCase().contains(needle)))
+                  .where(
+                    (q) =>
+                        q.text.toLowerCase().contains(needle) ||
+                        q.answers.any((a) => a.toLowerCase().contains(needle)),
+                  )
                   .toList();
             }
 
@@ -65,23 +67,26 @@ class _StudyPageState extends ConsumerState<StudyPage> {
                   height: 52,
                   child: ListView(
                     scrollDirection: Axis.horizontal,
-                    padding:
-                        const EdgeInsetsDirectional.fromSTEB(16, 10, 16, 4),
+                    padding: const EdgeInsetsDirectional.fromSTEB(
+                      16,
+                      10,
+                      16,
+                      4,
+                    ),
                     children: [
                       FilterChip(
                         label: const Text(S.bookmarks),
                         avatar: const Icon(Icons.bookmark_outline, size: 18),
                         selected: _bookmarkedOnly,
-                        onSelected: (v) =>
-                            setState(() => _bookmarkedOnly = v),
+                        onSelected: (v) => setState(() => _bookmarkedOnly = v),
                       ),
                       const SizedBox(width: 8),
                       for (final s in bank.sections) ...[
                         FilterChip(
                           label: Text(s),
                           selected: _sectionFilter == s,
-                          onSelected: (v) => setState(
-                              () => _sectionFilter = v ? s : null),
+                          onSelected: (v) =>
+                              setState(() => _sectionFilter = v ? s : null),
                         ),
                         const SizedBox(width: 8),
                       ],
@@ -91,11 +96,15 @@ class _StudyPageState extends ConsumerState<StudyPage> {
                 Expanded(
                   child: pool.isEmpty
                       ? Center(
-                          child: Text('—',
-                              style: theme.textTheme.bodyLarge))
+                          child: Text('—', style: theme.textTheme.bodyLarge),
+                        )
                       : ListView.builder(
                           padding: const EdgeInsetsDirectional.fromSTEB(
-                              16, 4, 16, 24),
+                            16,
+                            4,
+                            16,
+                            24,
+                          ),
                           itemCount: pool.length,
                           itemBuilder: (context, i) =>
                               _QuestionCard(question: pool[i]),
@@ -143,8 +152,9 @@ class _QuestionCardState extends ConsumerState<_QuestionCard> {
                 Expanded(
                   child: Text(
                     '${q.subsection.isEmpty ? q.section : q.subsection} · #${q.n}${q.star ? ' · 65/20' : ''}',
-                    style: theme.textTheme.labelMedium
-                        ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
                   ),
                 ),
                 if (correct > 0 || wrong > 0)
@@ -156,32 +166,35 @@ class _QuestionCardState extends ConsumerState<_QuestionCard> {
                           : Icons.check_circle_outline,
                       size: 18,
                       color: wrong > 0 && correct == 0
-                          ? AppColors.accent
-                          : AppColors.success,
+                          ? AppColors.accentOf(context)
+                          : AppColors.successOf(context),
                     ),
                   ),
                 IconButton(
                   visualDensity: VisualDensity.compact,
                   tooltip: S.readAloud,
-                  icon: const Icon(Icons.volume_up_outlined, size: 20),
-                  onPressed: () => tts.speak(
-                      '${q.text}. ${q.answers.join(". ")}'),
+                  icon: Icon(Icons.volume_up_outlined, size: 20),
+                  onPressed: () =>
+                      tts.speak('${q.text}. ${q.answers.join(". ")}'),
                 ),
                 IconButton(
                   visualDensity: VisualDensity.compact,
                   icon: Icon(
                     bookmarked ? Icons.bookmark : Icons.bookmark_outline,
                     size: 20,
-                    color: bookmarked ? AppColors.accent : null,
+                    color: bookmarked ? AppColors.accentOf(context) : null,
                   ),
                   onPressed: () =>
                       ref.read(appProvider.notifier).toggleBookmark(q.n),
                 ),
               ],
             ),
-            Text(q.text,
-                style: theme.textTheme.titleMedium
-                    ?.copyWith(fontWeight: FontWeight.w700)),
+            Text(
+              q.text,
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+            ),
             const SizedBox(height: 10),
             if (!_revealed)
               InkWell(
@@ -194,16 +207,22 @@ class _QuestionCardState extends ConsumerState<_QuestionCard> {
                     color: theme.colorScheme.surfaceContainerHighest,
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: Text(S.tapToReveal,
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.bodyMedium
-                          ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+                  child: Text(
+                    S.tapToReveal,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
                 ),
               )
             else ...[
-              Text(S.officialAnswers,
-                  style: theme.textTheme.labelMedium
-                      ?.copyWith(color: AppColors.seed)),
+              Text(
+                S.officialAnswers,
+                style: theme.textTheme.labelMedium?.copyWith(
+                  color: AppColors.seedOf(context),
+                ),
+              ),
               const SizedBox(height: 6),
               for (final a in q.answers)
                 Padding(
@@ -211,7 +230,7 @@ class _QuestionCardState extends ConsumerState<_QuestionCard> {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text('•  '),
+                      Text('•  '),
                       Expanded(child: Text(a)),
                     ],
                   ),
@@ -221,13 +240,19 @@ class _QuestionCardState extends ConsumerState<_QuestionCard> {
                   padding: const EdgeInsetsDirectional.only(top: 6),
                   child: Row(
                     children: [
-                      const Icon(Icons.info_outline,
-                          size: 16, color: AppColors.warning),
+                      Icon(
+                        Icons.info_outline,
+                        size: 16,
+                        color: AppColors.warningOf(context),
+                      ),
                       const SizedBox(width: 6),
                       Expanded(
-                        child: Text(S.variableAnswer,
-                            style: theme.textTheme.bodySmall
-                                ?.copyWith(color: AppColors.warning)),
+                        child: Text(
+                          S.variableAnswer,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: AppColors.warningOf(context),
+                          ),
+                        ),
                       ),
                     ],
                   ),

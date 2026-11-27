@@ -30,21 +30,27 @@ final _router = GoRouter(
     StatefulShellRoute.indexedStack(
       builder: (context, state, shell) => _Shell(shell: shell),
       branches: [
-        StatefulShellBranch(routes: [
-          GoRoute(path: '/home', builder: (_, _) => const HomePage()),
-        ]),
-        StatefulShellBranch(routes: [
-          GoRoute(path: '/study', builder: (_, _) => const StudyPage()),
-        ]),
-        StatefulShellBranch(routes: [
-          GoRoute(path: '/exam', builder: (_, _) => const ExamPage()),
-        ]),
-        StatefulShellBranch(routes: [
-          GoRoute(path: '/stats', builder: (_, _) => const StatsPage()),
-        ]),
-        StatefulShellBranch(routes: [
-          GoRoute(path: '/settings', builder: (_, _) => const SettingsPage()),
-        ]),
+        StatefulShellBranch(
+          routes: [GoRoute(path: '/home', builder: (_, _) => const HomePage())],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(path: '/study', builder: (_, _) => const StudyPage()),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [GoRoute(path: '/exam', builder: (_, _) => const ExamPage())],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(path: '/stats', builder: (_, _) => const StatsPage()),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(path: '/settings', builder: (_, _) => const SettingsPage()),
+          ],
+        ),
       ],
     ),
   ],
@@ -105,10 +111,12 @@ class _ShellState extends State<_Shell> {
           _lastBack = now;
           ScaffoldMessenger.of(context)
             ..clearSnackBars()
-            ..showSnackBar(const SnackBar(
-              content: Text(S.pressBackAgainToExit),
-              duration: Duration(seconds: 2),
-            ));
+            ..showSnackBar(
+              const SnackBar(
+                content: Text(S.pressBackAgainToExit),
+                duration: Duration(seconds: 2),
+              ),
+            );
         } else {
           SystemNavigator.pop();
         }
@@ -117,29 +125,34 @@ class _ShellState extends State<_Shell> {
         body: shell,
         bottomNavigationBar: NavigationBar(
           selectedIndex: shell.currentIndex,
-          onDestinationSelected: (i) => shell.goBranch(i,
-              initialLocation: i == shell.currentIndex),
+          onDestinationSelected: (i) =>
+              shell.goBranch(i, initialLocation: i == shell.currentIndex),
           destinations: const [
             NavigationDestination(
-                icon: Icon(Icons.home_outlined),
-                selectedIcon: Icon(Icons.home),
-                label: S.navHome),
+              icon: Icon(Icons.home_outlined),
+              selectedIcon: Icon(Icons.home),
+              label: S.navHome,
+            ),
             NavigationDestination(
-                icon: Icon(Icons.menu_book_outlined),
-                selectedIcon: Icon(Icons.menu_book),
-                label: S.navStudy),
+              icon: Icon(Icons.menu_book_outlined),
+              selectedIcon: Icon(Icons.menu_book),
+              label: S.navStudy,
+            ),
             NavigationDestination(
-                icon: Icon(Icons.fact_check_outlined),
-                selectedIcon: Icon(Icons.fact_check),
-                label: S.navExam),
+              icon: Icon(Icons.fact_check_outlined),
+              selectedIcon: Icon(Icons.fact_check),
+              label: S.navExam,
+            ),
             NavigationDestination(
-                icon: Icon(Icons.insights_outlined),
-                selectedIcon: Icon(Icons.insights),
-                label: S.navStats),
+              icon: Icon(Icons.insights_outlined),
+              selectedIcon: Icon(Icons.insights),
+              label: S.navStats,
+            ),
             NavigationDestination(
-                icon: Icon(Icons.settings_outlined),
-                selectedIcon: Icon(Icons.settings),
-                label: S.navSettings),
+              icon: Icon(Icons.settings_outlined),
+              selectedIcon: Icon(Icons.settings),
+              label: S.navSettings,
+            ),
           ],
         ),
       ),

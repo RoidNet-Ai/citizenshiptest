@@ -12,11 +12,15 @@ class S {
   static const filingDateTitle = 'When did you (or will you) file Form N-400?';
   static const filedBefore = 'Before October 20, 2025';
   static const filedOnAfter = 'On or after October 20, 2025';
-  static const whichTest2025 = 'You will take the 2025 test: 20 spoken questions from 128, 12 correct to pass.';
-  static const whichTest2008 = 'You will take the 2008 test: 10 spoken questions from 100, 6 correct to pass.';
+  static const whichTest2025 =
+      'You will take the 2025 test: 20 spoken questions from 128, 12 correct to pass.';
+  static const whichTest2008 =
+      'You will take the 2008 test: 10 spoken questions from 100, 6 correct to pass.';
   static const notSureYet = 'Not sure / not filed yet';
-  static const notSureNote = 'Most new applicants take the 2025 test. You can switch any time in Settings.';
-  static const seniorTitle = 'Are you 65 or older and a 20+ year permanent resident?';
+  static const notSureNote =
+      'Most new applicants take the 2025 test. You can switch any time in Settings.';
+  static const seniorTitle =
+      'Are you 65 or older and a 20+ year permanent resident?';
   static const seniorNote =
       'You may study a shorter list of 20 questions and take the test in the language of your choice.';
   static const stateTitle = 'Which state or territory do you live in?';
@@ -57,7 +61,8 @@ class S {
   static const passRate = 'pass rate';
   static const quickActions = 'Quick actions';
   static const answersThatChange = 'Answers that change';
-  static const answersThatChangeSub = 'Officials, senators, your governor - check before the interview';
+  static const answersThatChangeSub =
+      'Officials, senators, your governor - check before the interview';
 
   // Study
   static const studyAll = 'All questions';
@@ -65,7 +70,8 @@ class S {
   static const officialAnswers = 'Official answers';
   static const tapToReveal = 'Tap to reveal the answers';
   static const starredOnly = '65/20 list';
-  static const variableAnswer = 'This answer depends on you or changes over time';
+  static const variableAnswer =
+      'This answer depends on you or changes over time';
 
   // Practice
   static const practiceTitle = 'Practice';
@@ -100,16 +106,20 @@ class S {
   static const iWasWrong = 'I got it wrong';
   static const youPassed = 'You passed!';
   static const youFailed = 'Not this time';
-  static const passMessage = 'You would have passed the real civics test today. Keep the streak going until your interview.';
-  static const failMessage = 'The real test stops here too. Review your mistakes and try again - you are getting closer.';
-  static const examStoppedEarly = 'The interview ended early, exactly like the real one.';
+  static const passMessage =
+      'You would have passed the real civics test today. Keep the streak going until your interview.';
+  static const failMessage =
+      'The real test stops here too. Review your mistakes and try again - you are getting closer.';
+  static const examStoppedEarly =
+      'The interview ended early, exactly like the real one.';
   static const tryAgain = 'Try again';
   static const reviewMistakes = 'Review mistakes';
 
   // Mistakes
   static const mistakesTitle = 'Mistakes to review';
   static const noMistakes = 'No mistakes right now. Great work.';
-  static const clearWhenMastered = 'A question leaves this list once you answer it correctly twice.';
+  static const clearWhenMastered =
+      'A question leaves this list once you answer it correctly twice.';
 
   // Stats
   static const statsTitle = 'Your progress';
@@ -136,9 +146,12 @@ class S {
   static const yourRepresentative = 'Your U.S. representative';
   static const yourGovernor = 'Your governor';
   static const checkAt = 'Check at';
-  static const chooseStateFirst = 'Choose your state in Settings to see local answers here.';
-  static const dcNote = 'Washington, D.C. has no U.S. senators and no voting representative.';
-  static const territoryNote = 'Territories have no U.S. senators; some have a nonvoting delegate.';
+  static const chooseStateFirst =
+      'Choose your state in Settings to see local answers here.';
+  static const dcNote =
+      'Washington, D.C. has no U.S. senators and no voting representative.';
+  static const territoryNote =
+      'Territories have no U.S. senators; some have a nonvoting delegate.';
   static const officialUpdates = 'USCIS: check for test updates';
 
   // Settings
@@ -159,7 +172,8 @@ class S {
   static const speechRate = 'Reading speed';
   static const dataSection = 'Your data';
   static const resetProgress = 'Reset all progress';
-  static const resetConfirm = 'This clears your stats, saved questions and exam history on this device. Continue?';
+  static const resetConfirm =
+      'This clears your stats, saved questions and exam history on this device. Continue?';
   static const cancel = 'Cancel';
   static const reset = 'Reset';
   static const aboutSection = 'About';

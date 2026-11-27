@@ -7,9 +7,9 @@ import 'package:flutter_test/flutter_test.dart';
 /// exactly numbered. These run against the JSON assets directly, so they
 /// catch any accidental edit of the official material.
 void main() {
-  Map<String, dynamic> load(String version) => jsonDecode(
-      File('assets/data/civics_$version.json').readAsStringSync())
-      as Map<String, dynamic>;
+  Map<String, dynamic> load(String version) =>
+      jsonDecode(File('assets/data/civics_$version.json').readAsStringSync())
+          as Map<String, dynamic>;
 
   test('2025 bank: 128 sequential questions, 20 starred (65/20)', () {
     final bank = load('2025');
@@ -19,11 +19,17 @@ void main() {
       final q = qs[i] as Map<String, dynamic>;
       expect(q['n'], i + 1, reason: 'question ${i + 1} out of sequence');
       expect((q['q'] as String).length, greaterThan(10));
-      expect((q['answers'] as List), isNotEmpty,
-          reason: 'question ${q['n']} has no answers');
+      expect(
+        (q['answers'] as List),
+        isNotEmpty,
+        reason: 'question ${q['n']} has no answers',
+      );
     }
-    expect(qs.where((q) => (q as Map)['star'] == true).length, 20,
-        reason: '65/20 special bank must have exactly 20 starred questions');
+    expect(
+      qs.where((q) => (q as Map)['star'] == true).length,
+      20,
+      reason: '65/20 special bank must have exactly 20 starred questions',
+    );
   });
 
   test('2008 bank: 100 sequential questions, 20 starred (65/20)', () {
@@ -39,8 +45,9 @@ void main() {
   });
 
   test('states: 50 states + DC + territories with capitals', () {
-    final j = jsonDecode(File('assets/data/states.json').readAsStringSync())
-        as Map<String, dynamic>;
+    final j = jsonDecode(
+      File('assets/data/states.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
     final states = j['states'] as List;
     expect(states.length, 56);
     for (final s in states) {

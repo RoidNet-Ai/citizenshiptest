@@ -26,8 +26,8 @@ class _FlashcardsPageState extends ConsumerState<FlashcardsPage> {
 
   void _start(QuestionBank bank, AppState app) {
     final pool = List<Question>.from(
-        app.mode6520 ? bank.starred : bank.questions)
-      ..shuffle(Random());
+      app.mode6520 ? bank.starred : bank.questions,
+    )..shuffle(Random());
     _deck = pool;
     _index = 0;
     _flipped = false;
@@ -38,9 +38,7 @@ class _FlashcardsPageState extends ConsumerState<FlashcardsPage> {
   Future<void> _mark(bool known, QuestionBank bank) async {
     final q = _deck[_index];
     if (known) _known++;
-    await ref
-        .read(appProvider.notifier)
-        .recordAnswer(bank.version, q.n, known);
+    await ref.read(appProvider.notifier).recordAnswer(bank.version, q.n, known);
     setState(() {
       _index++;
       _flipped = false;
@@ -68,23 +66,34 @@ class _FlashcardsPageState extends ConsumerState<FlashcardsPage> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(Icons.style_outlined,
-                          size: 56, color: AppColors.seed),
+                      Icon(
+                        Icons.style_outlined,
+                        size: 56,
+                        color: AppColors.seedOf(context),
+                      ),
                       const SizedBox(height: 16),
-                      Text('${bank.questions.length} ${S.flashcards.toLowerCase()}',
-                          style: theme.textTheme.titleLarge
-                              ?.copyWith(fontWeight: FontWeight.w700)),
+                      Text(
+                        '${bank.questions.length} ${S.flashcards.toLowerCase()}',
+                        style: theme.textTheme.titleLarge?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
                       const SizedBox(height: 8),
-                      Text(S.tapToFlip,
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                              color: theme.colorScheme.onSurfaceVariant)),
+                      Text(
+                        S.tapToFlip,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
                       const SizedBox(height: 28),
                       FilledButton(
                         onPressed: () => setState(() => _start(bank, app)),
                         style: FilledButton.styleFrom(
-                            minimumSize: const Size.fromHeight(52),
-                            shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(14))),
+                          minimumSize: const Size.fromHeight(52),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                        ),
                         child: const Text(S.getStarted),
                       ),
                     ],
@@ -99,28 +108,39 @@ class _FlashcardsPageState extends ConsumerState<FlashcardsPage> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(Icons.done_all,
-                          size: 56, color: AppColors.success),
+                      Icon(
+                        Icons.done_all,
+                        size: 56,
+                        color: AppColors.successOf(context),
+                      ),
                       const SizedBox(height: 16),
-                      Text(S.deckFinished,
-                          style: theme.textTheme.headlineSmall
-                              ?.copyWith(fontWeight: FontWeight.w800)),
+                      Text(
+                        S.deckFinished,
+                        style: theme.textTheme.headlineSmall?.copyWith(
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
                       const SizedBox(height: 8),
-                      Text('$_known/${_deck.length} ${S.knewIt.toLowerCase()}',
-                          style: theme.textTheme.titleMedium),
+                      Text(
+                        '$_known/${_deck.length} ${S.knewIt.toLowerCase()}',
+                        style: theme.textTheme.titleMedium,
+                      ),
                       const SizedBox(height: 28),
                       FilledButton(
                         onPressed: () => setState(() => _started = false),
                         style: FilledButton.styleFrom(
-                            minimumSize: const Size.fromHeight(52),
-                            shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(14))),
+                          minimumSize: const Size.fromHeight(52),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                        ),
                         child: const Text(S.restartDeck),
                       ),
                       const SizedBox(height: 12),
                       TextButton(
-                          onPressed: () => context.pop(),
-                          child: const Text(S.finish)),
+                        onPressed: () => context.pop(),
+                        child: const Text(S.finish),
+                      ),
                     ],
                   ),
                 ),
@@ -135,11 +155,13 @@ class _FlashcardsPageState extends ConsumerState<FlashcardsPage> {
                     value: _index / _deck.length,
                     minHeight: 6,
                     borderRadius: BorderRadius.circular(4),
-                    backgroundColor: theme.colorScheme.outlineVariant,
+                    backgroundColor: theme.colorScheme.surfaceContainerHighest,
                   ),
                   const SizedBox(height: 6),
-                  Text('${_index + 1}/${_deck.length}',
-                      style: theme.textTheme.labelMedium),
+                  Text(
+                    '${_index + 1}/${_deck.length}',
+                    style: theme.textTheme.labelMedium,
+                  ),
                   const SizedBox(height: 12),
                   Expanded(
                     child: InkWell(
@@ -171,7 +193,7 @@ class _FlashcardsPageState extends ConsumerState<FlashcardsPage> {
                     children: [
                       IconButton(
                         tooltip: S.readAloud,
-                        icon: const Icon(Icons.volume_up_outlined),
+                        icon: Icon(Icons.volume_up_outlined),
                         onPressed: () => ref
                             .read(ttsProvider)
                             .speak('${q.text}. ${q.answers.join(". ")}'),
@@ -180,13 +202,16 @@ class _FlashcardsPageState extends ConsumerState<FlashcardsPage> {
                       Expanded(
                         child: OutlinedButton.icon(
                           onPressed: () => _mark(false, bank),
-                          icon: const Icon(Icons.close,
-                              color: AppColors.accent),
+                          icon: Icon(
+                            Icons.close,
+                            color: AppColors.accentOf(context),
+                          ),
                           label: const Text(S.didntKnow),
                           style: OutlinedButton.styleFrom(
                             minimumSize: const Size.fromHeight(50),
                             shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(14)),
+                              borderRadius: BorderRadius.circular(14),
+                            ),
                           ),
                         ),
                       ),
@@ -197,10 +222,11 @@ class _FlashcardsPageState extends ConsumerState<FlashcardsPage> {
                           icon: const Icon(Icons.check),
                           label: const Text(S.knewIt),
                           style: FilledButton.styleFrom(
-                            backgroundColor: AppColors.success,
+                            backgroundColor: AppColors.successLight,
                             minimumSize: const Size.fromHeight(50),
                             shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(14)),
+                              borderRadius: BorderRadius.circular(14),
+                            ),
                           ),
                         ),
                       ),
@@ -219,39 +245,64 @@ class _FlashcardsPageState extends ConsumerState<FlashcardsPage> {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Text('${q.section} · #${q.n}',
-            style: theme.textTheme.labelMedium
-                ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+        Text(
+          '${q.section} · #${q.n}',
+          style: theme.textTheme.labelMedium?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+        ),
         const SizedBox(height: 16),
-        Text(q.text,
-            textAlign: TextAlign.center,
-            style: theme.textTheme.headlineSmall
-                ?.copyWith(fontWeight: FontWeight.w700)),
+        Text(
+          q.text,
+          textAlign: TextAlign.center,
+          style: theme.textTheme.headlineSmall?.copyWith(
+            fontWeight: FontWeight.w700,
+          ),
+        ),
         const SizedBox(height: 24),
-        Text(S.tapToFlip,
-            style: theme.textTheme.bodySmall
-                ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+        Text(
+          S.tapToFlip,
+          style: theme.textTheme.bodySmall?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+        ),
       ],
     );
   }
 
   Widget _back(ThemeData theme, Question q) {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Text(S.officialAnswers,
-            style:
-                theme.textTheme.labelMedium?.copyWith(color: Colors.white70)),
-        const SizedBox(height: 12),
-        for (final a in q.answers)
-          Padding(
-            padding: const EdgeInsetsDirectional.only(bottom: 6),
-            child: Text(a,
-                textAlign: TextAlign.center,
-                style: theme.textTheme.titleMedium?.copyWith(
-                    color: Colors.white, fontWeight: FontWeight.w700)),
+    // Scrollable when a long official answer list exceeds the card;
+    // centered when it fits.
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: constraints.maxHeight),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                S.officialAnswers,
+                style: theme.textTheme.labelMedium?.copyWith(
+                  color: Colors.white70,
+                ),
+              ),
+              const SizedBox(height: 12),
+              for (final a in q.answers)
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(bottom: 6),
+                  child: Text(
+                    a,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+            ],
           ),
-      ],
+        ),
+      ),
     );
   }
 }

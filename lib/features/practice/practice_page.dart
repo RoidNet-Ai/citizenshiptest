@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -10,6 +8,7 @@ import '../../core/models/models.dart';
 import '../../core/services/tts_service.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/config/random_factory.dart';
 
 class PracticePage extends ConsumerStatefulWidget {
   const PracticePage({super.key});
@@ -30,7 +29,8 @@ class _PracticePageState extends ConsumerState<PracticePage> {
 
   void _start(QuestionBank bank, AppState app) {
     final pool = List<Question>.from(
-        app.mode6520 ? bank.starred : bank.questions);
+      app.mode6520 ? bank.starred : bank.questions,
+    );
     // Weight unseen and previously-wrong questions first.
     pool.sort((a, b) {
       int score(Question q) {
@@ -43,7 +43,7 @@ class _PracticePageState extends ConsumerState<PracticePage> {
       }
 
       final s = score(a).compareTo(score(b));
-      return s != 0 ? s : Random().nextInt(3) - 1;
+      return s != 0 ? s : randomFactory().nextInt(3) - 1;
     });
     _session = pool.take(sessionLength).toList();
     _index = 0;
@@ -63,7 +63,9 @@ class _PracticePageState extends ConsumerState<PracticePage> {
     final q = _session[_index];
     final isCorrect = _options[i] == q.answers.first;
     if (isCorrect) _correct++;
-    await ref.read(appProvider.notifier).recordAnswer(bank.version, q.n, isCorrect);
+    await ref
+        .read(appProvider.notifier)
+        .recordAnswer(bank.version, q.n, isCorrect);
   }
 
   void _next(QuestionBank bank) {
@@ -110,12 +112,15 @@ class _PracticePageState extends ConsumerState<PracticePage> {
                         value: (_index + (answered ? 1 : 0)) / _session.length,
                         minHeight: 6,
                         borderRadius: BorderRadius.circular(4),
-                        backgroundColor: theme.colorScheme.outlineVariant,
+                        backgroundColor:
+                            theme.colorScheme.surfaceContainerHighest,
                       ),
                     ),
                     const SizedBox(width: 12),
-                    Text('${_index + 1}/${_session.length}',
-                        style: theme.textTheme.labelLarge),
+                    Text(
+                      '${_index + 1}/${_session.length}',
+                      style: theme.textTheme.labelLarge,
+                    ),
                   ],
                 ),
                 const SizedBox(height: 16),
@@ -123,9 +128,12 @@ class _PracticePageState extends ConsumerState<PracticePage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Expanded(
-                      child: Text(q.text,
-                          style: theme.textTheme.titleLarge
-                              ?.copyWith(fontWeight: FontWeight.w700)),
+                      child: Text(
+                        q.text,
+                        style: theme.textTheme.titleLarge?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
                     ),
                     IconButton(
                       tooltip: S.readAloud,
@@ -149,12 +157,14 @@ class _PracticePageState extends ConsumerState<PracticePage> {
                   FilledButton(
                     onPressed: () => _next(bank),
                     style: FilledButton.styleFrom(
-                        minimumSize: const Size.fromHeight(52),
-                        shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14))),
-                    child: Text(_index + 1 >= _session.length
-                        ? S.finish
-                        : S.nextQuestion),
+                      minimumSize: const Size.fromHeight(52),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                    ),
+                    child: Text(
+                      _index + 1 >= _session.length ? S.finish : S.nextQuestion,
+                    ),
                   ),
                 ],
               ],
@@ -172,25 +182,31 @@ class _PracticePageState extends ConsumerState<PracticePage> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const Icon(Icons.quiz_outlined, size: 56, color: AppColors.seed),
+          Icon(Icons.quiz_outlined, size: 56, color: AppColors.seedOf(context)),
           const SizedBox(height: 16),
-          Text(S.practiceTitle,
-              style: theme.textTheme.headlineSmall
-                  ?.copyWith(fontWeight: FontWeight.w800)),
+          Text(
+            S.practiceTitle,
+            style: theme.textTheme.headlineSmall?.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
+          ),
           const SizedBox(height: 8),
           Text(
             '$sessionLength questions · $count in your ${bank.version} bank${app.mode6520 ? ' (65/20 list)' : ''}',
             textAlign: TextAlign.center,
-            style: theme.textTheme.bodyLarge
-                ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+            style: theme.textTheme.bodyLarge?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
           ),
           const SizedBox(height: 28),
           FilledButton(
             onPressed: () => setState(() => _start(bank, app)),
             style: FilledButton.styleFrom(
-                minimumSize: const Size.fromHeight(52),
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14))),
+              minimumSize: const Size.fromHeight(52),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+              ),
+            ),
             child: const Text(S.getStarted),
           ),
         ],
@@ -204,21 +220,26 @@ class _PracticePageState extends ConsumerState<PracticePage> {
     final isCorrectOption = _options[i] == q.answers.first;
     final isPicked = _picked == i;
 
-    Color border = scheme.outlineVariant;
+    Color border = scheme.outline;
     Color? bg;
     IconData? icon;
     Color? iconColor;
+    final dark = scheme.brightness == Brightness.dark;
     if (answered) {
       if (isCorrectOption) {
-        border = AppColors.success;
-        bg = AppColors.success.withValues(alpha: 0.12);
+        border = AppColors.successOf(context);
+        bg = dark
+            ? scheme.surfaceContainerHighest
+            : AppColors.successOf(context).withValues(alpha: 0.12);
         icon = Icons.check_circle;
-        iconColor = AppColors.success;
+        iconColor = AppColors.successOf(context);
       } else if (isPicked) {
-        border = AppColors.accent;
-        bg = AppColors.accent.withValues(alpha: 0.10);
+        border = AppColors.accentOf(context);
+        bg = dark
+            ? scheme.surfaceContainerHighest
+            : AppColors.accentOf(context).withValues(alpha: 0.10);
         icon = Icons.cancel;
-        iconColor = AppColors.accent;
+        iconColor = AppColors.accentOf(context);
       }
     }
 
@@ -231,21 +252,31 @@ class _PracticePageState extends ConsumerState<PracticePage> {
         decoration: BoxDecoration(
           color: bg,
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: border, width: answered && (isCorrectOption || isPicked) ? 2 : 1),
+          border: Border.all(
+            color: border,
+            width: answered && (isCorrectOption || isPicked) ? 2 : 1,
+          ),
         ),
         child: Row(
           children: [
             CircleAvatar(
               radius: 14,
               backgroundColor: scheme.surfaceContainerHighest,
-              child: Text(String.fromCharCode(65 + i),
-                  style: const TextStyle(
-                      fontSize: 13, fontWeight: FontWeight.w700)),
+              child: Text(
+                String.fromCharCode(65 + i),
+                style: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
             ),
             const SizedBox(width: 12),
             Expanded(
-                child: Text(_options[i],
-                    style: const TextStyle(fontWeight: FontWeight.w600))),
+              child: Text(
+                _options[i],
+                style: const TextStyle(fontWeight: FontWeight.w600),
+              ),
+            ),
             if (icon != null) Icon(icon, color: iconColor),
           ],
         ),
@@ -266,21 +297,32 @@ class _PracticePageState extends ConsumerState<PracticePage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(isCorrect ? S.correct : S.notQuite,
-                style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w800,
-                    color: isCorrect ? AppColors.success : AppColors.accent)),
+            Text(
+              isCorrect ? S.correct : S.notQuite,
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w800,
+                color: isCorrect
+                    ? AppColors.successOf(context)
+                    : AppColors.accentOf(context),
+              ),
+            ),
             const SizedBox(height: 8),
-            Text(S.acceptableAnswers,
-                style: theme.textTheme.labelMedium
-                    ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+            Text(
+              S.acceptableAnswers,
+              style: theme.textTheme.labelMedium?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
             const SizedBox(height: 4),
             for (final a in q.answers)
               Padding(
                 padding: const EdgeInsetsDirectional.only(bottom: 2),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [const Text('•  '), Expanded(child: Text(a))],
+                  children: [
+                    const Text('•  '),
+                    Expanded(child: Text(a)),
+                  ],
                 ),
               ),
           ],
@@ -296,31 +338,40 @@ class _PracticePageState extends ConsumerState<PracticePage> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Icon(
-            _correct >= 8
-                ? Icons.emoji_events_outlined
-                : Icons.school_outlined,
+            _correct >= 8 ? Icons.emoji_events_outlined : Icons.school_outlined,
             size: 56,
-            color: _correct >= 8 ? AppColors.success : AppColors.warning,
+            color: _correct >= 8
+                ? AppColors.successOf(context)
+                : AppColors.warningOf(context),
           ),
           const SizedBox(height: 16),
-          Text(S.sessionComplete,
-              style: theme.textTheme.headlineSmall
-                  ?.copyWith(fontWeight: FontWeight.w800)),
+          Text(
+            S.sessionComplete,
+            style: theme.textTheme.headlineSmall?.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
+          ),
           const SizedBox(height: 8),
-          Text('${S.youAnswered} $_correct/${_session.length}',
-              style: theme.textTheme.titleMedium),
+          Text(
+            '${S.youAnswered} $_correct/${_session.length}',
+            style: theme.textTheme.titleMedium,
+          ),
           const SizedBox(height: 28),
           FilledButton(
             onPressed: () => setState(() => _started = false),
             style: FilledButton.styleFrom(
-                minimumSize: const Size.fromHeight(52),
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14))),
+              minimumSize: const Size.fromHeight(52),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+              ),
+            ),
             child: const Text(S.tryAgain),
           ),
           const SizedBox(height: 12),
           TextButton(
-              onPressed: () => context.pop(), child: const Text(S.finish)),
+            onPressed: () => context.pop(),
+            child: const Text(S.finish),
+          ),
         ],
       ),
     );

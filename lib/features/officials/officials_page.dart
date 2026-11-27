@@ -40,48 +40,69 @@ class OfficialsPage extends ConsumerWidget {
               children: [
                 Text(S.officialsIntro, style: theme.textTheme.bodyMedium),
                 const SizedBox(height: 16),
-                Text(S.federalNow,
-                    style: theme.textTheme.titleSmall
-                        ?.copyWith(fontWeight: FontWeight.w700)),
+                Text(
+                  S.federalNow,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
                 const SizedBox(height: 8),
                 const Card(
                   child: Column(
                     children: [
                       ListTile(
-                          title: Text(S.president),
-                          trailing: Text('Donald J. Trump',
-                              style: TextStyle(fontWeight: FontWeight.w700))),
+                        title: Text(S.president),
+                        trailing: Text(
+                          'Donald J. Trump',
+                          style: TextStyle(fontWeight: FontWeight.w700),
+                        ),
+                      ),
                       Divider(height: 1, indent: 16, endIndent: 16),
                       ListTile(
-                          title: Text(S.vicePresident),
-                          trailing: Text('JD Vance',
-                              style: TextStyle(fontWeight: FontWeight.w700))),
+                        title: Text(S.vicePresident),
+                        trailing: Text(
+                          'JD Vance',
+                          style: TextStyle(fontWeight: FontWeight.w700),
+                        ),
+                      ),
                       Divider(height: 1, indent: 16, endIndent: 16),
                       ListTile(
-                          title: Text(S.speaker),
-                          trailing: Text('Mike Johnson',
-                              style: TextStyle(fontWeight: FontWeight.w700))),
+                        title: Text(S.speaker),
+                        trailing: Text(
+                          'Mike Johnson',
+                          style: TextStyle(fontWeight: FontWeight.w700),
+                        ),
+                      ),
                       Divider(height: 1, indent: 16, endIndent: 16),
                       ListTile(
-                          title: Text(S.chiefJustice),
-                          trailing: Text('John Roberts',
-                              style: TextStyle(fontWeight: FontWeight.w700))),
+                        title: Text(S.chiefJustice),
+                        trailing: Text(
+                          'John Roberts',
+                          style: TextStyle(fontWeight: FontWeight.w700),
+                        ),
+                      ),
                     ],
                   ),
                 ),
                 const SizedBox(height: 20),
-                Text(S.inYourState,
-                    style: theme.textTheme.titleSmall
-                        ?.copyWith(fontWeight: FontWeight.w700)),
+                Text(
+                  S.inYourState,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
                 const SizedBox(height: 8),
                 if (mine == null)
                   Card(
                     child: Padding(
                       padding: const EdgeInsets.all(20),
-                      child: Text(S.chooseStateFirst,
-                          textAlign: TextAlign.center,
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                              color: theme.colorScheme.onSurfaceVariant)),
+                      child: Text(
+                        S.chooseStateFirst,
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
                     ),
                   )
                 else ...[
@@ -91,40 +112,70 @@ class OfficialsPage extends ConsumerWidget {
                         ListTile(
                           title: Text(mine.name),
                           subtitle: mine.territory
-                              ? Text(mine.code == 'DC'
-                                  ? S.dcNote
-                                  : S.territoryNote)
+                              ? Text(
+                                  mine.code == 'DC'
+                                      ? S.dcNote
+                                      : S.territoryNote,
+                                )
                               : null,
                         ),
                         if (!mine.territory) ...[
                           const Divider(height: 1, indent: 16, endIndent: 16),
                           ListTile(
-                              title: const Text(S.stateCapital),
-                              trailing: Text(mine.capital,
-                                  style: const TextStyle(
-                                      fontWeight: FontWeight.w700))),
+                            title: const Text(S.stateCapital),
+                            trailing: Text(
+                              mine.capital,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
                         ],
                       ],
                     ),
                   ),
                   const SizedBox(height: 8),
                   if (!mine.territory) ...[
-                    _linkCard(theme, S.yourSenators, 'senate.gov',
-                        () => _open(AppConfig.senateUrl)),
-                    _linkCard(theme, S.yourRepresentative, 'house.gov',
-                        () => _open(AppConfig.houseUrl)),
-                    _linkCard(theme, S.yourGovernor, 'usa.gov',
-                        () => _open(AppConfig.governorsUrl)),
+                    _linkCard(
+                      theme,
+                      S.yourSenators,
+                      'senate.gov',
+                      () => _open(AppConfig.senateUrl),
+                    ),
+                    _linkCard(
+                      theme,
+                      S.yourRepresentative,
+                      'house.gov',
+                      () => _open(AppConfig.houseUrl),
+                    ),
+                    _linkCard(
+                      theme,
+                      S.yourGovernor,
+                      'usa.gov',
+                      () => _open(AppConfig.governorsUrl),
+                    ),
                   ] else ...[
-                    _linkCard(theme, S.yourRepresentative, 'house.gov',
-                        () => _open(AppConfig.houseUrl)),
-                    _linkCard(theme, S.yourGovernor, 'usa.gov',
-                        () => _open(AppConfig.governorsUrl)),
+                    _linkCard(
+                      theme,
+                      S.yourRepresentative,
+                      'house.gov',
+                      () => _open(AppConfig.houseUrl),
+                    ),
+                    _linkCard(
+                      theme,
+                      S.yourGovernor,
+                      'usa.gov',
+                      () => _open(AppConfig.governorsUrl),
+                    ),
                   ],
                 ],
                 const SizedBox(height: 20),
-                _linkCard(theme, S.officialUpdates, 'uscis.gov',
-                    () => _open(AppConfig.uscisTestUpdatesUrl)),
+                _linkCard(
+                  theme,
+                  S.officialUpdates,
+                  'uscis.gov',
+                  () => _open(AppConfig.uscisTestUpdatesUrl),
+                ),
               ],
             );
           },
@@ -134,7 +185,11 @@ class OfficialsPage extends ConsumerWidget {
   }
 
   Widget _linkCard(
-      ThemeData theme, String title, String host, VoidCallback onTap) {
+    ThemeData theme,
+    String title,
+    String host,
+    VoidCallback onTap,
+  ) {
     return Card(
       child: ListTile(
         title: Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),

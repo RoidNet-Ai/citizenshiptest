@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/models.dart';
+import '../config/random_factory.dart';
 
 final prefsProvider = Provider<SharedPreferences>((ref) {
   throw UnimplementedError('override in main');
@@ -35,22 +36,22 @@ class ExamResult {
   final bool mode6520;
 
   Map<String, dynamic> toJson() => {
-        'date': date.toIso8601String(),
-        'version': version,
-        'asked': asked,
-        'correct': correct,
-        'passed': passed,
-        'mode6520': mode6520,
-      };
+    'date': date.toIso8601String(),
+    'version': version,
+    'asked': asked,
+    'correct': correct,
+    'passed': passed,
+    'mode6520': mode6520,
+  };
 
   factory ExamResult.fromJson(Map<String, dynamic> j) => ExamResult(
-        date: DateTime.parse(j['date'] as String),
-        version: j['version'] as String,
-        asked: j['asked'] as int,
-        correct: j['correct'] as int,
-        passed: j['passed'] as bool,
-        mode6520: j['mode6520'] as bool? ?? false,
-      );
+    date: DateTime.parse(j['date'] as String),
+    version: j['version'] as String,
+    asked: j['asked'] as int,
+    correct: j['correct'] as int,
+    passed: j['passed'] as bool,
+    mode6520: j['mode6520'] as bool? ?? false,
+  );
 }
 
 class AppState {
@@ -110,21 +111,20 @@ class AppState {
     Set<int>? bookmarks,
     List<ExamResult>? examHistory,
     Set<String>? studyDates,
-  }) =>
-      AppState(
-        onboarded: onboarded ?? this.onboarded,
-        testVersion: testVersion ?? this.testVersion,
-        mode6520: mode6520 ?? this.mode6520,
-        stateCode: stateCode ?? this.stateCode,
-        themeCode: themeCode ?? this.themeCode,
-        textScale: textScale ?? this.textScale,
-        ttsRate: ttsRate ?? this.ttsRate,
-        correctCounts: correctCounts ?? this.correctCounts,
-        wrongCounts: wrongCounts ?? this.wrongCounts,
-        bookmarks: bookmarks ?? this.bookmarks,
-        examHistory: examHistory ?? this.examHistory,
-        studyDates: studyDates ?? this.studyDates,
-      );
+  }) => AppState(
+    onboarded: onboarded ?? this.onboarded,
+    testVersion: testVersion ?? this.testVersion,
+    mode6520: mode6520 ?? this.mode6520,
+    stateCode: stateCode ?? this.stateCode,
+    themeCode: themeCode ?? this.themeCode,
+    textScale: textScale ?? this.textScale,
+    ttsRate: ttsRate ?? this.ttsRate,
+    correctCounts: correctCounts ?? this.correctCounts,
+    wrongCounts: wrongCounts ?? this.wrongCounts,
+    bookmarks: bookmarks ?? this.bookmarks,
+    examHistory: examHistory ?? this.examHistory,
+    studyDates: studyDates ?? this.studyDates,
+  );
 
   String key(String version, int n) => '$version:$n';
 
@@ -144,7 +144,7 @@ class AppState {
   int streakDays() {
     if (studyDates.isEmpty) return 0;
     var streak = 0;
-    var day = DateTime.now();
+    var day = nowFactory();
     final fmt = _dayKey(day);
     // Allow today not yet studied: start counting from yesterday.
     if (!studyDates.contains(fmt)) {
@@ -174,8 +174,9 @@ class AppStore extends Notifier<AppState> {
     Map<String, int> counts(String k) {
       final raw = _prefs.getString(k);
       if (raw == null) return {};
-      return (jsonDecode(raw) as Map<String, dynamic>)
-          .map((key, v) => MapEntry(key, (v as num).toInt()));
+      return (jsonDecode(raw) as Map<String, dynamic>).map(
+        (key, v) => MapEntry(key, (v as num).toInt()),
+      );
     }
 
     return AppState.initial.copyWith(
@@ -188,10 +189,13 @@ class AppStore extends Notifier<AppState> {
       ttsRate: _prefs.getDouble('ttsRate') ?? 0.45,
       correctCounts: counts('correctCounts'),
       wrongCounts: counts('wrongCounts'),
-      bookmarks:
-          (_prefs.getStringList('bookmarks') ?? []).map(int.parse).toSet(),
+      bookmarks: (_prefs.getStringList('bookmarks') ?? [])
+          .map(int.parse)
+          .toSet(),
       examHistory: (_prefs.getStringList('examHistory') ?? [])
-          .map((e) => ExamResult.fromJson(jsonDecode(e) as Map<String, dynamic>))
+          .map(
+            (e) => ExamResult.fromJson(jsonDecode(e) as Map<String, dynamic>),
+          )
           .toList(),
       studyDates: (_prefs.getStringList('studyDates') ?? []).toSet(),
     );
@@ -208,14 +212,18 @@ class AppStore extends Notifier<AppState> {
     await _prefs.setString('correctCounts', jsonEncode(state.correctCounts));
     await _prefs.setString('wrongCounts', jsonEncode(state.wrongCounts));
     await _prefs.setStringList(
-        'bookmarks', state.bookmarks.map((e) => e.toString()).toList());
-    await _prefs.setStringList('examHistory',
-        state.examHistory.map((e) => jsonEncode(e.toJson())).toList());
+      'bookmarks',
+      state.bookmarks.map((e) => e.toString()).toList(),
+    );
+    await _prefs.setStringList(
+      'examHistory',
+      state.examHistory.map((e) => jsonEncode(e.toJson())).toList(),
+    );
     await _prefs.setStringList('studyDates', state.studyDates.toList());
   }
 
   void _touchStudyDay() {
-    final now = DateTime.now();
+    final now = nowFactory();
     final key = AppState._dayKey(now);
     if (!state.studyDates.contains(key)) {
       state = state.copyWith(studyDates: {...state.studyDates, key});
@@ -271,10 +279,15 @@ class AppStore extends Notifier<AppState> {
     final k = state.key(version, n);
     if (correct) {
       state = state.copyWith(
-          correctCounts: {...state.correctCounts, k: (state.correctCounts[k] ?? 0) + 1});
+        correctCounts: {
+          ...state.correctCounts,
+          k: (state.correctCounts[k] ?? 0) + 1,
+        },
+      );
     } else {
       state = state.copyWith(
-          wrongCounts: {...state.wrongCounts, k: (state.wrongCounts[k] ?? 0) + 1});
+        wrongCounts: {...state.wrongCounts, k: (state.wrongCounts[k] ?? 0) + 1},
+      );
     }
     await _save();
   }

@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import '../config/random_factory.dart';
 import '../models/models.dart';
 
 /// Builds multiple-choice options for a question: the first official answer
@@ -8,9 +9,13 @@ import '../models/models.dart';
 /// dates get dates, and text answers come from other questions in the same
 /// section, falling back to the whole bank. Deduplicated and filtered so
 /// options never overlap the official answer.
-List<String> buildOptions(Question q, QuestionBank bank,
-    {int count = 4, Random? random}) {
-  final rnd = random ?? Random();
+List<String> buildOptions(
+  Question q,
+  QuestionBank bank, {
+  int count = 4,
+  Random? random,
+}) {
+  final rnd = random ?? randomFactory();
   final correct = q.answers.first;
   final norm = _norm(correct);
   final type = _typeOf(correct);
@@ -60,17 +65,49 @@ List<String> buildOptions(Question q, QuestionBank bank,
 enum _AnswerType { date, number, text }
 
 const _months = [
-  'january', 'february', 'march', 'april', 'may', 'june', 'july',
-  'august', 'september', 'october', 'november', 'december'
+  'january',
+  'february',
+  'march',
+  'april',
+  'may',
+  'june',
+  'july',
+  'august',
+  'september',
+  'october',
+  'november',
+  'december',
 ];
 
 const _numberWords = {
-  'zero': 0, 'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5,
-  'six': 6, 'seven': 7, 'eight': 8, 'nine': 9, 'ten': 10, 'eleven': 11,
-  'twelve': 12, 'thirteen': 13, 'fourteen': 14, 'fifteen': 15,
-  'sixteen': 16, 'seventeen': 17, 'eighteen': 18, 'nineteen': 19,
-  'twenty': 20, 'thirty': 30, 'forty': 40, 'fifty': 50, 'sixty': 60,
-  'seventy': 70, 'eighty': 80, 'ninety': 90,
+  'zero': 0,
+  'one': 1,
+  'two': 2,
+  'three': 3,
+  'four': 4,
+  'five': 5,
+  'six': 6,
+  'seven': 7,
+  'eight': 8,
+  'nine': 9,
+  'ten': 10,
+  'eleven': 11,
+  'twelve': 12,
+  'thirteen': 13,
+  'fourteen': 14,
+  'fifteen': 15,
+  'sixteen': 16,
+  'seventeen': 17,
+  'eighteen': 18,
+  'nineteen': 19,
+  'twenty': 20,
+  'thirty': 30,
+  'forty': 40,
+  'fifty': 50,
+  'sixty': 60,
+  'seventy': 70,
+  'eighty': 80,
+  'ninety': 90,
 };
 
 String _norm(String a) =>
@@ -91,11 +128,13 @@ _AnswerType _typeOf(String a) {
       .where((w) => w.isNotEmpty)
       .toList();
   final rest = words
-      .where((w) =>
-          !_numberWords.containsKey(w) &&
-          w != 'hundred' &&
-          w != 'thousand' &&
-          w != 'and')
+      .where(
+        (w) =>
+            !_numberWords.containsKey(w) &&
+            w != 'hundred' &&
+            w != 'thousand' &&
+            w != 'and',
+      )
       .toList();
   if (rest.isEmpty && words.isNotEmpty) return _AnswerType.number;
   return _AnswerType.text;
@@ -139,9 +178,12 @@ int? _extractNumber(String a) {
 
 String _intToWords(int n) {
   String below100(int v) {
-    if (v < 20) return _numberWords.keys.firstWhere((k) => _numberWords[k] == v);
-    final t = _numberWords.keys
-        .firstWhere((k) => _numberWords[k] == (v ~/ 10) * 10);
+    if (v < 20) {
+      return _numberWords.keys.firstWhere((k) => _numberWords[k] == v);
+    }
+    final t = _numberWords.keys.firstWhere(
+      (k) => _numberWords[k] == (v ~/ 10) * 10,
+    );
     final o = v % 10;
     return o == 0 ? t : '$t-${below100(o)}';
   }
@@ -172,9 +214,24 @@ List<String> _synthesize(String correct, Random rnd) {
   if (n == null) return out;
 
   final candidates = <int>{
-    n + 1, n - 1, n + 10, n - 10, n + 25, n - 25, n + 2, n - 2,
-    n * 2, (n / 2).round(), n + 100, n - 100,
-    13, 27, 50, 100, 200, 435,
+    n + 1,
+    n - 1,
+    n + 10,
+    n - 10,
+    n + 25,
+    n - 25,
+    n + 2,
+    n - 2,
+    n * 2,
+    (n / 2).round(),
+    n + 100,
+    n - 100,
+    13,
+    27,
+    50,
+    100,
+    200,
+    435,
   }..removeWhere((c) => c <= 0 || c == n);
   final list = candidates.toList()..shuffle(rnd);
 

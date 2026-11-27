@@ -25,8 +25,9 @@ void main() {
   final bank2025 = _load('assets/data/civics_2025.json');
   final rnd = Random(42);
 
-  Question byText(String fragment) => bank2025.questions
-      .firstWhere((q) => q.text.toLowerCase().contains(fragment));
+  Question byText(String fragment) => bank2025.questions.firstWhere(
+    (q) => q.text.toLowerCase().contains(fragment),
+  );
 
   test('numeric questions get numeric distractors', () {
     final q = byText('how many u.s. senators');
@@ -35,8 +36,11 @@ void main() {
     expect(options, contains('One hundred (100)'));
     final distractors = options.where((o) => o != 'One hundred (100)');
     for (final d in distractors) {
-      expect(RegExp(r'\d').hasMatch(d), isTrue,
-          reason: 'distractor "$d" should be numeric');
+      expect(
+        RegExp(r'\d').hasMatch(d),
+        isTrue,
+        reason: 'distractor "$d" should be numeric',
+      );
       expect(d, isNot('One hundred (100)'));
     }
   });
@@ -44,8 +48,11 @@ void main() {
   test('no distractor overlaps the official answer', () {
     for (final q in bank2025.questions.take(40)) {
       final options = buildOptions(q, bank2025, random: Random(q.n));
-      expect(options.toSet().length, options.length,
-          reason: 'duplicate options for ${q.n}');
+      expect(
+        options.toSet().length,
+        options.length,
+        reason: 'duplicate options for ${q.n}',
+      );
       expect(options, contains(q.answers.first));
     }
   });
@@ -63,8 +70,11 @@ void main() {
     final correct = q.answers.first;
     final distractors = options.where((o) => o != correct);
     for (final d in distractors) {
-      expect(RegExp(r'\d').hasMatch(d), isTrue,
-          reason: 'date distractor "$d" should contain a number');
+      expect(
+        RegExp(r'\d').hasMatch(d),
+        isTrue,
+        reason: 'date distractor "$d" should contain a number',
+      );
     }
   });
 }

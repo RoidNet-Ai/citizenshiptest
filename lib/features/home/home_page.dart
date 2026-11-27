@@ -38,24 +38,34 @@ class HomePage extends ConsumerWidget {
                 Row(
                   children: [
                     Expanded(
-                        child: _statTile(theme, Icons.local_fire_department,
-                            '$streak', S.dayStreak, AppColors.warning)),
+                      child: _statTile(
+                        theme,
+                        Icons.local_fire_department,
+                        '$streak',
+                        S.dayStreak,
+                        AppColors.warningOf(context),
+                      ),
+                    ),
                     const SizedBox(width: 12),
                     Expanded(
-                        child: _statTile(
-                            theme,
-                            Icons.fact_check_outlined,
-                            '${app.examHistory.length}',
-                            S.examsTaken,
-                            AppColors.seed)),
+                      child: _statTile(
+                        theme,
+                        Icons.fact_check_outlined,
+                        '${app.examHistory.length}',
+                        S.examsTaken,
+                        AppColors.seedOf(context),
+                      ),
+                    ),
                     const SizedBox(width: 12),
                     Expanded(
-                        child: _statTile(
-                            theme,
-                            Icons.bookmark_outline,
-                            '${app.bookmarks.length}',
-                            S.bookmarks,
-                            AppColors.accent)),
+                      child: _statTile(
+                        theme,
+                        Icons.bookmark_outline,
+                        '${app.bookmarks.length}',
+                        S.bookmarks,
+                        AppColors.accentOf(context),
+                      ),
+                    ),
                   ],
                 ),
                 if (next != null) ...[
@@ -65,15 +75,21 @@ class HomePage extends ConsumerWidget {
                 const SizedBox(height: 12),
                 _officialsBanner(context, theme),
                 const SizedBox(height: 20),
-                Text(S.quickActions,
-                    style: theme.textTheme.titleMedium
-                        ?.copyWith(fontWeight: FontWeight.w700)),
+                Text(
+                  S.quickActions,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
                 const SizedBox(height: 8),
                 _actionsGrid(context),
                 const SizedBox(height: 20),
-                Text(S.categories,
-                    style: theme.textTheme.titleMedium
-                        ?.copyWith(fontWeight: FontWeight.w700)),
+                Text(
+                  S.categories,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
                 const SizedBox(height: 8),
                 for (final section in bank.sections)
                   _categoryTile(theme, bank, section, app),
@@ -96,7 +112,12 @@ class HomePage extends ConsumerWidget {
   }
 
   Widget _readinessCard(
-      ThemeData theme, int mastered, int total, double pct, QuestionBank bank) {
+    ThemeData theme,
+    int mastered,
+    int total,
+    double pct,
+    QuestionBank bank,
+  ) {
     return Card(
       child: Container(
         decoration: BoxDecoration(
@@ -122,11 +143,14 @@ class HomePage extends ConsumerWidget {
                     backgroundColor: Colors.white24,
                     color: Colors.white,
                   ),
-                  Text('${(pct * 100).round()}%',
-                      style: const TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w800,
-                          fontSize: 18)),
+                  Text(
+                    '${(pct * 100).round()}%',
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w800,
+                      fontSize: 18,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -135,20 +159,28 @@ class HomePage extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(S.readiness,
-                      style: theme.textTheme.titleMedium
-                          ?.copyWith(color: Colors.white70)),
+                  Text(
+                    S.readiness,
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      color: Colors.white70,
+                    ),
+                  ),
                   const SizedBox(height: 4),
-                  Text('$mastered / $total ${S.masteredOf}',
-                      style: theme.textTheme.titleLarge?.copyWith(
-                          color: Colors.white, fontWeight: FontWeight.w800)),
+                  Text(
+                    '$mastered / $total ${S.masteredOf}',
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
                   const SizedBox(height: 4),
                   Text(
                     bank.version == '2025'
                         ? '2025 test · 12 of 20 to pass'
                         : '2008 test · 6 of 10 to pass',
-                    style: theme.textTheme.bodySmall
-                        ?.copyWith(color: Colors.white60),
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: Colors.white60,
+                    ),
                   ),
                 ],
               ),
@@ -160,7 +192,12 @@ class HomePage extends ConsumerWidget {
   }
 
   Widget _statTile(
-      ThemeData theme, IconData icon, String value, String label, Color color) {
+    ThemeData theme,
+    IconData icon,
+    String value,
+    String label,
+    Color color,
+  ) {
     return Card(
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
@@ -168,13 +205,19 @@ class HomePage extends ConsumerWidget {
           children: [
             Icon(icon, color: color, size: 22),
             const SizedBox(height: 6),
-            Text(value,
-                style: theme.textTheme.titleMedium
-                    ?.copyWith(fontWeight: FontWeight.w800)),
-            Text(label,
-                textAlign: TextAlign.center,
-                style: theme.textTheme.bodySmall
-                    ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+            Text(
+              value,
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+            Text(
+              label,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
           ],
         ),
       ),
@@ -182,20 +225,30 @@ class HomePage extends ConsumerWidget {
   }
 
   Widget _continueCard(
-      BuildContext context, ThemeData theme, Question next, QuestionBank bank) {
+    BuildContext context,
+    ThemeData theme,
+    Question next,
+    QuestionBank bank,
+  ) {
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('${next.section} · ${S.studyAll} ${next.n}/${bank.questions.length}',
-                style: theme.textTheme.labelMedium
-                    ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+            Text(
+              '${next.section} · ${S.studyAll} ${next.n}/${bank.questions.length}',
+              style: theme.textTheme.labelMedium?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
             const SizedBox(height: 6),
-            Text(next.text,
-                style: theme.textTheme.titleMedium
-                    ?.copyWith(fontWeight: FontWeight.w700)),
+            Text(
+              next.text,
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+            ),
             const SizedBox(height: 12),
             FilledButton.tonalIcon(
               onPressed: () => context.go('/study'),
@@ -212,8 +265,10 @@ class HomePage extends ConsumerWidget {
     return Card(
       child: ListTile(
         leading: const Icon(Icons.sync_alt),
-        title: const Text(S.answersThatChange,
-            style: TextStyle(fontWeight: FontWeight.w700)),
+        title: const Text(
+          S.answersThatChange,
+          style: TextStyle(fontWeight: FontWeight.w700),
+        ),
         subtitle: const Text(S.answersThatChangeSub),
         trailing: const Icon(Icons.chevron_right),
         onTap: () => context.push('/officials'),
@@ -240,15 +295,18 @@ class HomePage extends ConsumerWidget {
           Card(
             child: InkWell(
               borderRadius: BorderRadius.circular(16),
-              onTap: () =>
-                  item.$3 == '/exam' ? context.go('/exam') : context.push(item.$3),
+              onTap: () => item.$3 == '/exam'
+                  ? context.go('/exam')
+                  : context.push(item.$3),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(item.$1, color: AppColors.seed),
+                  Icon(item.$1, color: AppColors.seedOf(context)),
                   const SizedBox(width: 8),
-                  Text(item.$2,
-                      style: const TextStyle(fontWeight: FontWeight.w700)),
+                  Text(
+                    item.$2,
+                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  ),
                 ],
               ),
             ),
@@ -258,7 +316,11 @@ class HomePage extends ConsumerWidget {
   }
 
   Widget _categoryTile(
-      ThemeData theme, QuestionBank bank, String section, AppState app) {
+    ThemeData theme,
+    QuestionBank bank,
+    String section,
+    AppState app,
+  ) {
     final qs = bank.bySection(section);
     final seen = qs.where((q) {
       final k = app.key(app.testVersion, q.n);
@@ -274,12 +336,17 @@ class HomePage extends ConsumerWidget {
             Row(
               children: [
                 Expanded(
-                  child: Text(section,
-                      style: const TextStyle(fontWeight: FontWeight.w700)),
+                  child: Text(
+                    section,
+                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  ),
                 ),
-                Text('$seen/${qs.length}',
-                    style: theme.textTheme.bodySmall
-                        ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+                Text(
+                  '$seen/${qs.length}',
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
               ],
             ),
             const SizedBox(height: 8),
@@ -287,7 +354,7 @@ class HomePage extends ConsumerWidget {
               value: pct,
               minHeight: 6,
               borderRadius: BorderRadius.circular(4),
-              backgroundColor: theme.colorScheme.outlineVariant,
+              backgroundColor: theme.colorScheme.surfaceContainerHighest,
             ),
           ],
         ),
@@ -295,4 +362,3 @@ class HomePage extends ConsumerWidget {
     );
   }
 }
-

@@ -5,12 +5,14 @@ class AppConfig {
   static const String appNameAr = 'اختبار الجنسية الأمريكية 2026';
   static const String packageName = 'com.roidnet.citizenshiptest';
 
-  static String get packageSuffix => packageName.replaceFirst('com.roidnet.', '');
+  static String get packageSuffix =>
+      packageName.replaceFirst('com.roidnet.', '');
 
   // Feature flags (hooks ready; no live third-party keys in this build).
   static const bool supportsHuawei = false;
   static const bool isReligiousApp = false;
-  static const bool firebaseEnabled = false; // add google-services.json to enable
+  static const bool firebaseEnabled =
+      false; // add google-services.json to enable
   static const bool adsEnabled = false; // AdConfig holds the hook points
   static const bool iapEnabled = false; // IAPConfig holds the hook points
 
@@ -32,10 +34,13 @@ class AppConfig {
       'https://play.google.com/store/apps/details?id=$packageName';
 
   // Official sources surfaced inside the app.
-  static const String uscisTestUpdatesUrl = 'https://www.uscis.gov/citizenship/testupdates';
+  static const String uscisTestUpdatesUrl =
+      'https://www.uscis.gov/citizenship/testupdates';
   static const String uscis2025PageUrl =
       'https://www.uscis.gov/citizenship-resource-center/naturalization-test-and-study-resources/2025-civics-test';
-  static const String senateUrl = 'https://www.senate.gov/senators/senators-contact.htm';
-  static const String houseUrl = 'https://www.house.gov/representatives/find-your-representative';
+  static const String senateUrl =
+      'https://www.senate.gov/senators/senators-contact.htm';
+  static const String houseUrl =
+      'https://www.house.gov/representatives/find-your-representative';
   static const String governorsUrl = 'https://www.usa.gov/state-governor';
 }

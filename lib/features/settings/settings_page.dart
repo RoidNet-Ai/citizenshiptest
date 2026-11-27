@@ -23,7 +23,7 @@ class SettingsPage extends ConsumerWidget {
     final store = ref.read(appProvider.notifier);
 
     return Scaffold(
-      appBar: AppBar(title: const Text(S.settingsTitle)),
+      appBar: AppBar(title: Text(S.settingsTitle)),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 24),
@@ -52,8 +52,8 @@ class SettingsPage extends ConsumerWidget {
                   ),
                   const Divider(height: 1, indent: 16, endIndent: 16),
                   SwitchListTile(
-                    title: const Text(S.mode6520label),
-                    subtitle: const Text(S.mode6520sub),
+                    title: Text(S.mode6520label),
+                    subtitle: Text(S.mode6520sub),
                     value: app.mode6520,
                     onChanged: store.setMode6520,
                   ),
@@ -67,18 +67,21 @@ class SettingsPage extends ConsumerWidget {
               child: Column(
                 children: [
                   ListTile(
-                    title: const Text(S.themeLabel),
+                    title: Text(S.themeLabel),
                     trailing: SegmentedButton<String>(
                       segments: const [
                         ButtonSegment(
-                            value: 'system',
-                            icon: Icon(Icons.brightness_auto, size: 18)),
+                          value: 'system',
+                          icon: Icon(Icons.brightness_auto, size: 18),
+                        ),
                         ButtonSegment(
-                            value: 'light',
-                            icon: Icon(Icons.light_mode, size: 18)),
+                          value: 'light',
+                          icon: Icon(Icons.light_mode, size: 18),
+                        ),
                         ButtonSegment(
-                            value: 'dark',
-                            icon: Icon(Icons.dark_mode, size: 18)),
+                          value: 'dark',
+                          icon: Icon(Icons.dark_mode, size: 18),
+                        ),
                       ],
                       selected: {app.themeCode},
                       onSelectionChanged: (s) => store.setThemeCode(s.first),
@@ -86,7 +89,7 @@ class SettingsPage extends ConsumerWidget {
                   ),
                   const Divider(height: 1, indent: 16, endIndent: 16),
                   ListTile(
-                    title: const Text(S.textSize),
+                    title: Text(S.textSize),
                     trailing: SegmentedButton<double>(
                       segments: const [
                         ButtonSegment(value: 0.9, label: Text('A-')),
@@ -100,7 +103,7 @@ class SettingsPage extends ConsumerWidget {
                   ),
                   const Divider(height: 1, indent: 16, endIndent: 16),
                   ListTile(
-                    title: const Text(S.speechRate),
+                    title: Text(S.speechRate),
                     subtitle: Slider(
                       value: app.ttsRate,
                       min: 0.3,
@@ -108,7 +111,7 @@ class SettingsPage extends ConsumerWidget {
                       divisions: 8,
                       onChanged: store.setTtsRate,
                     ),
-                    trailing: const Icon(Icons.record_voice_over_outlined),
+                    trailing: Icon(Icons.record_voice_over_outlined),
                   ),
                 ],
               ),
@@ -116,8 +119,10 @@ class SettingsPage extends ConsumerWidget {
             _header(theme, S.dataSection),
             Card(
               child: ListTile(
-                leading: const Icon(Icons.delete_outline,
-                    color: AppColors.accent),
+                leading: Icon(
+                  Icons.delete_outline,
+                  color: AppColors.accentOf(context),
+                ),
                 title: const Text(S.resetProgress),
                 onTap: () => _confirmReset(context, store),
               ),
@@ -129,15 +134,19 @@ class SettingsPage extends ConsumerWidget {
                   ListTile(
                     leading: const Icon(Icons.ios_share),
                     title: const Text(S.shareApp),
-                    onTap: () => SharePlus.instance.share(ShareParams(
-                        text: '${S.shareText}${AppConfig.playStoreUrl}')),
+                    onTap: () => SharePlus.instance.share(
+                      ShareParams(
+                        text: '${S.shareText}${AppConfig.playStoreUrl}',
+                      ),
+                    ),
                   ),
                   const Divider(height: 1, indent: 16, endIndent: 16),
                   ListTile(
                     leading: const Icon(Icons.mail_outline),
                     title: const Text(S.feedback),
                     onTap: () => _open(
-                        'mailto:${AppConfig.supportEmail}?subject=${Uri.encodeComponent(S.feedbackSubject)}'),
+                      'mailto:${AppConfig.supportEmail}?subject=${Uri.encodeComponent(S.feedbackSubject)}',
+                    ),
                   ),
                   const Divider(height: 1, indent: 16, endIndent: 16),
                   ListTile(
@@ -168,8 +177,9 @@ class SettingsPage extends ConsumerWidget {
                 child: Text(
                   '${S.version} ${snap.data?.version ?? ''} · ${AppConfig.developerName}',
                   textAlign: TextAlign.center,
-                  style: theme.textTheme.bodySmall
-                      ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
                 ),
               ),
             ),
@@ -180,13 +190,16 @@ class SettingsPage extends ConsumerWidget {
   }
 
   Widget _header(ThemeData theme, String label) => Padding(
-        padding: const EdgeInsetsDirectional.fromSTEB(4, 20, 4, 8),
-        child: Text(label.toUpperCase(),
-            style: theme.textTheme.labelMedium?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-                letterSpacing: 1.2,
-                fontWeight: FontWeight.w700)),
-      );
+    padding: const EdgeInsetsDirectional.fromSTEB(4, 20, 4, 8),
+    child: Text(
+      label.toUpperCase(),
+      style: theme.textTheme.labelMedium?.copyWith(
+        color: theme.colorScheme.onSurfaceVariant,
+        letterSpacing: 1.2,
+        fontWeight: FontWeight.w700,
+      ),
+    ),
+  );
 
   Widget _stateTile(BuildContext context, WidgetRef ref, AppState app) {
     final statesAsync = ref.watch(statesProvider);
@@ -196,9 +209,7 @@ class SettingsPage extends ConsumerWidget {
       data: (states) {
         final current = app.stateCode.isEmpty
             ? null
-            : states
-                .where((s) => s.code == app.stateCode)
-                .firstOrNull;
+            : states.where((s) => s.code == app.stateCode).firstOrNull;
         return ListTile(
           title: const Text(S.stateOfResidence),
           trailing: DropdownMenu<String>(
@@ -224,11 +235,13 @@ class SettingsPage extends ConsumerWidget {
         content: const Text(S.resetConfirm),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(ctx, false),
-              child: const Text(S.cancel)),
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text(S.cancel),
+          ),
           FilledButton(
-              onPressed: () => Navigator.pop(ctx, true),
-              child: const Text(S.reset)),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text(S.reset),
+          ),
         ],
       ),
     );
@@ -245,16 +258,18 @@ class SettingsPage extends ConsumerWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(S.disclaimerEntry,
-                style: Theme.of(ctx)
-                    .textTheme
-                    .titleMedium
-                    ?.copyWith(fontWeight: FontWeight.w800)),
+            Text(
+              S.disclaimerEntry,
+              style: Theme.of(ctx).textTheme.titleMedium
+                  ?.copyWith(fontWeight: FontWeight.w800),
+            ),
             const SizedBox(height: 12),
             const Text(S.sourcesBody),
             const SizedBox(height: 12),
-            const Text('Sources: uscis.gov (M-1778, 100q)',
-                style: TextStyle(fontSize: 12)),
+            const Text(
+              'Sources: uscis.gov (M-1778, 100q)',
+              style: TextStyle(fontSize: 12),
+            ),
           ],
         ),
       ),

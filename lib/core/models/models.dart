@@ -22,14 +22,14 @@ class Question {
   final bool variable; // answers change with elections/appointments/state
 
   factory Question.fromJson(Map<String, dynamic> j) => Question(
-        n: j['n'] as int,
-        text: j['q'] as String,
-        answers: (j['answers'] as List).cast<String>(),
-        star: j['star'] as bool,
-        section: j['section'] as String,
-        subsection: j['subsection'] as String,
-        variable: j['variable'] as bool,
-      );
+    n: j['n'] as int,
+    text: j['q'] as String,
+    answers: (j['answers'] as List).cast<String>(),
+    star: j['star'] as bool,
+    section: j['section'] as String,
+    subsection: j['subsection'] as String,
+    variable: j['variable'] as bool,
+  );
 }
 
 class QuestionBank {
@@ -93,11 +93,11 @@ class UsState {
   final bool territory;
 
   factory UsState.fromJson(Map<String, dynamic> j) => UsState(
-        code: j['code'] as String,
-        name: j['name'] as String,
-        capital: j['capital'] as String,
-        territory: j['territory'] as bool,
-      );
+    code: j['code'] as String,
+    name: j['name'] as String,
+    capital: j['capital'] as String,
+    territory: j['territory'] as bool,
+  );
 
   static Future<List<UsState>> load() async {
     final raw = await rootBundle.loadString('assets/data/states.json');

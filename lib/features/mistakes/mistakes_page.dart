@@ -38,12 +38,17 @@ class MistakesPage extends ConsumerWidget {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(Icons.verified_outlined,
-                          size: 56, color: AppColors.success),
+                      Icon(
+                        Icons.verified_outlined,
+                        size: 56,
+                        color: AppColors.successOf(context),
+                      ),
                       const SizedBox(height: 16),
-                      Text(S.noMistakes,
-                          textAlign: TextAlign.center,
-                          style: theme.textTheme.titleMedium),
+                      Text(
+                        S.noMistakes,
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.titleMedium,
+                      ),
                     ],
                   ),
                 ),
@@ -53,9 +58,12 @@ class MistakesPage extends ConsumerWidget {
             return ListView(
               padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 24),
               children: [
-                Text(S.clearWhenMastered,
-                    style: theme.textTheme.bodySmall
-                        ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+                Text(
+                  S.clearWhenMastered,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
                 const SizedBox(height: 12),
                 for (final q in mistakes)
                   Card(
@@ -64,18 +72,25 @@ class MistakesPage extends ConsumerWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('${q.section} · #${q.n}',
-                              style: theme.textTheme.labelMedium?.copyWith(
-                                  color: theme.colorScheme.onSurfaceVariant)),
+                          Text(
+                            '${q.section} · #${q.n}',
+                            style: theme.textTheme.labelMedium?.copyWith(
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
+                          ),
                           const SizedBox(height: 6),
-                          Text(q.text,
-                              style: theme.textTheme.titleMedium
-                                  ?.copyWith(fontWeight: FontWeight.w700)),
+                          Text(
+                            q.text,
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
                           const SizedBox(height: 8),
                           for (final a in q.answers)
                             Padding(
-                              padding:
-                                  const EdgeInsetsDirectional.only(bottom: 2),
+                              padding: const EdgeInsetsDirectional.only(
+                                bottom: 2,
+                              ),
                               child: Row(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -94,9 +109,11 @@ class MistakesPage extends ConsumerWidget {
                   icon: const Icon(Icons.quiz_outlined),
                   label: const Text(S.practice),
                   style: FilledButton.styleFrom(
-                      minimumSize: const Size.fromHeight(52),
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14))),
+                    minimumSize: const Size.fromHeight(52),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
                 ),
               ],
             );

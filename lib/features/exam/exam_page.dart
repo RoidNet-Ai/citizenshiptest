@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -9,6 +7,7 @@ import '../../core/models/models.dart';
 import '../../core/services/tts_service.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/config/random_factory.dart';
 
 /// Official-rules exam simulation. The real test is oral: the question is
 /// read, the applicant answers out loud, then marks their own result here.
@@ -39,8 +38,8 @@ class _ExamPageState extends ConsumerState<ExamPage> {
 
   void _start(QuestionBank bank, AppState app) {
     final pool = List<Question>.from(
-        app.mode6520 ? bank.starred : bank.questions)
-      ..shuffle(Random());
+      app.mode6520 ? bank.starred : bank.questions,
+    )..shuffle(randomFactory());
     _exam = pool.take(_maxQuestions).toList();
     _index = 0;
     _correct = 0;
@@ -63,20 +62,23 @@ class _ExamPageState extends ConsumerState<ExamPage> {
         .read(appProvider.notifier)
         .recordAnswer(bank.version, q.n, correct);
 
-    final done = _correct >= _passAt ||
-        _wrong >= _failAt ||
-        _index + 1 >= _exam.length;
+    final done =
+        _correct >= _passAt || _wrong >= _failAt || _index + 1 >= _exam.length;
     if (done) {
       final passed = _correct >= _passAt;
       setState(() => _passed = passed);
-      await ref.read(appProvider.notifier).addExamResult(ExamResult(
-            date: DateTime.now(),
-            version: bank.version,
-            asked: _index + 1,
-            correct: _correct,
-            passed: passed,
-            mode6520: ref.read(appProvider).mode6520,
-          ));
+      await ref
+          .read(appProvider.notifier)
+          .addExamResult(
+            ExamResult(
+              date: DateTime.now(),
+              version: bank.version,
+              asked: _index + 1,
+              correct: _correct,
+              passed: passed,
+              mode6520: ref.read(appProvider).mode6520,
+            ),
+          );
     } else {
       setState(() {
         _index++;
@@ -112,31 +114,43 @@ class _ExamPageState extends ConsumerState<ExamPage> {
     final rules = app.mode6520
         ? S.examRules6520
         : (app.testVersion == '2025'
-            ? S.examRules2025(20, 12, 9)
-            : S.examRules2008);
+              ? S.examRules2025(20, 12, 9)
+              : S.examRules2008);
     return ListView(
       padding: const EdgeInsets.all(24),
       children: [
         const SizedBox(height: 8),
-        const Icon(Icons.record_voice_over_outlined,
-            size: 56, color: AppColors.seed),
+        Icon(
+          Icons.record_voice_over_outlined,
+          size: 56,
+          color: AppColors.seedOf(context),
+        ),
         const SizedBox(height: 16),
-        Text(S.examHowItWorks,
-            textAlign: TextAlign.center,
-            style: theme.textTheme.headlineSmall
-                ?.copyWith(fontWeight: FontWeight.w800)),
+        Text(
+          S.examHowItWorks,
+          textAlign: TextAlign.center,
+          style: theme.textTheme.headlineSmall?.copyWith(
+            fontWeight: FontWeight.w800,
+          ),
+        ),
         const SizedBox(height: 12),
-        Text(rules,
-            textAlign: TextAlign.center,
-            style: theme.textTheme.bodyLarge
-                ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+        Text(
+          rules,
+          textAlign: TextAlign.center,
+          style: theme.textTheme.bodyLarge?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+        ),
         const SizedBox(height: 12),
         Card(
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Row(
               children: [
-                const Icon(Icons.volume_up_outlined, color: AppColors.seed),
+                Icon(
+                  Icons.volume_up_outlined,
+                  color: AppColors.seedOf(context),
+                ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
@@ -152,9 +166,11 @@ class _ExamPageState extends ConsumerState<ExamPage> {
         FilledButton(
           onPressed: () => setState(() => _start(bank, app)),
           style: FilledButton.styleFrom(
-              minimumSize: const Size.fromHeight(52),
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14))),
+            minimumSize: const Size.fromHeight(52),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(14),
+            ),
+          ),
           child: const Text(S.startExam),
         ),
       ],
@@ -169,11 +185,15 @@ class _ExamPageState extends ConsumerState<ExamPage> {
         children: [
           Row(
             children: [
-              _pill(theme, '${_index + 1}/$_maxQuestions', AppColors.seed),
+              _pill(
+                theme,
+                '${_index + 1}/$_maxQuestions',
+                AppColors.seedOf(context),
+              ),
               const SizedBox(width: 8),
-              _pill(theme, '$_correct right', AppColors.success),
+              _pill(theme, '$_correct right', AppColors.successOf(context)),
               const SizedBox(width: 8),
-              _pill(theme, '$_wrong wrong', AppColors.accent),
+              _pill(theme, '$_wrong wrong', AppColors.accentOf(context)),
             ],
           ),
           const SizedBox(height: 16),
@@ -181,42 +201,68 @@ class _ExamPageState extends ConsumerState<ExamPage> {
             child: Card(
               child: Padding(
                 padding: const EdgeInsets.all(24),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text('${q.section} · #${q.n}',
-                        style: theme.textTheme.labelMedium?.copyWith(
-                            color: theme.colorScheme.onSurfaceVariant)),
-                    const SizedBox(height: 16),
-                    Text(q.text,
-                        textAlign: TextAlign.center,
-                        style: theme.textTheme.headlineSmall
-                            ?.copyWith(fontWeight: FontWeight.w700)),
-                    const SizedBox(height: 16),
-                    IconButton(
-                      tooltip: S.readAloud,
-                      icon: const Icon(Icons.volume_up_outlined,
-                          color: AppColors.seed),
-                      onPressed: () => ref
-                          .read(ttsProvider)
-                          .speak(q.text),
+                // Scrollable when a long official answer list exceeds the
+                // card; centered when it fits.
+                child: LayoutBuilder(
+                  builder: (context, constraints) => SingleChildScrollView(
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        minHeight: constraints.maxHeight,
+                      ),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            '${q.section} · #${q.n}',
+                            style: theme.textTheme.labelMedium?.copyWith(
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
+                          ),
+                          const SizedBox(height: 16),
+                          Text(
+                            q.text,
+                            textAlign: TextAlign.center,
+                            style: theme.textTheme.headlineSmall?.copyWith(
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          const SizedBox(height: 16),
+                          IconButton(
+                            tooltip: S.readAloud,
+                            icon: Icon(
+                              Icons.volume_up_outlined,
+                              color: AppColors.seedOf(context),
+                            ),
+                            onPressed: () =>
+                                ref.read(ttsProvider).speak(q.text),
+                          ),
+                          if (_revealed) ...[
+                            const Divider(height: 32),
+                            Text(
+                              S.officialAnswers,
+                              style: theme.textTheme.labelMedium?.copyWith(
+                                color: AppColors.seedOf(context),
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            for (final a in q.answers)
+                              Padding(
+                                padding: const EdgeInsetsDirectional.only(
+                                  bottom: 6,
+                                ),
+                                child: Text(
+                                  a,
+                                  textAlign: TextAlign.center,
+                                  style: theme.textTheme.titleMedium?.copyWith(
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ],
+                      ),
                     ),
-                    if (_revealed) ...[
-                      const Divider(height: 32),
-                      Text(S.officialAnswers,
-                          style: theme.textTheme.labelMedium
-                              ?.copyWith(color: AppColors.seed)),
-                      const SizedBox(height: 8),
-                      for (final a in q.answers)
-                        Padding(
-                          padding: const EdgeInsetsDirectional.only(bottom: 6),
-                          child: Text(a,
-                              textAlign: TextAlign.center,
-                              style: theme.textTheme.titleMedium
-                                  ?.copyWith(fontWeight: FontWeight.w700)),
-                        ),
-                    ],
-                  ],
+                  ),
                 ),
               ),
             ),
@@ -226,10 +272,12 @@ class _ExamPageState extends ConsumerState<ExamPage> {
             FilledButton.tonal(
               onPressed: () => setState(() => _revealed = true),
               style: FilledButton.styleFrom(
-                  minimumSize: const Size.fromHeight(52),
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14))),
-              child: const Text(S.showAnswers),
+                minimumSize: const Size.fromHeight(52),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
+              ),
+              child: Text(S.showAnswers),
             )
           else
             Row(
@@ -237,12 +285,13 @@ class _ExamPageState extends ConsumerState<ExamPage> {
                 Expanded(
                   child: OutlinedButton.icon(
                     onPressed: () => _mark(false, bank),
-                    icon: const Icon(Icons.close, color: AppColors.accent),
+                    icon: Icon(Icons.close, color: AppColors.accentOf(context)),
                     label: const Text(S.iWasWrong),
                     style: OutlinedButton.styleFrom(
                       minimumSize: const Size.fromHeight(52),
                       shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14)),
+                        borderRadius: BorderRadius.circular(14),
+                      ),
                     ),
                   ),
                 ),
@@ -253,10 +302,11 @@ class _ExamPageState extends ConsumerState<ExamPage> {
                     icon: const Icon(Icons.check),
                     label: const Text(S.iAnsweredCorrectly),
                     style: FilledButton.styleFrom(
-                      backgroundColor: AppColors.success,
+                      backgroundColor: AppColors.successLight,
                       minimumSize: const Size.fromHeight(52),
                       shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14)),
+                        borderRadius: BorderRadius.circular(14),
+                      ),
                     ),
                   ),
                 ),
@@ -268,14 +318,22 @@ class _ExamPageState extends ConsumerState<ExamPage> {
   }
 
   Widget _pill(ThemeData theme, String label, Color color) {
+    final dark = theme.brightness == Brightness.dark;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.12),
+        // Dark theme: tinted fills pull the background toward the text color
+        // and break AA, so pills use a neutral fill + colored text/border.
+        color: dark
+            ? theme.colorScheme.surfaceContainerHighest
+            : color.withValues(alpha: 0.12),
+        border: dark ? Border.all(color: color) : null,
         borderRadius: BorderRadius.circular(20),
       ),
-      child: Text(label,
-          style: TextStyle(color: color, fontWeight: FontWeight.w700)),
+      child: Text(
+        label,
+        style: TextStyle(color: color, fontWeight: FontWeight.w700),
+      ),
     );
   }
 
@@ -290,27 +348,38 @@ class _ExamPageState extends ConsumerState<ExamPage> {
           Icon(
             passed ? Icons.emoji_events : Icons.refresh,
             size: 72,
-            color: passed ? AppColors.success : AppColors.accent,
+            color: passed
+                ? AppColors.successOf(context)
+                : AppColors.accentOf(context),
           ),
           const SizedBox(height: 16),
-          Text(passed ? S.youPassed : S.youFailed,
-              style: theme.textTheme.headlineMedium
-                  ?.copyWith(fontWeight: FontWeight.w800)),
+          Text(
+            passed ? S.youPassed : S.youFailed,
+            style: theme.textTheme.headlineMedium?.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
+          ),
           const SizedBox(height: 8),
-          Text('$_correct ${S.correct.toLowerCase()} · $_wrong wrong · ${_index + 1} of $_maxQuestions',
-              style: theme.textTheme.titleMedium),
+          Text(
+            '$_correct ${S.correct.toLowerCase()} · $_wrong wrong · ${_index + 1} of $_maxQuestions',
+            style: theme.textTheme.titleMedium,
+          ),
           const SizedBox(height: 12),
           Text(
             passed ? S.passMessage : S.failMessage,
             textAlign: TextAlign.center,
-            style: theme.textTheme.bodyMedium
-                ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
           ),
           if (earlyStop) ...[
             const SizedBox(height: 8),
-            Text(S.examStoppedEarly,
-                style: theme.textTheme.bodySmall
-                    ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+            Text(
+              S.examStoppedEarly,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
           ],
           const SizedBox(height: 28),
           FilledButton(
@@ -319,9 +388,11 @@ class _ExamPageState extends ConsumerState<ExamPage> {
               _passed = null;
             }),
             style: FilledButton.styleFrom(
-                minimumSize: const Size.fromHeight(52),
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14))),
+              minimumSize: const Size.fromHeight(52),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+              ),
+            ),
             child: const Text(S.tryAgain),
           ),
           const SizedBox(height: 12),

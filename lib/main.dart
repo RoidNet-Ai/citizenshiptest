@@ -18,8 +18,10 @@ Future<void> main() async {
       if (await r.isAvailable()) await r.requestReview();
     });
   }
-  runApp(ProviderScope(
-    overrides: [prefsProvider.overrideWithValue(prefs)],
-    child: const CitizenshipApp(),
-  ));
+  runApp(
+    ProviderScope(
+      overrides: [prefsProvider.overrideWithValue(prefs)],
+      child: const CitizenshipApp(),
+    ),
+  );
 }

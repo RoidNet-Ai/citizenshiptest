@@ -26,12 +26,10 @@ class StatsPage extends ConsumerWidget {
             final pool = app.mode6520 ? bank.starred : bank.questions;
             final mastered = app.masteredCount(app.testVersion, pool);
             final total = app.totalCorrect + app.totalWrong;
-            final accuracy =
-                total == 0 ? 0.0 : app.totalCorrect / total;
+            final accuracy = total == 0 ? 0.0 : app.totalCorrect / total;
             final seen = pool.where((q) {
               final k = app.key(app.testVersion, q.n);
-              return (app.correctCounts[k] ?? 0) +
-                      (app.wrongCounts[k] ?? 0) >
+              return (app.correctCounts[k] ?? 0) + (app.wrongCounts[k] ?? 0) >
                   0;
             }).length;
 
@@ -41,79 +39,112 @@ class StatsPage extends ConsumerWidget {
                 Row(
                   children: [
                     Expanded(
-                        child: _bigStat(theme, S.masteredOf,
-                            '$mastered/${pool.length}', AppColors.seed)),
+                      child: _bigStat(
+                        theme,
+                        S.masteredOf,
+                        '$mastered/${pool.length}',
+                        AppColors.seedOf(context),
+                      ),
+                    ),
                     const SizedBox(width: 12),
                     Expanded(
-                        child: _bigStat(theme, S.accuracy,
-                            '${(accuracy * 100).round()}%', AppColors.success)),
+                      child: _bigStat(
+                        theme,
+                        S.accuracy,
+                        '${(accuracy * 100).round()}%',
+                        AppColors.successOf(context),
+                      ),
+                    ),
                     const SizedBox(width: 12),
                     Expanded(
-                        child: _bigStat(theme, S.questionsSeen,
-                            '$seen/${pool.length}', AppColors.warning)),
+                      child: _bigStat(
+                        theme,
+                        S.questionsSeen,
+                        '$seen/${pool.length}',
+                        AppColors.warningOf(context),
+                      ),
+                    ),
                   ],
                 ),
                 const SizedBox(height: 20),
-                Text(S.byCategory,
-                    style: theme.textTheme.titleMedium
-                        ?.copyWith(fontWeight: FontWeight.w700)),
+                Text(
+                  S.byCategory,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
                 const SizedBox(height: 8),
                 for (final section in bank.sections) ...[
-                  Builder(builder: (context) {
-                    final qs = bank.bySection(section);
-                    var c = 0, w = 0;
-                    for (final q in qs) {
-                      final k = app.key(app.testVersion, q.n);
-                      c += app.correctCounts[k] ?? 0;
-                      w += app.wrongCounts[k] ?? 0;
-                    }
-                    final t = c + w;
-                    final pct = t == 0 ? 0.0 : c / t;
-                    return Card(
-                      child: Padding(
-                        padding: const EdgeInsets.all(16),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: [
-                                Expanded(
-                                    child: Text(section,
-                                        style: const TextStyle(
-                                            fontWeight: FontWeight.w700))),
-                                Text(t == 0 ? '—' : '${(pct * 100).round()}%',
-                                    style: theme.textTheme.bodySmall),
-                              ],
-                            ),
-                            const SizedBox(height: 8),
-                            LinearProgressIndicator(
-                              value: pct,
-                              minHeight: 6,
-                              borderRadius: BorderRadius.circular(4),
-                              backgroundColor: theme.colorScheme.outlineVariant,
-                              color: t == 0
-                                  ? theme.colorScheme.outlineVariant
-                                  : AppColors.success,
-                            ),
-                          ],
+                  Builder(
+                    builder: (context) {
+                      final qs = bank.bySection(section);
+                      var c = 0, w = 0;
+                      for (final q in qs) {
+                        final k = app.key(app.testVersion, q.n);
+                        c += app.correctCounts[k] ?? 0;
+                        w += app.wrongCounts[k] ?? 0;
+                      }
+                      final t = c + w;
+                      final pct = t == 0 ? 0.0 : c / t;
+                      return Card(
+                        child: Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: Text(
+                                      section,
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                  ),
+                                  Text(
+                                    t == 0 ? '—' : '${(pct * 100).round()}%',
+                                    style: theme.textTheme.bodySmall,
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 8),
+                              LinearProgressIndicator(
+                                value: pct,
+                                minHeight: 6,
+                                borderRadius: BorderRadius.circular(4),
+                                backgroundColor:
+                                    theme.colorScheme.surfaceContainerHighest,
+                                color: t == 0
+                                    ? theme.colorScheme.outlineVariant
+                                    : AppColors.successOf(context),
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
-                    );
-                  }),
+                      );
+                    },
+                  ),
                 ],
                 const SizedBox(height: 20),
-                Text(S.examHistory,
-                    style: theme.textTheme.titleMedium
-                        ?.copyWith(fontWeight: FontWeight.w700)),
+                Text(
+                  S.examHistory,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
                 const SizedBox(height: 8),
                 if (app.examHistory.isEmpty)
                   Card(
                     child: Padding(
                       padding: const EdgeInsets.all(20),
-                      child: Text(S.noExamsYet,
-                          textAlign: TextAlign.center,
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                              color: theme.colorScheme.onSurfaceVariant)),
+                      child: Text(
+                        S.noExamsYet,
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
                     ),
                   )
                 else
@@ -122,14 +153,17 @@ class StatsPage extends ConsumerWidget {
                       child: ListTile(
                         leading: Icon(
                           r.passed ? Icons.check_circle : Icons.cancel,
-                          color: r.passed ? AppColors.success : AppColors.accent,
+                          color: r.passed
+                              ? AppColors.successOf(context)
+                              : AppColors.accentOf(context),
                         ),
                         title: Text(
-                            '${r.correct}/${r.asked} · ${r.passed ? S.passed : S.failed}',
-                            style:
-                                const TextStyle(fontWeight: FontWeight.w700)),
+                          '${r.correct}/${r.asked} · ${r.passed ? S.passed : S.failed}',
+                          style: const TextStyle(fontWeight: FontWeight.w700),
+                        ),
                         subtitle: Text(
-                            '${DateFormat.yMMMd().add_jm().format(r.date)} · ${r.version}${r.mode6520 ? ' · 65/20' : ''}'),
+                          '${DateFormat.yMMMd().add_jm().format(r.date)} · ${r.version}${r.mode6520 ? ' · 65/20' : ''}',
+                        ),
                       ),
                     ),
               ],
@@ -146,14 +180,21 @@ class StatsPage extends ConsumerWidget {
         padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 8),
         child: Column(
           children: [
-            Text(value,
-                style: theme.textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w800, color: color)),
+            Text(
+              value,
+              style: theme.textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.w800,
+                color: color,
+              ),
+            ),
             const SizedBox(height: 4),
-            Text(label,
-                textAlign: TextAlign.center,
-                style: theme.textTheme.bodySmall
-                    ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+            Text(
+              label,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
           ],
         ),
       ),

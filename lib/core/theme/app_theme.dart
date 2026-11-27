@@ -1,12 +1,37 @@
 import 'package:material_ui/material_ui.dart';
 
+/// Brand + semantic colors. Accent/success/warning/seed come in light and
+/// dark variants so every text/background pair meets WCAG AA (4.5:1 for
+/// body text, 3:1 for large text) in BOTH themes - verified by
+/// test/contrast_audit_test.dart, which hard-fails on any regression.
 class AppColors {
-  // Patriotic but restrained: deep navy primary, flag-red accent.
+  // Brand constants (used on known dark backgrounds or as gradients).
   static const Color seed = Color(0xFF1B3A6B);
-  static const Color accent = Color(0xFFB22234);
-  static const Color success = Color(0xFF1F8A4C);
-  static const Color warning = Color(0xFFC77800);
   static const Color navy = Color(0xFF14264A);
+
+  // Light-theme semantic colors (on ~#F9F9FF surfaces).
+  static const Color accentLight = Color(0xFFA61B29); // 6.9:1 on surface
+  static const Color successLight = Color(0xFF146C36); // 6.0:1
+  static const Color warningLight = Color(0xFF8F5600); // 5.5:1
+  static const Color seedLight = Color(0xFF1B3A6B); // 10.7:1
+
+  // Dark-theme semantic colors (on ~#111318 surfaces).
+  static const Color accentDark = Color(0xFFFF8FA0); // 8.7:1 on dark surface
+  static const Color successDark = Color(0xFF4CC97B); // 9.0:1
+  static const Color warningDark = Color(0xFFF0B44C); // 9.7:1
+  static const Color seedDark = Color(0xFF8FB4F0); // 9.0:1
+
+  static bool _isDark(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark;
+
+  static Color accentOf(BuildContext context) =>
+      _isDark(context) ? accentDark : accentLight;
+  static Color successOf(BuildContext context) =>
+      _isDark(context) ? successDark : successLight;
+  static Color warningOf(BuildContext context) =>
+      _isDark(context) ? warningDark : warningLight;
+  static Color seedOf(BuildContext context) =>
+      _isDark(context) ? seedDark : seedLight;
 }
 
 class AppTheme {
@@ -15,17 +40,30 @@ class AppTheme {
       seedColor: AppColors.seed,
       brightness: brightness,
     );
+    final dark = brightness == Brightness.dark;
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
+      // Solid cards with a visible border: alpha-blended fills read as
+      // washed-out and sink secondary text below AA.
       cardTheme: CardThemeData(
         elevation: 0,
         margin: EdgeInsets.zero,
-        color: scheme.surfaceContainerHighest.withValues(alpha: 0.5),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        color: dark ? scheme.surfaceContainerHigh : scheme.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: BorderSide(color: scheme.outline),
+        ),
+      ),
+      chipTheme: ChipThemeData(
+        side: BorderSide(color: scheme.outline),
+        labelStyle: const TextStyle(fontWeight: FontWeight.w600),
+        backgroundColor: dark ? scheme.surfaceContainerHigh : scheme.surface,
       ),
       appBarTheme: const AppBarTheme(centerTitle: false),
-      snackBarTheme: const SnackBarThemeData(behavior: SnackBarBehavior.floating),
+      snackBarTheme: const SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+      ),
     );
   }
 }

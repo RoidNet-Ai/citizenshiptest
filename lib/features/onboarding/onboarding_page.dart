@@ -23,7 +23,9 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
   void _back() => setState(() => _step--);
 
   Future<void> _finish() async {
-    await ref.read(appProvider.notifier).completeOnboarding(
+    await ref
+        .read(appProvider.notifier)
+        .completeOnboarding(
           testVersion: _testVersion,
           mode6520: _mode6520,
           stateCode: _stateCode,
@@ -49,8 +51,8 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                 alignment: Alignment.centerLeft,
                 child: TextButton.icon(
                   onPressed: _back,
-                  icon: const Icon(Icons.arrow_back),
-                  label: const Text(S.back),
+                  icon: Icon(Icons.arrow_back),
+                  label: Text(S.back),
                 ),
               ),
             Expanded(child: steps[_step]),
@@ -67,8 +69,9 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                     height: 8,
                     decoration: BoxDecoration(
                       color: i == _step
-                          ? AppColors.seed
-                          : Theme.of(context).colorScheme.outlineVariant,
+                          ? AppColors.seedOf(context)
+                          : Theme.of(context).colorScheme.outline
+                                .withValues(alpha: 0.5),
                       borderRadius: BorderRadius.circular(4),
                     ),
                   ),
@@ -99,25 +102,36 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
               ),
               borderRadius: BorderRadius.circular(28),
             ),
-            child: const Icon(Icons.star_rounded, color: Colors.white, size: 64),
+            child: const Icon(
+              Icons.star_rounded,
+              color: Colors.white,
+              size: 64,
+            ),
           ),
           const SizedBox(height: 28),
-          Text(S.welcomeTitle,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.headlineSmall
-                  ?.copyWith(fontWeight: FontWeight.w800)),
+          Text(
+            S.welcomeTitle,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.headlineSmall?.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
+          ),
           const SizedBox(height: 12),
-          Text(S.welcomeBody,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.bodyLarge
-                  ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+          Text(
+            S.welcomeBody,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodyLarge?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
           const SizedBox(height: 36),
           FilledButton(
             onPressed: _next,
             style: FilledButton.styleFrom(
               minimumSize: const Size.fromHeight(52),
               shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14)),
+                borderRadius: BorderRadius.circular(14),
+              ),
             ),
             child: const Text(S.getStarted),
           ),
@@ -133,9 +147,12 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(S.filingDateTitle,
-              style: theme.textTheme.titleLarge
-                  ?.copyWith(fontWeight: FontWeight.w700)),
+          Text(
+            S.filingDateTitle,
+            style: theme.textTheme.titleLarge?.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
+          ),
           const SizedBox(height: 16),
           _option(
             title: S.filedOnAfter,
@@ -151,16 +168,21 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
             onTap: () => setState(() => _testVersion = '2008'),
           ),
           const SizedBox(height: 12),
-          Text(S.notSureNote,
-              style: theme.textTheme.bodySmall
-                  ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+          Text(
+            S.notSureNote,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
           const Spacer(),
           FilledButton(
             onPressed: _next,
             style: FilledButton.styleFrom(
-                minimumSize: const Size.fromHeight(52),
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14))),
+              minimumSize: const Size.fromHeight(52),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+              ),
+            ),
             child: const Text(S.next),
           ),
         ],
@@ -175,13 +197,19 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(S.seniorTitle,
-              style: theme.textTheme.titleLarge
-                  ?.copyWith(fontWeight: FontWeight.w700)),
+          Text(
+            S.seniorTitle,
+            style: theme.textTheme.titleLarge?.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
+          ),
           const SizedBox(height: 8),
-          Text(S.seniorNote,
-              style: theme.textTheme.bodyMedium
-                  ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+          Text(
+            S.seniorNote,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
           const SizedBox(height: 16),
           _option(
             title: 'Yes',
@@ -200,9 +228,11 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
           FilledButton(
             onPressed: _next,
             style: FilledButton.styleFrom(
-                minimumSize: const Size.fromHeight(52),
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14))),
+              minimumSize: const Size.fromHeight(52),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+              ),
+            ),
             child: const Text(S.next),
           ),
         ],
@@ -218,13 +248,19 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(S.stateTitle,
-              style: theme.textTheme.titleLarge
-                  ?.copyWith(fontWeight: FontWeight.w700)),
+          Text(
+            S.stateTitle,
+            style: theme.textTheme.titleLarge?.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
+          ),
           const SizedBox(height: 8),
-          Text(S.stateNote,
-              style: theme.textTheme.bodyMedium
-                  ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+          Text(
+            S.stateNote,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
           const SizedBox(height: 16),
           statesAsync.when(
             loading: () => const Center(child: CircularProgressIndicator()),
@@ -253,9 +289,11 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
           FilledButton(
             onPressed: _next,
             style: FilledButton.styleFrom(
-                minimumSize: const Size.fromHeight(52),
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14))),
+              minimumSize: const Size.fromHeight(52),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+              ),
+            ),
             child: const Text(S.next),
           ),
         ],
@@ -270,21 +308,29 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(Icons.verified_user_outlined,
-              size: 44, color: AppColors.seed),
+          Icon(
+            Icons.verified_user_outlined,
+            size: 44,
+            color: AppColors.seedOf(context),
+          ),
           const SizedBox(height: 16),
-          Text(S.disclaimerTitle,
-              style: theme.textTheme.titleLarge
-                  ?.copyWith(fontWeight: FontWeight.w700)),
+          Text(
+            S.disclaimerTitle,
+            style: theme.textTheme.titleLarge?.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
+          ),
           const SizedBox(height: 12),
           Text(S.disclaimerBody, style: theme.textTheme.bodyLarge),
           const Spacer(),
           FilledButton(
             onPressed: _finish,
             style: FilledButton.styleFrom(
-                minimumSize: const Size.fromHeight(52),
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14))),
+              minimumSize: const Size.fromHeight(52),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+              ),
+            ),
             child: const Text(S.agreeContinue),
           ),
         ],
@@ -308,31 +354,37 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: selected ? AppColors.seed : scheme.outlineVariant,
+            color: selected ? AppColors.seedOf(context) : scheme.outline,
             width: selected ? 2 : 1,
           ),
           color: selected
-              ? AppColors.seed.withValues(alpha: 0.08)
+              ? AppColors.seedOf(context).withValues(alpha: 0.08)
               : Colors.transparent,
         ),
         child: Row(
           children: [
             Icon(
               selected ? Icons.radio_button_checked : Icons.radio_button_off,
-              color: selected ? AppColors.seed : scheme.onSurfaceVariant,
+              color: selected ? AppColors.seedOf(context) : scheme.onSurface,
             ),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(title,
-                      style: const TextStyle(fontWeight: FontWeight.w700)),
+                  Text(
+                    title,
+                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  ),
                   if (subtitle.isNotEmpty) ...[
                     const SizedBox(height: 4),
-                    Text(subtitle,
-                        style: TextStyle(
-                            color: scheme.onSurfaceVariant, fontSize: 13)),
+                    Text(
+                      subtitle,
+                      style: TextStyle(
+                        color: scheme.onSurfaceVariant,
+                        fontSize: 13,
+                      ),
+                    ),
                   ],
                 ],
               ),

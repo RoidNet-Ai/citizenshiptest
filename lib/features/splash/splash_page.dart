@@ -73,21 +73,28 @@ class _SplashPageState extends ConsumerState<SplashPage> {
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(24),
                   ),
-                  child: const Icon(Icons.star_rounded,
-                      color: AppColors.accent, size: 56),
+                  child: const Icon(
+                    Icons.star_rounded,
+                    color: AppColors.accentDark,
+                    size: 56,
+                  ),
                 ),
                 const SizedBox(height: 24),
-                Text('Citizenship Test',
-                    style: theme.textTheme.headlineMedium?.copyWith(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w800,
-                    )),
-                Text('PREP 2026',
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      color: Colors.white70,
-                      letterSpacing: 4,
-                      fontWeight: FontWeight.w600,
-                    )),
+                Text(
+                  'Citizenship Test',
+                  style: theme.textTheme.headlineMedium?.copyWith(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                Text(
+                  'PREP 2026',
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    color: Colors.white70,
+                    letterSpacing: 4,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
                 const SizedBox(height: 40),
                 SizedBox(
                   width: 180,
@@ -100,9 +107,12 @@ class _SplashPageState extends ConsumerState<SplashPage> {
                   ),
                 ),
                 const SizedBox(height: 12),
-                Text(_status,
-                    style: theme.textTheme.bodySmall
-                        ?.copyWith(color: Colors.white60)),
+                Text(
+                  _status,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: Colors.white60,
+                  ),
+                ),
               ],
             ),
           ),
