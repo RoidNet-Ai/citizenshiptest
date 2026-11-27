@@ -49,7 +49,7 @@ void main() {
       File('assets/data/civics_2008_i18n.json').readAsStringSync(),
     ) as Map<String, dynamic>;
     final langs = j['languages'] as Map<String, dynamic>;
-    expect(langs.keys, containsAll(['es', 'tl', 'vi', 'zh']));
+    expect(langs.keys, containsAll(['es', 'tl', 'vi', 'zh', 'ar']));
     for (final lang in langs.keys) {
       final qs = langs[lang] as Map<String, dynamic>;
       expect(qs.length, 100, reason: '$lang incomplete');
