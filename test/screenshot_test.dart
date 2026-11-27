@@ -195,7 +195,7 @@ Future<void> _captureAll(
       // tests in the same process and the provider never resolves.
       final el = tester.element(find.byType(RepaintBoundary).first);
       final container = ProviderScope.containerOf(el);
-      for (var i = 0; i < 8; i++) {
+      for (var i = 0; i < 24; i++) {
         final st = container.read(banksProvider);
         if (st is AsyncData) break;
         debugPrint('waiting for banks ($prefix): $st');

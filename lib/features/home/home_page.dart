@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/strings.dart';
 import '../../core/models/models.dart';
+import '../../core/config/random_factory.dart';
 import '../../core/services/app_update_service.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
@@ -414,7 +415,7 @@ class _DailyQuestionCardState extends ConsumerState<_DailyQuestionCard> {
 
   Question get _today {
     final pool = widget.pool;
-    final day = DateTime.now().difference(DateTime(2026)).inDays;
+    final day = nowFactory().difference(DateTime(2026)).inDays;
     return pool[day % pool.length];
   }
 
