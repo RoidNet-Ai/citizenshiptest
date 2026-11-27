@@ -243,4 +243,7 @@ const stringsEn = <String, String>{
   'voiceUnavailable': 'Speech recognition is unavailable on this device - grade yourself instead',
   'voiceVariable': 'This answer changes (state/election), so grade yourself',
   'micPermission': 'Microphone access is needed for voice grading',
+  'n400FiledBeforeSub': 'N-400 filed before Oct 20, 2025',
+  'n400FiledOnAfterSub': 'N-400 filed on/after Oct 20, 2025',
+  'privacyOptionsFailed': 'Couldn\'t open privacy options.',
 };

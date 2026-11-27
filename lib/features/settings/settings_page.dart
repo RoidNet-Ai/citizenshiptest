@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:in_app_review/in_app_review.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:share_plus/share_plus.dart';
@@ -94,12 +95,12 @@ class SettingsPage extends ConsumerWidget {
                       children: [
                         RadioListTile<String>(
                           title: Text(S.test2025),
-                          subtitle: Text('N-400 filed on/after Oct 20, 2025'),
+                          subtitle: Text(S.n400FiledOnAfterSub),
                           value: '2025',
                         ),
                         RadioListTile<String>(
                           title: Text(S.test2008),
-                          subtitle: Text('N-400 filed before Oct 20, 2025'),
+                          subtitle: Text(S.n400FiledBeforeSub),
                           value: '2008',
                         ),
                       ],
@@ -207,11 +208,26 @@ class SettingsPage extends ConsumerWidget {
                   ListTile(
                     leading: const Icon(Icons.ios_share),
                     title: Text(S.shareApp),
-                    onTap: () => SharePlus.instance.share(
-                      ShareParams(
-                        text: '${S.shareText}${AppConfig.playStoreUrl}',
-                      ),
-                    ),
+                    // iPad: sharePositionOrigin anchors the popover,
+                    // without it the share sheet crashes the app.
+                    onTap: () {
+                      final box = context.findRenderObject() as RenderBox?;
+                      SharePlus.instance.share(
+                        ShareParams(
+                          text: '${S.shareText}${AppConfig.playStoreUrl}',
+                          sharePositionOrigin: box != null
+                              ? box.localToGlobal(Offset.zero) & box.size
+                              : null,
+                        ),
+                      );
+                    },
+                  ),
+                  const Divider(height: 1, indent: 16, endIndent: 16),
+                  ListTile(
+                    leading: const Icon(Icons.star_outline_rounded),
+                    title: Text(S.rateApp),
+                    onTap: () =>
+                        InAppReview.instance.openStoreListing(),
                   ),
                   const Divider(height: 1, indent: 16, endIndent: 16),
                   ListTile(

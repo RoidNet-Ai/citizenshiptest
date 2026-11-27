@@ -1,13 +1,14 @@
 import 'dart:async';
 import 'dart:io' show Platform;
 
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/foundation.dart' show kDebugMode, kIsWeb;
 import 'package:material_ui/material_ui.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../config/ad_config.dart';
 import '../config/iap_config.dart';
+import '../l10n/strings.dart';
 
 /// AdMob ad service: UMP consent, app open / interstitial / rewarded
 /// preloading with exponential backoff, premium exemption, and concurrent
@@ -72,7 +73,12 @@ class AdService {
       }
 
       final completer = Completer<void>();
-      final params = ConsentRequestParameters();
+      // Dev builds skip the real consent geography checks.
+      final params = kDebugMode
+          ? ConsentRequestParameters(
+              consentDebugSettings: ConsentDebugSettings(),
+            )
+          : ConsentRequestParameters();
       ConsentInformation.instance.requestConsentInfoUpdate(
         params,
         () {
@@ -149,7 +155,7 @@ class AdService {
     }, (FormError formError) {
       debugPrint('Revocation form load error: ${formError.message}');
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Failed to load privacy options.')),
+        SnackBar(content: Text(S.privacyOptionsFailed)),
       );
     });
   }

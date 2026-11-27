@@ -317,4 +317,7 @@ const stringsVi = <String, String>{
   'voiceUnavailable': 'Nhận dạng giọng nói không khả dụng trên thiết bị này - hãy tự chấm điểm',
   'voiceVariable': 'Câu trả lời này thay đổi (theo bang/bầu cử), hãy tự chấm điểm',
   'micPermission': 'Cần quyền truy cập micrô để chấm điểm bằng giọng nói',
+  'n400FiledBeforeSub': 'N-400 nộp trước 20/10/2025',
+  'n400FiledOnAfterSub': 'N-400 nộp vào/sau 20/10/2025',
+  'privacyOptionsFailed': 'Không thể mở tùy chọn quyền riêng tư.',
 };

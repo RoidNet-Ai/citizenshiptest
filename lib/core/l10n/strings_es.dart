@@ -321,4 +321,7 @@ const stringsEs = <String, String>{
   'voiceUnavailable': 'El reconocimiento de voz no está disponible en este dispositivo - califícate tú mismo',
   'voiceVariable': 'Esta respuesta cambia (estado/elecciones), así que califícate tú mismo',
   'micPermission': 'Se necesita acceso al micrófono para la calificación por voz',
+  'n400FiledBeforeSub': 'N-400 presentada antes del 20 oct 2025',
+  'n400FiledOnAfterSub': 'N-400 presentada el/después del 20 oct 2025',
+  'privacyOptionsFailed': 'No se pudieron abrir las opciones de privacidad.',
 };

@@ -299,6 +299,10 @@ class S {
   static String get voiceUnavailable => _v('voiceUnavailable');
   static String get voiceVariable => _v('voiceVariable');
   static String get micPermission => _v('micPermission');
+  static String get n400FiledBeforeSub => _v('n400FiledBeforeSub');
+  static String get n400FiledOnAfterSub => _v('n400FiledOnAfterSub');
+  static String get privacyOptionsFailed => _v('privacyOptionsFailed');
+
 
 
   static String challengeBest(int n) => _f('challengeBest', [n]);

@@ -314,4 +314,7 @@ const stringsAr = <String, String>{
   'voiceUnavailable': 'التعرف على الكلام غير متوفر على هذا الجهاز - قيّم نفسك بنفسك',
   'voiceVariable': 'هذه الإجابة تتغير (حسب الولاية/الانتخابات)، لذا قيّم نفسك',
   'micPermission': 'يحتاج التقييم الصوتي إلى إذن الميكروفون',
+  'n400FiledBeforeSub': 'طلب N-400 مقدم قبل 20 أكتوبر 2025',
+  'n400FiledOnAfterSub': 'طلب N-400 مقدم في/بعد 20 أكتوبر 2025',
+  'privacyOptionsFailed': 'تعذر فتح خيارات الخصوصية.',
 };

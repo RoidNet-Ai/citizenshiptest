@@ -293,4 +293,7 @@ const stringsZh = <String, String>{
   'voiceUnavailable': '此设备不支持语音识别 - 请自行评分',
   'voiceVariable': '此答案会变化（州/选举），请自行评分',
   'micPermission': '语音评分需要麦克风权限',
+  'n400FiledBeforeSub': 'N-400 于 2025 年 10 月 20 日前提交',
+  'n400FiledOnAfterSub': 'N-400 于 2025 年 10 月 20 日或之后提交',
+  'privacyOptionsFailed': '无法打开隐私选项。',
 };

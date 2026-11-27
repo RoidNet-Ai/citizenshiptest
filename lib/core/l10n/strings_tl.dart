@@ -322,4 +322,7 @@ const stringsTl = <String, String>{
   'voiceUnavailable': 'Hindi available ang speech recognition sa device na ito - mag-self-grade na lang',
   'voiceVariable': 'Nagbabago ang sagot na ito (estado/eleksyon), kaya mag-self-grade ka',
   'micPermission': 'Kailangan ng access sa mikropono para sa voice grading',
+  'n400FiledBeforeSub': 'N-400 na-file bago ang Oct 20, 2025',
+  'n400FiledOnAfterSub': 'N-400 na-file noong/pagkatapos ng Oct 20, 2025',
+  'privacyOptionsFailed': 'Hindi mabuksan ang mga privacy option.',
 };
