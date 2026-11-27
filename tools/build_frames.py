@@ -65,8 +65,9 @@ def draw_rtl_mixed(draw, cx, y, logical_text, ar_font, latin_font, fill):
             cur, cur_latin = ch, latin
     if cur:
         segs.append((cur, cur_latin))
-    widths = [rtl_len(draw, t, latin_font if lat else ar_font)
-              for t, lat in segs]
+    pad = 10  # breathing room around Latin runs inside Arabic text
+    widths = [rtl_len(draw, t, latin_font if lat else ar_font) +
+              (pad if lat else 0) for t, lat in segs]
     x_right = cx + sum(widths) / 2
     for (t, lat), w in zip(segs, widths):
         kw = dict(direction='ltr') if lat else RTL_KW
@@ -176,7 +177,7 @@ def build_frame(shot, eyebrow, head_lines, sub, out_path, rtl=False):
                 d.text((cx - mw / 2, y), main, font=fh, fill=WHITE)
         y += 118
     if rtl:
-        draw_rtl_mixed(d, cx, y + 16, sub, fnt_sub, font_en(40), SUB)
+        draw_rtl_mixed(d, cx, y + 34, sub, fnt_sub, font_en(40), SUB)
     else:
         sw = d.textlength(sub, font=fnt_sub)
         d.text((cx - sw / 2, y + 16), sub, font=fnt_sub, fill=SUB)
@@ -235,9 +236,34 @@ def feature_graphic():
     print('wrote store/frames/v2/feature_graphic.png')
 
 
+def feature_graphic_ar():
+    """Arabic feature graphic: mirrored layout, text right / phone left,
+    all Arabic through raqm."""
+    fw, fh = 1024, 500
+    bg = background().resize((fw, fh))
+    d = ImageDraw.Draw(bg)
+    f_title = font_ar(64, 'Black')
+    f_sub = font_ar(30, 'Regular')
+    xr = fw - 56
+    d.text((xr, 150), 'اختبار الجنسية', font=f_title, fill=WHITE,
+           anchor='ra', **RTL_KW)
+    d.text((xr, 228), 'الأمريكية 2026', font=f_title, fill=GOLD,
+           anchor='ra', **RTL_KW)
+    d.text((xr, 330), 'كل الأسئلة الرسمية الـ128،', font=f_sub, fill=SUB,
+           anchor='ra', **RTL_KW)
+    d.text((xr, 372), 'تدريب ذكي ومحاكاة للامتحان', font=f_sub, fill=SUB,
+           anchor='ra', **RTL_KW)
+    mock = phone_mockup(os.path.join(SHOTS, 'home.png'), screen_w=330)
+    mock = mock.rotate(8, expand=True, resample=Image.BICUBIC)
+    bg.paste(mock, (40 - mock.width // 4, 60), mock)
+    bg.save('store/frames/v2/feature_graphic_ar.png', quality=92)
+    print('wrote store/frames/v2/feature_graphic_ar.png')
+
+
 if __name__ == '__main__':
     for i, (shot, eye, head, sub) in enumerate(FRAMES_EN, 1):
         build_frame(shot, eye, head, sub, f'{OUT_EN}/frame_{i}.png')
     for i, (shot, eye, head, sub) in enumerate(FRAMES_AR, 1):
         build_frame(shot, eye, head, sub, f'{OUT_AR}/frame_{i}.png', rtl=True)
     feature_graphic()
+    feature_graphic_ar()
