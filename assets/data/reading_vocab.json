@@ -1,0 +1,117 @@
+{
+ "source": "USCIS Reading Vocabulary List, M-1122 (rev. 07/2024)",
+ "categories": {
+  "people": [
+   "Abraham Lincoln",
+   "George Washington"
+  ],
+  "civics": [
+   "American flag",
+   "Bill of Rights",
+   "capital",
+   "citizen",
+   "city",
+   "Congress",
+   "country",
+   "Father of Our Country",
+   "government",
+   "President",
+   "right",
+   "Senators",
+   "state/states",
+   "White House"
+  ],
+  "places": [
+   "America",
+   "United States",
+   "U.S."
+  ],
+  "holidays": [
+   "Presidents' Day",
+   "Memorial Day",
+   "Flag Day",
+   "Independence Day",
+   "Labor Day",
+   "Columbus Day",
+   "Thanksgiving"
+  ],
+  "question_words": [
+   "How",
+   "What",
+   "When",
+   "Where",
+   "Who",
+   "Why"
+  ],
+  "verbs": [
+   "can",
+   "come",
+   "do/does",
+   "elects",
+   "have/has",
+   "is/are/was/be",
+   "lives/lived",
+   "meet",
+   "name",
+   "pay",
+   "vote",
+   "want"
+  ],
+  "other_function": [
+   "a",
+   "for",
+   "here",
+   "in",
+   "of",
+   "on",
+   "the",
+   "to",
+   "we"
+  ],
+  "other_content": [
+   "colors",
+   "dollar bill",
+   "first",
+   "largest",
+   "many",
+   "most",
+   "north",
+   "one",
+   "people",
+   "second",
+   "south"
+  ]
+ },
+ "sentences": [
+  "Who was the first President?",
+  "George Washington was the first President.",
+  "Abraham Lincoln was President.",
+  "Citizens can vote.",
+  "The President lives in the White House.",
+  "Congress meets in Washington.",
+  "The United States has fifty states.",
+  "People vote for the President.",
+  "The American flag is here.",
+  "What is the capital of the United States?",
+  "Washington is the capital of the United States.",
+  "The Bill of Rights is one right.",
+  "Senators meet in Congress.",
+  "We pay taxes to the government.",
+  "Independence Day is in July.",
+  "Thanksgiving is one holiday.",
+  "The country is in North America.",
+  "Many people live in the city.",
+  "The states elect the President.",
+  "Citizens have the right to vote.",
+  "Who is the Father of Our Country?",
+  "George Washington is the Father of Our Country.",
+  "Memorial Day is in May.",
+  "Labor Day is in September.",
+  "People come to the United States.",
+  "The President is here.",
+  "What do people want?",
+  "Citizens want the right to vote.",
+  "The White House is in Washington.",
+  "Flag Day is in June."
+ ]
+}

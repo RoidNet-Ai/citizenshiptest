@@ -1,0 +1,296 @@
+{
+ "source": "Form N-400 (public) standard interview topics; officers also review your actual application",
+ "note": "Practice only. Answer every question truthfully with YOUR information - these are not answers to memorize.",
+ "parts": [
+  "About you",
+  "Background",
+  "Eligibility",
+  "English check",
+  "Oath",
+  "Travel"
+ ],
+ "questions": [
+  {
+   "n": 1,
+   "part": "About you",
+   "q": "What is your full name?",
+   "note": "Say your full legal name exactly as on your green card."
+  },
+  {
+   "n": 2,
+   "part": "About you",
+   "q": "What is your date of birth?",
+   "note": "Month, day, year."
+  },
+  {
+   "n": 3,
+   "part": "About you",
+   "q": "What is your country of birth?",
+   "note": "The country named on your birth record."
+  },
+  {
+   "n": 4,
+   "part": "About you",
+   "q": "What is your current home address?",
+   "note": "Street, city, state and ZIP code."
+  },
+  {
+   "n": 5,
+   "part": "About you",
+   "q": "What is your phone number?",
+   "note": "Your current number."
+  },
+  {
+   "n": 6,
+   "part": "About you",
+   "q": "When did you become a permanent resident?",
+   "note": "The date on your green card."
+  },
+  {
+   "n": 7,
+   "part": "About you",
+   "q": "How long have you been a permanent resident?",
+   "note": "Compare with the date on your card."
+  },
+  {
+   "n": 8,
+   "part": "About you",
+   "q": "Are you employed? What is your job?",
+   "note": "Employer name and your role."
+  },
+  {
+   "n": 9,
+   "part": "About you",
+   "q": "Where do you work?",
+   "note": "Employer and city."
+  },
+  {
+   "n": 10,
+   "part": "About you",
+   "q": "What is your marital status?",
+   "note": "Single, married, divorced or widowed."
+  },
+  {
+   "n": 11,
+   "part": "About you",
+   "q": "What is your spouse's name?",
+   "note": "If married; be ready with their date of birth and status."
+  },
+  {
+   "n": 12,
+   "part": "About you",
+   "q": "How many times have you been married?",
+   "note": "Answer honestly; it is checked against your form."
+  },
+  {
+   "n": 13,
+   "part": "About you",
+   "q": "Do you have children? How many?",
+   "note": "Names, ages and where they live."
+  },
+  {
+   "n": 14,
+   "part": "Eligibility",
+   "q": "Why are you eligible to apply for citizenship?",
+   "note": "Usually 5 years as a permanent resident, or 3 years married to a U.S. citizen."
+  },
+  {
+   "n": 15,
+   "part": "Eligibility",
+   "q": "Why do you want to become a U.S. citizen?",
+   "note": "Your own honest reason."
+  },
+  {
+   "n": 16,
+   "part": "Travel",
+   "q": "How many trips have you taken outside the United States in the last 5 years?",
+   "note": "Count trips since becoming a permanent resident."
+  },
+  {
+   "n": 17,
+   "part": "Travel",
+   "q": "When was your last trip outside the United States?",
+   "note": "Departure and return dates."
+  },
+  {
+   "n": 18,
+   "part": "Travel",
+   "q": "How long was your longest trip?",
+   "note": "Trips over 6 months get extra questions."
+  },
+  {
+   "n": 19,
+   "part": "Travel",
+   "q": "Did any trip last more than 6 months?",
+   "note": "Be ready to explain why."
+  },
+  {
+   "n": 20,
+   "part": "Background",
+   "q": "Have you ever been arrested, cited or detained?",
+   "note": "Answer honestly, including expunged cases; bring documents."
+  },
+  {
+   "n": 21,
+   "part": "Background",
+   "q": "Have you ever been charged with a crime?",
+   "note": "The officer compares with your N-400 and FBI check."
+  },
+  {
+   "n": 22,
+   "part": "Background",
+   "q": "Have you ever been in prison or jail?",
+   "note": "Yes or no, with details if yes."
+  },
+  {
+   "n": 23,
+   "part": "Background",
+   "q": "Have you ever filed your taxes as required?",
+   "note": "Be ready to show tax returns or transcripts."
+  },
+  {
+   "n": 24,
+   "part": "Background",
+   "q": "Do you owe any taxes?",
+   "note": "If yes, bring a payment plan."
+  },
+  {
+   "n": 25,
+   "part": "Background",
+   "q": "Are you registered with the Selective Service?",
+   "note": "Men who lived in the U.S. between ages 18 and 26."
+  },
+  {
+   "n": 26,
+   "part": "Background",
+   "q": "Have you ever been a member of the Communist Party?",
+   "note": "Standard Part 12 question; answer truthfully."
+  },
+  {
+   "n": 27,
+   "part": "Background",
+   "q": "Have you ever been a member of a terrorist organization?",
+   "note": "Standard Part 12 question."
+  },
+  {
+   "n": 28,
+   "part": "Background",
+   "q": "Have you ever persecuted anyone because of race, religion or political opinion?",
+   "note": "Standard Part 12 question."
+  },
+  {
+   "n": 29,
+   "part": "Background",
+   "q": "Have you ever been involved in genocide, torture or killing?",
+   "note": "Standard Part 12 question."
+  },
+  {
+   "n": 30,
+   "part": "Background",
+   "q": "Have you ever served in the military or police of another country?",
+   "note": "Details if yes."
+  },
+  {
+   "n": 31,
+   "part": "Background",
+   "q": "Have you ever left the United States to avoid being drafted?",
+   "note": "Standard Part 12 question."
+  },
+  {
+   "n": 32,
+   "part": "Background",
+   "q": "Have you ever claimed to be a U.S. citizen when you were not?",
+   "note": "Very important: answer truthfully; false claims are serious."
+  },
+  {
+   "n": 33,
+   "part": "Background",
+   "q": "Have you ever registered to vote in the United States?",
+   "note": "Only citizens may register in federal elections; answer truthfully."
+  },
+  {
+   "n": 34,
+   "part": "Background",
+   "q": "Have you ever voted in a U.S. election?",
+   "note": "Answer truthfully; voting as a non-citizen is serious."
+  },
+  {
+   "n": 35,
+   "part": "Background",
+   "q": "Have you ever been removed or deported?",
+   "note": "Bring all related documents."
+  },
+  {
+   "n": 36,
+   "part": "Background",
+   "q": "Have you ever lied to a U.S. government official to get an immigration benefit?",
+   "note": "Standard Part 12 question."
+  },
+  {
+   "n": 37,
+   "part": "Background",
+   "q": "Have you ever been a habitual drunkard or used illegal drugs?",
+   "note": "Standard Part 12 question."
+  },
+  {
+   "n": 38,
+   "part": "Background",
+   "q": "Have you ever practiced polygamy?",
+   "note": "Standard Part 12 question."
+  },
+  {
+   "n": 39,
+   "part": "Background",
+   "q": "Have you ever failed to support your dependents or pay alimony?",
+   "note": "Standard Part 12 question."
+  },
+  {
+   "n": 40,
+   "part": "Background",
+   "q": "Have you ever gambled illegally or been a prostitute?",
+   "note": "Standard Part 12 question."
+  },
+  {
+   "n": 41,
+   "part": "Oath",
+   "q": "Do you support the Constitution and form of government of the United States?",
+   "note": "Expected answer: yes, if true for you."
+  },
+  {
+   "n": 42,
+   "part": "Oath",
+   "q": "Are you willing to take the full Oath of Allegiance?",
+   "note": "Read the oath text in the app before the interview."
+  },
+  {
+   "n": 43,
+   "part": "Oath",
+   "q": "If the law requires it, are you willing to bear arms on behalf of the United States?",
+   "note": "Religious/conscience exemptions exist; answer honestly."
+  },
+  {
+   "n": 44,
+   "part": "Oath",
+   "q": "If the law requires it, are you willing to perform noncombatant services in the U.S. armed forces?",
+   "note": "Answer honestly."
+  },
+  {
+   "n": 45,
+   "part": "Oath",
+   "q": "If the law requires it, are you willing to perform work of national importance under civilian direction?",
+   "note": "Answer honestly."
+  },
+  {
+   "n": 46,
+   "part": "Oath",
+   "q": "Do you understand the full Oath of Allegiance to the United States?",
+   "note": "Be able to explain it in your own words."
+  },
+  {
+   "n": 47,
+   "part": "English check",
+   "q": "The officer speaks with you in English during the whole interview.",
+   "note": "Your answers themselves are the speaking test - there is no separate speaking score."
+  }
+ ]
+}
