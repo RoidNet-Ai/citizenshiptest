@@ -3,10 +3,8 @@
 Nag-aaral ka ba para sa US citizenship test? Ang US Citizenship Test 2027 ay may lahat ng opisyal na USCIS civics question, ang totoong rules ng exam, at mga smart tool para sa naturalization interview. Kung ang citizenship test mo ay ang bagong 2025 civics test (128 questions) o ang 2008 test (100 questions), awtomatikong pinipili ng app ang tamang bersyon base sa petsa ng iyong Form N-400.
 
 ✅ Lahat ng 128 opisyal na 2025 USCIS civics question na may opisyal na sagot
-✅ Kumpletong 2008 citizenship test bank (100 questions) para sa mga naunang nag-file
 ✅ Totoong rules: 20 tanong, 12 tama para pumasa, early stop
 ✅ Espesyal na 65/20 mode para sa senior applicants (20 starred questions)
-✅ Mock exam, practice quizzes, flashcards at read-aloud audio
 
 📚 Bawat opisyal na USCIS civics question
 
@@ -14,8 +12,6 @@ Ang citizenship test mo ay mula sa isang opisyal na listahan, at kumpleto ito sa
 
 ✅ Mga opisyal na sagot na eksaktong gaya ng inilalabas ng USCIS
 ✅ Naka-marka ang mga 65/20 starred question sa buong test bank
-✅ Ang read-aloud mode ay nagsasanay ng tainga mo para sa oral interview
-✅ Search at category filters para mahanap agad ang kahit anong tanong
 
 🎯 Mock exam na may totoong rules
 
@@ -23,23 +19,18 @@ Mag-practice na parang araw na ng interview. Ang mock citizenship test ay nagtat
 
 ✅ 2025 rules: 20 tanong, 12 tama para pumasa, 9 mali ay tigil na
 ✅ 2008 rules: 10 tanong, 6 tama para pumasa
-✅ Ang mga 65/20 applicant ay may opisyal na 20-question senior bank
-✅ Kumpletong exam history para makita ang pagtaas ng scores mo
 
 🧠 Practice, flashcards at mistakes
 
 Maikling practice sessions na may paliwanag sa bawat sagot. Ang flashcards ay may simpleng repetition: markahan ang "alam ko" o "hindi ko alam" at gagawa ang app ng personal na mistakes list mo. Aalis ang tanong sa listahan kapag nasagot mo ito nang tama nang dalawang beses.
 
 ✅ Malinaw na paliwanag para sa bawat citizenship test question
-✅ Flashcards na may mga opisyal na sagot ng USCIS
 ✅ Mistakes list na kusang naglilinis kapag na-master mo na
-✅ Mag-practice ayon sa category o sa buong bank
 
 🗣️ Oral interview, reading at writing
 
 Hindi lang civics ang citizenship test: may reading, writing at mga tanong tungkol sa Form N-400 mo. Sanayin lahat sa iisang lugar.
 
-✅ Simulated spoken interview: nagtatanong ang app nang malakas, ikaw ang sasagot
 ✅ Reading at writing practice gamit lang ang opisyal na USCIS vocabulary
 ✅ N-400 question practice na may paliwanag kung bakit itinatanong
 ✅ Mga sagot na nagbabago: president, senators, governor na may opisyal na links para i-verify
@@ -52,6 +43,14 @@ Tingnan kung ilang tanong ang na-master mo, ang accuracy at study streak mo. Isa
 ✅ Daily question goal at optional na reminder
 ✅ Lahat ng progress ay naka-save lang sa telepono mo
 
+
+🎙 Mock interview na binobosesan na may voice grading
+
+Ang totoong citizenship test ay spoken interview, at ang app na ito ang pinakamalapit na practice. Nagtatanong ang app nang malakas parang opisyal, sasagot ka gamit ang boses mo, at ige-grade ng on-device speech recognition ang sagot mo laban sa mga opisyal na sagot. Gusto mong mag-self-grade? Pakinggan ang mga opisyal na sagot at markahan ang sarili nang tapat.
+
+✅ Ige-grade ng speech recognition ang mga binibigkas mong sagot (Pro)
+✅ Opisyal na rules: huminto sa 12 tama o 9 mali
+✅ Praktis ang pagsagot nang malakas, hindi lang tap
 🌟 I-download ang US Citizenship Test 2027 ngayon at pumasok sa interview na handang-handa.
 
 Hindi kaanib ang app na ito ng USCIS o anumang ahensya ng gobyerno. Ang mga tanong at sagot ay opisyal na USCIS study materials, pampublikong impormasyon. Laging kumpirmahin sa iyong interview ang mga sagot na nagbabago.
