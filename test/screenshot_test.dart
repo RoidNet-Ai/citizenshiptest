@@ -99,6 +99,10 @@ Future<void> _pumpApp(
     ),
   );
   await tester.pump();
+  // The bundled banks load with real file I/O, which fake test time can
+  // starve once an asset grows large. Give the real event loop a turn so
+  // the providers complete before the first capture.
+  await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 300)));
   await tester.pump(const Duration(milliseconds: 2600));
   await _settle(tester);
 }

@@ -57,7 +57,10 @@ class AppTheme {
       ),
       chipTheme: ChipThemeData(
         side: BorderSide(color: scheme.outline),
+        // Name the family: a null fontFamily falls back to the platform
+        // default on devices, but renders as boxes in headless tests.
         labelStyle: TextStyle(
+          fontFamily: 'Roboto',
           fontWeight: FontWeight.w600,
           color: scheme.onSurface,
         ),
