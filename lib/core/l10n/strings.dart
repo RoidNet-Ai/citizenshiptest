@@ -196,6 +196,23 @@ class S {
   static const loading = 'Preparing your questions...';
   static const ready = 'Ready';
 
+  // Reading test (USCIS reading vocabulary, M-1122)
+  static const readingTest = 'Reading test';
+  static const readingIntro =
+      'In the real interview the officer shows you a sentence on a tablet and asks you to read it out loud. You must read 1 of 3 sentences correctly. Practice with sentences built only from the official USCIS vocabulary list.';
+  static const readThisSentence = 'Read this sentence out loud, then grade yourself honestly:';
+  static const iReadIt = 'I read it correctly';
+  static const needsPractice = 'Needs practice';
+
+  // Writing test (USCIS writing vocabulary, M-1122)
+  static const writingTest = 'Writing test';
+  static const writingIntro =
+      'In the real interview the officer reads a sentence out loud and asks you to write it on a tablet. You must write 1 of 3 sentences correctly. Listen to each sentence and type what you hear. All sentences use only the official USCIS vocabulary list.';
+  static const listenAndWrite = 'Listen to the sentence and write what you hear.';
+  static const playSentence = 'Play sentence';
+  static const typeWhatYouHear = 'Type what you hear';
+  static const checkAnswer = 'Check answer';
+
   // Misc
   static const pressBackAgainToExit = 'Press back again to exit';
 }

@@ -107,3 +107,22 @@ class UsState {
         .toList();
   }
 }
+
+class VocabData {
+  const VocabData({required this.sentences, required this.categories});
+
+  final List<String> sentences;
+  final Map<String, List<String>> categories;
+
+  static Future<VocabData> load(String kind) async {
+    final raw = await rootBundle.loadString('assets/data/${kind}_vocab.json');
+    final j = jsonDecode(raw) as Map<String, dynamic>;
+    final cats = (j['categories'] as Map<String, dynamic>).map(
+      (k, v) => MapEntry(k, (v as List).map((e) => e as String).toList()),
+    );
+    return VocabData(
+      sentences: (j['sentences'] as List).map((e) => e as String).toList(),
+      categories: cats,
+    );
+  }
+}

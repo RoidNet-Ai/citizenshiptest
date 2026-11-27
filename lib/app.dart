@@ -13,6 +13,8 @@ import 'features/mistakes/mistakes_page.dart';
 import 'features/officials/officials_page.dart';
 import 'features/onboarding/onboarding_page.dart';
 import 'features/practice/practice_page.dart';
+import 'features/reading/reading_page.dart';
+import 'features/writing/writing_page.dart';
 import 'features/settings/settings_page.dart';
 import 'features/splash/splash_page.dart';
 import 'features/stats/stats_page.dart';
@@ -27,6 +29,8 @@ final _router = GoRouter(
     GoRoute(path: '/flashcards', builder: (_, _) => const FlashcardsPage()),
     GoRoute(path: '/mistakes', builder: (_, _) => const MistakesPage()),
     GoRoute(path: '/officials', builder: (_, _) => const OfficialsPage()),
+    GoRoute(path: '/reading', builder: (_, _) => const ReadingPage()),
+    GoRoute(path: '/writing', builder: (_, _) => const WritingPage()),
     StatefulShellRoute.indexedStack(
       builder: (context, state, shell) => _Shell(shell: shell),
       branches: [

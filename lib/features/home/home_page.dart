@@ -282,6 +282,8 @@ class HomePage extends ConsumerWidget {
       (Icons.style_outlined, S.flashcards, '/flashcards'),
       (Icons.fact_check_outlined, S.mockExam, '/exam'),
       (Icons.refresh, S.mistakes, '/mistakes'),
+      (Icons.menu_book_outlined, S.readingTest, '/reading'),
+      (Icons.edit_note, S.writingTest, '/writing'),
     ];
     return GridView.count(
       crossAxisCount: 2,
