@@ -1,6 +1,4 @@
 import 'package:flutter/services.dart';
-import 'package:flutter_localizations/flutter_localizations.dart'
-    show GlobalWidgetsLocalizations;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -102,10 +100,10 @@ class CitizenshipApp extends ConsumerWidget {
         Locale('fil'),
         Locale('hi'),
       ],
-      localizationsDelegates: const [
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ],
+      // GlobalMaterialLocalizations.delegates adds the Cupertino and
+      // widgets delegates too, so every supported locale (ar, hi, ...) has
+      // full coverage.
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
       theme: AppTheme.build(Brightness.light),
       darkTheme: AppTheme.build(Brightness.dark),
       themeMode: mode,

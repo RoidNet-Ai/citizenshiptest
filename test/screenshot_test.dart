@@ -12,6 +12,7 @@ import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:citizenship_test/app.dart';
+import 'package:citizenship_test/core/l10n/strings.dart';
 import 'package:citizenship_test/core/config/random_factory.dart';
 import 'package:citizenship_test/core/store/app_store.dart';
 
@@ -20,6 +21,23 @@ Future<void> _loadFonts() async {
   final loader = FontLoader('Roboto')
     ..addFont(Future.value(ByteData.sublistView(data)));
   await loader.load();
+  // Script fallbacks matching ThemeData.fontFamilyFallback: without these,
+  // Arabic / Devanagari / CJK strings render as boxes in headless captures.
+  for (final entry in const {
+    'NotoSansArabic': ['NotoSansArabic-Regular.ttf', 'NotoSansArabic-Bold.ttf'],
+    'NotoSansDevanagari': [
+      'NotoSansDevanagari-Regular.ttf',
+      'NotoSansDevanagari-Bold.ttf',
+    ],
+    'NotoSansSC': ['NotoSansSC-Regular.ttf', 'NotoSansSC-Bold.ttf'],
+  }.entries) {
+    final scriptLoader = FontLoader(entry.key);
+    for (final file in entry.value) {
+      final bytes = await File('test/fonts/$file').readAsBytes();
+      scriptLoader.addFont(Future.value(ByteData.sublistView(bytes)));
+    }
+    await scriptLoader.load();
+  }
   final icons = await File('test/fonts/MaterialIcons-Regular.otf')
       .readAsBytes();
   final iconLoader = FontLoader('MaterialIcons')
@@ -84,6 +102,7 @@ Future<void> _pumpApp(
   WidgetTester tester, {
   required bool onboarded,
   required Map<String, Object> extra,
+  Key? scopeKey,
 }) async {
   tester.view.physicalSize = const Size(1170, 2532);
   tester.view.devicePixelRatio = 3.0;
@@ -92,8 +111,11 @@ Future<void> _pumpApp(
     _seed(onboarded: onboarded)..addAll(extra),
   );
   final prefs = await SharedPreferences.getInstance();
+  // Key the scope: re-pumping the same widget type keeps the old container
+  // (and its provider state) alive, so localized runs need a fresh one.
   await tester.pumpWidget(
     ProviderScope(
+      key: scopeKey,
       overrides: [prefsProvider.overrideWithValue(prefs)],
       child: const CitizenshipApp(),
     ),
@@ -112,6 +134,12 @@ Future<void> _settle(WidgetTester tester) async {
   for (var i = 0; i < 8; i++) {
     await tester.pump(const Duration(milliseconds: 120));
   }
+  // Give the REAL event loop a turn: provider asset I/O (the question
+  // banks) cannot complete under fake test time, and without golden-file
+  // comparisons (which runAsync internally) localized captures would stay
+  // on the loading spinner forever.
+  await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 250)));
+  await tester.pump();
 }
 
 /// Capture the first RepaintBoundary at 3x and write it to /tmp/storeshots
@@ -119,6 +147,10 @@ Future<void> _settle(WidgetTester tester) async {
 /// regression).
 Future<void> _saveShot(WidgetTester tester, String name) async {
   final dir = Directory('/tmp/storeshots')..createSync(recursive: true);
+  if (name.contains('/')) {
+    Directory('${dir.path}/${name.substring(0, name.lastIndexOf('/'))}')
+        .createSync(recursive: true);
+  }
   // Mirror flutter_test's captureImage, but at 3x for store use.
   final element = tester.element(find.byType(RepaintBoundary).first);
   RenderObject renderObject = element.renderObject!;
@@ -141,6 +173,229 @@ void _go(WidgetTester tester, String path) {
   GoRouter.of(ctx).go(path);
 }
 
+Future<void> _captureAll(
+  WidgetTester tester, {
+  required bool goldens,
+  String prefix = '',
+}) async {
+
+    // Home
+    _go(tester, '/home');
+    await _settle(tester);
+    if (!goldens) {
+      // Localized runs have no golden comparisons (whose internal runAsync
+      // turns flush asset I/O): poll the provider with real-time turns so
+      // the captures never land on the loading spinner. NOTE: run each
+      // localized capture test in its OWN flutter test invocation - after
+      // the golden suite has run, rootBundle responses stop reaching later
+      // tests in the same process and the provider never resolves.
+      final el = tester.element(find.byType(RepaintBoundary).first);
+      final container = ProviderScope.containerOf(el);
+      for (var i = 0; i < 8; i++) {
+        final st = container.read(banksProvider);
+        if (st is AsyncData) break;
+        debugPrint('waiting for banks ($prefix): $st');
+        await tester.runAsync(
+            () => Future.delayed(const Duration(milliseconds: 250)));
+        await tester.pump();
+      }
+      debugPrint('banks final ($prefix): ${container.read(banksProvider)}');
+    }
+    if (goldens) {
+      await expectLater(
+        find.byType(RepaintBoundary).first,
+        matchesGoldenFile('goldens/shot_home.png'),
+      );
+    }
+    await _saveShot(tester, '${prefix}home');
+
+    // Study card revealed
+    _go(tester, '/study');
+    await _settle(tester);
+    final reveal = find.text(S.tapToReveal);
+    if (reveal.evaluate().isNotEmpty) {
+      await tester.tap(reveal.first);
+      await _settle(tester);
+    }
+    if (goldens) {
+      await expectLater(
+        find.byType(RepaintBoundary).first,
+        matchesGoldenFile('goldens/shot_study.png'),
+      );
+    }
+    await _saveShot(tester, '${prefix}study');
+
+    // Practice: start a session and answer one question for a graded state
+    _go(tester, '/practice');
+    await _settle(tester);
+    final getStarted = find.text(S.getStarted);
+    if (getStarted.evaluate().isNotEmpty) {
+      await tester.tap(getStarted.first);
+      await _settle(tester);
+    }
+    final optionA = find.text('A');
+    if (optionA.evaluate().isNotEmpty) {
+      await tester.tap(optionA.first);
+      await _settle(tester);
+    }
+    if (goldens) {
+      await expectLater(
+        find.byType(RepaintBoundary).first,
+        matchesGoldenFile('goldens/shot_practice.png'),
+      );
+    }
+    await _saveShot(tester, '${prefix}practice');
+
+    // Exam mid-run: start, reveal, mark one correct
+    _go(tester, '/exam');
+    await _settle(tester);
+    final start = find.text(S.startExam);
+    if (start.evaluate().isNotEmpty) {
+      await tester.tap(start.first);
+      await _settle(tester);
+    }
+    final show = find.text(S.showAnswers);
+    if (show.evaluate().isNotEmpty) {
+      await tester.tap(show.first);
+      await _settle(tester);
+    }
+    final right = find.text(S.iAnsweredCorrectly);
+    if (right.evaluate().isNotEmpty) {
+      await tester.tap(right.first);
+      await _settle(tester);
+    }
+    final show2 = find.text(S.showAnswers);
+    if (show2.evaluate().isNotEmpty) {
+      await tester.tap(show2.first);
+      await _settle(tester);
+    }
+    if (goldens) {
+      await expectLater(
+        find.byType(RepaintBoundary).first,
+        matchesGoldenFile('goldens/shot_exam.png'),
+      );
+    }
+    await _saveShot(tester, '${prefix}exam');
+
+    // Stats
+    _go(tester, '/stats');
+    await _settle(tester);
+    if (goldens) {
+      await expectLater(
+        find.byType(RepaintBoundary).first,
+        matchesGoldenFile('goldens/shot_stats.png'),
+      );
+    }
+    await _saveShot(tester, '${prefix}stats');
+
+    // Officials
+    _go(tester, '/officials');
+    await _settle(tester);
+    if (goldens) {
+      await expectLater(
+        find.byType(RepaintBoundary).first,
+        matchesGoldenFile('goldens/shot_officials.png'),
+      );
+    }
+    await _saveShot(tester, '${prefix}officials');
+
+    // Reading test: start a session for the sentence card
+    _go(tester, '/reading');
+    await _settle(tester);
+    final startReading = find.text(S.getStarted);
+    if (startReading.evaluate().isNotEmpty) {
+      await tester.tap(startReading.first);
+      await _settle(tester);
+    }
+    if (goldens) {
+      await expectLater(
+        find.byType(RepaintBoundary).first,
+        matchesGoldenFile('goldens/shot_reading.png'),
+      );
+    }
+    await _saveShot(tester, '${prefix}reading');
+
+    // Writing test: start a session for the dictation card
+    _go(tester, '/writing');
+    await _settle(tester);
+    final startWriting = find.text(S.getStarted);
+    if (startWriting.evaluate().isNotEmpty) {
+      await tester.tap(startWriting.first);
+      await _settle(tester);
+    }
+    if (goldens) {
+      await expectLater(
+        find.byType(RepaintBoundary).first,
+        matchesGoldenFile('goldens/shot_writing.png'),
+      );
+    }
+    await _saveShot(tester, '${prefix}writing');
+
+    // N-400 interview practice with the officer-intent note revealed
+    _go(tester, '/n400');
+    await _settle(tester);
+    final why = find.text(S.whyOfficerAsks);
+    if (why.evaluate().isNotEmpty) {
+      await tester.tap(why.first);
+      await _settle(tester);
+    }
+    if (goldens) {
+      await expectLater(
+        find.byType(RepaintBoundary).first,
+        matchesGoldenFile('goldens/shot_n400.png'),
+      );
+    }
+    await _saveShot(tester, '${prefix}n400');
+
+    // Listen mode: start playback for the question card with controls
+    _go(tester, '/listen');
+    await _settle(tester);
+    final playAll = find.text(S.playAll);
+    if (playAll.evaluate().isNotEmpty) {
+      await tester.tap(playAll.first);
+      await _settle(tester);
+    }
+    if (goldens) {
+      await expectLater(
+        find.byType(RepaintBoundary).first,
+        matchesGoldenFile('goldens/shot_listen.png'),
+      );
+    }
+    await _saveShot(tester, '${prefix}listen');
+
+    // Spoken interview: start, reveal official answers for the grading state
+    _go(tester, '/interview');
+    await _settle(tester);
+    final startInterview = find.text(S.startExam);
+    if (startInterview.evaluate().isNotEmpty) {
+      await tester.tap(startInterview.first);
+      await _settle(tester);
+    }
+    final hear = find.text(S.hearOfficialAnswers);
+    if (hear.evaluate().isNotEmpty) {
+      await tester.tap(hear.first);
+      await _settle(tester);
+    }
+    if (goldens) {
+      await expectLater(
+        find.byType(RepaintBoundary).first,
+        matchesGoldenFile('goldens/shot_interview.png'),
+      );
+    }
+    await _saveShot(tester, '${prefix}interview');
+
+    // Study plan with the reminder enabled
+    _go(tester, '/plan');
+    await _settle(tester);
+    if (goldens) {
+      await expectLater(
+        find.byType(RepaintBoundary).first,
+        matchesGoldenFile('goldens/shot_plan.png'),
+      );
+    }
+    await _saveShot(tester, '${prefix}plan');
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -154,180 +409,22 @@ void main() {
     tester,
   ) async {
     await _pumpApp(tester, onboarded: true, extra: const {});
-
-    // Home
-    _go(tester, '/home');
-    await _settle(tester);
-    await expectLater(
-      find.byType(RepaintBoundary).first,
-      matchesGoldenFile('goldens/shot_home.png'),
-    );
-    await _saveShot(tester, 'home');
-
-    // Study card revealed
-    _go(tester, '/study');
-    await _settle(tester);
-    final reveal = find.text('Tap to reveal the answers');
-    if (reveal.evaluate().isNotEmpty) {
-      await tester.tap(reveal.first);
-      await _settle(tester);
-    }
-    await expectLater(
-      find.byType(RepaintBoundary).first,
-      matchesGoldenFile('goldens/shot_study.png'),
-    );
-    await _saveShot(tester, 'study');
-
-    // Practice: start a session and answer one question for a graded state
-    _go(tester, '/practice');
-    await _settle(tester);
-    final getStarted = find.text('Get started');
-    if (getStarted.evaluate().isNotEmpty) {
-      await tester.tap(getStarted.first);
-      await _settle(tester);
-    }
-    final optionA = find.text('A');
-    if (optionA.evaluate().isNotEmpty) {
-      await tester.tap(optionA.first);
-      await _settle(tester);
-    }
-    await expectLater(
-      find.byType(RepaintBoundary).first,
-      matchesGoldenFile('goldens/shot_practice.png'),
-    );
-    await _saveShot(tester, 'practice');
-
-    // Exam mid-run: start, reveal, mark one correct
-    _go(tester, '/exam');
-    await _settle(tester);
-    final start = find.text('Start exam');
-    if (start.evaluate().isNotEmpty) {
-      await tester.tap(start.first);
-      await _settle(tester);
-    }
-    final show = find.text('Show official answers');
-    if (show.evaluate().isNotEmpty) {
-      await tester.tap(show.first);
-      await _settle(tester);
-    }
-    final right = find.text('I answered correctly');
-    if (right.evaluate().isNotEmpty) {
-      await tester.tap(right.first);
-      await _settle(tester);
-    }
-    final show2 = find.text('Show official answers');
-    if (show2.evaluate().isNotEmpty) {
-      await tester.tap(show2.first);
-      await _settle(tester);
-    }
-    await expectLater(
-      find.byType(RepaintBoundary).first,
-      matchesGoldenFile('goldens/shot_exam.png'),
-    );
-    await _saveShot(tester, 'exam');
-
-    // Stats
-    _go(tester, '/stats');
-    await _settle(tester);
-    await expectLater(
-      find.byType(RepaintBoundary).first,
-      matchesGoldenFile('goldens/shot_stats.png'),
-    );
-    await _saveShot(tester, 'stats');
-
-    // Officials
-    _go(tester, '/officials');
-    await _settle(tester);
-    await expectLater(
-      find.byType(RepaintBoundary).first,
-      matchesGoldenFile('goldens/shot_officials.png'),
-    );
-    await _saveShot(tester, 'officials');
-
-    // Reading test: start a session for the sentence card
-    _go(tester, '/reading');
-    await _settle(tester);
-    final startReading = find.text('Get started');
-    if (startReading.evaluate().isNotEmpty) {
-      await tester.tap(startReading.first);
-      await _settle(tester);
-    }
-    await expectLater(
-      find.byType(RepaintBoundary).first,
-      matchesGoldenFile('goldens/shot_reading.png'),
-    );
-    await _saveShot(tester, 'reading');
-
-    // Writing test: start a session for the dictation card
-    _go(tester, '/writing');
-    await _settle(tester);
-    final startWriting = find.text('Get started');
-    if (startWriting.evaluate().isNotEmpty) {
-      await tester.tap(startWriting.first);
-      await _settle(tester);
-    }
-    await expectLater(
-      find.byType(RepaintBoundary).first,
-      matchesGoldenFile('goldens/shot_writing.png'),
-    );
-    await _saveShot(tester, 'writing');
-
-    // N-400 interview practice with the officer-intent note revealed
-    _go(tester, '/n400');
-    await _settle(tester);
-    final why = find.text('Why the officer asks this');
-    if (why.evaluate().isNotEmpty) {
-      await tester.tap(why.first);
-      await _settle(tester);
-    }
-    await expectLater(
-      find.byType(RepaintBoundary).first,
-      matchesGoldenFile('goldens/shot_n400.png'),
-    );
-    await _saveShot(tester, 'n400');
-
-    // Listen mode: start playback for the question card with controls
-    _go(tester, '/listen');
-    await _settle(tester);
-    final playAll = find.text('Play all questions');
-    if (playAll.evaluate().isNotEmpty) {
-      await tester.tap(playAll.first);
-      await _settle(tester);
-    }
-    await expectLater(
-      find.byType(RepaintBoundary).first,
-      matchesGoldenFile('goldens/shot_listen.png'),
-    );
-    await _saveShot(tester, 'listen');
-
-    // Spoken interview: start, reveal official answers for the grading state
-    _go(tester, '/interview');
-    await _settle(tester);
-    final startInterview = find.text('Start exam');
-    if (startInterview.evaluate().isNotEmpty) {
-      await tester.tap(startInterview.first);
-      await _settle(tester);
-    }
-    final hear = find.text('Hear the official answers');
-    if (hear.evaluate().isNotEmpty) {
-      await tester.tap(hear.first);
-      await _settle(tester);
-    }
-    await expectLater(
-      find.byType(RepaintBoundary).first,
-      matchesGoldenFile('goldens/shot_interview.png'),
-    );
-    await _saveShot(tester, 'interview');
-
-    // Study plan with the reminder enabled
-    _go(tester, '/plan');
-    await _settle(tester);
-    await expectLater(
-      find.byType(RepaintBoundary).first,
-      matchesGoldenFile('goldens/shot_plan.png'),
-    );
-    await _saveShot(tester, 'plan');
+    await _captureAll(tester, goldens: true);
   });
+
+  for (final code in const ['ar', 'es', 'zh', 'vi', 'tl', 'hi']) {
+    testWidgets('store screenshots - localized $code', tags: ['screenshots'], (
+      tester,
+    ) async {
+      await _pumpApp(
+        tester,
+        onboarded: true,
+        extra: {'languageCode': code},
+        scopeKey: ValueKey('loc-$code'),
+      );
+      await _captureAll(tester, goldens: false, prefix: '$code/');
+    });
+  }
 
   testWidgets('store screenshots - onboarding', tags: ['screenshots'], (
     tester,

@@ -44,6 +44,15 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
+      // Script fallbacks for the 7-language UI. On devices these names do
+      // not resolve and the engine uses its own system fallback; in
+      // headless tests they are registered with FontLoader so Arabic,
+      // Devanagari and CJK strings render real glyphs instead of boxes.
+      fontFamilyFallback: const [
+        'NotoSansArabic',
+        'NotoSansDevanagari',
+        'NotoSansSC',
+      ],
       // Solid cards with a visible border: alpha-blended fills read as
       // washed-out and sink secondary text below AA.
       cardTheme: CardThemeData(
@@ -61,6 +70,11 @@ class AppTheme {
         // default on devices, but renders as boxes in headless tests.
         labelStyle: TextStyle(
           fontFamily: 'Roboto',
+          fontFamilyFallback: const [
+            'NotoSansArabic',
+            'NotoSansDevanagari',
+            'NotoSansSC',
+          ],
           fontWeight: FontWeight.w600,
           color: scheme.onSurface,
         ),

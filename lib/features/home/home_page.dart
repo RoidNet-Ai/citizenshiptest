@@ -304,16 +304,25 @@ class HomePage extends ConsumerWidget {
               onTap: () => item.$3 == '/exam'
                   ? context.go('/exam')
                   : context.push(item.$3),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(item.$1, color: AppColors.seedOf(context)),
-                  const SizedBox(width: 8),
-                  Text(
-                    item.$2,
-                    style: const TextStyle(fontWeight: FontWeight.w700),
-                  ),
-                ],
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(item.$1, color: AppColors.seedOf(context)),
+                    const SizedBox(width: 8),
+                    // Long translations (e.g. ES 'Entrevista hablada')
+                    // must ellipsize instead of overflowing the tile.
+                    Flexible(
+                      child: Text(
+                        item.$2,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

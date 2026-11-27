@@ -104,6 +104,50 @@ def draw_rtl_mixed(draw, cx, y, logical_text, ar_font, latin_font, fill,
         x_right -= w
 
 
+HI_DIR = '/usr/share/fonts/truetype/noto'
+ZH_DIR = 'test/fonts'
+
+
+def font_script(script, size, weight):
+    if script == 'hi':
+        name = {'Black': 'NotoSansDevanagari-Black.ttf',
+                'ExtraBold': 'NotoSansDevanagari-ExtraBold.ttf',
+                'Bold': 'NotoSansDevanagari-Bold.ttf',
+                'Regular': 'NotoSansDevanagari-Regular.ttf'}[weight]
+        return ImageFont.truetype(os.path.join(HI_DIR, name), size)
+    if script == 'zh':
+        name = 'NotoSansSC-Bold.ttf' if weight != 'Regular' \
+            else 'NotoSansSC-Regular.ttf'
+        return ImageFont.truetype(os.path.join(ZH_DIR, name), size)
+    return font_en(size, weight)
+
+
+def mixed_ltr_width(draw, text, script_font, latin_font, script):
+    total = 0
+    for seg, lat in rtl_segments(text):
+        if lat:
+            total += draw.textlength(seg, font=latin_font)
+        else:
+            total += draw.textlength(seg, font=script_font,
+                                     direction='ltr', language=script)
+    return total
+
+
+def draw_mixed_ltr(draw, cx, y, text, script_font, latin_font, fill, script):
+    """Draw an LTR string that mixes Latin runs (Inter) with Devanagari or
+    CJK runs (raqm-shaped script font). cx is the horizontal center."""
+    x = cx - mixed_ltr_width(draw, text, script_font, latin_font, script) / 2
+    for seg, lat in rtl_segments(text):
+        if lat:
+            draw.text((x, y), seg, font=latin_font, fill=fill)
+            x += draw.textlength(seg, font=latin_font)
+        else:
+            draw.text((x, y), seg, font=script_font, fill=fill,
+                      direction='ltr', language=script)
+            x += draw.textlength(seg, font=script_font,
+                                 direction='ltr', language=script)
+
+
 def background(w, h):
     bg = Image.new('RGB', (w, h), NAVY)
     glow = Image.new('L', (w, h), 0)
@@ -152,32 +196,42 @@ def phone_mockup(shot_path, screen_w=900):
 
 
 def build_frame(shot, eyebrow, head_lines, sub, out_path, rtl=False,
-                canvas=(PLAY_W, PLAY_H)):
+                canvas=(PLAY_W, PLAY_H), script='latin', shots_dir=SHOTS):
+    # script: 'latin' (Inter), 'hi' (Noto Sans Devanagari + Inter for Latin
+    # runs), 'zh' (Noto Sans SC, covers Latin). Arabic uses rtl=True.
     W, H = canvas
     sx, sy = W / 1080.0, H / 1920.0
     bg = background(W, H)
     d = ImageDraw.Draw(bg)
     cx = W // 2
     fnt_eye = (font_ar(int(30 * sx), 'Bold') if rtl
-               else font_en(int(30 * sx), 'Bold'))
+               else font_script(script, int(30 * sx), 'Bold'))
 
     if rtl:
         draw_rtl_mixed(d, cx, int(118 * sy), eyebrow, fnt_eye,
                        font_en(int(30 * sx), 'Bold'), GOLD)
-    else:
+    elif script == 'latin':
         draw_tracked(d, (cx, int(118 * sy)), eyebrow, fnt_eye, GOLD,
                      tracking=int(10 * sx))
+    else:
+        draw_mixed_ltr(d, cx, int(118 * sy), eyebrow, fnt_eye,
+                       font_en(int(30 * sx), 'Bold'), GOLD, script)
 
     y = int(208 * sy)
     for main, accent in head_lines:
         size = int(96 * sx)
         while True:
-            fh = font_ar(size, 'ExtraBold') if rtl else font_en(size, 'ExtraBold')
+            fh = (font_ar(size, 'ExtraBold') if rtl
+                  else font_script(script, size, 'ExtraBold'))
             fl = font_en(size, 'ExtraBold')
             if rtl:
                 mw = mixed_width(d, main, fh, fl)
                 aw = mixed_width(d, accent, fh, fl) if accent else 0
                 gap = rtl_len(d, '  ', fh)
+            elif script != 'latin':
+                mw = mixed_ltr_width(d, main, fh, fl, script)
+                aw = mixed_ltr_width(d, accent, fh, fl, script) if accent else 0
+                gap = d.textlength(' ', font=fl)
             else:
                 mw = d.textlength(main, font=fh)
                 aw = d.textlength(accent, font=fh) if accent else 0
@@ -192,6 +246,11 @@ def build_frame(shot, eyebrow, head_lines, sub, out_path, rtl=False,
                                center=False)
                 draw_rtl_mixed(d, x_right - mw - gap, y, accent, fh, fl,
                                GOLD, center=False)
+            elif script != 'latin':
+                x = cx - (mw + gap + aw) / 2
+                draw_mixed_ltr(d, x + mw / 2, y, main, fh, fl, WHITE, script)
+                draw_mixed_ltr(d, x + mw + gap + aw / 2, y, accent, fh, fl,
+                               GOLD, script)
             else:
                 x = cx - (mw + gap + aw) / 2
                 d.text((x, y), main, font=fh, fill=WHITE)
@@ -199,19 +258,25 @@ def build_frame(shot, eyebrow, head_lines, sub, out_path, rtl=False,
         else:
             if rtl:
                 draw_rtl_mixed(d, cx, y, main, fh, fl, WHITE)
+            elif script != 'latin':
+                draw_mixed_ltr(d, cx, y, main, fh, fl, WHITE, script)
             else:
                 d.text((cx - mw / 2, y), main, font=fh, fill=WHITE)
         y += int(118 * sy)
     fnt_sub = (font_ar(int(40 * sx), 'Regular') if rtl
-               else font_en(int(40 * sx), 'Regular'))
+               else font_script(script, int(40 * sx), 'Regular'))
     if rtl:
         draw_rtl_mixed(d, cx, y + int(34 * sy), sub, fnt_sub,
                        font_en(int(40 * sx)), SUB)
+    elif script != 'latin':
+        draw_mixed_ltr(d, cx, y + int(34 * sy), sub, fnt_sub,
+                       font_en(int(40 * sx)), SUB, script)
     else:
         sw = d.textlength(sub, font=fnt_sub)
         d.text((cx - sw / 2, y + int(16 * sy)), sub, font=fnt_sub, fill=SUB)
 
-    mock = phone_mockup(os.path.join(SHOTS, shot), screen_w=int(900 * sx))
+    mock = phone_mockup(os.path.join(shots_dir, shot),
+                        screen_w=int(900 * sx))
     mx = cx - mock.width // 2
     my = y + int(130 * sy)
     bg.paste(mock, (mx, my), mock)
