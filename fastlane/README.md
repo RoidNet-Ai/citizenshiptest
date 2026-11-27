@@ -4,42 +4,45 @@ Text metadata for a later metadata-only upload. Sources of truth live in
 `store/`; these files are copies - regenerate them from `store/` if listings
 change.
 
-## Google Play (supply)
+## Google Play (supply) - 7 locales
 
-```
-fastlane/metadata/android/en-US/
-  title.txt              (29/30)   from store/title_en.txt
-  short_description.txt  (78/80)   from store/short_en.txt
-  full_description.txt   (3965/4000) from store/full_en.txt
-  changelogs/3.txt       (387/500) from store/whats_new_en.txt  (matches live v1.0.1+3)
-```
+`fastlane/metadata/android/<locale>/` with `title.txt`, `short_description.txt`,
+`full_description.txt`, `changelogs/3.txt` (matches live v1.0.1+3).
+
+| Dir | Language | Title (limit 30) |
+|---|---|---|
+| en-US | English | US Citizenship Test Prep 2027 (29) |
+| ar | العربية (RTL) | اختبار الجنسية الأمريكية 2027 (29) |
+| es-US | Español | Examen de Ciudadanía 2027 (25) |
+| zh-CN | 中文（简体） | 美国入籍考试 2027 (11) |
+| vi | Tiếng Việt | Thi Quốc Tịch Mỹ 2027 (21) |
+| tl | Filipino | US Citizenship Test 2027 (24) |
+| hi | हिन्दी | अमेरिकी नागरिकता परीक्षा 2027 (29) |
 
 Images for a full upload (not included here; metadata-only):
-- Phone screenshots: `store/frames/v3/play/en/frame_1..8.png` -> `images/phoneScreenshots/1.png..8.png`
-- Feature graphic: `store/frames/v2/feature_graphic.png` -> `images/featureGraphic.png`
+- Phone screenshots: `store/frames/v3/play/<lang>/frame_*.png` -> `images/phoneScreenshots/`
+- Feature graphic: `store/frames/v2/feature_graphic(_ar).png` -> `images/featureGraphic.png`
 
-## Apple App Store (deliver)
+## Apple App Store (deliver) - 6 locales
 
-```
-fastlane/metadata/en-US/
-  name.txt               (29/30)   from store/appstore/title_en.txt
-  subtitle.txt           (26/30)   from store/appstore/subtitle_en.txt
-  keywords.txt           (97/100)  from store/appstore/keywords_en.txt
-  promotional_text.txt   (137/170) from store/appstore/promo_en.txt
-  description.txt        (2123/4000) from store/appstore/description_en.txt
-  release_notes.txt      (525/4000)  from store/appstore/whats_new_en.txt
-```
+`fastlane/metadata/<locale>/` with `name.txt`, `subtitle.txt`, `keywords.txt`,
+`promotional_text.txt`, `description.txt`, `release_notes.txt`.
 
-Screenshots: `store/frames/v3/apple/en/frame_1..10.png` (1290x2796) map to
-deliver's `fastlane/screenshots/en-US/`. Creative assets:
-`store/frames/v3/creative_en.png` (universal 5244x2950).
+Locales: en-US, ar-SA, es-MX, zh-Hans, vi, hi.
+**No Filipino**: the App Store has no Filipino/Tagalog locale (verified against
+Apple's App Store localizations reference); TL users see the EN listing.
+
+Screenshots: `store/frames/v3/apple/<lang>/frame_*.png` (1290x2796) map to
+deliver's `fastlane/screenshots/<locale>/`. Creative assets:
+`store/frames/v3/creative_<lang>.png` (universal 5244x2950).
 Categories: primary Education, secondary Reference (store/appstore/categories.md).
 
-## Locales
+## Rules applied (standing ASO instructions)
 
-Only `en-US` is included: the app UI is English-only, and listings are
-published only for UI-supported languages. Arabic listing text and frames
-are ready in `store/` (Play `title_ar/short_ar/full_ar/whats_new_ar`,
-App Store `store/appstore/*_ar.txt`, frames `store/frames/v3/*/ar/`,
-feature graphic `store/frames/v2/feature_graphic_ar.png`) and move here as
-`android/ar` + `metadata/ar-SA` once Arabic UI ships.
+- 2027 in every store name; primary keyword in every title.
+- Apple: zero repeated words between name / subtitle / keyword field
+  (verified per locale); keyword field comma-separated without spaces.
+- No "no ads"/"ad-free" claims anywhere; no banned superlatives.
+- Play tags (EN, pick in Console): Test preparation, Education, Study guide,
+  Language education, Books & reference, Personal assistant.
+- Categories (Play): Education > Reference > Books & Reference.
