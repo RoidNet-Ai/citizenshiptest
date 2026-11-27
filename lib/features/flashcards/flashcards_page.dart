@@ -8,6 +8,7 @@ import '../../core/l10n/strings.dart';
 import '../../core/models/models.dart';
 import '../../core/services/tts_service.dart';
 import '../../core/store/app_store.dart';
+import '../../core/widgets/state_capital_chip.dart';
 import '../../core/theme/app_theme.dart';
 
 class FlashcardsPage extends ConsumerStatefulWidget {
@@ -310,6 +311,7 @@ class _FlashcardsPageState extends ConsumerState<FlashcardsPage> {
                     ),
                   ),
                 ),
+              StateCapitalChip(question: q, dark: true),
               if (translation != null) ...[
                 const SizedBox(height: 16),
                 const Divider(color: Colors.white24, height: 1),

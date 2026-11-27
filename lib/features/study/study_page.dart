@@ -8,6 +8,7 @@ import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/banner_ad_widget.dart';
 import '../../core/widgets/official_translation_block.dart';
+import '../../core/widgets/state_capital_chip.dart';
 
 class StudyPage extends ConsumerStatefulWidget {
   const StudyPage({super.key});
@@ -338,6 +339,7 @@ class _QuestionCardState extends ConsumerState<_QuestionCard> {
                     ],
                   ),
                 ),
+                        StateCapitalChip(question: q),
             ],
           ],
         ),
