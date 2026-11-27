@@ -439,6 +439,39 @@ void main() {
     });
   }
 
+  // The official USCIS translations exist only for the 2008 bank, so the
+  // localized passes above (2025) never show OfficialTranslationBlock. This
+  // capture pumps ko + the 2008 bank and verifies the Korean block renders.
+  testWidgets('translation block - ko on 2008 bank', tags: ['screenshots'], (
+    tester,
+  ) async {
+    await _pumpApp(
+      tester,
+      onboarded: true,
+      extra: {'languageCode': 'ko', 'testVersion': '2008'},
+      scopeKey: const ValueKey('loc-ko-2008'),
+    );
+    _go(tester, '/study');
+    await _settle(tester);
+    final el = tester.element(find.byType(RepaintBoundary).first);
+    final container = ProviderScope.containerOf(el);
+    for (var i = 0; i < 24; i++) {
+      final st = container.read(banksProvider);
+      if (st is AsyncData) break;
+      await tester.runAsync(
+          () => Future.delayed(const Duration(milliseconds: 250)));
+      await tester.pump();
+    }
+    final reveal = find.text(S.tapToReveal);
+    if (reveal.evaluate().isNotEmpty) {
+      await tester.tap(reveal.first);
+      await _settle(tester);
+    }
+    // The block must be on screen, not just in the asset.
+    expect(find.text(S.officialTranslation), findsWidgets);
+    await _saveShot(tester, 'ko2008/study');
+  });
+
   testWidgets('store screenshots - onboarding', tags: ['screenshots'], (
     tester,
   ) async {
