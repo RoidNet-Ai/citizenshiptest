@@ -1,3 +1,5 @@
 /* Localized bundle display name and permission purpose strings. */
 "CFBundleDisplayName" = "Citizenship Test Prep 2027";
 "NSUserTrackingUsageDescription" = "This identifier allows Citizenship Test Prep 2027 to deliver tailored advertisements and relevant content recommendations based on your preferences.";
+"NSMicrophoneUsageDescription" = "The microphone lets you answer interview questions out loud so the app can grade your spoken answers.";
+"NSSpeechRecognitionUsageDescription" = "Speech recognition transcribes your spoken answers during the mock interview so they can be graded automatically.";

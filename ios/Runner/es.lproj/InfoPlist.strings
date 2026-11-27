@@ -1,3 +1,5 @@
 /* Localized bundle display name and permission purpose strings. */
 "CFBundleDisplayName" = "Examen de Ciudadanía 2027";
 "NSUserTrackingUsageDescription" = "Este identificador permite que Examen de Ciudadanía 2027 muestre anuncios adaptados y recomendaciones de contenido relevantes según tus preferencias.";
+"NSMicrophoneUsageDescription" = "El micrófono te permite responder las preguntas de la entrevista en voz alta para que la app pueda calificar tus respuestas habladas.";
+"NSSpeechRecognitionUsageDescription" = "El reconocimiento de voz transcribe tus respuestas habladas durante la entrevista simulada para calificarlas automáticamente.";

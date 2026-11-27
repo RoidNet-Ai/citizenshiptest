@@ -1,3 +1,5 @@
 /* Localized bundle display name and permission purpose strings. */
 "CFBundleDisplayName" = "US Citizenship Test 2027";
 "NSUserTrackingUsageDescription" = "Pinapahintulutan ng identifier na ito ang US Citizenship Test 2027 na magpakita ng mga ad na angkop at mga kaugnay na rekomendasyon sa nilalaman batay sa iyong mga kagustuhan.";
+"NSMicrophoneUsageDescription" = "Pinapayagan ka ng mikropono na sagutin nang malakas ang mga tanong sa interbyu para ma-grade ng app ang iyong mga binigkas na sagot.";
+"NSSpeechRecognitionUsageDescription" = "Itinatakas ng speech recognition ang iyong mga binigkas na sagot sa mock interview para awtomatikong ma-grade.";

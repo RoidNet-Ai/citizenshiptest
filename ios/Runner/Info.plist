@@ -72,6 +72,10 @@
 	<string>$(ADMOB_APPLICATION_ID)</string>
 	<key>NSUserTrackingUsageDescription</key>
 	<string>This identifier allows Citizenship Test Prep to deliver tailored advertisements and relevant content recommendations based on your preferences.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>The microphone lets you answer interview questions out loud so the app can grade your spoken answers.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Speech recognition transcribes your spoken answers during the mock interview so they can be graded automatically.</string>
 	<key>SKAdNetworkItems</key>
 	<array>
 		<dict>

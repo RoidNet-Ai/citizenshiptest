@@ -1,3 +1,5 @@
 /* Localized bundle display name and permission purpose strings. */
 "CFBundleDisplayName" = "美国入籍考试 2027";
 "NSUserTrackingUsageDescription" = "此标识符允许“美国入籍考试 2027”根据您的偏好投放定制广告和相关内容推荐。";
+"NSMicrophoneUsageDescription" = "麦克风让您可以大声回答面试问题，以便应用为您的口头回答评分。";
+"NSSpeechRecognitionUsageDescription" = "语音识别会在模拟面试中转录您的口头回答，以便自动评分。";

@@ -1,3 +1,5 @@
 /* Localized bundle display name and permission purpose strings. */
 "CFBundleDisplayName" = "اختبار الجنسية الأمريكية 2027";
 "NSUserTrackingUsageDescription" = "يُستخدم هذا المعرّف في تطبيق اختبار الجنسية الأمريكية 2027 لتقديم إعلانات مخصصة وتوصيات محتوى تناسب اهتماماتك وتفضيلاتك.";
+"NSMicrophoneUsageDescription" = "يتيح لك الميكروفون الإجابة على أسئلة المقابلة بصوتك حتى يتمكن التطبيق من تقييم إجاباتك المنطوقة.";
+"NSSpeechRecognitionUsageDescription" = "يحوّل التعرف على الكلام إجاباتك المنطوقة أثناء المقابلة التجريبية إلى نص حتى يمكن تقييمها تلقائياً.";

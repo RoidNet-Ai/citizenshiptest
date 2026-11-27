@@ -288,6 +288,18 @@ class S {
   static String get updateLater => _v('updateLater');
   static String get latestVersion => _v('latestVersion');
   static String get checkForUpdates => _v('checkForUpdates');
+  static String get voiceGrading => _v('voiceGrading');
+  static String get voiceGradingSub => _v('voiceGradingSub');
+  static String get tapToSpeak => _v('tapToSpeak');
+  static String get listeningTapStop => _v('listeningTapStop');
+  static String heardYou(String text) => _f('heardYou', [text]);
+  static String get verdictCorrect => _v('verdictCorrect');
+  static String get verdictClose => _v('verdictClose');
+  static String get verdictWrong => _v('verdictWrong');
+  static String get voiceUnavailable => _v('voiceUnavailable');
+  static String get voiceVariable => _v('voiceVariable');
+  static String get micPermission => _v('micPermission');
+
 
   static String challengeBest(int n) => _f('challengeBest', [n]);
   static String challengeScore(int n) => _f('challengeScore', [n]);

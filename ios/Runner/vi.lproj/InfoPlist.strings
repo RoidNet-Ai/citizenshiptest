@@ -1,3 +1,5 @@
 /* Localized bundle display name and permission purpose strings. */
 "CFBundleDisplayName" = "Thi Quốc Tịch Mỹ 2027";
 "NSUserTrackingUsageDescription" = "Mã định danh này cho phép Thi Quốc Tịch Mỹ 2027 hiển thị quảng cáo phù hợp và đề xuất nội dung liên quan dựa trên sở thích của bạn.";
+"NSMicrophoneUsageDescription" = "Micrô cho phép bạn trả lời các câu hỏi phỏng vấn bằng giọng nói để ứng dụng có thể chấm điểm câu trả lời của bạn.";
+"NSSpeechRecognitionUsageDescription" = "Nhận dạng giọng nói phiên âm câu trả lời nói của bạn trong buổi phỏng vấn thử để chấm điểm tự động.";

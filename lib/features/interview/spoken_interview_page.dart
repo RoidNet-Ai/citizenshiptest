@@ -3,11 +3,15 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/config/random_factory.dart';
+import '../../core/engine/answer_matcher.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/models.dart';
+import '../../core/services/pro_service.dart';
+import '../../core/services/speech_service.dart';
 import '../../core/services/tts_service.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
+import '../paywall/paywall_page.dart';
 
 /// Spoken mock interview: the closest practice to the real thing. The app
 /// asks each question out loud, the user answers with their voice, then
@@ -32,18 +36,81 @@ class _SpokenInterviewPageState extends ConsumerState<SpokenInterviewPage> {
   bool? _passed;
   _Phase _phase = _Phase.asking;
 
+  /// Voice grading (Pro): on-device speech recognition grades the spoken
+  /// answer automatically; free users keep the self-grade flow.
+  bool _voiceOn = ProService.isPro;
+  bool _listening = false;
+  String _partial = '';
+  MatchResult? _voiceResult;
+  bool _voiceFailed = false;
+
   late final TtsService _tts;
+  late final SpeechService _speech;
 
   @override
   void initState() {
     super.initState();
     _tts = ref.read(ttsProvider);
+    _speech = ref.read(speechProvider);
   }
 
   @override
   void dispose() {
     _tts.stop();
+    _speech.cancel();
     super.dispose();
+  }
+
+  Future<void> _toggleListening(Question q) async {
+    if (_listening) {
+      final transcript = await _speech.stop();
+      if (!mounted) return;
+      if (transcript.trim().isEmpty) {
+        setState(() {
+          _listening = false;
+          _partial = '';
+        });
+        return;
+      }
+      final result = AnswerMatcher.grade(transcript, q.answers);
+      setState(() {
+        _listening = false;
+        _partial = transcript;
+        _voiceResult = result;
+      });
+      if (result.verdict == MatchVerdict.correct) {
+        // Clear pass: show the green card briefly, then advance.
+        final asked = _index;
+        await Future.delayed(const Duration(milliseconds: 1400));
+        if (mounted && _index == asked && _voiceResult == result) {
+          final bank = ref.read(banksProvider).asData?.value;
+          if (bank != null) {
+            _mark(true, bank[ref.read(appProvider).testVersion]!);
+          }
+        }
+      } else {
+        // Close/wrong: show transcript + official answers, user decides.
+        setState(() => _phase = _Phase.grading);
+        _tts.speak(q.answers.join('. '));
+      }
+      return;
+    }
+    await _tts.stop();
+    final ok = await _speech.start(
+      onPartial: (text) {
+        if (mounted) setState(() => _partial = text);
+      },
+    );
+    if (!mounted) return;
+    if (!ok) {
+      setState(() => _voiceFailed = true);
+      return;
+    }
+    setState(() {
+      _listening = true;
+      _partial = '';
+      _voiceResult = null;
+    });
   }
 
   int get _maxQuestions => _is2025() ? 20 : 10;
@@ -85,7 +152,12 @@ class _SpokenInterviewPageState extends ConsumerState<SpokenInterviewPage> {
 
   void _hearAnswers() {
     final q = _exam[_index];
-    setState(() => _phase = _Phase.grading);
+    _speech.cancel();
+    setState(() {
+      _phase = _Phase.grading;
+      _listening = false;
+      _voiceResult = null;
+    });
     _tts.speak(q.answers.join('. '));
   }
 
@@ -125,6 +197,9 @@ class _SpokenInterviewPageState extends ConsumerState<SpokenInterviewPage> {
       setState(() {
         _index++;
         _phase = _Phase.asking;
+        _voiceResult = null;
+        _partial = '';
+        _listening = false;
       });
       _askCurrent();
     }
@@ -184,7 +259,35 @@ class _SpokenInterviewPageState extends ConsumerState<SpokenInterviewPage> {
               color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
-          const SizedBox(height: 28),
+          const SizedBox(height: 20),
+          ValueListenableBuilder<bool>(
+            valueListenable: ProService.proNotifier,
+            builder: (context, isPro, _) {
+              return Card(
+                child: SwitchListTile(
+                  value: _voiceOn,
+                  onChanged: (v) {
+                    if (v && !isPro) {
+                      PaywallPage.show(context, source: 'voice');
+                      return;
+                    }
+                    setState(() => _voiceOn = v);
+                  },
+                  title: Row(
+                    children: [
+                      Flexible(child: Text(S.voiceGrading)),
+                      if (!isPro) ...[
+                        const SizedBox(width: 8),
+                        const Icon(Icons.lock_outline, size: 16),
+                      ],
+                    ],
+                  ),
+                  subtitle: Text(S.voiceGradingSub),
+                ),
+              );
+            },
+          ),
+          const SizedBox(height: 20),
           FilledButton.icon(
             onPressed: () => _start(bank, app),
             style: FilledButton.styleFrom(
@@ -241,7 +344,7 @@ class _SpokenInterviewPageState extends ConsumerState<SpokenInterviewPage> {
                   ),
                   onPressed: () => _tts.speak(q.text),
                 ),
-                if (_phase == _Phase.awaiting)
+                if (_phase == _Phase.awaiting) ...[
                   Text(
                     S.yourTurn,
                     style: theme.textTheme.bodyMedium?.copyWith(
@@ -249,6 +352,84 @@ class _SpokenInterviewPageState extends ConsumerState<SpokenInterviewPage> {
                       fontWeight: FontWeight.w600,
                     ),
                   ),
+                  if (_voiceOn && q.variable) ...[
+                    const SizedBox(height: 8),
+                    Text(
+                      S.voiceVariable,
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                  if (_voiceOn && !q.variable && _voiceFailed) ...[
+                    const SizedBox(height: 8),
+                    Text(
+                      S.voiceUnavailable,
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                  if (_listening && _partial.isNotEmpty) ...[
+                    const SizedBox(height: 12),
+                    Text(
+                      S.heardYou(_partial),
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        fontStyle: FontStyle.italic,
+                      ),
+                    ),
+                  ],
+                ],
+                if (_phase == _Phase.awaiting &&
+                    _voiceResult != null &&
+                    _voiceResult!.verdict == MatchVerdict.correct) ...[
+                  const Divider(height: 32),
+                  Icon(
+                    Icons.check_circle,
+                    color: AppColors.successOf(context),
+                    size: 48,
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    S.verdictCorrect,
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      color: AppColors.successOf(context),
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    S.heardYou(_partial),
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      fontStyle: FontStyle.italic,
+                    ),
+                  ),
+                ],
+                if (_phase == _Phase.grading && _voiceResult != null) ...[
+                  const Divider(height: 32),
+                  Text(
+                    _voiceResult!.verdict == MatchVerdict.close
+                        ? S.verdictClose
+                        : S.verdictWrong,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      color: AppColors.accentOf(context),
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    S.heardYou(_partial),
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      fontStyle: FontStyle.italic,
+                    ),
+                  ),
+                ],
                 if (_phase == _Phase.grading) ...[
                   const Divider(height: 32),
                   Text(
@@ -286,19 +467,43 @@ class _SpokenInterviewPageState extends ConsumerState<SpokenInterviewPage> {
           ),
         ),
         const SizedBox(height: 20),
-        if (_phase != _Phase.grading)
-          FilledButton.icon(
-            onPressed: _hearAnswers,
-            style: FilledButton.styleFrom(
-              minimumSize: const Size.fromHeight(52),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(14),
+        if (_phase != _Phase.grading) ...[
+          if (_voiceOn && !q.variable && !_voiceFailed) ...[
+            FilledButton.icon(
+              onPressed: _voiceResult != null
+                  ? null
+                  : () => _toggleListening(q),
+              style: FilledButton.styleFrom(
+                minimumSize: const Size.fromHeight(56),
+                backgroundColor: _listening
+                    ? AppColors.accentOf(context)
+                    : null,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
               ),
+              icon: Icon(_listening ? Icons.stop : Icons.mic),
+              label: Text(_listening ? S.listeningTapStop : S.tapToSpeak),
             ),
-            icon: const Icon(Icons.hearing),
-            label: Text(S.hearOfficialAnswers),
-          )
-        else
+            const SizedBox(height: 8),
+            TextButton.icon(
+              onPressed: _hearAnswers,
+              icon: const Icon(Icons.hearing),
+              label: Text(S.hearOfficialAnswers),
+            ),
+          ] else
+            FilledButton.icon(
+              onPressed: _hearAnswers,
+              style: FilledButton.styleFrom(
+                minimumSize: const Size.fromHeight(52),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
+              ),
+              icon: const Icon(Icons.hearing),
+              label: Text(S.hearOfficialAnswers),
+            ),
+        ] else
           Row(
             children: [
               Expanded(
