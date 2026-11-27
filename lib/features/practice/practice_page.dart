@@ -9,6 +9,7 @@ import '../../core/services/tts_service.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/config/random_factory.dart';
+import '../../core/widgets/official_translation_block.dart';
 
 class PracticePage extends ConsumerStatefulWidget {
   const PracticePage({super.key});
@@ -289,6 +290,15 @@ class _PracticePageState extends ConsumerState<PracticePage> {
     return ref.read(banksProvider).value![app.testVersion]!;
   }
 
+  TranslatedQA? _translationFor(Question q) {
+    final app = ref.read(appProvider);
+    return ref
+        .read(banksProvider)
+        .asData
+        ?.value[app.testVersion]
+        ?.i18n[app.languageCode]?[q.n];
+  }
+
   Widget _feedback(ThemeData theme, Question q) {
     final isCorrect = _options[_picked!] == q.answers.first;
     return Card(
@@ -335,6 +345,10 @@ class _PracticePageState extends ConsumerState<PracticePage> {
               ),
               const SizedBox(height: 4),
               Text(q.explanation, style: theme.textTheme.bodyMedium),
+            ],
+            if (_translationFor(q) != null) ...[
+              const SizedBox(height: 10),
+              OfficialTranslationBlock(translation: _translationFor(q)!),
             ],
           ],
         ),

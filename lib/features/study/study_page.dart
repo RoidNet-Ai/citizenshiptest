@@ -7,6 +7,7 @@ import '../../core/services/tts_service.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/banner_ad_widget.dart';
+import '../../core/widgets/official_translation_block.dart';
 
 class StudyPage extends ConsumerStatefulWidget {
   const StudyPage({super.key});
@@ -302,41 +303,7 @@ class _QuestionCardState extends ConsumerState<_QuestionCard> {
                 ),
               if (translation != null) ...[
                 const SizedBox(height: 12),
-                Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: theme.colorScheme.surfaceContainerHighest
-                        .withValues(alpha: 0.5),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        S.officialTranslation,
-                        style: theme.textTheme.labelMedium?.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant,
-                        ),
-                      ),
-                      const SizedBox(height: 6),
-                      Text(
-                        translation.q,
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      for (final a in translation.answers)
-                        Padding(
-                          padding: const EdgeInsetsDirectional.only(
-                              bottom: 2),
-                          child: Text('•  $a',
-                              style: theme.textTheme.bodyMedium),
-                        ),
-                    ],
-                  ),
-                ),
+                OfficialTranslationBlock(translation: translation),
               ],
               if (q.explanation.isNotEmpty) ...[
                 const SizedBox(height: 10),

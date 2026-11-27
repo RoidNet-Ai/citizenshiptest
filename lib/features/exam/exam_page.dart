@@ -12,6 +12,7 @@ import '../../core/services/pro_service.dart';
 import '../../core/services/tts_service.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/official_translation_block.dart';
 import '../paywall/paywall_page.dart';
 
 /// Official-rules exam simulation. The real test is oral: the question is
@@ -294,6 +295,22 @@ class _ExamPageState extends ConsumerState<ExamPage> {
                                 style: theme.textTheme.bodyMedium,
                               ),
                             ],
+                            Builder(
+                              builder: (context) {
+                                final t = bank.i18n[ref
+                                    .read(appProvider)
+                                    .languageCode]?[q.n];
+                                if (t == null) {
+                                  return const SizedBox.shrink();
+                                }
+                                return Padding(
+                                  padding: const EdgeInsets.only(top: 12),
+                                  child: OfficialTranslationBlock(
+                                    translation: t,
+                                  ),
+                                );
+                              },
+                            ),
                           ],
                         ],
                       ),
