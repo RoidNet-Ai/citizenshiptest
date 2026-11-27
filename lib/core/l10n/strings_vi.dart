@@ -300,4 +300,10 @@ const stringsVi = <String, String>{
   'challengeScore': 'Bạn đã trả lời đúng {0} câu liên tiếp',
   'challengeNewBest': 'Kỷ lục mới!',
   'playAgain': 'Chơi lại',
+  'updateAvailableTitle': 'Có bản cập nhật',
+  'updateAvailableBody': 'Phiên bản mới ({0}) đã có với các cải tiến và sửa lỗi. Cập nhật ngay để có trải nghiệm tốt nhất.',
+  'updateNow': 'Cập nhật ngay',
+  'updateLater': 'Để sau',
+  'latestVersion': 'Bạn đang dùng phiên bản mới nhất',
+  'checkForUpdates': 'Kiểm tra cập nhật',
 };

@@ -304,4 +304,10 @@ const stringsEs = <String, String>{
   'challengeScore': 'Respondiste {0} seguidas',
   'challengeNewBest': '¡Nueva mejor racha!',
   'playAgain': 'Jugar de nuevo',
+  'updateAvailableTitle': 'Actualización disponible',
+  'updateAvailableBody': 'Hay una nueva versión ({0}) con mejoras y correcciones. Actualiza ahora para la mejor experiencia.',
+  'updateNow': 'Actualizar ahora',
+  'updateLater': 'Más tarde',
+  'latestVersion': 'Ya tienes la última versión',
+  'checkForUpdates': 'Buscar actualizaciones',
 };

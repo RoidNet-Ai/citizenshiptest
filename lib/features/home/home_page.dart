@@ -4,14 +4,29 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/strings.dart';
 import '../../core/models/models.dart';
+import '../../core/services/app_update_service.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
 
-class HomePage extends ConsumerWidget {
+class HomePage extends ConsumerStatefulWidget {
   const HomePage({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends ConsumerState<HomePage> {
+  @override
+  void initState() {
+    super.initState();
+    // One-time silent update check (Firestore config/app_control, read-only).
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) AppUpdateService.instance.checkForUpdates(context);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final app = ref.watch(appProvider);
     final banksAsync = ref.watch(banksProvider);

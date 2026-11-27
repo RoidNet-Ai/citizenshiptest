@@ -281,6 +281,14 @@ class S {
   static String get challengeOverTitle => _v('challengeOverTitle');
   static String get challengeNewBest => _v('challengeNewBest');
   static String get playAgain => _v('playAgain');
+  static String get updateAvailableTitle => _v('updateAvailableTitle');
+  static String updateAvailableBody(String version) =>
+      _f('updateAvailableBody', [version]);
+  static String get updateNow => _v('updateNow');
+  static String get updateLater => _v('updateLater');
+  static String get latestVersion => _v('latestVersion');
+  static String get checkForUpdates => _v('checkForUpdates');
+
   static String challengeBest(int n) => _f('challengeBest', [n]);
   static String challengeScore(int n) => _f('challengeScore', [n]);
   static String passDaysAccess(int days) => _f('passDaysAccess', [days]);

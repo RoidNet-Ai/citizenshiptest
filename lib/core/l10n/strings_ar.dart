@@ -297,4 +297,10 @@ const stringsAr = <String, String>{
   'challengeScore': 'أجبت على {0} بالتتابع',
   'challengeNewBest': 'سلسلة قياسية جديدة!',
   'playAgain': 'العب مرة أخرى',
+  'updateAvailableTitle': 'تحديث متوفر',
+  'updateAvailableBody': 'يتوفر إصدار جديد ({0}) مع تحسينات وإصلاحات. حدّث الآن للحصول على أفضل تجربة.',
+  'updateNow': 'حدّث الآن',
+  'updateLater': 'لاحقاً',
+  'latestVersion': 'أنت تستخدم أحدث إصدار',
+  'checkForUpdates': 'التحقق من التحديثات',
 };

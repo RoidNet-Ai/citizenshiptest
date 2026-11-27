@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../core/config/app_config.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/services/ad_service.dart';
+import '../../core/services/app_update_service.dart';
 import '../../core/services/pro_service.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
@@ -219,6 +220,13 @@ class SettingsPage extends ConsumerWidget {
                     onTap: () => _open(
                       'mailto:${AppConfig.supportEmail}?subject=${Uri.encodeComponent(S.feedbackSubject)}',
                     ),
+                  ),
+                  const Divider(height: 1, indent: 16, endIndent: 16),
+                  ListTile(
+                    leading: const Icon(Icons.system_update_alt),
+                    title: Text(S.checkForUpdates),
+                    onTap: () => AppUpdateService.instance
+                        .checkForUpdates(context, isManualCheck: true),
                   ),
                   const Divider(height: 1, indent: 16, endIndent: 16),
                   ListTile(

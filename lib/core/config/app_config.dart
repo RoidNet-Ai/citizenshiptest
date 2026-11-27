@@ -11,8 +11,9 @@ class AppConfig {
   // Feature flags (hooks ready; no live third-party keys in this build).
   static const bool supportsHuawei = false;
   static const bool isReligiousApp = false;
-  static const bool firebaseEnabled =
-      false; // add google-services.json to enable
+  // google-services.json / GoogleService-Info.plist are registered via the
+  // firebase_register workflow and committed; init is guarded either way.
+  static const bool firebaseEnabled = true;
   // Ads: AdMob IDs wired (AdConfig). Real IDs in release, Google test IDs
   // in debug/profile. Placements: app open on start/resume; interstitial and
   // rewarded are loaded but need placement decisions before going live.

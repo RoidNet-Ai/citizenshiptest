@@ -276,4 +276,10 @@ const stringsZh = <String, String>{
   'challengeScore': '连续答对 {0} 题',
   'challengeNewBest': '新纪录！',
   'playAgain': '再玩一次',
+  'updateAvailableTitle': '有可用更新',
+  'updateAvailableBody': '新版本（{0}）已发布，包含改进和修复。立即更新以获得最佳体验。',
+  'updateNow': '立即更新',
+  'updateLater': '稍后',
+  'latestVersion': '您已在最新版本',
+  'checkForUpdates': '检查更新',
 };

@@ -226,4 +226,10 @@ const stringsEn = <String, String>{
   'challengeScore': 'You answered {0} in a row',
   'challengeNewBest': 'New best streak!',
   'playAgain': 'Play again',
+  'updateAvailableTitle': 'Update available',
+  'updateAvailableBody': 'A new version ({0}) is available with improvements and fixes. Update now for the best experience.',
+  'updateNow': 'Update now',
+  'updateLater': 'Later',
+  'latestVersion': 'You are on the latest version',
+  'checkForUpdates': 'Check for updates',
 };

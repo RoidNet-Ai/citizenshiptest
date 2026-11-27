@@ -1,0 +1,98 @@
+name: Register app in Firebase
+
+# Manual only: registers com.roidnet.citizenshiptest in the roidnet-ai
+# Firebase project with FIREBASE_SA_JSON, fetches google-services.json and
+# GoogleService-Info.plist, commits them to main ([skip ci]). Safe to
+# re-run: existing apps are reused, not duplicated.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  register:
+    runs-on: ubuntu-latest
+    env:
+      PROJECT: roidnet-ai
+      PACKAGE: com.roidnet.citizenshiptest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Activate service account
+        env:
+          FIREBASE_SA_JSON: ${{ secrets.FIREBASE_SA_JSON }}
+        run: |
+          echo "$FIREBASE_SA_JSON" > "$RUNNER_TEMP/sa.json"
+          gcloud auth activate-service-account --key-file="$RUNNER_TEMP/sa.json" --quiet
+          gcloud config set project "$PROJECT" --quiet
+
+      - name: Find or create Android app
+        run: |
+          TOKEN=$(gcloud auth application-default print-access-token)
+          EXISTING=$(curl -sf -H "Authorization: Bearer $TOKEN" \
+            "https://firebase.googleapis.com/v1beta1/projects/$PROJECT/androidApps?pageSize=100" \
+            | jq -r --arg p "$PACKAGE" '.apps[]? | select(.packageName==$p) | .name' | head -1)
+          if [ -z "$EXISTING" ]; then
+            curl -sf -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
+              -d "{\"displayName\": \"Citizenship Test Prep\", \"packageName\": \"$PACKAGE\"}" \
+              "https://firebase.googleapis.com/v1beta1/projects/$PROJECT/androidApps" > /tmp/op.json
+            echo "Created: $(jq -r .name /tmp/op.json)"
+            sleep 10
+          else
+            echo "Android app already registered: $EXISTING"
+          fi
+
+      - name: Download google-services.json
+        run: |
+          TOKEN=$(gcloud auth application-default print-access-token)
+          APP=$(curl -sf -H "Authorization: Bearer $TOKEN" \
+            "https://firebase.googleapis.com/v1beta1/projects/$PROJECT/androidApps?pageSize=100" \
+            | jq -r --arg p "$PACKAGE" '.apps[]? | select(.packageName==$p) | .name' | head -1)
+          test -n "$APP" || { echo "Android app not found after create"; exit 1; }
+          curl -sf -H "Authorization: Bearer $TOKEN" \
+            "https://firebase.googleapis.com/v1beta1/$APP/config" \
+            | jq -r .configFileContents | base64 -d > android/app/google-services.json
+          jq -e ".client[0].client_info.mobilesdk_app_id" android/app/google-services.json > /dev/null
+          echo "google-services.json written for $APP"
+
+      - name: Find or create iOS app
+        run: |
+          TOKEN=$(gcloud auth application-default print-access-token)
+          EXISTING=$(curl -sf -H "Authorization: Bearer $TOKEN" \
+            "https://firebase.googleapis.com/v1beta1/projects/$PROJECT/iosApps?pageSize=100" \
+            | jq -r --arg b "$PACKAGE" '.apps[]? | select(.bundleId==$b) | .name' | head -1)
+          if [ -z "$EXISTING" ]; then
+            curl -sf -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
+              -d "{\"displayName\": \"Citizenship Test Prep\", \"bundleId\": \"$PACKAGE\"}" \
+              "https://firebase.googleapis.com/v1beta1/projects/$PROJECT/iosApps" > /tmp/op.json
+            echo "Created: $(jq -r .name /tmp/op.json)"
+            sleep 10
+          else
+            echo "iOS app already registered: $EXISTING"
+          fi
+
+      - name: Download GoogleService-Info.plist
+        run: |
+          TOKEN=$(gcloud auth application-default print-access-token)
+          APP=$(curl -sf -H "Authorization: Bearer $TOKEN" \
+            "https://firebase.googleapis.com/v1beta1/projects/$PROJECT/iosApps?pageSize=100" \
+            | jq -r --arg b "$PACKAGE" '.apps[]? | select(.bundleId==$b) | .name' | head -1)
+          test -n "$APP" || { echo "iOS app not found after create"; exit 1; }
+          curl -sf -H "Authorization: Bearer $TOKEN" \
+            "https://firebase.googleapis.com/v1beta1/$APP/config" \
+            | jq -r .configFileContents | base64 -d > ios/Runner/GoogleService-Info.plist
+          plutil -lint ios/Runner/GoogleService-Info.plist 2>/dev/null || \
+            python3 -c "import plistlib; plistlib.load(open('ios/Runner/GoogleService-Info.plist','rb')); print('plist OK')"
+
+      - name: Commit config files
+        run: |
+          git config user.name "roidnet-bot"
+          git config user.email "bot@roidnet.com"
+          git add android/app/google-services.json ios/Runner/GoogleService-Info.plist
+          if git diff --cached --quiet; then
+            echo "No changes - configs already up to date"
+          else
+            git commit -m "Add Firebase configs for com.roidnet.citizenshiptest [skip ci]"
+            git push
+          fi

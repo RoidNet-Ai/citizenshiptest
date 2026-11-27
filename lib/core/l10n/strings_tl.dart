@@ -305,4 +305,10 @@ const stringsTl = <String, String>{
   'challengeScore': 'Nakasagot ka ng {0} nang sunud-sunod',
   'challengeNewBest': 'Bagong record!',
   'playAgain': 'Maglaro ulit',
+  'updateAvailableTitle': 'May update na available',
+  'updateAvailableBody': 'May bagong bersyon ({0}) na may mga pagpapahusay at pag-aayos. Mag-update na para sa pinakamahusay na karanasan.',
+  'updateNow': 'I-update ngayon',
+  'updateLater': 'Mamaya na lang',
+  'latestVersion': 'Nasa pinakabagong bersyon ka na',
+  'checkForUpdates': 'Suriin ang mga update',
 };

@@ -7,11 +7,15 @@ import 'package:in_app_review/in_app_review.dart';
 
 import 'app.dart';
 import 'core/l10n/strings.dart';
+import 'core/services/firebase_service.dart';
 import 'core/services/pro_service.dart';
 import 'core/store/app_store.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // RoidNet boot order: Firebase first (analytics + crashlytics), then
+  // ATT and ads run on the splash screen. No-op without platform config.
+  await FirebaseService.init();
   final prefs = await SharedPreferences.getInstance();
   // Strings follow the stored language; first run uses the device language.
   final storedLang = prefs.getString('languageCode');

@@ -299,4 +299,10 @@ const stringsHi = <String, String>{
   'challengeScore': 'आपने लगातार {0} सही जवाब दिए',
   'challengeNewBest': 'नया रिकॉर्ड!',
   'playAgain': 'फिर से खेलें',
+  'updateAvailableTitle': 'अपडेट उपलब्ध है',
+  'updateAvailableBody': 'नया संस्करण ({0}) सुधारों और ठीक किए गए बग के साथ उपलब्ध है। सर्वोत्तम अनुभव के लिए अभी अपडेट करें।',
+  'updateNow': 'अभी अपडेट करें',
+  'updateLater': 'बाद में',
+  'latestVersion': 'आप नवीनतम संस्करण पर हैं',
+  'checkForUpdates': 'अपडेट जांचें',
 };
