@@ -3,6 +3,8 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:citizenship_test/core/models/models.dart';
+
 /// Vocabulary integrity: the reading/writing word lists mirror the official
 /// USCIS lists (M-1122 rev. 07/2024) and every practice sentence is built
 /// only from words and forms on its own list. Slash entries (state/states,
@@ -70,6 +72,26 @@ void main() {
       }
     });
   }
+
+  test('writing: official digit alternates accepted (fifty/50)', () {
+    final d = load('writing_vocab');
+    final cats = (d['categories'] as Map<String, dynamic>).map(
+      (k, v) => MapEntry(k, (v as List).map((e) => e as String).toList()),
+    );
+    final data = VocabData(sentences: const [], categories: cats);
+    final alt = data.digitAlternates();
+    expect(alt['fifty'], '50');
+    expect(alt['one hundred'], '100');
+    final target = VocabData.normalizeWriting(
+      'The United States has fifty states.',
+      alt,
+    );
+    expect(
+      VocabData.normalizeWriting('the united states has 50 states', alt),
+      target,
+    );
+    expect(VocabData.normalizeWriting('Washington, D.C.', alt), 'washington dc');
+  });
 
   test('2008 translations: answer counts match the English bank', () {
     final bank = load('civics_2008');

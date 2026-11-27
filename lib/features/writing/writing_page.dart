@@ -21,6 +21,7 @@ class WritingPage extends ConsumerStatefulWidget {
 class _WritingPageState extends ConsumerState<WritingPage> {
   final _controller = TextEditingController();
   List<String> _sentences = const [];
+  Map<String, String> _alternates = const {};
   int _index = 0;
   int _correct = 0;
   bool _started = false;
@@ -29,7 +30,10 @@ class _WritingPageState extends ConsumerState<WritingPage> {
   Future<void> _load() async {
     final data = await VocabData.load('writing');
     final s = List<String>.from(data.sentences)..shuffle(randomFactory());
-    setState(() => _sentences = s);
+    setState(() {
+      _sentences = s;
+      _alternates = data.digitAlternates();
+    });
   }
 
   @override
@@ -44,11 +48,7 @@ class _WritingPageState extends ConsumerState<WritingPage> {
     super.dispose();
   }
 
-  String _normalize(String s) => s
-      .toLowerCase()
-      .replaceAll(RegExp(r'[^a-z0-9 ]'), '')
-      .replaceAll(RegExp(r'\s+'), ' ')
-      .trim();
+  String _normalize(String s) => VocabData.normalizeWriting(s, _alternates);
 
   bool get _matches =>
       _checked &&

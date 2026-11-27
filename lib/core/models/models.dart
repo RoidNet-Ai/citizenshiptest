@@ -166,6 +166,40 @@ class VocabData {
       categories: cats,
     );
   }
+
+  /// Officially interchangeable forms: the USCIS lists pair number words
+  /// with digits ('fifty/50', 'one hundred/100'), so the writing test must
+  /// accept either. Returns word form (lowercase) -> digit form.
+  Map<String, String> digitAlternates() {
+    final alt = <String, String>{};
+    for (final entries in categories.values) {
+      for (final w in entries) {
+        final parts = w.split('/');
+        if (parts.length == 2 && RegExp(r'^\d+$').hasMatch(parts[1].trim())) {
+          alt[parts[0].trim().toLowerCase()] = parts[1].trim();
+        }
+      }
+    }
+    return alt;
+  }
+
+  /// Normalize writing-test input: case/punctuation-insensitive, and the
+  /// official digit alternates are unified so '50' and 'fifty' compare equal.
+  static String normalizeWriting(String s, Map<String, String> alternates) {
+    var t = s
+        .toLowerCase()
+        .replaceAll(RegExp(r'[^a-z0-9 ]'), '')
+        .replaceAll(RegExp(r'\s+'), ' ')
+        .trim();
+    t = ' $t ';
+    // Longest first so 'one hundred' wins over any single-word overlap.
+    final keys = alternates.keys.toList()
+      ..sort((a, b) => b.length.compareTo(a.length));
+    for (final word in keys) {
+      t = t.replaceAll(' $word ', ' ${alternates[word]} ');
+    }
+    return t.trim();
+  }
 }
 
 class N400Question {
