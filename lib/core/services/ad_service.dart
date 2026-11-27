@@ -1,5 +1,7 @@
 import 'dart:async';
+import 'dart:io' show Platform;
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -45,9 +47,16 @@ class AdService {
   static int _rewardedRetryDelay = 2;
   static int _appOpenRetryDelay = 2;
 
+  /// No ads SDK exists under `flutter test` (or on web): every entry
+  /// point no-ops there. The UMP plugin reports missing-channel errors as
+  /// unhandled zone errors, which a caller-side try/catch cannot hold.
+  static final bool isTestEnv =
+      kIsWeb || Platform.environment.containsKey('FLUTTER_TEST');
+
   /// Initialize the ad SDK: premium check, then UMP consent, then
   /// MobileAds initialization (only after consent, per policy).
   static Future<void> init() {
+    if (isTestEnv) return Future.value();
     _initFuture ??= _doInit();
     return _initFuture!;
   }
@@ -280,6 +289,7 @@ class AdService {
   /// Show an app open ad (cold start or resume). Never shows within 30s of
   /// another fullscreen ad closing, per AdMob policy.
   static Future<void> showAppOpenAd() async {
+    if (isTestEnv) return;
     if (await isPremiumUser() || _isAdShowing) return;
     if (_lastFullScreenAdDismissedTime != null &&
         DateTime.now().difference(_lastFullScreenAdDismissedTime!) <

@@ -6,9 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:in_app_review/in_app_review.dart';
 
 import 'app.dart';
-import 'core/config/app_config.dart';
 import 'core/l10n/strings.dart';
-import 'core/services/ad_service.dart';
 import 'core/services/pro_service.dart';
 import 'core/store/app_store.dart';
 
@@ -27,11 +25,10 @@ Future<void> main() async {
   }
   // RevenueCat / Pro state (no-op without dart-define keys, e.g. tests).
   unawaited(ProService.init());
-  if (AppConfig.adsEnabled) {
-    // UMP consent runs inside init; the cold-start app open ad shows once
-    // consent and the first load complete. No-op in widget tests.
-    unawaited(AdService.init().then((_) => AdService.showAppOpenAd()));
-  }
+  // Ads init moved to the splash screen: on iOS the ATT prompt must be
+  // answered before the ads SDK is touched. UMP consent runs inside
+  // AdService.init; the cold-start app open ad shows once consent and the
+  // first load complete. No-op in widget tests.
   final opens = (prefs.getInt('open_count') ?? 0) + 1;
   await prefs.setInt('open_count', opens);
   if (opens == 3) {

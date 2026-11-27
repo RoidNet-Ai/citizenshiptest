@@ -70,6 +70,8 @@
 	</array>
 	<key>GADApplicationIdentifier</key>
 	<string>$(ADMOB_APPLICATION_ID)</string>
+	<key>NSUserTrackingUsageDescription</key>
+	<string>This identifier allows Citizenship Test Prep to deliver tailored advertisements and relevant content recommendations based on your preferences.</string>
 	<key>SKAdNetworkItems</key>
 	<array>
 		<dict>
