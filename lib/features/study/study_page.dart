@@ -143,6 +143,11 @@ class _QuestionCardState extends ConsumerState<_QuestionCard> {
     final correct = app.correctCounts[k] ?? 0;
     final wrong = app.wrongCounts[k] ?? 0;
     final preferred = app.preferredAnswers[k];
+    final translation = ref
+        .watch(banksProvider)
+        .asData
+        ?.value[app.testVersion]
+        ?.i18n[app.languageCode]?[q.n];
     final orderedAnswers = [
       if (preferred != null && q.answers.contains(preferred)) preferred,
       ...q.answers.where((a) => a != preferred),
@@ -295,6 +300,44 @@ class _QuestionCardState extends ConsumerState<_QuestionCard> {
                     ),
                   ),
                 ),
+              if (translation != null) ...[
+                const SizedBox(height: 12),
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: theme.colorScheme.surfaceContainerHighest
+                        .withValues(alpha: 0.5),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        S.officialTranslation,
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        translation.q,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      for (final a in translation.answers)
+                        Padding(
+                          padding: const EdgeInsetsDirectional.only(
+                              bottom: 2),
+                          child: Text('•  $a',
+                              style: theme.textTheme.bodyMedium),
+                        ),
+                    ],
+                  ),
+                ),
+              ],
               if (q.explanation.isNotEmpty) ...[
                 const SizedBox(height: 10),
                 Text(

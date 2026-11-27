@@ -43,6 +43,7 @@ class QuestionBank {
     required this.sourceUrl,
     required this.updatesUrl,
     required this.questions,
+    this.i18n = const {},
   });
 
   final String version; // '2025' or '2008'
@@ -51,6 +52,10 @@ class QuestionBank {
   final String sourceUrl;
   final String updatesUrl;
   final List<Question> questions;
+
+  /// Official USCIS translations keyed by language code, then question number.
+  /// Study aid only: the test itself is in English. 2008 bank only.
+  final Map<String, Map<int, TranslatedQA>> i18n;
 
   List<Question> get starred => questions.where((q) => q.star).toList();
 
@@ -69,6 +74,24 @@ class QuestionBank {
   static Future<QuestionBank> load(String version) async {
     final raw = await rootBundle.loadString('assets/data/civics_$version.json');
     final j = jsonDecode(raw) as Map<String, dynamic>;
+    var i18n = const <String, Map<int, TranslatedQA>>{};
+    if (version == '2008') {
+      final tRaw =
+          await rootBundle.loadString('assets/data/civics_2008_i18n.json');
+      final tj = jsonDecode(tRaw) as Map<String, dynamic>;
+      i18n = {
+        for (final lang
+            in (tj['languages'] as Map<String, dynamic>).keys)
+          lang: {
+            for (final e
+                in ((tj['languages'] as Map<String, dynamic>)[lang]
+                        as Map<String, dynamic>)
+                    .entries)
+              int.parse(e.key): TranslatedQA.fromJson(
+                  e.value as Map<String, dynamic>),
+          },
+      };
+    }
     return QuestionBank(
       version: j['version'] as String,
       label: j['label'] as String,
@@ -78,8 +101,23 @@ class QuestionBank {
       questions: (j['questions'] as List)
           .map((e) => Question.fromJson(e as Map<String, dynamic>))
           .toList(),
+      i18n: i18n,
     );
   }
+}
+
+/// One question's official USCIS translation (question text + answers).
+class TranslatedQA {
+  const TranslatedQA({required this.q, required this.answers});
+
+  final String q;
+  final List<String> answers;
+
+  factory TranslatedQA.fromJson(Map<String, dynamic> j) => TranslatedQA(
+        q: j['q'] as String,
+        answers:
+            (j['a'] as List).map((e) => e as String).toList(),
+      );
 }
 
 class UsState {

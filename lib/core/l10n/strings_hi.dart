@@ -65,6 +65,7 @@ const stringsHi = <String, String>{
   'studyAll': 'सभी प्रश्न',
   'searchQuestions': 'प्रश्न खोजें',
   'officialAnswers': 'आधिकारिक उत्तर',
+  'officialTranslation': 'USCIS आधिकारिक अनुवाद',
   'myAnswer': 'मेरा उत्तर',
   'chooseYourAnswer': 'किसी उत्तर को अपना बनाने के लिए उसे टैप करें - वह पहले दिखेगा और इंटरव्यू उसे पहले पढ़ेगा.',
   'tapToReveal': 'उत्तर देखने के लिए टैप करें',

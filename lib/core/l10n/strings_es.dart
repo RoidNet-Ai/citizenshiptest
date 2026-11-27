@@ -65,6 +65,7 @@ const stringsEs = <String, String>{
   'studyAll': 'Todas las preguntas',
   'searchQuestions': 'Buscar preguntas',
   'officialAnswers': 'Respuestas oficiales',
+  'officialTranslation': 'Traducción oficial de USCIS',
   'myAnswer': 'Mi respuesta',
   'chooseYourAnswer': 'Toca una respuesta para elegirla: aparece primero y la entrevista la lee primero.',
   'tapToReveal': 'Toca para ver las respuestas',

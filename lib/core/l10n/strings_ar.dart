@@ -64,6 +64,7 @@ const stringsAr = <String, String>{
   'studyAll': 'كل الأسئلة',
   'searchQuestions': 'ابحث في الأسئلة',
   'officialAnswers': 'الأجوبة الرسمية',
+  'officialTranslation': 'الترجمة الرسمية من USCIS',
   'myAnswer': 'إجابتي',
   'chooseYourAnswer': 'اضغط على جواب لجعله إجابتك - يظهر أولاً وتقرأه المقابلة أولاً.',
   'tapToReveal': 'اضغط لإظهار الأجوبة',

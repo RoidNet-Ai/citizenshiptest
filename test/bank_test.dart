@@ -44,6 +44,24 @@ void main() {
     expect(qs.where((q) => (q as Map)['star'] == true).length, 20);
   });
 
+  test('2008 official translations: 4 languages, all 100 questions', () {
+    final j = jsonDecode(
+      File('assets/data/civics_2008_i18n.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
+    final langs = j['languages'] as Map<String, dynamic>;
+    expect(langs.keys, containsAll(['es', 'tl', 'vi', 'zh']));
+    for (final lang in langs.keys) {
+      final qs = langs[lang] as Map<String, dynamic>;
+      expect(qs.length, 100, reason: '$lang incomplete');
+      for (var n = 1; n <= 100; n++) {
+        final e = qs['$n'] as Map<String, dynamic>?;
+        expect(e, isNotNull, reason: '$lang #$n missing');
+        expect((e!['q'] as String).length, greaterThan(3));
+        expect((e['a'] as List), isNotEmpty, reason: '$lang #$n no answers');
+      }
+    }
+  });
+
   test('states: 50 states + DC + territories with capitals', () {
     final j = jsonDecode(
       File('assets/data/states.json').readAsStringSync(),

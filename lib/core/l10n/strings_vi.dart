@@ -65,6 +65,7 @@ const stringsVi = <String, String>{
   'studyAll': 'Tất cả câu hỏi',
   'searchQuestions': 'Tìm câu hỏi',
   'officialAnswers': 'Đáp án chính thức',
+  'officialTranslation': 'Bản dịch chính thức của USCIS',
   'myAnswer': 'Đáp án của tôi',
   'chooseYourAnswer': 'Chạm vào một đáp án để chọn nó - nó hiển thị trước và phần phỏng vấn đọc nó trước.',
   'tapToReveal': 'Chạm để xem đáp án',

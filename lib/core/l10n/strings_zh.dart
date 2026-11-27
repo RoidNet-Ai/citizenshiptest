@@ -58,6 +58,7 @@ const stringsZh = <String, String>{
   'studyAll': '全部题目',
   'searchQuestions': '搜索题目',
   'officialAnswers': '官方答案',
+  'officialTranslation': 'USCIS 官方译文',
   'myAnswer': '我的答案',
   'chooseYourAnswer': '轻点一个答案设为您的答案 - 它会优先显示，面试也会先读它。',
   'tapToReveal': '点击查看答案',

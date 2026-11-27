@@ -45,6 +45,7 @@ const stringsEn = <String, String>{
   'studyAll': 'All questions',
   'searchQuestions': 'Search questions',
   'officialAnswers': 'Official answers',
+  'officialTranslation': 'Official USCIS translation',
   'myAnswer': 'My answer',
   'chooseYourAnswer': 'Tap an answer to make it yours - it shows first and the interview reads it first.',
   'tapToReveal': 'Tap to reveal the answers',

@@ -1,0 +1,3125 @@
+{
+ "note": "Official USCIS translations of the 100 civics questions and answers (2008 test), rev. 01/19. Shown as a study aid alongside the required English.",
+ "source": "USCIS 100 Civics Questions and Answers (official translations) - uscis.gov/sites/default/files/document/questions-and-answers/100q_{Spanish,Tagalog,Vietnamese,Chinese}.pdf",
+ "languages": {
+  "es": {
+   "1": {
+    "q": "¿Cuál es la ley suprema de la nación?",
+    "a": [
+     "la Constitución"
+    ]
+   },
+   "2": {
+    "q": "¿Qué hace la Constitución?",
+    "a": [
+     "establece el gobierno",
+     "define el gobierno",
+     "protege los derechos básicos de los ciudadanos estadounidenses"
+    ]
+   },
+   "3": {
+    "q": "Las primeras tres palabras de la Constitución contienen la idea del autogobierno (de que el pueblo se",
+    "a": [
+     "Nosotros, el pueblo"
+    ]
+   },
+   "4": {
+    "q": "¿Qué es una enmienda?",
+    "a": [
+     "un cambio (a la Constitución)",
+     "una adición (a la Constitución)"
+    ]
+   },
+   "5": {
+    "q": "¿Con qué nombre se conocen las primeras diez enmiendas a la Constitución?",
+    "a": [
+     "la Carta de Derechos"
+    ]
+   },
+   "6": {
+    "q": "¿Cuál es un derecho o libertad que la Primera Enmienda garantiza?*",
+    "a": [
+     "expresión",
+     "religión",
+     "reunión",
+     "prensa",
+     "peticionar al gobierno"
+    ]
+   },
+   "7": {
+    "q": "¿Cuántas enmiendas tiene la Constitución?",
+    "a": [
+     "veintisiete (27)"
+    ]
+   },
+   "8": {
+    "q": "¿Qué hizo la Declaración de Independencia?",
+    "a": [
+     "anunció nuestra independencia (de Gran Bretaña)",
+     "declaró nuestra independencia (de Gran Bretaña)",
+     "dijo que los Estados Unidos se independizó (de Gran Bretaña)"
+    ]
+   },
+   "9": {
+    "q": "¿Cuáles son dos derechos en la Declaración de la Independencia?",
+    "a": [
+     "la vida",
+     "la libertad",
+     "la búsqueda de la felicidad"
+    ]
+   },
+   "10": {
+    "q": "¿En qué consiste la libertad de religión?",
+    "a": [
+     "Se puede practicar cualquier religión o no practicar ninguna."
+    ]
+   },
+   "11": {
+    "q": "¿Cuál es el sistema económico de los Estados Unidos?*",
+    "a": [
+     "economía capitalista",
+     "economía de mercado"
+    ]
+   },
+   "12": {
+    "q": "¿En qué consiste el “estado de derecho” (ley y orden)?",
+    "a": [
+     "Todos deben obedecer la ley",
+     "Los líderes deben obedecer la ley",
+     "El gobierno debe obedecer la ley",
+     "Nadie está por encima de la ley"
+    ]
+   },
+   "13": {
+    "q": "Nombre una rama o parte del gobierno.*",
+    "a": [
+     "Congreso",
+     "Poder legislativo",
+     "Presidente",
+     "Poder ejecutivo",
+     "Los tribunales",
+     "Poder judicial"
+    ]
+   },
+   "14": {
+    "q": "¿Qué es lo que evita que una rama del gobierno se vuelva demasiado poderosa?",
+    "a": [
+     "pesos y contrapesos",
+     "separación de poderes"
+    ]
+   },
+   "15": {
+    "q": "¿Quién está a cargo de la rama ejecutiva?",
+    "a": [
+     "el Presidente"
+    ]
+   },
+   "16": {
+    "q": "¿Quién crea las leyes federales?",
+    "a": [
+     "el Congreso",
+     "el Senado y la Cámara (de Representantes)",
+     "la legislatura (nacional o de los Estados Unidos)"
+    ]
+   },
+   "17": {
+    "q": "¿Cuáles son las dos partes que integran el Congreso de los Estados Unidos?*",
+    "a": [
+     "el Senado y la Cámara (de Representantes)"
+    ]
+   },
+   "18": {
+    "q": "¿Cuántos senadores de los Estados Unidos hay?",
+    "a": [
+     "cien (100)"
+    ]
+   },
+   "19": {
+    "q": "¿De cuántos años es el término de elección de un senador de los Estados Unidos?",
+    "a": [
+     "seis (6)"
+    ]
+   },
+   "20": {
+    "q": "Nombre a uno de los senadores actuales del estado donde usted vive.*",
+    "a": [
+     "Las respuestas variarán. [Los residentes del Distrito de Columbia y los territorios de los Estados Unidos"
+    ]
+   },
+   "21": {
+    "q": "¿Cuántos miembros votantes tiene la Cámara de Representantes?",
+    "a": [
+     "cuatrocientos treinta y cinco (435)"
+    ]
+   },
+   "22": {
+    "q": "¿De cuántos años es el término de elección de un representante de los Estados Unidos?",
+    "a": [
+     "dos (2)"
+    ]
+   },
+   "23": {
+    "q": "Dé el nombre de su representante a nivel nacional.",
+    "a": [
+     "Las respuestas variarán. [Los residentes de territorios con delegados no votantes o los comisionados"
+    ]
+   },
+   "24": {
+    "q": "¿A quiénes representa un senador de los Estados Unidos?",
+    "a": [
+     "a todas las personas del estado"
+    ]
+   },
+   "25": {
+    "q": "¿Por qué tienen algunos estados más representantes que otros?",
+    "a": [
+     "(debido a) la población del estado",
+     "(debido a que) tienen más gente",
+     "(debido a que) algunos estados tienen más gente"
+    ]
+   },
+   "26": {
+    "q": "¿De cuántos años es el término de elección de un presidente?",
+    "a": [
+     "cuatro (4)"
+    ]
+   },
+   "27": {
+    "q": "¿En qué mes votamos por un nuevo presidente?*",
+    "a": [
+     "noviembre"
+    ]
+   },
+   "28": {
+    "q": "¿Cómo se llama el actual Presidente de los Estados Unidos?*",
+    "a": [
+     "Visite uscis.gov/es/ciudadania/actualizacionesalexamen para saber el nombre del Presidente de Estados"
+    ]
+   },
+   "29": {
+    "q": "¿Cómo se llama el actual Vicepresidente de los Estados Unidos?",
+    "a": [
+     "Visite uscis.gov/es/ciudadania/actualizacionesalexamen para saber el nombre del Vice Presidente de Estados"
+    ]
+   },
+   "30": {
+    "q": "Si el Presidente ya no puede cumplir sus funciones, ¿quién se convierte en Presidente?",
+    "a": [
+     "el Vicepresidente"
+    ]
+   },
+   "31": {
+    "q": "Si tanto el Presidente como el Vicepresidente ya no pueden cumplir sus funciones, ¿quién se convierte en",
+    "a": [
+     "el Presidente de la Cámara de Representantes"
+    ]
+   },
+   "32": {
+    "q": "¿Quién es el Comandante en Jefe de las Fuerzas Armadas?",
+    "a": [
+     "el Presidente"
+    ]
+   },
+   "33": {
+    "q": "¿Quién firma los proyectos de ley para convertirlos en ley?",
+    "a": [
+     "el Presidente"
+    ]
+   },
+   "34": {
+    "q": "¿Quién veta los proyectos de ley?",
+    "a": [
+     "el Presidente"
+    ]
+   },
+   "35": {
+    "q": "¿Qué hace el Gabinete del Presidente?",
+    "a": [
+     "asesora al Presidente"
+    ]
+   },
+   "36": {
+    "q": "¿Cuáles son dos puestos a nivel de gabinete?",
+    "a": [
+     "Secretario de Agricultura",
+     "Secretario de Comercio",
+     "Secretario de Defensa",
+     "Secretario de Educación",
+     "Secretario de Energía",
+     "Secretario de Salud y Servicios Humanos",
+     "Secretario de Seguridad Nacional",
+     "Secretario de Vivienda y Desarrollo Urbano",
+     "Secretario del Interior",
+     "Secretario del Trabajo",
+     "Secretario de Estado",
+     "Secretario de Transporte",
+     "Secretario del Tesoro",
+     "Secretario de Asuntos de los Veteranos",
+     "Procurador General",
+     "Vicepresidente"
+    ]
+   },
+   "37": {
+    "q": "¿Qué hace la rama judicial?",
+    "a": [
+     "revisa las leyes",
+     "explica las leyes",
+     "resuelve disputas (desacuerdos)",
+     "decide si una ley va en contra de la Constitución"
+    ]
+   },
+   "38": {
+    "q": "¿Cuál es el tribunal más alto de los Estados Unidos?",
+    "a": [
+     "la Corte Suprema"
+    ]
+   },
+   "39": {
+    "q": "¿Cuántos jueces hay en la Corte Suprema?",
+    "a": [
+     "Visite uscis.gov/es/ciudadania/actualizacionesalexamen para saber el número de jueces en la Corte Suprema."
+    ]
+   },
+   "40": {
+    "q": "¿Quién es el presidente actual de la Corte Suprema de los Estados Unidos?",
+    "a": [
+     "Visite uscis.gov/es/ciudadania/actualizacionesalexamen para saber el nombre del Presidente del Tribunal"
+    ]
+   },
+   "41": {
+    "q": "De acuerdo a nuestra Constitución, algunos poderes pertenecen al gobierno federal. ¿Cuál es un poder",
+    "a": [
+     "imprimir dinero",
+     "declarar la guerra",
+     "crear un ejército",
+     "suscribir tratados"
+    ]
+   },
+   "42": {
+    "q": "De acuerdo a nuestra Constitución, algunos poderes pertenecen a los estados. ¿Cuál es un poder de los",
+    "a": [
+     "proveer escuelas y educación",
+     "proveer protección (policía)",
+     "proveer seguridad (cuerpos de bomberos)",
+     "conceder licencias de conducir",
+     "aprobar la zonificación y uso de la tierra"
+    ]
+   },
+   "43": {
+    "q": "¿Quién es el gobernador actual de su estado?",
+    "a": [
+     "Las respuestas variarán. [Los residentes del Distrito de Columbia deben decir “no tenemos gobernador”]."
+    ]
+   },
+   "44": {
+    "q": "¿Cuál es la capital de su estado?*",
+    "a": [
+     "Las respuestas variarán. [Los residentes del Distrito de Columbia deben contestar que el D.C. no es estado y"
+    ]
+   },
+   "45": {
+    "q": "¿Cuáles son los dos principales partidos políticos de los Estados Unidos?*",
+    "a": [
+     "Demócrata y Republicano"
+    ]
+   },
+   "46": {
+    "q": "¿Cuál es el partido político del Presidente actual?",
+    "a": [
+     "Visite uscis.gov/es/ciudadania/actualizacionesalexamen para saber el partido político al que pertenece"
+    ]
+   },
+   "47": {
+    "q": "¿Cómo se llama el Presidente actual de la Cámara de Representantes?",
+    "a": [
+     "Visite uscis.gov/es/ciudadania/actualizacionesalexamen para saber el nombre del Portavoz de la Cámara"
+    ]
+   },
+   "48": {
+    "q": "Existen cuatro enmiendas a la Constitución sobre quién puede votar. Describa una de ellas.",
+    "a": [
+     "Ciudadanos de dieciocho (18) años en adelante (pueden votar).",
+     "No se exige pagar un impuesto para votar (el impuesto para acudir a las urnas o “poll tax” en inglés).",
+     "Cualquier ciudadano puede votar. (Tanto mujeres como hombres pueden votar).",
+     "Un hombre ciudadano de cualquier raza (puede votar)."
+    ]
+   },
+   "49": {
+    "q": "¿Cuál es una responsabilidad que corresponde sólo a los ciudadanos de los Estados Unidos?*",
+    "a": [
+     "prestar servicio en un jurado",
+     "votar en una elección federal"
+    ]
+   },
+   "50": {
+    "q": "¿Cuál es un derecho que pueden ejercer sólo los ciudadanos de los Estados Unidos?",
+    "a": [
+     "votar en una elección federal",
+     "postularse a un cargo político federal"
+    ]
+   },
+   "51": {
+    "q": "¿Cuáles son dos derechos que pueden ejercer todas las personas que viven en los Estados Unidos?",
+    "a": [
+     "libertad de expresión",
+     "libertad de la palabra",
+     "libertad de reunión",
+     "libertad para peticionar al gobierno",
+     "libertad de religión",
+     "derecho a portar armas"
+    ]
+   },
+   "52": {
+    "q": "¿A qué demostramos nuestra lealtad cuando decimos el Juramento de Lealtad (Pledge of Allegiance)?",
+    "a": [
+     "a los Estados Unidos",
+     "a la bandera"
+    ]
+   },
+   "53": {
+    "q": "¿Cuál es una promesa que usted hace cuando se convierte en ciudadano de los Estados Unidos?",
+    "a": [
+     "renunciar a la lealtad a otros países",
+     "defender la Constitución y las leyes de los Estados Unidos",
+     "obedecer las leyes de los Estados Unidos",
+     "prestar servicio en las Fuerzas Armadas de los Estados Unidos (de ser necesario)",
+     "prestar servicio a (realizar trabajo importante para) la nación (de ser necesario)",
+     "ser leal a los Estados Unidos"
+    ]
+   },
+   "54": {
+    "q": "¿Cuántos años tienen que tener los ciudadanos para votar por el Presidente?*",
+    "a": [
+     "dieciocho (18) años en adelante"
+    ]
+   },
+   "55": {
+    "q": "¿Cuáles son dos maneras mediante las cuales los ciudadanos americanos pueden participar en su",
+    "a": [
+     "votar",
+     "afiliarse a un partido político",
+     "ayudar en una campaña",
+     "unirse a un grupo cívico",
+     "unirse a un grupo comunitario",
+     "compartir su opinión acerca de un asunto con un oficial electo",
+     "llamar a los senadores y representantes",
+     "apoyar u oponerse públicamente a un asunto o política",
+     "postularse a un cargo político",
+     "enviar una carta o mensaje a un periódico"
+    ]
+   },
+   "56": {
+    "q": "¿Cuál es la fecha límite para enviar la declaración federal de impuestos sobre ingresos?*",
+    "a": [
+     "el 15 de abril"
+    ]
+   },
+   "57": {
+    "q": "¿Cuándo deben inscribirse todos los hombres en el Servicio Selectivo?",
+    "a": [
+     "a la edad de dieciocho (18) años",
+     "entre los dieciocho (18) y veintiséis (26) años de edad"
+    ]
+   },
+   "58": {
+    "q": "¿Cuál es una razón por la que los colonos vinieron a América?",
+    "a": [
+     "libertad",
+     "libertad política",
+     "libertad religiosa",
+     "oportunidad económica",
+     "para practicar su religión",
+     "para huir de la persecución"
+    ]
+   },
+   "59": {
+    "q": "¿Quiénes vivían en lo que hoy conocemos como los Estados Unidos antes de la llegada de los europeos?",
+    "a": [
+     "Indios americanos",
+     "Nativos americanos"
+    ]
+   },
+   "60": {
+    "q": "¿Qué grupo de personas fue traído a los Estados Unidos y vendidos como esclavos?",
+    "a": [
+     "Africanos",
+     "gente de África"
+    ]
+   },
+   "61": {
+    "q": "¿Por qué lucharon los colonos contra los británicos?",
+    "a": [
+     "debido a los impuestos altos (impuestos sin representación)",
+     "el ejército británico estaba en sus casas (alojándose, acuartelándose)",
+     "porque no tenían gobierno propio"
+    ]
+   },
+   "62": {
+    "q": "¿Quién escribió la Declaración de Independencia?",
+    "a": [
+     "(Thomas) Jefferson"
+    ]
+   },
+   "63": {
+    "q": "¿Cuándo fue adoptada la Declaración de Independencia?",
+    "a": [
+     "el 4 de julio de 1776"
+    ]
+   },
+   "64": {
+    "q": "Había 13 estados originales. Nombre tres.",
+    "a": [
+     "Nueva Hampshire",
+     "Massachusetts",
+     "Rhode Island",
+     "Connecticut",
+     "Nueva York",
+     "Nueva Jersey",
+     "Pensilvania",
+     "Delaware",
+     "Maryland",
+     "Virginia",
+     "Carolina del Norte",
+     "Carolina del Sur",
+     "Georgia"
+    ]
+   },
+   "65": {
+    "q": "¿Qué ocurrió en la Convención Constitucional?",
+    "a": [
+     "Se redactó la Constitución.",
+     "Los Padres Fundadores redactaron la Constitución."
+    ]
+   },
+   "66": {
+    "q": "¿Cuándo fue redactada la Constitución?",
+    "a": [
+     "1787"
+    ]
+   },
+   "67": {
+    "q": "Los escritos conocidos como “Los Documentos Federalistas” respaldaron la aprobación de la",
+    "a": [
+     "(James) Madison",
+     "(Alexander) Hamilton",
+     "(John) Jay",
+     "Publius"
+    ]
+   },
+   "68": {
+    "q": "Mencione una razón por la que es famoso Benjamin Franklin.",
+    "a": [
+     "diplomático americano",
+     "el miembro de mayor edad de la Convención Constitucional",
+     "primer Director General de Correos de Estados Unidos",
+     "autor de “Poor Richard’s Almanac” (Almanaque del Pobre Richard)",
+     "fundó las primeras bibliotecas gratuitas"
+    ]
+   },
+   "69": {
+    "q": "¿Quién se conoce como el “Padre de Nuestra Nación”?",
+    "a": [
+     "(George) Washington"
+    ]
+   },
+   "70": {
+    "q": "¿Quién fue el primer Presidente?*",
+    "a": [
+     "(George) Washington"
+    ]
+   },
+   "71": {
+    "q": "¿Qué territorio compró Estados Unidos a Francia en 1803?",
+    "a": [
+     "el territorio de Louisiana",
+     "Louisiana"
+    ]
+   },
+   "72": {
+    "q": "Mencione una guerra en la que peleó los Estados Unidos durante los años 1800.",
+    "a": [
+     "la Guerra de 1812",
+     "la Guerra entre México y los Estados Unidos",
+     "la Guerra Civil",
+     "la Guerra Hispano-Estadounidense (Hispano-americana)"
+    ]
+   },
+   "73": {
+    "q": "Dé el nombre de la guerra entre el Norte y el Sur de los Estados Unidos.",
+    "a": [
+     "la Guerra Civil",
+     "la Guerra entre los Estados"
+    ]
+   },
+   "74": {
+    "q": "Mencione un problema que condujo a la Guerra Civil.",
+    "a": [
+     "esclavitud",
+     "razones económicas",
+     "derechos de los estados"
+    ]
+   },
+   "75": {
+    "q": "¿Cuál fue una cosa importante que hizo Abraham Lincoln?*",
+    "a": [
+     "liberó a los esclavos (Proclamación de la Emancipación)",
+     "salvó (o preservó) la Unión",
+     "presidió los Estados Unidos durante la Guerra Civil"
+    ]
+   },
+   "76": {
+    "q": "¿Qué hizo la Proclamación de la Emancipación?",
+    "a": [
+     "liberó a los esclavos",
+     "liberó a los esclavos de la Confederación",
+     "liberó a los esclavos en los estados de la Confederación",
+     "liberó a los esclavos en la mayoría de los estados del sur"
+    ]
+   },
+   "77": {
+    "q": "¿Qué hizo Susan B. Anthony?",
+    "a": [
+     "luchó por los derechos de la mujer",
+     "luchó por los derechos civiles"
+    ]
+   },
+   "78": {
+    "q": "Mencione una guerra durante los años 1900 en la que peleó los Estados Unidos.*",
+    "a": [
+     "la Primera Guerra Mundial",
+     "la Segunda Guerra Mundial",
+     "la Guerra de Corea",
+     "la Guerra de Vietnam",
+     "la Guerra del Golfo (Pérsico)"
+    ]
+   },
+   "79": {
+    "q": "¿Quién era el presidente durante la Primera Guerra Mundial?",
+    "a": [
+     "(Woodrow) Wilson"
+    ]
+   },
+   "80": {
+    "q": "¿Quién era presidente durante la Gran Depresión y la Segunda Guerra Mundial?",
+    "a": [
+     "(Franklin) Roosevelt"
+    ]
+   },
+   "81": {
+    "q": "¿Contra qué países peleó Estados Unidos en la Segunda Guerra Mundial?",
+    "a": [
+     "Japón, Alemania e Italia"
+    ]
+   },
+   "82": {
+    "q": "Antes de ser presidente, Eisenhower era general. ¿En qué guerra participó?",
+    "a": [
+     "Segunda Guerra Mundial"
+    ]
+   },
+   "83": {
+    "q": "Durante la Guerra Fría, ¿cuál era la principal preocupación de los Estados Unidos?",
+    "a": [
+     "Comunismo"
+    ]
+   },
+   "84": {
+    "q": "¿Qué movimiento trató de poner fin a la discriminación racial?",
+    "a": [
+     "(el movimiento de) derechos civiles"
+    ]
+   },
+   "85": {
+    "q": "¿Qué hizo Martin Luther King, Jr.?*",
+    "a": [
+     "luchó por los derechos civiles",
+     "trabajó por la igualdad de todos los ciudadanos americanos"
+    ]
+   },
+   "86": {
+    "q": "¿Qué suceso de gran magnitud ocurrió el 11 de septiembre de 2001 en los Estados Unidos?",
+    "a": [
+     "Terroristas atacaron los Estados Unidos."
+    ]
+   },
+   "87": {
+    "q": "Mencione una tribu de indios americanos en los Estados Unidos.",
+    "a": [
+     "Cherokee",
+     "Navajo",
+     "Sioux",
+     "Chippewa",
+     "Choctaw",
+     "Pueblo",
+     "Apache",
+     "Iroquois",
+     "Creek",
+     "Blackfeet",
+     "Seminole",
+     "Cheyenne",
+     "Arawak",
+     "Shawnee",
+     "Mohegan",
+     "Huron",
+     "Oneida",
+     "Lakota",
+     "Crow",
+     "Teton",
+     "Hopi",
+     "Inuit"
+    ]
+   },
+   "88": {
+    "q": "Mencione uno de los dos ríos más largos en los Estados Unidos.",
+    "a": [
+     "(el Río) Missouri",
+     "(el Río) Mississippi"
+    ]
+   },
+   "89": {
+    "q": "¿Qué océano está en la costa oeste de los Estados Unidos?",
+    "a": [
+     "(el Océano) Pacífico"
+    ]
+   },
+   "90": {
+    "q": "¿Qué océano está en la costa este de los Estados Unidos?",
+    "a": [
+     "(el Océano) Atlántico"
+    ]
+   },
+   "91": {
+    "q": "Dé el nombre de un territorio de los Estados Unidos.",
+    "a": [
+     "Puerto Rico",
+     "Islas Vírgenes de Estados Unidos",
+     "Samoa Estadounidense",
+     "Islas Marianas del Norte",
+     "Guam"
+    ]
+   },
+   "92": {
+    "q": "Mencione un estado que tiene frontera con Canadá.",
+    "a": [
+     "Maine",
+     "Nueva Hampshire",
+     "Vermont",
+     "Nueva York",
+     "Pensilvania",
+     "Ohio",
+     "Michigan",
+     "Minnesota",
+     "Dakota del Norte",
+     "Montana",
+     "Idaho",
+     "Washington",
+     "Alaska"
+    ]
+   },
+   "93": {
+    "q": "Mencione un estado que tiene frontera con México.",
+    "a": [
+     "California",
+     "Arizona",
+     "Nuevo México",
+     "Texas"
+    ]
+   },
+   "94": {
+    "q": "¿Cuál es la capital de los Estados Unidos?*",
+    "a": [
+     "Washington, D.C."
+    ]
+   },
+   "95": {
+    "q": "¿Dónde está la Estatua de la Libertad?*",
+    "a": [
+     "(el puerto de) Nueva York",
+     "Liberty Island"
+    ]
+   },
+   "96": {
+    "q": "¿Por qué hay 13 franjas en la bandera?",
+    "a": [
+     "porque representan las 13 colonias originales",
+     "porque las franjas representan las colonias originales"
+    ]
+   },
+   "97": {
+    "q": "¿Por qué hay 50 estrellas en la bandera?*",
+    "a": [
+     "porque hay una estrella por cada estado",
+     "porque cada estrella representa un estado",
+     "porque hay 50 estados"
+    ]
+   },
+   "98": {
+    "q": "¿Cómo se llama el himno nacional?",
+    "a": [
+     "The Star-Spangled Banner"
+    ]
+   },
+   "99": {
+    "q": "¿Cuándo celebramos el Día de la Independencia?*",
+    "a": [
+     "el 4 de julio"
+    ]
+   },
+   "100": {
+    "q": "Mencione dos días feriados nacionales de los Estados Unidos.",
+    "a": [
+     "el Día de Año Nuevo",
+     "el Día de Martin Luther King, Jr.",
+     "el Día de los Presidentes",
+     "el Día de la Recordación",
+     "el Día de la Independencia",
+     "el Día del Trabajo",
+     "el Día de la Raza (Cristóbal Colón)",
+     "el Día de los Veteranos",
+     "el Día de Acción de Gracias",
+     "el Día de Navidad"
+    ]
+   }
+  },
+  "tl": {
+   "1": {
+    "q": "Ano ang pinakamataas na batas ng bansa?",
+    "a": [
+     "ang Konstitusyon"
+    ]
+   },
+   "2": {
+    "q": "Ano ang Ginagawa ng Konstitusyon?",
+    "a": [
+     "itinatatag ang pamahalaan",
+     "binibigyan ng kahulugan ang pamahalaan",
+     "nagpoprotekta sa mga basikong karapatan ng mga Amerikano"
+    ]
+   },
+   "3": {
+    "q": "Ang ideya ng sariling-pamamahala ay nasa unang tatlong salita ng Konstitusyon. Ano ang mga salitang",
+    "a": [
+     "Tayong mga Tao"
+    ]
+   },
+   "4": {
+    "q": "Ano ang isang susog?",
+    "a": [
+     "isang pagbabago (sa Konstitusyon)",
+     "bilang karagdagan (sa Konstitusyon)"
+    ]
+   },
+   "5": {
+    "q": "Ano ang tinatawag na unang sampung susog sa Konstitusyon?",
+    "a": [
+     "ang Batas sa mga Karapatan"
+    ]
+   },
+   "6": {
+    "q": "Ano ang isang karapatan o kalayaan mula sa Unang Susog?*",
+    "a": [
+     "pagsasalita",
+     "relihiyon",
+     "pagtitipon",
+     "pamamahayag",
+     "magpetisyon sa pamahalaan"
+    ]
+   },
+   "7": {
+    "q": "Ilang susog mayroon ang Konstitusyon?",
+    "a": [
+     "dalawampu’t-pito (27)"
+    ]
+   },
+   "8": {
+    "q": "Ano ang ginagawa ng Deklarasyon ng Kalayaan?",
+    "a": [
+     "ipinahayag ang ating kalayaan (mula sa Great Britain)",
+     "idineklara ang ating kalayaan (mula sa Great Britain)",
+     "sinabi na ang Estados Unidos ay malaya (mula sa Great Britain)"
+    ]
+   },
+   "9": {
+    "q": "Ano ang dalawang karapatan sa Deklarasyon sa Kalayaan?",
+    "a": [
+     "buhay",
+     "kalayaan",
+     "la paghahangad ng kaligayahan"
+    ]
+   },
+   "10": {
+    "q": "Ano ang kalayaan sa relihiyon?",
+    "a": [
+     "Maaari kang magpraktis ng anumang relihiyon, o hindi magpraktis ng relihiyon."
+    ]
+   },
+   "11": {
+    "q": "Ano ang sistema ng ekonomiya sa Estados Unidos?*",
+    "a": [
+     "kapitalistang ekonomiya",
+     "ekonomiya ng pamiliha"
+    ]
+   },
+   "12": {
+    "q": "Ano ang “pamamayani ng batas”?",
+    "a": [
+     "Ang bawat isa ay dapat sumunod ng batas.",
+     "Ang mga lider ay dapat sumunod sa batas.",
+     "Ang pamahalaan ay dapat sumunod sa batas.",
+     "Walang hindi sakop ng batas."
+    ]
+   },
+   "13": {
+    "q": "Sabihin ang isang sangay o bahagi ng pamahalaan.*",
+    "a": [
+     "Kongreso",
+     "pambatasan",
+     "Pangulo",
+     "ehekutibo",
+     "mga korte",
+     "panghukuman"
+    ]
+   },
+   "14": {
+    "q": "Ano ang pumipigil sa isang sangay ng pamahalaan na maging masyadong makapangyarihan?",
+    "a": [
+     "mga pagsusuri at pagbalanse",
+     "paghihiwalay ng mga kapangyarihan"
+    ]
+   },
+   "15": {
+    "q": "Sino ang namamahala sa sangay na ehekutibo?",
+    "a": [
+     "ang Pangulo"
+    ]
+   },
+   "16": {
+    "q": "Sino ang gumagawa ng mga pederal na batas?",
+    "a": [
+     "Kongreso",
+     "Senado at Kapulungan (ng mga Kinatawan)",
+     "(Estados Unidos o pambansang) lehislatura"
+    ]
+   },
+   "17": {
+    "q": "Ano ang dalawang bahagi ng Kongreso ng Estados Unidos?*",
+    "a": [
+     "the Senado at Kapulungan (ng mga Kinatawan)"
+    ]
+   },
+   "18": {
+    "q": "Ilang Senador ng Estados Unidos ay mayroon?",
+    "a": [
+     "isang daan (100)"
+    ]
+   },
+   "19": {
+    "q": "Inihahalal natin ang isang Senador ng Estados Unidos para sa ilang taon?",
+    "a": [
+     "anim (6)"
+    ]
+   },
+   "20": {
+    "q": "Sino ang isa sa mga Senador ng inyong estado ngayon?*",
+    "a": [
+     "Ang mga sagot ay magkakaiba. [Ang mga residente ng District of Columbia at mga residente ng mga"
+    ]
+   },
+   "21": {
+    "q": "Ang Kapulungan ng mga Kinatawan ay may ilang bumobotong miyembro?",
+    "a": [
+     "apat na raan tatlumpu’t-lima (435)"
+    ]
+   },
+   "22": {
+    "q": "Naghahalal tayo ng Kinatawan ng Estados Unidos para sa ilang taon?",
+    "a": [
+     "dalawa (2)"
+    ]
+   },
+   "23": {
+    "q": "Sabihin kung sino ang inyong Kinatawan ng Estados Unidos.",
+    "a": [
+     "Ang mga sagot ay magkakaiba. [Ang mga residente ng mga teritoryong may mga hindi bumobotong"
+    ]
+   },
+   "24": {
+    "q": "Sino ang kumakatawan ng Senador ng Estados Unidos?",
+    "a": [
+     "lahat ng mga tao ng estado"
+    ]
+   },
+   "25": {
+    "q": "Bakit ang ilang estado ay may mas maraming Kinatawan kaysa ibang mga estado?",
+    "a": [
+     "(dahil sa) populasyon ng estado",
+     "(dahil) maraming tao sa kanila",
+     "(dahil) mas maraming tao sa ilang estado"
+    ]
+   },
+   "26": {
+    "q": "Naghahalal tayo ng Pangulo para sa ilang taon?",
+    "a": [
+     "apat (4)"
+    ]
+   },
+   "27": {
+    "q": "Sa anong buwan tayo bumoboto para sa Pangulo?*",
+    "a": [
+     "Nobyembre"
+    ]
+   },
+   "28": {
+    "q": "Ano ang pangalan ng Pangulo ng Estados Unidos ngayon?*",
+    "a": [
+     "Bisitahin ang uscis.gov/citizenship/testupdates para sa pangalan ng Presidente ng Estados Unidos."
+    ]
+   },
+   "29": {
+    "q": "Ano ang pangalan ng Pangalawang Pangulo ng Estados Unidos ngayon?",
+    "a": [
+     "Bisitahin ang uscis.gov/citizenship/testupdates para sa pangalan ng Bise Presidente ng Estados Unidos."
+    ]
+   },
+   "30": {
+    "q": "Kung ang Pangulo ay hindi na nakakapaglingkod, sino ang nagiging Pangulo?",
+    "a": [
+     "ang Pangalawang Pangulo"
+    ]
+   },
+   "31": {
+    "q": "Kung ang Pangulo at ang Pangalawang Pangulo ay hindi na nakakapaglingkod, sino ang nagiging",
+    "a": [
+     "ang Ispiker ng Kapulungan"
+    ]
+   },
+   "32": {
+    "q": "Sino ang Punong Kumander ng militar?",
+    "a": [
+     "ang Pangulo"
+    ]
+   },
+   "33": {
+    "q": "Sino ang pumipirma ng mga panukalang-batas upang maging mga batas?",
+    "a": [
+     "ang Pangulo"
+    ]
+   },
+   "34": {
+    "q": "Sino ang nagbebeto sa mga panukalang-batas?",
+    "a": [
+     "ang Pangulo"
+    ]
+   },
+   "35": {
+    "q": "Ano ang ginagawa ng Gabinete ng Pangulo?",
+    "a": [
+     "nagpapayo sa Pangulo"
+    ]
+   },
+   "36": {
+    "q": "Ano ang dalawang posisyon na nasa antas ng Gabinete?",
+    "a": [
+     "Kalihim ng Agrikultura",
+     "Kalihim ng Komersiyo",
+     "Kalihim ng Depensa",
+     "Kalihim ng Edukasyon",
+     "Kalihim ng Enerhiya",
+     "Kalihim ng mga Palingkurang Pangkalusugan at Pantao",
+     "Kalihim ng Kapanatagan ng Bansa (Homeland Security)",
+     "Kalihim ng Pabahay at Pagpapaunlad ng Lunsod",
+     "Kalihim ng Interyor",
+     "Kalihim ng Paggawa",
+     "Kalihim ng Estado",
+     "Kalihim ng Transportasyon",
+     "Kalihim ng Tesorerya",
+     "Kalihim ng mga Gawain ng mga Beterano",
+     "Abugado Heneral",
+     "Pangalawang Pangulo"
+    ]
+   },
+   "37": {
+    "q": "Ano ang ginagawa ng sangay na panghukuman?",
+    "a": [
+     "nirerepaso ang mga batas",
+     "ipinaliliwanag ang mga batas",
+     "nilulutas ang mga pagtatalo (hindi pagkakasundo)",
+     "ipinapasiya kung ang isang batas ay labag sa Konstitusyon"
+    ]
+   },
+   "38": {
+    "q": "Ano ang pinakamataas na hukuman sa Estados Unidos?",
+    "a": [
+     "ang Korte Suprema"
+    ]
+   },
+   "39": {
+    "q": "Ilan ang mga mahistrado sa Korte Supreme?",
+    "a": [
+     "Bisitahin ang uscis.gov/citizenship/testupdates para sa bilang ng mga mahistrado sa Korte Suprema."
+    ]
+   },
+   "40": {
+    "q": "Sino ang Punong Mahistrado ng Estados Unidos ngayon?",
+    "a": [
+     "Bisitahin ang uscis.gov/citizenship/testupdates para sa pangalan ng Punong Mahistrado ng Estados Unidos."
+    ]
+   },
+   "41": {
+    "q": "Sa ilalim ng ating Konstitusyo, ang ilang kapangyarihan ay nasa pederal na pamahalaan. Ano ang isang",
+    "a": [
+     "maglimbag ng pera",
+     "magdeklara ng digmaan",
+     "bumuo ng isang armi",
+     "gumawa ng mga kasunduan"
+    ]
+   },
+   "42": {
+    "q": "Sa ilalim ng ating Konstitusyon, ang ilang kapangyarihan ay nasa mga estado. Ano ang isang",
+    "a": [
+     "magkaloob ng pag-aaral at edukasyon",
+     "magkaloob ng proteksiyon (pulisya)",
+     "magkaloob ng kaligtasan (mga kagawaran ng bumbero)",
+     "magbigay ng lisensiya para sa pagmamaneho",
+     "mag-aproba ng pagsosona at paggamit ng lupa"
+    ]
+   },
+   "43": {
+    "q": "Sino ang Gobernador na iyong estado ngayon?",
+    "a": [
+     "Ang mga sagot ay magkakaiba. [Ang mga residente ng District of Columbia ay dapat sumagot na ang D.C."
+    ]
+   },
+   "44": {
+    "q": "Ano ang kapital ng iyong estado?*",
+    "a": [
+     "Ang mga sagot ay magkakaiba. [Ang mga residente ng District of Columbia ay dapat sumagot na ang D.C."
+    ]
+   },
+   "45": {
+    "q": "Ano ang dalawang pangunahing partidong pampulitika sa Estados Unidos?*",
+    "a": [
+     "Democratic at Republican"
+    ]
+   },
+   "46": {
+    "q": "Ano ang partidong pampulitika ng Pangulo ngayon?",
+    "a": [
+     "Bisitahin ang uscis.gov/citizenship/testupdates para sa partidong pampulitika ng Presidente."
+    ]
+   },
+   "47": {
+    "q": "Ano ang pangalan ng Ispiker ng Kapulungan ng mga Kinatawan?",
+    "a": [
+     "Bisitahin ang uscis.gov/citizenship/testupdates para sa pangalan ng Tagapagsalita ng Kapulungan ng mga"
+    ]
+   },
+   "48": {
+    "q": "May apat na susog sa Konstitusyon tungkol sa kung sino ang makakaboto. Ilarawan ang isa sa mga ito.",
+    "a": [
+     "Mga mamamayang labingwalong (18) taong gulang at mas matanda (ay makakaboto).",
+     "Hindi mo kailangang magbayad (ng isang poll tax) upang makaboto.",
+     "Sinumang mamamayan ay makakaboto. (Ang mga babae at mga lalaki ay makakaboto.)",
+     "Isang lalaking mamamayan ng anumang lahi (ay makakaboto)."
+    ]
+   },
+   "49": {
+    "q": "Ano ang isang responsibilidad na para lamang sa mga mamamayan ng Estados Unidos?*",
+    "a": [
+     "magsilbi sa isang hurado",
+     "bumoto sa isang pederal na halalan"
+    ]
+   },
+   "50": {
+    "q": "Sabihin ang isang karapatan na para lamang sa mga mamamayan ng Estados Unidos.",
+    "a": [
+     "bumoto sa isang pederal na halalan",
+     "kumandidato para sa pederal na katungkulan"
+    ]
+   },
+   "51": {
+    "q": "Ano ang dalawang karapatan ng bawat isang naninirahan sa Estados Unidos?",
+    "a": [
+     "kalayaang magpahayag",
+     "kalayaang magsalita",
+     "kalayaang magtipun-tipon",
+     "kalayaang magpetisyon sa pamahalaan",
+     "kalayaang mamili ng relihiyon",
+     "karapatang magdala ng armas"
+    ]
+   },
+   "52": {
+    "q": "Katapatan sa ano ang ipinapakita kapag sinasabi natin ang Pledge of Allegiance?",
+    "a": [
+     "sa Estados Unidos",
+     "sa bandera"
+    ]
+   },
+   "53": {
+    "q": "Ano ang isang pangako na ginagawa mo kapag ikaw ay naging mamamayan ng Estados Unidos?",
+    "a": [
+     "isuko ang katapatan sa ibang mga bansa",
+     "ipagtanggol ang Konstitusyon at mga batas ng Estados Unidos",
+     "sundin ang mga batas ng Estados Unidos",
+     "maglingkod sa militar ng Estados Unidos (kung kailangan)",
+     "maglingkod (gumawa ng mahalagang trabaho para sa bansa (kung kailangan)",
+     "maging matapat sa Estados Unidos"
+    ]
+   },
+   "54": {
+    "q": "Ilang taon kailangan ang mga mamamayan upang makaboto para sa Pangulo?*",
+    "a": [
+     "labingwalong (18) taong gulang at mas matanda"
+    ]
+   },
+   "55": {
+    "q": "Ano ang dalawang paraan na ang mga Amerikano ay maaaring lumahok sa kanilang demokrasya?",
+    "a": [
+     "bumoto",
+     "sumapi sa isang partidong pampulitika",
+     "tumulong sa isang kampanya",
+     "sumapi sa isang sibikong grupo",
+     "sumapi sa isang grupong pangkomunidad",
+     "bigyan ang isang inihalal na opisyal ng iyong opinyon sa isang isyu",
+     "tawagan ang mga Senador at Kinatawan",
+     "pampublikong suportahan o salungatin ang isang isyu o patakaran",
+     "kumandidato para sa katungkulan",
+     "sumulat sa isang pahayagan"
+    ]
+   },
+   "56": {
+    "q": "Ano ang huling araw na maaari mong ipadala ang pederal na income tax forms?*",
+    "a": [
+     "Abril 15"
+    ]
+   },
+   "57": {
+    "q": "Kailangan dapat magparehistro ang lahat ng mga lalaki sa Selective Service?",
+    "a": [
+     "sa edad na labingwalo (18)",
+     "sa pagitan ng labingwalo (18) at dalawamp’t-anim (26)"
+    ]
+   },
+   "58": {
+    "q": "Ano ang isang dahilan kung bakit pumunta sa Amerika ang mga colonist?",
+    "a": [
+     "kalayaan",
+     "kalayaang pampulitika",
+     "kalayaan sa relihiyon",
+     "pagkakataong pangkabuhayan",
+     "ipraktis ang kanilang relihiyon",
+     "tumakas sa pag-uusig"
+    ]
+   },
+   "59": {
+    "q": "Sino ang nanirahan sa Amerika bago dumating ang mga Europeo?",
+    "a": [
+     "Mga Amerikanong Indiyan",
+     "Mga Katutubong Amerikano"
+    ]
+   },
+   "60": {
+    "q": "Anong grupo ng mga tao ang dinala sa Amerika at ipinagbili bilang mga alipin?",
+    "a": [
+     "Mga Aprikano",
+     "mga tao mula sa Aprika"
+    ]
+   },
+   "61": {
+    "q": "Bakit nilabanan ng mga colonist ang British?",
+    "a": [
+     "dahil sa mga matataas na buwis (pagbubuwis nang walang pagkatawan)",
+     "dahil ang armi ng British ay tumigil sa kanilang mga bahay (kumakain, naninirahan)",
+     "dahil wala silang sariling pamahalaan"
+    ]
+   },
+   "62": {
+    "q": "Sino ang sumulat ng Deklarasyon ng Kalayaan?",
+    "a": [
+     "(Thomas) Jefferson"
+    ]
+   },
+   "63": {
+    "q": "Kailan ipinagtibay ang Deklarasyon ng Kalayaan?",
+    "a": [
+     "Hulyo 4, 1776"
+    ]
+   },
+   "64": {
+    "q": "May 13 orihinal na estado. Magsabi ng tatlo.",
+    "a": [
+     "New Hampshire",
+     "Massachusetts",
+     "Rhode Island",
+     "Connecticut",
+     "New York",
+     "New Jersey",
+     "Pennsylvania",
+     "Delaware",
+     "Maryland",
+     "Virginia",
+     "North Carolina",
+     "South Carolina",
+     "Georgia"
+    ]
+   },
+   "65": {
+    "q": "Ano ang nangyari sa Kombensiyon para sa Konstitusyon?",
+    "a": [
+     "Ang Konstitusyon ay isinulat.",
+     "Isinulat ng mga Tagapagtatag na Ama ang Konstitusyon."
+    ]
+   },
+   "66": {
+    "q": "Kailan isinulat ang Konstitusyon?",
+    "a": [
+     "1787"
+    ]
+   },
+   "67": {
+    "q": "Ang mga Pederalistang Papel ay sumuporta sa pagpasa ng Konstitusyon. Tukuyin ang isa sa mga",
+    "a": [
+     "(James) Madison",
+     "(Alexander) Hamilton",
+     "(John) Jay",
+     "Publius"
+    ]
+   },
+   "68": {
+    "q": "Ano ang isang bagay na sikat si Benjamin Franklin?",
+    "a": [
+     "diplomat ng Estados Unidos",
+     "pinakamatandang miyembro ng Kombensiyon para sa Konstitusyon",
+     "unang Postmaster General ng Estados Unidos",
+     "sumulat ng “Poor Richard’s Almanac”",
+     "sinimulan ang mga unang libreng aklatan"
+    ]
+   },
+   "69": {
+    "q": "Sino ang “Ama ng Ating Bansa”?",
+    "a": [
+     "(George) Washington"
+    ]
+   },
+   "70": {
+    "q": "Sino ang unang Pangulo?*",
+    "a": [
+     "(George) Washington"
+    ]
+   },
+   "71": {
+    "q": "Anong teritoryo ang binili ng Estados Unidos mula sa France noong 1803?",
+    "a": [
+     "ang Louisiana Territory",
+     "Louisiana"
+    ]
+   },
+   "72": {
+    "q": "Magsabi ng isang digmaan na nakipaglaban ang Estados Unidos noong mga taon ng 1800.",
+    "a": [
+     "Digmaan ng 1812",
+     "Digmaang Meksikano-Amerikano",
+     "Digmaang Sibil",
+     "Digmang Espanyol-Amerikano"
+    ]
+   },
+   "73": {
+    "q": "Tukuyin ang digmaan ng Estados sa pagitan ng Hilaga at Timog.",
+    "a": [
+     "ang Digmaang Sibil",
+     "ang Digmaan sa pagitan ng mga Estado"
+    ]
+   },
+   "74": {
+    "q": "Sabihin ang isang problema na humantong sa Digmaang Sibil.",
+    "a": [
+     "pang-aalipin",
+     "mga dahilang pangkabuhayan",
+     "mga karapatan ng estado"
+    ]
+   },
+   "75": {
+    "q": "Ano ang isang mahalagang bagay na ginawa ni Abraham Lincoln?*",
+    "a": [
+     "pinalaya ang mga alipin (Proklamasyon ng Paglaya)",
+     "iniligtas(o pinangalagaan) ang Union",
+     "pinamunuan ang Estados Unidos sa Digmaang Sibil"
+    ]
+   },
+   "76": {
+    "q": "Ano ang ginawa ng Proklamasyon ng Paglaya?",
+    "a": [
+     "pinalaya ang mga alipin",
+     "pinalaya ang mga alipin sa Confederacy",
+     "pinalaya ang mga alipin sa mga estadong Confederate",
+     "pinalaya ang alipin sa karamihan ng mga estado sa Timog"
+    ]
+   },
+   "77": {
+    "q": "Ano ang ginawa ni Susan B. Anthony?",
+    "a": [
+     "nakipaglaban para sa mga karapatan ng mga babae",
+     "nakipaglaban para sa mga karapatang sibil"
+    ]
+   },
+   "78": {
+    "q": "Sabihin ang isang digmaan na nakipaglaban ang Estados Unidos noong 1900s.*",
+    "a": [
+     "Unang Digmaang Pandaigdig",
+     "Ikalawang Digmaang Pandaigdig",
+     "Digmaan sa Korea",
+     "Digmaan sa Vietnam",
+     "Digmaan sa (Persian) Gulf"
+    ]
+   },
+   "79": {
+    "q": "Sino ang Pangulo noong Unang Digmaang Pandaigdig?",
+    "a": [
+     "(Woodrow) Wilson"
+    ]
+   },
+   "80": {
+    "q": "Sino ang Pangulo sa panahon ng Great Depression at Ikalawang Digmaang Pandaigdig?",
+    "a": [
+     "(Franklin) Roosevelt"
+    ]
+   },
+   "81": {
+    "q": "Sino ang nakalaban ng Estados Unidos noong Ikalawang Digmaang Pandaigdig?",
+    "a": [
+     "Japan, Germany, at Italy"
+    ]
+   },
+   "82": {
+    "q": "Bago siya naging Pangulo, si Eisenhower ay isang heneral. Sa anong digmaan siya nakipaglaban?",
+    "a": [
+     "Ikalawang Digmaang Pandaigdig"
+    ]
+   },
+   "83": {
+    "q": "Sa panahon ng Cold War, ano ang pangunahing inaalala ng Estados Unidos?",
+    "a": [
+     "Komunismo"
+    ]
+   },
+   "84": {
+    "q": "Anong kilusan ang nagtangkang tapusin ang diskriminasyon sa lahi?",
+    "a": [
+     "mga karapatang sibil (kilusan)"
+    ]
+   },
+   "85": {
+    "q": "Ano ang ginawa ni Martin Luther King, Jr.?*",
+    "a": [
+     "nakipaglaban para sa mga karapatang sibil",
+     "kumilos para sa pagkakapantay-pantay para sa lahat ng mga Amerikano"
+    ]
+   },
+   "86": {
+    "q": "Anong malaking pangyayari ang nangyari noong Setyembre 11, 2001, sa Estados Unidos?",
+    "a": [
+     "Inatake ng mga terorista ang Estados Unidos."
+    ]
+   },
+   "87": {
+    "q": "Magsabi ng isang tribo ng Amerikanong Indiyan sa Estados Unidos.",
+    "a": [
+     "Cherokee",
+     "Navajo",
+     "Sioux",
+     "Chippewa",
+     "Choctaw",
+     "Pueblo",
+     "Apache",
+     "Iroquois",
+     "Creek",
+     "Blackfeet",
+     "Seminole",
+     "Cheyenne",
+     "Arawak",
+     "Shawnee",
+     "Mohegan",
+     "Huron",
+     "Oneida",
+     "Lakota",
+     "Crow",
+     "Teton",
+     "Hopi",
+     "Inuit"
+    ]
+   },
+   "88": {
+    "q": "Magsabi ng isa sa dalawang pinakamahabang ilog sa Estados Unidos.",
+    "a": [
+     "Missouri (River)",
+     "Mississippi (River)"
+    ]
+   },
+   "89": {
+    "q": "Anong karagatan ang nasa West Coast ng Estados Unidos?",
+    "a": [
+     "Pacific (Ocean)"
+    ]
+   },
+   "90": {
+    "q": "Anong karagatan ang nasa East Coast ng Estados Unidos?",
+    "a": [
+     "Atlantic (Ocean)"
+    ]
+   },
+   "91": {
+    "q": "Magsabi ng isang teritoryo ng Estados Unidos.",
+    "a": [
+     "Puerto Rico",
+     "U.S. Virgin Islands",
+     "American Samoa",
+     "Northern Mariana Islands",
+     "Guam"
+    ]
+   },
+   "92": {
+    "q": "Magsabi ng isang estado na naghahangga sa Canada.",
+    "a": [
+     "Maine",
+     "New Hampshire",
+     "Vermont",
+     "New York",
+     "Pennsylvania",
+     "Ohio",
+     "Michigan",
+     "Minnesota",
+     "North Dakota",
+     "Montana",
+     "Idaho",
+     "Washington",
+     "Alaska"
+    ]
+   },
+   "93": {
+    "q": "Magsabi ng isang estado na naghahangga sa Mexico.",
+    "a": [
+     "California",
+     "Arizona",
+     "New Mexico",
+     "Texas"
+    ]
+   },
+   "94": {
+    "q": "Ano ang kapital ng Estados Unidos?*",
+    "a": [
+     "Washington, D.C."
+    ]
+   },
+   "95": {
+    "q": "Nasaan ang Istatwa ng Kalayaan?*",
+    "a": [
+     "New York (Harbor)",
+     "Liberty Island"
+    ]
+   },
+   "96": {
+    "q": "Bakit may 13 guhit ang bandera?",
+    "a": [
+     "dahil may 13 orihinal na colony",
+     "dahil ang mga guhit ay kumakatawan sa mga orihinal na colony"
+    ]
+   },
+   "97": {
+    "q": "Bakit may 50 bituin ang bandera?*",
+    "a": [
+     "dahil may isang bituin para sa bawat estado",
+     "dahil ang bawat bituin ay kumakatawan sa isang estado",
+     "dahil may 50 estado"
+    ]
+   },
+   "98": {
+    "q": "Ano ang tawag sa pambansang awit?",
+    "a": [
+     "The Star-Spangled Banner"
+    ]
+   },
+   "99": {
+    "q": "Kailan tayo nagdiriwang ng Araw ng Kalayaan?*",
+    "a": [
+     "Hulyo 4"
+    ]
+   },
+   "100": {
+    "q": "Magsabi ng dalawang pambansang Piyesta Opisyal ng Estados Unidos.",
+    "a": [
+     "Bagong Taon",
+     "Kaarawan ni Martin Luther King, Jr.",
+     "Presidents’ Day",
+     "Memorial Day",
+     "Araw ng Kalayaan",
+     "Araw ng Manggagawa",
+     "Columbus Day",
+     "Araw ng mga Beterano",
+     "Araw ng Pasasalamat",
+     "Pasko",
+     "Juneteenth"
+    ]
+   }
+  },
+  "vi": {
+   "1": {
+    "q": "Luật cao nhất của quốc gia là gì?",
+    "a": [
+     "Hiến Pháp"
+    ]
+   },
+   "2": {
+    "q": "Hiến Pháp có mục đích gì?",
+    "a": [
+     "thiết lập chánh phủ",
+     "mô tả tổ chức chánh phủ",
+     "bảo vệ các quyền căn bản của người dân Hoa Kỳ"
+    ]
+   },
+   "3": {
+    "q": "Ý tưởng tự quản trị nằm trong ba chữ đầu tiên của Hiến Pháp. Các chữ này là những chữ nào?",
+    "a": [
+     "Chúng tôi người dân (We the People)"
+    ]
+   },
+   "4": {
+    "q": "Tu chính án là gì?",
+    "a": [
+     "một sự thay đổi (trong Hiến Pháp)",
+     "một sự thêm (vào Hiến Pháp)"
+    ]
+   },
+   "5": {
+    "q": "Ta gọi mười tu chính đầu tiên vào Hiến Pháp là gì?",
+    "a": [
+     "Luật Dân Quyền"
+    ]
+   },
+   "6": {
+    "q": "Kể ra Một quyền hoặc một tự do trong Tu Chính Án Đầu Tiên (First Amendment)?*",
+    "a": [
+     "tự do ngôn luận",
+     "tự do tôn giáo",
+     "tự do hội họp",
+     "tự do báo chí",
+     "tự do thỉnh nguyện chánh phủ"
+    ]
+   },
+   "7": {
+    "q": "Hiến Pháp có bao nhiêu tu chính án?",
+    "a": [
+     "hai mươi bảy (27)"
+    ]
+   },
+   "8": {
+    "q": "Bản Tuyên Ngôn Độc Lập có ý nghĩa gì?",
+    "a": [
+     "thông báo nền độc lập của chúng ta (khỏi Anh Quốc)",
+     "tuyên cáo nền độc lập của chúng ta (khỏi Anh Quốc)",
+     "cho biết Hoa Kỳ đã tự do (khỏi Anh Quốc)"
+    ]
+   },
+   "9": {
+    "q": "Kể ra Hai quyền trong bản Bản Tuyên Ngôn Độc Lập?",
+    "a": [
+     "quyền sống",
+     "quyền tự do",
+     "quyền theo đuổi hạnh phúc"
+    ]
+   },
+   "10": {
+    "q": "Tự do tôn giáo là gì?",
+    "a": [
+     "Bạn có thể theo bất cứ tôn giáo nào, hoặc không theo tôn giáo nào."
+    ]
+   },
+   "11": {
+    "q": "Hệ thống kinh tế của Hoa Kỳ gọi là gì?*",
+    "a": [
+     "kinh tế tư bản",
+     "kinh tế thị trường"
+    ]
+   },
+   "12": {
+    "q": "“Thượng tôn luật pháp” là gì?",
+    "a": [
+     "Mọi người đều phải tuân theo luật pháp.",
+     "Cả các người lãnh đạo đều phải tuân theo luật pháp.",
+     "Nhà cầm quyền phải tuân theo luật pháp.",
+     "Không ai được ở trên pháp luật cả."
+    ]
+   },
+   "13": {
+    "q": "Cho biết một ngành hay phần của công quyền.*",
+    "a": [
+     "Quốc Hội",
+     "lập pháp",
+     "Tổng Thống",
+     "hành pháp",
+     "các tòa án",
+     "tư pháp"
+    ]
+   },
+   "14": {
+    "q": "Cách nào ngăn cản một ngành công quyền trở thành quá mạnh?",
+    "a": [
+     "kiểm soát lẫn nhau",
+     "phân quyền"
+    ]
+   },
+   "15": {
+    "q": "Ai phụ trách hành pháp?",
+    "a": [
+     "Tổng Thống"
+    ]
+   },
+   "16": {
+    "q": "Ai làm luật liên bang?",
+    "a": [
+     "Quốc Hội",
+     "Thượng và Hạ Nghị Viện",
+     "Ngành Lập Pháp (của Liên Bang hay Quốc Gia)"
+    ]
+   },
+   "17": {
+    "q": "Hai phần của Quốc Hội Hoa Kỳ là gì?*",
+    "a": [
+     "Thượng và Hạ Nghị Viện"
+    ]
+   },
+   "18": {
+    "q": "Có bao nhiêu Thượng Nghị Sĩ Liên Bang?",
+    "a": [
+     "một trăm (100)"
+    ]
+   },
+   "19": {
+    "q": "Chúng ta bầu Thượng Nghị Sĩ cho bao nhiêu năm?",
+    "a": [
+     "sáu (6)"
+    ]
+   },
+   "20": {
+    "q": "Ai là một trong những Thượng Nghị Sĩ Liên Bang của bạn?*",
+    "a": [
+     "Câu trả lời thay đổi tùy tiểu bang. [Cư dân ở thủ đô Washington, D.C. và cư dân ở các lãnh thổ Hoa Kỳ trả"
+    ]
+   },
+   "21": {
+    "q": "Hạ-Nghị-Viện có bao nhiêu dân biểu?",
+    "a": [
+     "bốn trăm ba mươi lăm (435)"
+    ]
+   },
+   "22": {
+    "q": "Chúng ta bầu dân biểu cho mấy năm?",
+    "a": [
+     "hai năm (2)"
+    ]
+   },
+   "23": {
+    "q": "Cho biết tên dân biểu của bạn.",
+    "a": [
+     "Câu trả lời sẽ thay đổi tùy nơi. [Cư dân ở các nơi có Đại Biểu “không có quyền biểu quyết” hoặc Đại Biểu"
+    ]
+   },
+   "24": {
+    "q": "Thượng-nghị-sĩ đại diện ai?",
+    "a": [
+     "Tất cả người dân trong tiểu bang"
+    ]
+   },
+   "25": {
+    "q": "Tại sao có những tiểu bang có nhiều đại biểu hơn các tiểu bang khác?",
+    "a": [
+     "(Vì) dân số tiểu bang đó",
+     "(Vì) tiểu bang đó đông dân hơn",
+     "(Vì) một số tiểu bang đông dân hơn tiểu bang khác"
+    ]
+   },
+   "26": {
+    "q": "Nhiệm kỳ Tổng Thống là mấy năm?",
+    "a": [
+     "Bốn (4) năm"
+    ]
+   },
+   "27": {
+    "q": "Bầu Tổng Thống vào tháng nào?*",
+    "a": [
+     "Tháng Mười Một"
+    ]
+   },
+   "28": {
+    "q": "Hiện nay tên Tổng Thống Hoa Kỳ là gì?*",
+    "a": [
+     "Xin ghé thăm trang uscis.gov/citizenship/testupdates để biết tên của Tổng Thống Hoa Kỳ."
+    ]
+   },
+   "29": {
+    "q": "Hiện nay tên Phó Tổng Thống Hoa Kỳ là gì?",
+    "a": [
+     "Xin ghé thăm trang uscis.gov/citizenship/testupdates để biết tên của Phó Tổng Thống Hoa Kỳ."
+    ]
+   },
+   "30": {
+    "q": "Nếu Tổng Thống không còn làm việc được nữa, ai sẽ thay thế làm Tổng Thống?",
+    "a": [
+     "Phó Tổng Thống"
+    ]
+   },
+   "31": {
+    "q": "Nếu cả Tổng Thống và Phó Tổng Thống không còn làm việc được nữa, ai sẽ thay thế?",
+    "a": [
+     "Chủ Tịch Hạ Nghị Viện"
+    ]
+   },
+   "32": {
+    "q": "Ai là Tổng Tư Lệnh quân đội?",
+    "a": [
+     "Tổng Thống"
+    ]
+   },
+   "33": {
+    "q": "Ai sẽ ký dự thảo luật thành luật?",
+    "a": [
+     "Tổng Thống"
+    ]
+   },
+   "34": {
+    "q": "Ai có quyền phủ quyết các dự luật?",
+    "a": [
+     "Tổng Thống"
+    ]
+   },
+   "35": {
+    "q": "Nội các của Tổng Thống làm gì?",
+    "a": [
+     "Cố vấn cho Tổng Thống"
+    ]
+   },
+   "36": {
+    "q": "Kể ra Hai chức vụ trong hàng nội các.",
+    "a": [
+     "Bộ Trưởng Canh Nông",
+     "Bộ Trưởng Thương Mại",
+     "Bộ Trưởng Quốc Phòng",
+     "Bộ Trưởng Giáo Dục",
+     "Bộ Trưởng Năng Lượng",
+     "Bộ Trưởng Y Tế và Phục Vụ Nhân Sinh",
+     "Bộ Trưởng Nội An",
+     "Bộ Trưởng Gia Cư và Phát Triển Đô Thị",
+     "Bộ Trưởng Nội Vụ",
+     "Bộ Trưởng Lao Động",
+     "Bộ Trưởng Ngoại Giao",
+     "Bộ Trưởng Giao Thông",
+     "Bộ Trưởng Ngân Khố hay Tài Chính",
+     "Bộ Trưởng Cựu Chiến Binh",
+     "Bộ Trưởng Tư Pháp",
+     "Phó Tổng Thống"
+    ]
+   },
+   "37": {
+    "q": "Ngành tư pháp làm gì?",
+    "a": [
+     "duyệt lại luật lệ",
+     "cắt nghĩa luật lệ",
+     "giải quyết tranh cãi (bất hòa)",
+     "quyết định xem luật có đi ngược lại hiến pháp không"
+    ]
+   },
+   "38": {
+    "q": "Tòa án cao nhất ở Hoa Kỳ là gì?",
+    "a": [
+     "Tối Cao Pháp Viện"
+    ]
+   },
+   "39": {
+    "q": "Có bao nhiêu thẩm phán ở Tối Cao Pháp Viện?",
+    "a": [
+     "Xin ghé thăm trang uscis.gov/citizenship/testupdates để biết số Thẩm Phán của Tòa Án Tối Cao Pháp Viện."
+    ]
+   },
+   "40": {
+    "q": "Ai đang là Chủ Tịch Tối Cao Pháp Viện?",
+    "a": [
+     "Xin ghé thăm trang uscis.gov/citizenship/testupdates để biết tên của Chánh Án Tòa Án Tối Cao Pháp Viện"
+    ]
+   },
+   "41": {
+    "q": "Theo Hiến Pháp, chánh phủ liên bang có một số quyền. Một trong các quyền của chánh phủ liên bang là?",
+    "a": [
+     "in tiền",
+     "tuyên chiến",
+     "lập quân đội",
+     "ký các hòa ước"
+    ]
+   },
+   "42": {
+    "q": "Theo Hiến Pháp, các tiểu bang có một số quyền. Một trong những quyền này là gì?",
+    "a": [
+     "cung cấp trường học và giáo dục",
+     "bảo vệ dân chúng (cảnh sát)",
+     "bảo vệ an toàn (các sở cứu hỏa)",
+     "cấp bằng lái xe",
+     "chia vùng và chấp thuận cách xử dụng đất đai"
+    ]
+   },
+   "43": {
+    "q": "Thống Đốc tiểu bang của bạn tên gì?",
+    "a": [
+     "Câu trả lời tùy tiểu bang. [Cư dân vùng thủ đô Washington, D.C. phải trả lời là vùng thủ đô DC không có"
+    ]
+   },
+   "44": {
+    "q": "Thủ phủ của tiểu bang bạn tên gì?*",
+    "a": [
+     "Câu trả lời tùy theo tiểu bang. [Cư dân vùng thủ đô Washington, D.C. phải trả lời là vùng DC không phải"
+    ]
+   },
+   "45": {
+    "q": "Hai đảng chính của Hoa Kỳ là gì?*",
+    "a": [
+     "Dân Chủ và Cộng Hòa"
+    ]
+   },
+   "46": {
+    "q": "Đảng của Tổng Thống hiện tại là đảng nào?",
+    "a": [
+     "Xin ghé thăm trang uscis.gov/citizenship/testupdates để biết thông tin về chính đảng của Tổng Thống"
+    ]
+   },
+   "47": {
+    "q": "Chủ Tịch Hạ Viện hiện thời tên gì?",
+    "a": [
+     "Xin ghé thăm trang uscis.gov/citizenship/testupdates để biết tên của Chủ Tịch Hạ viện Dân Biểu Hoa Kỳ."
+    ]
+   },
+   "48": {
+    "q": "Có bốn tu chính án Hiến Pháp về việc ai có quyền bầu cử. Kể ra Một trong các thứ đó.",
+    "a": [
+     "Công dân mười tám (18) tuổi và hơn (được đi bầu).",
+     "Không phải trả (thuế bầu cử) để được bầu.",
+     "Bất cứ công dân nào cũng được bầu (phụ nữ và nam giới đều được bầu).",
+     "Nam giới của bất cứ chủng tộc nào (cũng đều được bầu)."
+    ]
+   },
+   "49": {
+    "q": "Một trong các bổn phận chỉ dành riêng cho công dân Hoa Kỳ là gì?*",
+    "a": [
+     "phục vụ trong bồi thẩm đoàn",
+     "đi bầu trong bầu cử liên bang"
+    ]
+   },
+   "50": {
+    "q": "Cho biết một quyền của riêng công dân Hoa Kỳ.",
+    "a": [
+     "tham gia bầu cử cấp liên bang",
+     "ứng cử chức vụ liên bang"
+    ]
+   },
+   "51": {
+    "q": "Cho biết hai quyền của mỗi người sống ở Hoa Kỳ?",
+    "a": [
+     "tự do phát biểu ý kiến",
+     "tự do ngôn luận",
+     "tự do hội họp",
+     "tự do thỉnh nguyện chính quyền",
+     "tự do tín ngưỡng",
+     "quyền mang vũ khí tự vệ"
+    ]
+   },
+   "52": {
+    "q": "Khi nói Lời Tuyên Thệ Trung Thành (Pledge of Allegiance), chúng ta chứng tỏ sự trung thành với cái gì?",
+    "a": [
+     "Hoa Kỳ",
+     "Lá cờ"
+    ]
+   },
+   "53": {
+    "q": "Khi trở thành công dân Hoa Kỳ, một trong những lời hứa của bạn là gì?",
+    "a": [
+     "từ bỏ sự trung thành với các quốc gia khác",
+     "bảo vệ Hiến Pháp và luật lệ Hoa Kỳ",
+     "tuân hành luật lệ của Hoa Kỳ",
+     "phục vụ trong quân đội Hoa Kỳ (nếu cần)",
+     "phục vụ (công việc quan trọng cho) Hoa Kỳ (nếu cần)",
+     "trung thành với quốc gia Hoa Kỳ"
+    ]
+   },
+   "54": {
+    "q": "Công dân phải bao nhiêu tuổi mới được bầu Tổng Thống?*",
+    "a": [
+     "Mười Tám (18) và hơn"
+    ]
+   },
+   "55": {
+    "q": "Có hai cách công dân Hoa Kỳ có thể tham dự vào nền dân chủ là các cách nào?",
+    "a": [
+     "bầu cử",
+     "tham gia một đảng phái chính trị",
+     "tham dự vào một cuộc vận động tranh cử",
+     "tham dự vào một nhóm hoạt động công dân",
+     "tham dự vào một nhóm hoạt động cộng đồng",
+     "phát biểu ý kiến về một vấn đề với một vị dân cử",
+     "gọi điện thoại cho nghị sĩ và dân biểu",
+     "công khai ủng hộ hoặc phản đối một vấn đề hay chính sách nào đó",
+     "tranh cử",
+     "góp ý kiến trên một tờ báo"
+    ]
+   },
+   "56": {
+    "q": "Ngày cuối cùng có thể nạp mẫu khai thuế cho liên bang là?*",
+    "a": [
+     "15 Tháng Tư"
+    ]
+   },
+   "57": {
+    "q": "Khi nào tất cả nam giới phải ghi tên cho Sở Quân Vụ (Selective Service)?",
+    "a": [
+     "ở tuổi mười tám (18)",
+     "ở giữa tuổi mười tám (18) và hai mươi sáu (26)"
+    ]
+   },
+   "58": {
+    "q": "Một trong những lý do khiến người di dân thời thuộc địa tới Mỹ Châu là gì?",
+    "a": [
+     "tự do",
+     "tự do chính trị",
+     "tự do tôn giáo",
+     "cơ hội kinh tế",
+     "hành xử tôn giáo của mình",
+     "tránh sự áp bức"
+    ]
+   },
+   "59": {
+    "q": "Những ai sống tại Mỹ trước khi người Âu Châu tới?",
+    "a": [
+     "người da đỏ Mỹ Châu",
+     "thổ dân Mỹ Châu"
+    ]
+   },
+   "60": {
+    "q": "Nhóm người nào được mang tới Mỹ Châu và bán làm nô lệ?",
+    "a": [
+     "người Phi Châu",
+     "người từ Phi Châu"
+    ]
+   },
+   "61": {
+    "q": "Tại sao những người di dân thời thuộc địa chống lại người Anh?",
+    "a": [
+     "vì thuế má cao quá (phải đóng thuế mà không có người đại diện)",
+     "vì quân đội Anh đồn trú trong nhà của họ (ở trọ, làm trại binh)",
+     "vì người di dân thời thuộc địa không có chính quyền tự quản"
+    ]
+   },
+   "62": {
+    "q": "Ai viết Bản Tuyên Ngôn Độc Lập?",
+    "a": [
+     "(Thomas) Jefferson"
+    ]
+   },
+   "63": {
+    "q": "Bản Tuyên Ngôn Độc Lập được chấp nhận lúc nào?",
+    "a": [
+     "4 Tháng Bẩy 1776"
+    ]
+   },
+   "64": {
+    "q": "Có 13 tiểu bang nguyên thủy. Cho biết ba tiểu bang.",
+    "a": [
+     "New Hampshire",
+     "Massachusetts",
+     "Rhode Island",
+     "Connecticut",
+     "New York",
+     "New Jersey",
+     "Pennsylvania",
+     "Delaware",
+     "Maryland",
+     "Virginia",
+     "North Carolina",
+     "South Carolina",
+     "Georgia"
+    ]
+   },
+   "65": {
+    "q": "Việc gì xảy ra tại Đại Hội Lập Hiến (Constitutional Convention)?",
+    "a": [
+     "Soạn thảo Hiến Pháp.",
+     "Các nhà lập quốc soạn thảo Hiến Pháp."
+    ]
+   },
+   "66": {
+    "q": "Hiến Pháp được soạn thảo khi nào?",
+    "a": [
+     "1787"
+    ]
+   },
+   "67": {
+    "q": "Các bài tham luận gọi là Federalist Papers có mục đích hỗ trợ việc thông qua Hiến Pháp Hoa Kỳ. Kể tên",
+    "a": [
+     "(James) Madison",
+     "(Alexander) Hamilton",
+     "(John) Jay",
+     "Publius"
+    ]
+   },
+   "68": {
+    "q": "Một việc gì làm Benjamin Franklin nổi tiếng?",
+    "a": [
+     "nhà ngoại giao Hoa Kỳ",
+     "thành viên già nhất của Đại Hội Lập Hiến",
+     "Tổng Giám Đốc Bưu Điện đầu tiên của Hoa Kỳ",
+     "người viết cuốn lịch “Poor Richard’s Almanac”",
+     "khởi công xây các thư viện miễn phí đầu tiên của Hoa Kỳ"
+    ]
+   },
+   "69": {
+    "q": "Ai được gọi là cha đẻ của nước Mỹ?",
+    "a": [
+     "(George) Washington"
+    ]
+   },
+   "70": {
+    "q": "Ai là Tổng Thống đầu tiên?*",
+    "a": [
+     "(George) Washington"
+    ]
+   },
+   "71": {
+    "q": "Hoa Kỳ mua lãnh thổ nào của Pháp vào năm 1803?",
+    "a": [
+     "Lãnh Thổ Louisiana",
+     "Louisiana"
+    ]
+   },
+   "72": {
+    "q": "Nói tên một trong những cuộc chiến Hoa Kỳ tham dự thời 1800.",
+    "a": [
+     "Chiến tranh 1812",
+     "Chiến tranh Hoa Kỳ-Mễ-Tây-Cơ (Mexico)",
+     "Nội chiến",
+     "Chiến tranh Hoa Kỳ-Tây-Ban-Nha"
+    ]
+   },
+   "73": {
+    "q": "Tên gọi của cuộc chiến trên đất Hoa Kỳ giữa miền Bắc và miền Nam là gì.",
+    "a": [
+     "Nội chiến",
+     "Chiến tranh giữa các Tiểu Bang"
+    ]
+   },
+   "74": {
+    "q": "Cho biết một vấn đề đưa tới cuộc nội chiến.",
+    "a": [
+     "vấn đề nô lệ",
+     "các vấn đề kinh tế",
+     "quyền của các tiểu bang"
+    ]
+   },
+   "75": {
+    "q": "Một điều quan trọng mà Abraham Lincoln làm là gì?*",
+    "a": [
+     "giải phóng nô lệ (Tuyên Ngôn Giải Phóng)",
+     "giữ gìn (hoặc bảo tồn) đoàn kết Quốc Gia",
+     "lãnh đạo Hoa Kỳ trong Cuộc Nội Chiến"
+    ]
+   },
+   "76": {
+    "q": "Tuyên Ngôn Giải Phóng làm gì?",
+    "a": [
+     "giải phóng nô lệ",
+     "giải phóng nô lệ thuộc tập hợp (nhóm) các tiểu bang ly khai miền Nam",
+     "giải phóng nô lệ ở các tiểu bang miền Nam",
+     "giải phóng nô lệ ở đa số các tiểu bang miền Nam"
+    ]
+   },
+   "77": {
+    "q": "Bà Susan B. Anthony làm gì?",
+    "a": [
+     "tranh đấu cho quyền phụ nữ",
+     "tranh đấu cho dân quyền"
+    ]
+   },
+   "78": {
+    "q": "Cho biết một cuộc chiến mà Hoa Kỳ tham dự vào thập niên 1900.*",
+    "a": [
+     "Thế Chiến Thứ Nhất",
+     "Thế Chiến Thứ Hai",
+     "Chiến Tranh Cao Ly (Triều Tiên)",
+     "Chiến Tranh Việt Nam",
+     "Chiến tranh Vùng Vịnh (Ba Tư)"
+    ]
+   },
+   "79": {
+    "q": "Ai là Tổng Thống trong Thế Chiến Thứ Nhất?",
+    "a": [
+     "(Woodrow) Wilson"
+    ]
+   },
+   "80": {
+    "q": "Ai là Tổng Thống trong thời kỳ Khủng Hoảng Kinh Tế và Thế Chiến Thứ Hai?",
+    "a": [
+     "(Franklin) Roosevelt"
+    ]
+   },
+   "81": {
+    "q": "Trong Thế Chiến Thứ Hai, Hoa Kỳ chiến đấu chống các nước nào?",
+    "a": [
+     "Nhật Bản, Đức và Ý"
+    ]
+   },
+   "82": {
+    "q": "Trước khi trở thành Tổng Thống, Eisenhower là tướng lãnh. Ông ta đánh trận nào?",
+    "a": [
+     "Thế Chiến Thứ Hai"
+    ]
+   },
+   "83": {
+    "q": "Trong thời kỳ Chiến Tranh Lạnh, quan tâm chính của Hoa Kỳ là gì?",
+    "a": [
+     "Chủ Nghĩa Cộng Sản"
+    ]
+   },
+   "84": {
+    "q": "Phong trào nào tìm cách chấm dứt sự phân biệt chủng tộc?",
+    "a": [
+     "(phong trào) dân quyền"
+    ]
+   },
+   "85": {
+    "q": "Martin Luther King, Jr. đã làm gì?*",
+    "a": [
+     "tranh đấu cho dân quyền",
+     "hoạt động nhằm mang lại bình đẳng cho mọi người Mỹ"
+    ]
+   },
+   "86": {
+    "q": "Biến cố lớn lao nào xảy ra vào ngày 11 tháng 9 năm 2001 tại Hoa Kỳ?",
+    "a": [
+     "Bọn khủng bố tấn công Hoa Kỳ."
+    ]
+   },
+   "87": {
+    "q": "Kể tên một bộ lạc da đỏ tại Mỹ.",
+    "a": [
+     "Cherokee",
+     "Navajo",
+     "Sioux",
+     "Chippewa",
+     "Choctaw",
+     "Pueblo",
+     "Apache",
+     "Iroquois",
+     "Creek",
+     "Blackfeet",
+     "Seminole",
+     "Cheyenne",
+     "Arawak",
+     "Shawnee",
+     "Mohegan",
+     "Huron",
+     "Oneida",
+     "Lakota",
+     "Crow",
+     "Teton",
+     "Hopi",
+     "Inuit"
+    ]
+   },
+   "88": {
+    "q": "Cho biết một trong hai con sông dài nhất ở Hoa Kỳ.",
+    "a": [
+     "(Sông) Missouri",
+     "(Sông) Mississippi"
+    ]
+   },
+   "89": {
+    "q": "Biển nào ở bờ biển phía Tây Hoa Kỳ?",
+    "a": [
+     "Thái-Bình-Dương"
+    ]
+   },
+   "90": {
+    "q": "Biển nào ở bờ biển phía Đông Hoa Kỳ?",
+    "a": [
+     "Đại-Tây-Dương"
+    ]
+   },
+   "91": {
+    "q": "Cho biết một lãnh thổ hải ngoại của Hoa Kỳ.",
+    "a": [
+     "Puerto Rico",
+     "Quần Đảo Virgin",
+     "Đảo Samoa",
+     "Quần Đảo Bắc Mariana",
+     "Đảo Guam"
+    ]
+   },
+   "92": {
+    "q": "Cho biết một trong những tiểu bang ráp ranh Gia-Nã-Đại.",
+    "a": [
+     "Maine",
+     "New Hampshire",
+     "Vermont",
+     "New York",
+     "Pennsylvania",
+     "Ohio",
+     "Michigan",
+     "Minnesota",
+     "North Dakota",
+     "Montana",
+     "Idaho",
+     "Washington",
+     "Alaska"
+    ]
+   },
+   "93": {
+    "q": "Cho biết một trong những tiểu bang ráp ranh Mễ-Tây-Cơ.",
+    "a": [
+     "California",
+     "Arizona",
+     "New Mexico",
+     "Texas"
+    ]
+   },
+   "94": {
+    "q": "Thủ đô của Hoa Kỳ tên gì?*",
+    "a": [
+     "Washington, D.C."
+    ]
+   },
+   "95": {
+    "q": "Tượng Nữ Thần Tự Do ở đâu?*",
+    "a": [
+     "(Hải Cảng) Nữu Ước",
+     "Đảo Liberty"
+    ]
+   },
+   "96": {
+    "q": "Tại sao lá cờ Hoa Kỳ có 13 lằn gạch?",
+    "a": [
+     "bởi vì đã có 13 thuộc địa nguyên thủy",
+     "bởi vì các lằn này tượng trưng cho 13 thuộc địa nguyên thủy"
+    ]
+   },
+   "97": {
+    "q": "Tại sao lá cờ Hoa Kỳ có 50 ngôi sao?*",
+    "a": [
+     "bởi vì mỗi tiểu bang có một ngôi sao",
+     "bởi vì mỗi ngôi sao tượng trưng cho một tiểu bang",
+     "bởi vì có 50 tiểu bang"
+    ]
+   },
+   "98": {
+    "q": "Tựa của bài quốc ca Hoa Kỳ là gì?",
+    "a": [
+     "The Star-Spangled Banner"
+    ]
+   },
+   "99": {
+    "q": "Ngày nào là ngày Lễ Độc Lập?*",
+    "a": [
+     "4 Tháng Bẩy"
+    ]
+   },
+   "100": {
+    "q": "Cho biết hai ngày lễ quốc gia của Hoa Kỳ.",
+    "a": [
+     "Tết Tây",
+     "Ngày Sinh của Martin Luther King, Jr.",
+     "Ngày Các Tổng Thống",
+     "Lễ Chiến Sĩ Trận Vong (Memorial Day)",
+     "Lễ Độc Lập (Independence Day)",
+     "Lễ Lao Động (Labor Day)",
+     "Ngày Tưởng Niệm Columbus",
+     "Ngày Cựu Chiến Binh (Veterans Day)",
+     "Lễ Tạ Ơn (Thanksgiving)",
+     "Lễ Giáng Sinh",
+     "Ngày Juneteenth"
+    ]
+   }
+  },
+  "zh": {
+   "1": {
+    "q": "美國的最高法律是什麼？",
+    "a": [
+     "憲法"
+    ]
+   },
+   "2": {
+    "q": "憲法的作用是什麼？",
+    "a": [
+     "建立政府體制",
+     "定義政府",
+     "保護美國人的基本權利"
+    ]
+   },
+   "3": {
+    "q": "憲法的前三個字說明自治的概念 。這三個字是什麼？",
+    "a": [
+     "我們人民"
+    ]
+   },
+   "4": {
+    "q": "什麼是修正案？",
+    "a": [
+     "（憲法的）更正",
+     "（憲法的）補充"
+    ]
+   },
+   "5": {
+    "q": "憲法的前十項修正案稱為什麼？",
+    "a": [
+     "權利法案"
+    ]
+   },
+   "6": {
+    "q": "列舉憲法第一條修正案中的一項權利或自由 。*",
+    "a": [
+     "言論自由",
+     "宗教自由",
+     "集會結社的自由",
+     "出版自由",
+     "向政府請願的自由"
+    ]
+   },
+   "7": {
+    "q": "憲法有幾條修正案？",
+    "a": [
+     "二十七 (27) 條"
+    ]
+   },
+   "8": {
+    "q": "「獨立宣言」的作用是什麼？",
+    "a": [
+     "宣佈美國（脫離英國而）獨立",
+     "宣告美國（脫離英國而）獨立",
+     "表示美國（脫離英國而）獨立"
+    ]
+   },
+   "9": {
+    "q": "列舉「獨立宣言」中的兩項權利 。",
+    "a": [
+     "生命（的權利）",
+     "自由（的權利）",
+     "追求幸福（的權利）"
+    ]
+   },
+   "10": {
+    "q": "什麼是宗教自由？",
+    "a": [
+     "你可以信仰任何宗教，也可以不信仰任何宗教 。"
+    ]
+   },
+   "11": {
+    "q": "美國的經濟制度是什麼？*",
+    "a": [
+     "資本主義經濟",
+     "市場經濟"
+    ]
+   },
+   "12": {
+    "q": "「法治」是什麼？",
+    "a": [
+     "人人都應遵守法律 。",
+     "領導人必須遵守法律 。",
+     "政府必須遵守法律 。",
+     "沒有任何人在法律之上 。"
+    ]
+   },
+   "13": {
+    "q": "列舉政府體制的一個分支或部門 。*",
+    "a": [
+     "國會",
+     "立法部門",
+     "總統",
+     "行政部門",
+     "法院",
+     "司法部門"
+    ]
+   },
+   "14": {
+    "q": "什麼防止一個政府分支變得過於強大？",
+    "a": [
+     "制衡",
+     "權力分立"
+    ]
+   },
+   "15": {
+    "q": "誰負責行政部門？",
+    "a": [
+     "總統"
+    ]
+   },
+   "16": {
+    "q": "誰制定聯邦法律？",
+    "a": [
+     "國會",
+     "參議院及眾議院",
+     "（美國或國家）立法部門"
+    ]
+   },
+   "17": {
+    "q": "美國國會由哪兩個部分組成？*",
+    "a": [
+     "參議院與眾議院"
+    ]
+   },
+   "18": {
+    "q": "美國參議員有幾位？",
+    "a": [
+     "一百 (100) 位"
+    ]
+   },
+   "19": {
+    "q": "我們選出的美國參議員任職多少年？",
+    "a": [
+     "六 (6) 年"
+    ]
+   },
+   "20": {
+    "q": "您所在州的現任一位美國參議員的名字是什麼？*",
+    "a": [
+     "答案依所在州不同而異 。［住在哥倫比亞特區和美國領土的居民可答:哥倫比亞特區當地 （或應"
+    ]
+   },
+   "21": {
+    "q": "眾議院中有投票權的眾議員有幾位？",
+    "a": [
+     "四百三十五 (435) 位"
+    ]
+   },
+   "22": {
+    "q": "我們選出的美國眾議員任職多少年？",
+    "a": [
+     "兩 (2) 年"
+    ]
+   },
+   "23": {
+    "q": "列舉您所在選區的美國眾議員的名字 。",
+    "a": [
+     "答案依所在州不同而異 。［住在沒有投票權的美國領地當地代表或專員之應試者可以說明當"
+    ]
+   },
+   "24": {
+    "q": "美國參議員代表何人？",
+    "a": [
+     "其所在州的所有人民"
+    ]
+   },
+   "25": {
+    "q": "為什麼有些州的眾議員人數比其他州多？",
+    "a": [
+     "（由於）該州的人口",
+     "（由於）該州有更多人口",
+     "（由於）該州的人口比其他州多"
+    ]
+   },
+   "26": {
+    "q": "我們選出的總統任職多少年？",
+    "a": [
+     "四 (4) 年"
+    ]
+   },
+   "27": {
+    "q": "我們在哪一個月選總統？*",
+    "a": [
+     "十一月"
+    ]
+   },
+   "28": {
+    "q": "現任美國總統的名字是什麼？*",
+    "a": [
+     "浏览 uscis.gov/citizenship/testupdates 搜索美国总统的姓名。"
+    ]
+   },
+   "29": {
+    "q": "現任美國副總統的名字是什麼？",
+    "a": [
+     "浏览 uscis.gov/citizenship/testupdates 搜索美国副总统的姓名。"
+    ]
+   },
+   "30": {
+    "q": "如果總統不能視事，則由誰成為總統？",
+    "a": [
+     "副總統"
+    ]
+   },
+   "31": {
+    "q": "如果總統和副總統都不能視事，則由誰成為總統？",
+    "a": [
+     "眾議院議長"
+    ]
+   },
+   "32": {
+    "q": "誰是三軍統帥？",
+    "a": [
+     "總統"
+    ]
+   },
+   "33": {
+    "q": "誰簽署法案使之成為法律？",
+    "a": [
+     "總統"
+    ]
+   },
+   "34": {
+    "q": "誰否決法案？",
+    "a": [
+     "總統"
+    ]
+   },
+   "35": {
+    "q": "總統的內閣做什麼事？",
+    "a": [
+     "向總統提出建議"
+    ]
+   },
+   "36": {
+    "q": "兩個內閣級別的職位是什麼？",
+    "a": [
+     "農業部長",
+     "商務部長",
+     "國防部長",
+     "教育部長",
+     "能源部長",
+     "健康與人類服務部長",
+     "國土安全部長",
+     "住宅與都市發展部長",
+     "內政部長",
+     "勞工部長",
+     "國務卿",
+     "交通部長",
+     "財政部長",
+     "退伍軍人事務部長",
+     "司法部長",
+     "副總統"
+    ]
+   },
+   "37": {
+    "q": "司法部門做什麼？",
+    "a": [
+     "審查法律",
+     "解釋法律",
+     "解決爭議（意見不一致）",
+     "決定某一法律是否牴觸憲法"
+    ]
+   },
+   "38": {
+    "q": "美國最高法院是什麼？",
+    "a": [
+     "聯邦最高法院"
+    ]
+   },
+   "39": {
+    "q": "最高法院有幾位大法官？",
+    "a": [
+     "浏览 uscis.gov/citizenship/testupdates 搜索美国最高法院的法官人数。"
+    ]
+   },
+   "40": {
+    "q": "現任聯邦首席大法官是誰？",
+    "a": [
+     "浏览 uscis.gov/citizenship/testupdates 搜索美国最高法院首席法官的姓名。"
+    ]
+   },
+   "41": {
+    "q": "根據我國憲法，有些權力屬於聯邦政府 。聯邦政府的一項權力是什麼？",
+    "a": [
+     "印製鈔票",
+     "宣戰",
+     "創立軍隊",
+     "簽訂條約"
+    ]
+   },
+   "42": {
+    "q": "根據我國憲法，有些權力屬於州政府 。州政府的一項權力是什麼？",
+    "a": [
+     "提供教育",
+     "提供保護（警員）",
+     "提供安全（消防局）",
+     "提供駕駛執照",
+     "批准區劃與土地使用"
+    ]
+   },
+   "43": {
+    "q": "您居住州的現任州長是誰？",
+    "a": [
+     "答案依居住州不同而異 。［哥倫比亞特區的居民應回答：「我們沒有州長 。」］"
+    ]
+   },
+   "44": {
+    "q": "您居住州的首府是哪裡？*",
+    "a": [
+     "答案依居住州不同而異 。［哥倫比亞特區居民應回答哥倫比亞特區不是一個州，沒有首府 。美"
+    ]
+   },
+   "45": {
+    "q": "美國當今兩大政黨為何？*",
+    "a": [
+     "民主黨與共和黨"
+    ]
+   },
+   "46": {
+    "q": "現任總統屬於哪個政黨？",
+    "a": [
+     "浏览 uscis.gov/citizenship/testupdates 搜索总统的政党。"
+    ]
+   },
+   "47": {
+    "q": "現任國會眾議院議長的名字是什麼？",
+    "a": [
+     "浏览 uscis.gov/citizenship/testupdates 搜索众议院议长的姓名。"
+    ]
+   },
+   "48": {
+    "q": "憲法中有四個關於誰可以投票的修正案 。試舉一個 。",
+    "a": [
+     "十八 (18) 歲以上的公民（可以投票）。",
+     "您投票不必繳錢（繳投票稅）。",
+     "任何公民都可以投票（男性與女性都可以投票）。",
+     "任何種族的男性公民（都可以投票）。"
+    ]
+   },
+   "49": {
+    "q": "列舉一項美國公民才有的責任？*",
+    "a": [
+     "當陪審員",
+     "在聯邦選舉中投票"
+    ]
+   },
+   "50": {
+    "q": "列舉一項美國公民才享有的權利 。",
+    "a": [
+     "在聯邦選舉中投票的權利",
+     "競選公職的權利"
+    ]
+   },
+   "51": {
+    "q": "每一個住在美國的人享有的兩項權利是什麼？",
+    "a": [
+     "表達自由",
+     "言論自由",
+     "集會結社的自由",
+     "向政府請願的自由",
+     "宗教自由",
+     "持有武器的自由"
+    ]
+   },
+   "52": {
+    "q": "當我們宣誓效忠時，是向什麼表達忠誠？",
+    "a": [
+     "美利堅合眾國",
+     "國旗"
+    ]
+   },
+   "53": {
+    "q": "當您成為美國公民時做出的一項承諾是什麼？",
+    "a": [
+     "放棄效忠其他國家",
+     "護衛美國的憲法及法律",
+     "遵守美國的法律",
+     "（必要時）加入美國軍隊",
+     "（必要時）為國效勞（為國做重要工作）",
+     "效忠美國"
+    ]
+   },
+   "54": {
+    "q": "美國公民必須幾歲才能投票選舉總統？*",
+    "a": [
+     "十八 (18) 歲以上"
+    ]
+   },
+   "55": {
+    "q": "美國人參與民主政治的兩種方法是什麼？",
+    "a": [
+     "投票",
+     "加入政黨",
+     "協助競選活動",
+     "加入公民團體",
+     "加入社區團體",
+     "向民選官員提供自己對某項議題的意見",
+     "撥電給參議員和眾議員",
+     "公開支持或反對某個議題或政策",
+     "競選公職",
+     "向報社投函"
+    ]
+   },
+   "56": {
+    "q": "寄送聯邦所得稅表的截止日期是哪一天？*",
+    "a": [
+     "（每年的）4 月 15 日"
+    ]
+   },
+   "57": {
+    "q": "所有男性到了哪個年齡必須註冊「兵役登記」？",
+    "a": [
+     "十八 (18) 歲",
+     "十八 (18) 歲至二十六 (26) 歲之間"
+    ]
+   },
+   "58": {
+    "q": "殖民者當初到美國的一項理由是什麼？",
+    "a": [
+     "自由",
+     "政治自由",
+     "宗教自由",
+     "經濟機會",
+     "從事宗教活動",
+     "逃避迫害"
+    ]
+   },
+   "59": {
+    "q": "歐洲人抵達美國之前，誰已經居住在美國？",
+    "a": [
+     "美國印地安人",
+     "美國原住民"
+    ]
+   },
+   "60": {
+    "q": "哪一群人被帶到美國並被販賣為奴？",
+    "a": [
+     "非洲人",
+     "來自非洲的人"
+    ]
+   },
+   "61": {
+    "q": "殖民者為何與英國作戰？",
+    "a": [
+     "因為高額捐稅（只繳稅，沒有代表權）",
+     "因為英國軍隊住在他們的住宅內（寄宿、宿營）",
+     "因為他們沒有自治權"
+    ]
+   },
+   "62": {
+    "q": "「獨立宣言」是誰寫的？",
+    "a": [
+     "（湯瑪士）傑佛遜"
+    ]
+   },
+   "63": {
+    "q": "「獨立宣言」是何時通過採用的？",
+    "a": [
+     "1776 年 7 月 4 日"
+    ]
+   },
+   "64": {
+    "q": "美國原先有 13 個州 。請列舉其中三個州 。",
+    "a": [
+     "新罕布夏",
+     "麻薩諸塞",
+     "羅德島",
+     "康乃狄克",
+     "紐約",
+     "紐澤西",
+     "賓夕法尼亞",
+     "德拉瓦",
+     "馬裏蘭",
+     "維吉尼亞",
+     "北卡羅萊納",
+     "南卡羅萊納",
+     "喬治亞"
+    ]
+   },
+   "65": {
+    "q": "制憲會議達成了什麼事？",
+    "a": [
+     "擬定憲法 。",
+     "開國諸賢擬定了憲法 。"
+    ]
+   },
+   "66": {
+    "q": "憲法是何時擬定的？",
+    "a": [
+     "1787 年"
+    ]
+   },
+   "67": {
+    "q": "《聯邦論》支持美國憲法的通過 。請列舉一名《聯邦論》的作者 。",
+    "a": [
+     "（詹姆士）麥迪森",
+     "（亞歷山大）漢米爾頓",
+     "（約翰）傑伊",
+     "普布利烏斯"
+    ]
+   },
+   "68": {
+    "q": "班哲明 • 富蘭克林著稱的一項事蹟是什麼？",
+    "a": [
+     "美國外交官",
+     "制憲會議年紀最長的成員",
+     "美國第一任郵政總局局長",
+     "《窮人理查年鑑》的作者",
+     "開辦第一個免費圖書館"
+    ]
+   },
+   "69": {
+    "q": "誰是「美國國父」？",
+    "a": [
+     "（喬治）華盛頓"
+    ]
+   },
+   "70": {
+    "q": "誰是第一任總統？*",
+    "a": [
+     "（喬治）華盛頓"
+    ]
+   },
+   "71": {
+    "q": "美國在 1803 年向法國購買哪塊領地？",
+    "a": [
+     "路易士安納領地",
+     "路易士安納"
+    ]
+   },
+   "72": {
+    "q": "列舉一場美國在 1800 年代參與的戰爭 。",
+    "a": [
+     "1812年戰爭",
+     "美墨戰爭",
+     "內戰",
+     "美國與西班牙戰爭"
+    ]
+   },
+   "73": {
+    "q": "請說出美國南方與北方之間戰爭的名稱 。",
+    "a": [
+     "內戰",
+     "州際戰爭"
+    ]
+   },
+   "74": {
+    "q": "列舉一項導致內戰的問題 。",
+    "a": [
+     "奴隸制度",
+     "經濟原因",
+     "各州的權利"
+    ]
+   },
+   "75": {
+    "q": "亞伯拉罕 • 林肯的一項重要事蹟是什麼？*",
+    "a": [
+     "解放奴隸（《解放宣言》）",
+     "拯救（保留）聯盟",
+     "在內戰期間引領美國"
+    ]
+   },
+   "76": {
+    "q": "《解放宣言》達成了什麼？",
+    "a": [
+     "解放了奴隸",
+     "解放了聯邦制下的奴隸",
+     "解放了聯邦各州的奴隸",
+     "解放了南方大部分州的奴隸"
+    ]
+   },
+   "77": {
+    "q": "蘇珊 B. 安東尼的事蹟是什麼？",
+    "a": [
+     "為女權奮鬥",
+     "為民權奮鬥"
+    ]
+   },
+   "78": {
+    "q": "列舉一場美國在 1900 年代參與的戰爭 。*",
+    "a": [
+     "第一次世界大戰",
+     "第二次世界大戰",
+     "朝鮮戰爭",
+     "越戰",
+     "（波斯灣）海灣戰爭"
+    ]
+   },
+   "79": {
+    "q": "第一次世界大戰期間的美國總統是誰？",
+    "a": [
+     "（伍德羅）威爾遜"
+    ]
+   },
+   "80": {
+    "q": "美國經濟大蕭條和第二次世界大戰期間的總統是誰？",
+    "a": [
+     "（富蘭克林）羅斯福"
+    ]
+   },
+   "81": {
+    "q": "美國在第二次世界大戰與哪些國家作戰？",
+    "a": [
+     "日本、德國、義大利"
+    ]
+   },
+   "82": {
+    "q": "艾森豪在當總統以前是將軍 。他曾參加哪一場戰爭？",
+    "a": [
+     "第二次世界大戰"
+    ]
+   },
+   "83": {
+    "q": "在冷戰期間，美國的主要顧慮是什麼？",
+    "a": [
+     "共產主義"
+    ]
+   },
+   "84": {
+    "q": "哪項運動試圖結束種族歧視？",
+    "a": [
+     "民權（運動）"
+    ]
+   },
+   "85": {
+    "q": "小馬丁• 路德 • 金的事蹟是什麼？*",
+    "a": [
+     "為民權奮鬥",
+     "為所有美國人爭取平等"
+    ]
+   },
+   "86": {
+    "q": "美國在2001年9月11日發生了什麼重大事件？",
+    "a": [
+     "恐怖份子攻擊美國 。"
+    ]
+   },
+   "87": {
+    "q": "列舉一個美國印地安人部族 。",
+    "a": [
+     "切洛基",
+     "納瓦荷",
+     "蘇",
+     "齊普瓦",
+     "喬克陶",
+     "布耶布洛",
+     "阿帕契",
+     "伊洛奎斯",
+     "庫瑞克",
+     "佈雷克非特",
+     "賽米諾利",
+     "夏安",
+     "阿拉瓦克",
+     "蕭尼",
+     "莫希根",
+     "休倫",
+     "歐尼達",
+     "拉科塔",
+     "克洛",
+     "泰頓",
+     "賀皮",
+     "伊努特"
+    ]
+   },
+   "88": {
+    "q": "列舉美國最長的兩條河中的一條 。",
+    "a": [
+     "密蘇裏（河）",
+     "密西西比（河）"
+    ]
+   },
+   "89": {
+    "q": "美國西岸瀕臨什麼海洋？",
+    "a": [
+     "太平洋"
+    ]
+   },
+   "90": {
+    "q": "美國東岸瀕臨什麼海洋？",
+    "a": [
+     "大西洋"
+    ]
+   },
+   "91": {
+    "q": "列舉一個美國領地 。",
+    "a": [
+     "波多黎各",
+     "美屬維京群島",
+     "美屬薩摩亞",
+     "北馬裏亞納群島",
+     "關島"
+    ]
+   },
+   "92": {
+    "q": "列舉一個與加拿大毗連的州 。",
+    "a": [
+     "緬因",
+     "新罕布夏",
+     "佛蒙特",
+     "紐約",
+     "賓夕法尼亞",
+     "俄亥俄",
+     "密西根",
+     "明尼蘇達",
+     "北達科他",
+     "蒙大拿",
+     "愛達荷",
+     "華盛頓",
+     "阿拉斯加"
+    ]
+   },
+   "93": {
+    "q": "列舉一個與墨西哥毗連的州 。",
+    "a": [
+     "加利福尼亞",
+     "亞利桑那",
+     "新墨西哥",
+     "德克薩斯"
+    ]
+   },
+   "94": {
+    "q": "美國的首都在哪裡？*",
+    "a": [
+     "華盛頓哥倫比亞特區"
+    ]
+   },
+   "95": {
+    "q": "自由女神像在哪裡？*",
+    "a": [
+     "紐約（港）",
+     "自由島"
+    ]
+   },
+   "96": {
+    "q": "國旗上為什麼有十三個條紋？",
+    "a": [
+     "因為當初有十三個殖民地",
+     "因為條紋代表當初的殖民地"
+    ]
+   },
+   "97": {
+    "q": "國旗上為什麼有五十顆星星？*",
+    "a": [
+     "因為一個州有一顆星",
+     "因為一顆星代表一個州",
+     "因為有五十個州"
+    ]
+   },
+   "98": {
+    "q": "美國國歌的名稱是什麼？",
+    "a": [
+     "星條旗之歌"
+    ]
+   },
+   "99": {
+    "q": "我們在哪一天慶祝獨立紀念日？*",
+    "a": [
+     "7月4日"
+    ]
+   },
+   "100": {
+    "q": "列舉兩個美國的國定假日 。",
+    "a": [
+     "新年",
+     "馬丁路德金的生日",
+     "總統日",
+     "國殤日",
+     "美國國慶日",
+     "勞動節",
+     "哥倫布日",
+     "退伍軍人節",
+     "感恩節",
+     "聖誕節",
+     "六月節 (Juneteenth)"
+    ]
+   }
+  }
+ }
+}
