@@ -276,6 +276,13 @@ class S {
   static String get dailyQuestion => _v('dailyQuestion');
   static String get proLockTitle => _v('proLockTitle');
   static String get proLockBody => _v('proLockBody');
+  static String get challengeMode => _v('challengeMode');
+  static String get challengeRules => _v('challengeRules');
+  static String get challengeOverTitle => _v('challengeOverTitle');
+  static String get challengeNewBest => _v('challengeNewBest');
+  static String get playAgain => _v('playAgain');
+  static String challengeBest(int n) => _f('challengeBest', [n]);
+  static String challengeScore(int n) => _f('challengeScore', [n]);
   static String passDaysAccess(int days) => _f('passDaysAccess', [days]);
   static String proPassUntil(String date) => _f('proPassUntil', [date]);
 }

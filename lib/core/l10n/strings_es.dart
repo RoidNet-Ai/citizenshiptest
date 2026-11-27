@@ -297,4 +297,11 @@ const stringsEs = <String, String>{
   'dailyQuestion': 'Pregunta del día',
   'proLockTitle': 'Función Pro',
   'proLockBody': 'Esta función es parte de Pro. Mejora a Pro para desbloquearla.',
+  'challengeMode': 'Desafío',
+  'challengeRules': 'Una respuesta incorrecta o el tiempo agotado termina la ronda. 15 segundos por pregunta. ¿Hasta dónde llegas?',
+  'challengeBest': 'Mejor racha: {0}',
+  'challengeOverTitle': 'Fin de la ronda',
+  'challengeScore': 'Respondiste {0} seguidas',
+  'challengeNewBest': '¡Nueva mejor racha!',
+  'playAgain': 'Jugar de nuevo',
 };

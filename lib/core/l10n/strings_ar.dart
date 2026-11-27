@@ -290,4 +290,11 @@ const stringsAr = <String, String>{
   'dailyQuestion': 'سؤال اليوم',
   'proLockTitle': 'ميزة Pro',
   'proLockBody': 'هذه الميزة جزء من Pro. رقِّ إلى Pro لفتحها.',
+  'challengeMode': 'التحدي',
+  'challengeRules': 'إجابة خاطئة واحدة أو انتهاء الوقت ينهي الجولة. 15 ثانية لكل سؤال. كم يمكنك أن تصمد؟',
+  'challengeBest': 'أفضل سلسلة: {0}',
+  'challengeOverTitle': 'انتهت الجولة',
+  'challengeScore': 'أجبت على {0} بالتتابع',
+  'challengeNewBest': 'سلسلة قياسية جديدة!',
+  'playAgain': 'العب مرة أخرى',
 };

@@ -288,6 +288,7 @@ class HomePage extends ConsumerWidget {
       (Icons.edit_note, S.writingTest, '/writing'),
       (Icons.record_voice_over_outlined, S.n400Short, '/n400'),
       (Icons.headphones_outlined, S.listenMode, '/listen'),
+      (Icons.bolt_outlined, S.challengeMode, '/challenge'),
       (Icons.mic_outlined, S.spokenInterview, '/interview'),
       (Icons.notifications_active_outlined, S.studyPlan, '/plan'),
     ];

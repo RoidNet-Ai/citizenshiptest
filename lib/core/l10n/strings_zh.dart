@@ -269,4 +269,11 @@ const stringsZh = <String, String>{
   'dailyQuestion': '每日一题',
   'proLockTitle': 'Pro 功能',
   'proLockBody': '此功能属于 Pro。升级到 Pro 即可解锁。',
+  'challengeMode': '挑战模式',
+  'challengeRules': '答错一题或超时即结束本轮。每题 15 秒。你能坚持多久？',
+  'challengeBest': '最佳连胜：{0}',
+  'challengeOverTitle': '挑战结束',
+  'challengeScore': '连续答对 {0} 题',
+  'challengeNewBest': '新纪录！',
+  'playAgain': '再玩一次',
 };

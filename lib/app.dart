@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'core/l10n/strings.dart';
 import 'core/store/app_store.dart';
 import 'core/theme/app_theme.dart';
+import 'features/challenge/challenge_page.dart';
 import 'features/exam/exam_page.dart';
 import 'features/flashcards/flashcards_page.dart';
 import 'features/home/home_page.dart';
@@ -30,6 +31,7 @@ final _router = GoRouter(
     GoRoute(path: '/splash', builder: (_, _) => const SplashPage()),
     GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingPage()),
     GoRoute(path: '/practice', builder: (_, _) => const PracticePage()),
+    GoRoute(path: '/challenge', builder: (_, _) => const ChallengePage()),
     GoRoute(path: '/flashcards', builder: (_, _) => const FlashcardsPage()),
     GoRoute(path: '/mistakes', builder: (_, _) => const MistakesPage()),
     GoRoute(path: '/officials', builder: (_, _) => const OfficialsPage()),

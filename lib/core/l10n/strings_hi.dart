@@ -292,4 +292,11 @@ const stringsHi = <String, String>{
   'dailyQuestion': 'आज का सवाल',
   'proLockTitle': 'Pro फ़ीचर',
   'proLockBody': 'यह फ़ीचर Pro का हिस्सा है। इसे अनलॉक करने के लिए Pro में अपग्रेड करें।',
+  'challengeMode': 'चैलेंज',
+  'challengeRules': 'एक गलत जवाब या समय खत्म होने पर रन समाप्त। हर सवाल के लिए 15 सेकंड। आप कितनी देर टिक सकते हैं?',
+  'challengeBest': 'सर्वश्रेष्ठ स्ट्रीक: {0}',
+  'challengeOverTitle': 'रन समाप्त',
+  'challengeScore': 'आपने लगातार {0} सही जवाब दिए',
+  'challengeNewBest': 'नया रिकॉर्ड!',
+  'playAgain': 'फिर से खेलें',
 };

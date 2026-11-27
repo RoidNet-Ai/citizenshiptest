@@ -298,4 +298,11 @@ const stringsTl = <String, String>{
   'dailyQuestion': 'Tanong ng araw',
   'proLockTitle': 'Pro feature',
   'proLockBody': 'Bahagi ito ng Pro. Mag-upgrade sa Pro para ma-unlock.',
+  'challengeMode': 'Challenge',
+  'challengeRules': 'Isang maling sagot o timeout ang magtatapos ng run. 15 segundo bawat tanong. Hanggang saan ka aabot?',
+  'challengeBest': 'Pinakamahabang streak: {0}',
+  'challengeOverTitle': 'Tapos na ang run',
+  'challengeScore': 'Nakasagot ka ng {0} nang sunud-sunod',
+  'challengeNewBest': 'Bagong record!',
+  'playAgain': 'Maglaro ulit',
 };

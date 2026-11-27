@@ -293,4 +293,11 @@ const stringsVi = <String, String>{
   'dailyQuestion': 'Câu hỏi trong ngày',
   'proLockTitle': 'Tính năng Pro',
   'proLockBody': 'Tính năng này thuộc gói Pro. Nâng cấp lên Pro để mở khóa.',
+  'challengeMode': 'Thử thách',
+  'challengeRules': 'Sai một câu hoặc hết giờ là kết thúc lượt chơi. 15 giây mỗi câu. Bạn trụ được bao lâu?',
+  'challengeBest': 'Chuỗi tốt nhất: {0}',
+  'challengeOverTitle': 'Hết lượt',
+  'challengeScore': 'Bạn đã trả lời đúng {0} câu liên tiếp',
+  'challengeNewBest': 'Kỷ lục mới!',
+  'playAgain': 'Chơi lại',
 };

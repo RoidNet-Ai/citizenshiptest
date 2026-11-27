@@ -219,4 +219,11 @@ const stringsEn = <String, String>{
   'dailyQuestion': 'Question of the day',
   'proLockTitle': 'Pro feature',
   'proLockBody': 'This feature is part of Pro. Upgrade to unlock it.',
+  'challengeMode': 'Challenge',
+  'challengeRules': 'One wrong answer or a timeout ends the run. 15 seconds per question. How long can you last?',
+  'challengeBest': 'Best streak: {0}',
+  'challengeOverTitle': 'Run over',
+  'challengeScore': 'You answered {0} in a row',
+  'challengeNewBest': 'New best streak!',
+  'playAgain': 'Play again',
 };
