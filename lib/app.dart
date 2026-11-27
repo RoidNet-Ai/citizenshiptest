@@ -15,6 +15,7 @@ import 'features/mistakes/mistakes_page.dart';
 import 'features/n400/n400_page.dart';
 import 'features/officials/officials_page.dart';
 import 'features/onboarding/onboarding_page.dart';
+import 'features/plan/plan_page.dart';
 import 'features/practice/practice_page.dart';
 import 'features/reading/reading_page.dart';
 import 'features/writing/writing_page.dart';
@@ -40,6 +41,7 @@ final _router = GoRouter(
       path: '/interview',
       builder: (_, _) => const SpokenInterviewPage(),
     ),
+    GoRoute(path: '/plan', builder: (_, _) => const PlanPage()),
     StatefulShellRoute.indexedStack(
       builder: (context, state, shell) => _Shell(shell: shell),
       branches: [

@@ -314,6 +314,15 @@ void main() {
       matchesGoldenFile('goldens/shot_interview.png'),
     );
     await _saveShot(tester, 'interview');
+
+    // Study plan with the reminder enabled
+    _go(tester, '/plan');
+    await _settle(tester);
+    await expectLater(
+      find.byType(RepaintBoundary).first,
+      matchesGoldenFile('goldens/shot_plan.png'),
+    );
+    await _saveShot(tester, 'plan');
   });
 
   testWidgets('store screenshots - onboarding', tags: ['screenshots'], (

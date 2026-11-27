@@ -229,6 +229,20 @@ class S {
   // Listen mode
   static const listenTitle = 'Listen mode';
 
+  // Daily plan + reminders (local notifications only)
+  static const studyPlan = 'Study plan';
+  static const dailyGoalLabel = 'Daily goal';
+  static String questionsPerDay(int n) => '$n questions per day';
+  static const dailyReminder = 'Daily reminder';
+  static const reminderSubtitle =
+      'One local notification per day. Nothing leaves your phone.';
+  static const reminderOff = 'Off';
+  static const reminderDenied =
+      'Notifications are off for this app. Enable them in system settings to get reminders.';
+  static const reminderTitle = 'Time for your civics practice';
+  static String reminderBody(int goal) =>
+      'Study $goal questions today to keep your streak going.';
+
   // Spoken mock interview
   static const spokenInterview = 'Spoken interview';
   static const spokenIntro =

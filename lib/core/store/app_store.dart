@@ -68,6 +68,9 @@ class AppState {
     required this.bookmarks,
     required this.examHistory,
     required this.studyDates,
+    required this.dailyGoal,
+    required this.reminderEnabled,
+    required this.reminderMinutes,
   });
 
   final bool onboarded;
@@ -82,6 +85,9 @@ class AppState {
   final Set<int> bookmarks; // question numbers of the ACTIVE version
   final List<ExamResult> examHistory;
   final Set<String> studyDates; // yyyy-mm-dd days with any study activity
+  final int dailyGoal; // questions per day: 10, 20 or 30
+  final bool reminderEnabled; // local-only daily reminder
+  final int reminderMinutes; // reminder time, minutes since midnight
 
   static const initial = AppState(
     onboarded: false,
@@ -96,6 +102,9 @@ class AppState {
     bookmarks: {},
     examHistory: [],
     studyDates: {},
+    dailyGoal: 20,
+    reminderEnabled: false,
+    reminderMinutes: 19 * 60,
   );
 
   AppState copyWith({
@@ -111,6 +120,9 @@ class AppState {
     Set<int>? bookmarks,
     List<ExamResult>? examHistory,
     Set<String>? studyDates,
+    int? dailyGoal,
+    bool? reminderEnabled,
+    int? reminderMinutes,
   }) => AppState(
     onboarded: onboarded ?? this.onboarded,
     testVersion: testVersion ?? this.testVersion,
@@ -124,6 +136,9 @@ class AppState {
     bookmarks: bookmarks ?? this.bookmarks,
     examHistory: examHistory ?? this.examHistory,
     studyDates: studyDates ?? this.studyDates,
+    dailyGoal: dailyGoal ?? this.dailyGoal,
+    reminderEnabled: reminderEnabled ?? this.reminderEnabled,
+    reminderMinutes: reminderMinutes ?? this.reminderMinutes,
   );
 
   String key(String version, int n) => '$version:$n';
@@ -198,6 +213,9 @@ class AppStore extends Notifier<AppState> {
           )
           .toList(),
       studyDates: (_prefs.getStringList('studyDates') ?? []).toSet(),
+      dailyGoal: _prefs.getInt('dailyGoal') ?? 20,
+      reminderEnabled: _prefs.getBool('reminderEnabled') ?? false,
+      reminderMinutes: _prefs.getInt('reminderMinutes') ?? 19 * 60,
     );
   }
 
@@ -220,6 +238,9 @@ class AppStore extends Notifier<AppState> {
       state.examHistory.map((e) => jsonEncode(e.toJson())).toList(),
     );
     await _prefs.setStringList('studyDates', state.studyDates.toList());
+    await _prefs.setInt('dailyGoal', state.dailyGoal);
+    await _prefs.setBool('reminderEnabled', state.reminderEnabled);
+    await _prefs.setInt('reminderMinutes', state.reminderMinutes);
   }
 
   void _touchStudyDay() {
@@ -271,6 +292,19 @@ class AppStore extends Notifier<AppState> {
 
   Future<void> setTtsRate(double rate) async {
     state = state.copyWith(ttsRate: rate);
+    await _save();
+  }
+
+  Future<void> setDailyGoal(int goal) async {
+    state = state.copyWith(dailyGoal: goal);
+    await _save();
+  }
+
+  Future<void> setReminder(bool enabled, int minutes) async {
+    state = state.copyWith(
+      reminderEnabled: enabled,
+      reminderMinutes: minutes,
+    );
     await _save();
   }
 
