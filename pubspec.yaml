@@ -52,6 +52,8 @@ flutter:
     - assets/data/reading_vocab.json
     - assets/data/writing_vocab.json
     - assets/data/n400.json
+    - assets/data/guide_en.json
+    - assets/data/guide_ar.json
     - assets/icon/icon.png
 
 flutter_launcher_icons:

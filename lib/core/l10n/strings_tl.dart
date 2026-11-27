@@ -236,6 +236,7 @@ const stringsTl = <String, String>{
 
   // Daily plan + reminders
   'studyPlan': 'Study plan',
+  'processGuide': 'Gabay sa proseso',
   'dailyGoalLabel': 'Araw-araw na goal',
   'questionsPerDay': '{0} tanong kada araw',
   'dailyReminder': 'Araw-araw na reminder',

@@ -236,6 +236,7 @@ const stringsEs = <String, String>{
 
   // Daily plan + reminders
   'studyPlan': 'Plan de estudio',
+  'processGuide': 'Guía del proceso',
   'dailyGoalLabel': 'Meta diaria',
   'questionsPerDay': '{0} preguntas al día',
   'dailyReminder': 'Recordatorio diario',

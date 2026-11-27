@@ -1,0 +1,68 @@
+{
+  "version": "2025-09-10",
+  "title": "Your path to citizenship",
+  "intro": "The naturalization process in 10 steps, summarized from official USCIS pages (linked on each step). Fees and forms change - always check uscis.gov for the current version before you act.",
+  "feesNote": "Form N-400 filing fee: $760 by paper, $710 online, $380 reduced fee with supporting documents (per the USCIS N-400 page). Fees change - check the USCIS Fee Schedule before you file. (uscis.gov)",
+  "steps": [
+    {
+      "n": 1,
+      "title": "Check you are not already a citizen",
+      "body": "If you were not a U.S. citizen at birth and did not gain citizenship automatically through your parents, move to step 2.",
+      "source": "https://www.uscis.gov/citizenship/learn-about-citizenship/10-steps-to-naturalization"
+    },
+    {
+      "n": 2,
+      "title": "Check you are eligible",
+      "body": "Review the requirements (age, permanent-resident years, continuous residence, physical presence, good moral character, English and civics). The USCIS eligibility tool helps you decide. Some applicants qualify for exceptions and accommodations, like the 65/20 rule this app supports.",
+      "source": "https://www.uscis.gov/citizenship/learn-about-citizenship/10-steps-to-naturalization"
+    },
+    {
+      "n": 3,
+      "title": "Prepare Form N-400",
+      "body": "Read the instructions, complete Form N-400, and collect the documents that show your eligibility. If you live outside the United States, get 2 passport-style photos. Use the USCIS document checklist so nothing is missing. You can file online with a free USCIS account.",
+      "source": "https://www.uscis.gov/citizenship/learn-about-citizenship/10-steps-to-naturalization"
+    },
+    {
+      "n": 4,
+      "title": "Submit Form N-400 and pay the fee",
+      "body": "File online or by paper and pay the fee (online payment is available). USCIS sends a receipt notice; after that you can check processing times and your case status online.",
+      "source": "https://www.uscis.gov/citizenship/learn-about-citizenship/10-steps-to-naturalization"
+    },
+    {
+      "n": 5,
+      "title": "Go to your biometrics appointment",
+      "body": "If biometrics are needed, USCIS mails an appointment notice with the date, time and place. Arrive on time with the notice. USCIS may use the photo taken there on your Certificate of Naturalization, so dress accordingly.",
+      "source": "https://www.uscis.gov/n-400"
+    },
+    {
+      "n": 6,
+      "title": "Complete the interview",
+      "body": "USCIS schedules your interview. Report to the USCIS office at the date and time on your appointment notice, and bring the notice. The officer asks about your N-400 and gives the English and civics tests - exactly what this app trains you for.",
+      "source": "https://www.uscis.gov/citizenship/learn-about-citizenship/10-steps-to-naturalization"
+    },
+    {
+      "n": 7,
+      "title": "Receive the decision",
+      "body": "USCIS mails a notice of decision (also in your online account if you filed online). Granted: approved. Continued: USCIS needs more evidence, or you failed the English or civics test the first time - you get a second chance. Denied: the evidence shows you are not eligible.",
+      "source": "https://www.uscis.gov/citizenship/learn-about-citizenship/10-steps-to-naturalization"
+    },
+    {
+      "n": 8,
+      "title": "Get the oath ceremony notice",
+      "body": "If approved, you may be able to take the oath the same day as your interview. Otherwise USCIS mails the ceremony date, time and location (also visible in your online account).",
+      "source": "https://www.uscis.gov/citizenship/learn-about-citizenship/10-steps-to-naturalization"
+    },
+    {
+      "n": 9,
+      "title": "Take the Oath of Allegiance",
+      "body": "You are not a citizen until you take the oath. Complete the Form N-445 questionnaire, check in at the ceremony, turn in your Green Card, take the Oath of Allegiance, then receive your Certificate of Naturalization. Check the certificate for errors before you leave.",
+      "source": "https://www.uscis.gov/citizenship/learn-about-citizenship/10-steps-to-naturalization"
+    },
+    {
+      "n": 10,
+      "title": "Understand your citizenship",
+      "body": "Citizenship carries rights and responsibilities - voting, serving on juries, and staying involved in your community. Welcome to the United States.",
+      "source": "https://www.uscis.gov/citizenship/learn-about-citizenship/10-steps-to-naturalization"
+    }
+  ]
+}

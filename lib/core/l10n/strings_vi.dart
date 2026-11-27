@@ -232,6 +232,7 @@ const stringsVi = <String, String>{
 
   // Daily plan + reminders
   'studyPlan': 'Kế hoạch học',
+  'processGuide': 'Hướng dẫn quy trình',
   'dailyGoalLabel': 'Mục tiêu mỗi ngày',
   'questionsPerDay': '{0} câu mỗi ngày',
   'dailyReminder': 'Nhắc nhở hằng ngày',

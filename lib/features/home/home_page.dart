@@ -307,6 +307,7 @@ class _HomePageState extends ConsumerState<HomePage> {
       (Icons.bolt_outlined, S.challengeMode, '/challenge'),
       (Icons.mic_outlined, S.spokenInterview, '/interview'),
       (Icons.notifications_active_outlined, S.studyPlan, '/plan'),
+      (Icons.route_outlined, S.processGuide, '/guide'),
     ];
     return GridView.count(
       crossAxisCount: 2,

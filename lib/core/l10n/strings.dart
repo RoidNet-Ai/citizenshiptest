@@ -228,6 +228,7 @@ class S {
   static String get whyThisAnswer => _v('whyThisAnswer');
   static String get listenTitle => _v('listenTitle');
   static String get studyPlan => _v('studyPlan');
+  static String get processGuide => _v('processGuide');
   static String get dailyGoalLabel => _v('dailyGoalLabel');
   static String get dailyReminder => _v('dailyReminder');
   static String get reminderSubtitle => _v('reminderSubtitle');

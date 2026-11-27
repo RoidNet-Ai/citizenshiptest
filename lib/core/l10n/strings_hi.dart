@@ -232,6 +232,7 @@ const stringsHi = <String, String>{
 
   // Daily plan + reminders
   'studyPlan': 'अध्ययन योजना',
+  'processGuide': 'प्रक्रिया गाइड',
   'dailyGoalLabel': 'दैनिक लक्ष्य',
   'questionsPerDay': 'प्रतिदिन {0} प्रश्न',
   'dailyReminder': 'दैनिक रिमाइंडर',

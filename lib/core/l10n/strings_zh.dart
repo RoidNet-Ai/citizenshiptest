@@ -212,6 +212,7 @@ const stringsZh = <String, String>{
 
   // Daily plan + reminders
   'studyPlan': '学习计划',
+  'processGuide': '流程指南',
   'dailyGoalLabel': '每日目标',
   'questionsPerDay': '每天 {0} 题',
   'dailyReminder': '每日提醒',

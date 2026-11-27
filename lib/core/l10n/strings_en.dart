@@ -165,6 +165,7 @@ const stringsEn = <String, String>{
   'whyThisAnswer': 'Why this is the answer',
   'listenTitle': 'Listen mode',
   'studyPlan': 'Study plan',
+  'processGuide': 'Process guide',
   'dailyGoalLabel': 'Daily goal',
   'dailyReminder': 'Daily reminder',
   'reminderSubtitle': 'One local notification per day. Nothing leaves your phone.',

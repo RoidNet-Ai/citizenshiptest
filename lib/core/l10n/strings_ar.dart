@@ -230,6 +230,7 @@ const stringsAr = <String, String>{
 
   // Daily plan + reminders
   'studyPlan': 'خطة الدراسة',
+  'processGuide': 'دليل العملية',
   'dailyGoalLabel': 'الهدف اليومي',
   'questionsPerDay': '{0} سؤالًا يوميًا',
   'dailyReminder': 'تذكير يومي',

@@ -472,6 +472,27 @@ void main() {
     await _saveShot(tester, 'ko2008/study');
   });
 
+  for (final code in ['en', 'ar']) {
+    testWidgets('process guide - $code', tags: ['screenshots'], (tester) async {
+      await _pumpApp(
+        tester,
+        onboarded: true,
+        extra: {'languageCode': code},
+        scopeKey: ValueKey('guide-$code'),
+      );
+      _go(tester, '/guide');
+      await _settle(tester);
+      // Lazy FutureProvider: give the asset load real turns to land.
+      for (var i = 0; i < 12; i++) {
+        await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 200)));
+        await tester.pump();
+        if (find.text('10').evaluate().isNotEmpty) break;
+      }
+      await _saveShot(tester, 'guide-$code/guide');
+      await tester.pump(const Duration(seconds: 3)); // splash min-display timer
+    });
+  }
+
   testWidgets('store screenshots - onboarding', tags: ['screenshots'], (
     tester,
   ) async {

@@ -208,6 +208,7 @@ const stringsKo = <String, String>{
   // Listen
   'listenTitle': '듣기 모드',
   'studyPlan': '학습 계획',
+  'processGuide': '절차 안내',
   'dailyGoalLabel': '하루 목표',
   'dailyReminder': '매일 알림',
   'reminderSubtitle': '하루 한 번 로컬 알림. 휴대폰 밖으로 나가는 것은 없습니다.',
