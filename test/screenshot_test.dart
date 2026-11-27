@@ -239,6 +239,48 @@ void main() {
       matchesGoldenFile('goldens/shot_officials.png'),
     );
     await _saveShot(tester, 'officials');
+
+    // Reading test: start a session for the sentence card
+    _go(tester, '/reading');
+    await _settle(tester);
+    final startReading = find.text('Get started');
+    if (startReading.evaluate().isNotEmpty) {
+      await tester.tap(startReading.first);
+      await _settle(tester);
+    }
+    await expectLater(
+      find.byType(RepaintBoundary).first,
+      matchesGoldenFile('goldens/shot_reading.png'),
+    );
+    await _saveShot(tester, 'reading');
+
+    // Writing test: start a session for the dictation card
+    _go(tester, '/writing');
+    await _settle(tester);
+    final startWriting = find.text('Get started');
+    if (startWriting.evaluate().isNotEmpty) {
+      await tester.tap(startWriting.first);
+      await _settle(tester);
+    }
+    await expectLater(
+      find.byType(RepaintBoundary).first,
+      matchesGoldenFile('goldens/shot_writing.png'),
+    );
+    await _saveShot(tester, 'writing');
+
+    // N-400 interview practice with the officer-intent note revealed
+    _go(tester, '/n400');
+    await _settle(tester);
+    final why = find.text('Why the officer asks this');
+    if (why.evaluate().isNotEmpty) {
+      await tester.tap(why.first);
+      await _settle(tester);
+    }
+    await expectLater(
+      find.byType(RepaintBoundary).first,
+      matchesGoldenFile('goldens/shot_n400.png'),
+    );
+    await _saveShot(tester, 'n400');
   });
 
   testWidgets('store screenshots - onboarding', tags: ['screenshots'], (

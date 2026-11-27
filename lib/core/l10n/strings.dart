@@ -213,6 +213,16 @@ class S {
   static const typeWhatYouHear = 'Type what you hear';
   static const checkAnswer = 'Check answer';
 
+  // N-400 interview practice
+  static const n400Title = 'N-400 interview practice';
+  static const n400Short = 'N-400 interview';
+  static const whyOfficerAsks = 'Why the officer asks this';
+  static const hearQuestion = 'Hear the question';
+  static const allParts = 'All parts';
+  static const practiceAnswering =
+      'Answer out loud with YOUR real information, like in the interview.';
+  static const previousQuestion = 'Previous';
+
   // Misc
   static const pressBackAgainToExit = 'Press back again to exit';
 }

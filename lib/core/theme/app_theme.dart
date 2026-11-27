@@ -57,7 +57,10 @@ class AppTheme {
       ),
       chipTheme: ChipThemeData(
         side: BorderSide(color: scheme.outline),
-        labelStyle: const TextStyle(fontWeight: FontWeight.w600),
+        labelStyle: TextStyle(
+          fontWeight: FontWeight.w600,
+          color: scheme.onSurface,
+        ),
         backgroundColor: dark ? scheme.surfaceContainerHigh : scheme.surface,
       ),
       appBarTheme: const AppBarTheme(centerTitle: false),

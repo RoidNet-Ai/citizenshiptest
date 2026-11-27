@@ -34,6 +34,9 @@ flutter:
     - assets/data/civics_2025.json
     - assets/data/civics_2008.json
     - assets/data/states.json
+    - assets/data/reading_vocab.json
+    - assets/data/writing_vocab.json
+    - assets/data/n400.json
     - assets/icon/icon.png
 
 flutter_launcher_icons:

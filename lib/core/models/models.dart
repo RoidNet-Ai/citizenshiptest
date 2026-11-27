@@ -126,3 +126,50 @@ class VocabData {
     );
   }
 }
+
+class N400Question {
+  const N400Question({
+    required this.n,
+    required this.part,
+    required this.q,
+    required this.note,
+  });
+
+  final int n;
+  final String part;
+  final String q;
+  final String note;
+}
+
+class N400Data {
+  const N400Data({
+    required this.parts,
+    required this.questions,
+    required this.note,
+    required this.source,
+  });
+
+  final List<String> parts;
+  final List<N400Question> questions;
+  final String note;
+  final String source;
+
+  static Future<N400Data> load() async {
+    final raw = await rootBundle.loadString('assets/data/n400.json');
+    final j = jsonDecode(raw) as Map<String, dynamic>;
+    return N400Data(
+      parts: (j['parts'] as List).map((e) => e as String).toList(),
+      questions: [
+        for (final e in j['questions'] as List)
+          N400Question(
+            n: e['n'] as int,
+            part: e['part'] as String,
+            q: e['q'] as String,
+            note: e['note'] as String,
+          ),
+      ],
+      note: j['note'] as String,
+      source: j['source'] as String,
+    );
+  }
+}
