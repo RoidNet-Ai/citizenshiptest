@@ -4,7 +4,7 @@ Examen de Ciudadanía 2027 - todas las preguntas oficiales de civismo de USCIS, 
 
 FUNCIONES PRINCIPALES
 
-- Banco completo: las 128 preguntas oficiales de 2025 y las 100 de 2008, con las respuestas exactas de USCIS
+- Banco completo: las 128 preguntas oficiales de 2025 y las 100 de 2008, con las respuestas exactas de USCIS; marca la tuya
 - Examen de prueba con las reglas reales: 20 preguntas, 12 correctas para aprobar, parada temprana, y reglas 2008 para solicitudes anteriores
 - Modo 65/20: el banco oficial de 20 preguntas para solicitantes mayores
 - Práctica y tarjetas con explicación para cada respuesta
