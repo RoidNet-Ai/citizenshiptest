@@ -287,4 +287,7 @@ const stringsAr = <String, String>{
   'interviewDateHint': 'سننظم خطتك وفقًا لهذا التاريخ.',
   'mockLimitTitle': 'استخدمت الاختبار التجريبي المجاني لهذا اليوم',
   'mockLimitBody': 'تتضمن النسخة المجانية اختبارًا تجريبيًا كاملًا واحدًا في اليوم. رقِّ إلى Pro للحصول على اختبارات غير محدودة.',
+  'dailyQuestion': 'سؤال اليوم',
+  'proLockTitle': 'ميزة Pro',
+  'proLockBody': 'هذه الميزة جزء من Pro. رقِّ إلى Pro لفتحها.',
 };

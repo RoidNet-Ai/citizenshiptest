@@ -273,6 +273,9 @@ class S {
   static String get interviewDateHint => _v('interviewDateHint');
   static String get mockLimitTitle => _v('mockLimitTitle');
   static String get mockLimitBody => _v('mockLimitBody');
+  static String get dailyQuestion => _v('dailyQuestion');
+  static String get proLockTitle => _v('proLockTitle');
+  static String get proLockBody => _v('proLockBody');
   static String passDaysAccess(int days) => _f('passDaysAccess', [days]);
   static String proPassUntil(String date) => _f('proPassUntil', [date]);
 }

@@ -294,4 +294,7 @@ const stringsEs = <String, String>{
   'interviewDateHint': 'Ajustaremos tu plan a esta fecha.',
   'mockLimitTitle': 'Ya usaste el examen de práctica gratuito de hoy',
   'mockLimitBody': 'La versión gratuita incluye un examen de práctica completo al día. Mejora a Pro para exámenes ilimitados.',
+  'dailyQuestion': 'Pregunta del día',
+  'proLockTitle': 'Función Pro',
+  'proLockBody': 'Esta función es parte de Pro. Mejora a Pro para desbloquearla.',
 };

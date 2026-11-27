@@ -35,6 +35,8 @@ class HomePage extends ConsumerWidget {
               children: [
                 _readinessCard(theme, mastered, pool.length, pct, bank),
                 const SizedBox(height: 12),
+                _DailyQuestionCard(pool: pool, bank: bank),
+                const SizedBox(height: 12),
                 Row(
                   children: [
                     Expanded(
@@ -371,6 +373,125 @@ class HomePage extends ConsumerWidget {
               borderRadius: BorderRadius.circular(4),
               backgroundColor: theme.colorScheme.surfaceContainerHighest,
             ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Question of the day: one deterministic question per calendar day from
+/// the active pool, with reveal + self-grading (records study activity).
+class _DailyQuestionCard extends ConsumerStatefulWidget {
+  const _DailyQuestionCard({required this.pool, required this.bank});
+
+  final List<Question> pool;
+  final QuestionBank bank;
+
+  @override
+  ConsumerState<_DailyQuestionCard> createState() => _DailyQuestionCardState();
+}
+
+class _DailyQuestionCardState extends ConsumerState<_DailyQuestionCard> {
+  bool _revealed = false;
+  bool _graded = false;
+
+  Question get _today {
+    final pool = widget.pool;
+    final day = DateTime.now().difference(DateTime(2026)).inDays;
+    return pool[day % pool.length];
+  }
+
+  Future<void> _grade(bool correct) async {
+    await ref
+        .read(appProvider.notifier)
+        .recordAnswer(widget.bank.version, _today.n, correct);
+    if (mounted) setState(() => _graded = true);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final q = _today;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(Icons.today_outlined,
+                    size: 20, color: AppColors.seedOf(context)),
+                const SizedBox(width: 8),
+                Text(
+                  S.dailyQuestion,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.seedOf(context),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Text(q.text, style: theme.textTheme.titleMedium),
+            const SizedBox(height: 10),
+            if (!_revealed)
+              TextButton.icon(
+                onPressed: () => setState(() => _revealed = true),
+                icon: const Icon(Icons.visibility_outlined),
+                label: Text(S.tapToReveal),
+              )
+            else ...[
+              for (final a in q.answers)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 4),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(Icons.check_circle_outline,
+                          size: 18,
+                          color: AppColors.successOf(context)),
+                      const SizedBox(width: 8),
+                      Expanded(child: Text(a)),
+                    ],
+                  ),
+                ),
+              if (_graded)
+                Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: Text(
+                    S.dailyQuestion,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: theme.colorScheme.outline,
+                    ),
+                  ),
+                )
+              else
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: OutlinedButton.icon(
+                          onPressed: () => _grade(false),
+                          icon: Icon(Icons.close,
+                              color: AppColors.accentOf(context)),
+                          label: Text(S.iWasWrong),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: FilledButton.icon(
+                          onPressed: () => _grade(true),
+                          icon: const Icon(Icons.check),
+                          label: Text(S.iAnsweredCorrectly),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+            ],
           ],
         ),
       ),

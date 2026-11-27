@@ -216,4 +216,7 @@ const stringsEn = <String, String>{
   'interviewDateHint': 'We will pace your plan to this date.',
   'mockLimitTitle': 'Daily free mock used',
   'mockLimitBody': 'Free includes one full mock exam a day. Upgrade to Pro for unlimited mock exams.',
+  'dailyQuestion': 'Question of the day',
+  'proLockTitle': 'Pro feature',
+  'proLockBody': 'This feature is part of Pro. Upgrade to unlock it.',
 };

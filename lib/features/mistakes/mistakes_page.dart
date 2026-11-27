@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/pro_gate.dart';
 
 class MistakesPage extends ConsumerWidget {
   const MistakesPage({super.key});
@@ -18,7 +19,9 @@ class MistakesPage extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(S.mistakesTitle)),
       body: SafeArea(
-        child: banksAsync.when(
+        child: ProGate(
+          source: 'mistakes',
+          child: banksAsync.when(
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (e, _) => Center(child: Text('$e')),
           data: (banks) {
@@ -118,6 +121,7 @@ class MistakesPage extends ConsumerWidget {
               ],
             );
           },
+          ),
         ),
       ),
     );

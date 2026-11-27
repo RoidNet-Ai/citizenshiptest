@@ -8,6 +8,7 @@ import '../../core/models/models.dart';
 import '../../core/services/tts_service.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/pro_gate.dart';
 
 /// Listen mode: hands-free playback of the whole question bank. The real
 /// interview is spoken, so hearing every question and its official answers
@@ -99,7 +100,9 @@ class _ListenPageState extends ConsumerState<ListenPage> {
     return Scaffold(
       appBar: AppBar(title: Text(S.listenTitle)),
       body: SafeArea(
-        child: banksAsync.when(
+        child: ProGate(
+          source: 'listen',
+          child: banksAsync.when(
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (e, _) => Center(child: Text('$e')),
           data: (banks) {
@@ -217,6 +220,7 @@ class _ListenPageState extends ConsumerState<ListenPage> {
               ],
             );
           },
+          ),
         ),
       ),
     );

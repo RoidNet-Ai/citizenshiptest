@@ -290,4 +290,7 @@ const stringsVi = <String, String>{
   'interviewDateHint': 'Chúng tôi sẽ sắp xếp kế hoạch theo ngày này.',
   'mockLimitTitle': 'Đã dùng bài thi thử miễn phí hôm nay',
   'mockLimitBody': 'Bản miễn phí gồm một bài thi thử đầy đủ mỗi ngày. Nâng cấp Pro để thi thử không giới hạn.',
+  'dailyQuestion': 'Câu hỏi trong ngày',
+  'proLockTitle': 'Tính năng Pro',
+  'proLockBody': 'Tính năng này thuộc gói Pro. Nâng cấp lên Pro để mở khóa.',
 };

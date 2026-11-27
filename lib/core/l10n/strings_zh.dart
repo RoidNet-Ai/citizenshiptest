@@ -266,4 +266,7 @@ const stringsZh = <String, String>{
   'interviewDateHint': '我们将根据此日期安排您的学习计划。',
   'mockLimitTitle': '今日免费模拟考已用完',
   'mockLimitBody': '免费版每天包含一次完整模拟考试。升级 Pro 可无限次模拟。',
+  'dailyQuestion': '每日一题',
+  'proLockTitle': 'Pro 功能',
+  'proLockBody': '此功能属于 Pro。升级到 Pro 即可解锁。',
 };

@@ -295,4 +295,7 @@ const stringsTl = <String, String>{
   'interviewDateHint': 'Iaangkop namin ang plano mo sa petsang ito.',
   'mockLimitTitle': 'Nagamit na ang libreng mock exam ngayong araw',
   'mockLimitBody': 'Kasama sa libre ang isang buong mock exam bawat araw. Mag-upgrade sa Pro para sa walang limitasyong mga mock exam.',
+  'dailyQuestion': 'Tanong ng araw',
+  'proLockTitle': 'Pro feature',
+  'proLockBody': 'Bahagi ito ng Pro. Mag-upgrade sa Pro para ma-unlock.',
 };

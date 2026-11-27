@@ -289,4 +289,7 @@ const stringsHi = <String, String>{
   'interviewDateHint': 'हम आपकी योजना इस तारीख के अनुसार बनाएंगे।',
   'mockLimitTitle': 'आज का मुफ़्त मॉक एग्ज़ाम इस्तेमाल हो चुका',
   'mockLimitBody': 'मुफ़्त में रोज़ एक पूरा मॉक एग्ज़ाम शामिल है। असीमित मॉक के लिए Pro में अपग्रेड करें।',
+  'dailyQuestion': 'आज का सवाल',
+  'proLockTitle': 'Pro फ़ीचर',
+  'proLockBody': 'यह फ़ीचर Pro का हिस्सा है। इसे अनलॉक करने के लिए Pro में अपग्रेड करें।',
 };

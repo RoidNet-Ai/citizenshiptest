@@ -14,6 +14,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:citizenship_test/app.dart';
 import 'package:citizenship_test/core/l10n/strings.dart';
 import 'package:citizenship_test/core/config/random_factory.dart';
+import 'package:citizenship_test/core/services/pro_service.dart';
 import 'package:citizenship_test/core/store/app_store.dart';
 
 Future<void> _loadFonts() async {
@@ -111,6 +112,9 @@ Future<void> _pumpApp(
     _seed(onboarded: onboarded)..addAll(extra),
   );
   final prefs = await SharedPreferences.getInstance();
+  // Store captures show the full app: Pro unlocked (listen, drills, ...).
+  ProService.proNotifier.value = true;
+  addTearDown(() => ProService.proNotifier.value = false);
   // Key the scope: re-pumping the same widget type keeps the old container
   // (and its provider state) alive, so localized runs need a fresh one.
   await tester.pumpWidget(
