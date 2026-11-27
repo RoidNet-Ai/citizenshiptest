@@ -336,6 +336,230 @@ FRAMES_AR = [
 ]
 
 
+
+# ------------------------------------------------- per-language copy (v3 l10n)
+# ES / VI / TL use the latin path (Inter). HI / ZH use script paths.
+FRAMES_ES = [
+    ('home.png', 'EXAMEN DE CIUDADANÍA 2027',
+     [('Aprueba el', 'examen de civismo')], 'Las 128 preguntas oficiales de USCIS'),
+    ('study.png', 'PREGUNTAS OFICIALES USCIS',
+     [('Todas las', 'preguntas oficiales')], 'Los bancos completos 2025 y 2008'),
+    ('practice.png', 'PRÁCTICA DE CIUDADANÍA',
+     [('Corrige tus', 'puntos débiles')], 'Ejercicios inteligentes con explicaciones'),
+    ('exam.png', 'SIMULADOR DE EXAMEN',
+     [('Entrena con', 'reglas reales')], '20 preguntas, 12 para aprobar'),
+    ('interview.png', 'ENTREVISTA ORAL',
+     [('Ensaya la', 'entrevista oral')], 'Responde en voz alta con respuestas oficiales'),
+    ('listen.png', 'MODO ESCUCHAR',
+     [('Escucha cada', 'pregunta')], 'Repaso de audio en cualquier lugar'),
+    ('reading.png', 'LECTURA Y ESCRITURA',
+     [('Domina las', 'pruebas de inglés')], 'Vocabulario oficial de USCIS'),
+    ('n400.png', 'ENTREVISTA N-400',
+     [('Supera la', 'entrevista N-400')], '47 preguntas reales con análisis'),
+    ('stats.png', 'SEGUIMIENTO',
+     [('Descubre cuándo', 'estás listo')], 'Rachas y plan diario en tu teléfono'),
+    ('officials.png', 'RESPUESTAS QUE CAMBIAN',
+     [('Respuestas', 'actualizadas')], 'De las páginas de actualización de USCIS'),
+]
+
+FRAMES_ZH = [
+    ('home.png', '美国入籍考试 2027',
+     [('通过入籍', '公民考试')], 'USCIS 官方全部 128 题'),
+    ('study.png', 'USCIS 官方考题',
+     [('收录全部', '官方考题')], '2025 与 2008 完整题库'),
+    ('practice.png', '入籍考试练习',
+     [('攻克你的', '薄弱环节')], '智能练习附详细解析'),
+    ('exam.png', '模拟考试',
+     [('按真实规则', '训练')], '20 道题,答对 12 道通过'),
+    ('interview.png', '口语面试',
+     [('演练口语', '面试')], '对照官方答案大声回答'),
+    ('listen.png', '听题模式',
+     [('收听每道', '考题')], '随时随地免提复习'),
+    ('reading.png', '读写测试',
+     [('掌握英语', '读写测试')], 'USCIS 官方词汇表'),
+    ('n400.png', 'N-400 面试',
+     [('从容应对', 'N-400 面试')], '47 道真实问题与考官解析'),
+    ('stats.png', '备考追踪',
+     [('知道何时', '准备就绪')], '连续打卡与每日计划'),
+    ('officials.png', '答案会变化',
+     [('答案保持', '最新')], '源自 USCIS 官方更新页面'),
+]
+
+FRAMES_VI = [
+    ('home.png', 'THI QUỐC TỊCH MỸ 2027',
+     [('Đậu bài', 'thi công dân')], 'Đủ 128 câu hỏi USCIS chính thức'),
+    ('study.png', 'CÂU HỎI USCIS CHÍNH THỨC',
+     [('Mọi câu hỏi', 'chính thức')], 'Trọn bộ ngân hàng 2025 và 2008'),
+    ('practice.png', 'LUYỆN THI QUỐC TỊCH',
+     [('Khắc phục', 'điểm yếu')], 'Bài tập thông minh, giải thích rõ'),
+    ('exam.png', 'THI THỬ',
+     [('Luyện theo', 'luật thật')], '20 câu hỏi, đúng 12 là đậu'),
+    ('interview.png', 'PHỎNG VẤN NÓI',
+     [('Diễn tập', 'phỏng vấn')], 'Trả lời thành tiếng theo đáp án chính thức'),
+    ('listen.png', 'CHẾ ĐỘ NGHE',
+     [('Nghe từng', 'câu hỏi')], 'Ôn tập bằng âm thanh mọi nơi'),
+    ('reading.png', 'ĐỌC VÀ VIẾT',
+     [('Làm chủ', 'bài tiếng Anh')], 'Từ vựng chính thức của USCIS'),
+    ('n400.png', 'PHỎNG VẤN N-400',
+     [('Vượt qua', 'phỏng vấn N-400')], '47 câu hỏi thật kèm phân tích'),
+    ('stats.png', 'THEO DÕI TIẾN ĐỘ',
+     [('Biết khi nào', 'bạn sẵn sàng')], 'Chuỗi ngày học và kế hoạch mỗi ngày'),
+    ('officials.png', 'ĐÁP ÁN THAY ĐỔI',
+     [('Đáp án luôn', 'cập nhật')], 'Từ trang cập nhật của USCIS'),
+]
+
+FRAMES_TL = [
+    ('home.png', 'US CITIZENSHIP TEST 2027',
+     [('Ipasa ang', 'civics test')], 'Lahat ng 128 opisyal na tanong ng USCIS'),
+    ('study.png', 'OPISYAL NA USCIS QUESTIONS',
+     [('Bawat opisyal', 'na tanong')], 'Kumpletong 2025 at 2008 question banks'),
+    ('practice.png', 'CITIZENSHIP TEST PRACTICE',
+     [('Ayusin ang', 'weak spots')], 'Smart drills na may malinaw na paliwanag'),
+    ('exam.png', 'MOCK EXAM SIMULATOR',
+     [('Sanayin sa', 'real rules')], '20 tanong, 12 para pumasa'),
+    ('interview.png', 'SPOKEN INTERVIEW PREP',
+     [('Ensayuhin ang', 'oral interview')], 'Sagutin nang malakas ang opisyal na sagot'),
+    ('listen.png', 'LISTEN MODE',
+     [('Pakinggan ang', 'bawat tanong')], 'Audio review kahit saan'),
+    ('reading.png', 'READING AT WRITING TESTS',
+     [('Masterin ang', 'English tests')], 'Opisyal na USCIS vocabulary lists'),
+    ('n400.png', 'N-400 INTERVIEW PREP',
+     [('I-master ang', 'N-400 interview')], '47 totoong tanong na may officer insights'),
+    ('stats.png', 'READINESS TRACKER',
+     [('Alamin kung', 'ready ka na')], 'Streaks at daily plan sa phone mo'),
+    ('officials.png', 'MGA SAGOT NA NAGBABAGO',
+     [('Sagot na laging', 'updated')], 'Mula sa USCIS update pages'),
+]
+
+FRAMES_HI = [
+    ('home.png', 'US CITIZENSHIP TEST 2027',
+     [('सिविक्स टेस्ट', 'पास करें')], 'USCIS के सभी 128 आधिकारिक प्रश्न'),
+    ('study.png', 'USCIS आधिकारिक प्रश्न',
+     [('हर आधिकारिक', 'प्रश्न')], '2025 और 2008 के पूरे प्रश्न बैंक'),
+    ('practice.png', 'नागरिकता टेस्ट अभ्यास',
+     [('अपनी कमजोरियां', 'दूर करें')], 'स्मार्ट ड्रिल, साफ़ व्याख्या'),
+    ('exam.png', 'मॉक एग्ज़ाम सिम्युलेटर',
+     [('असली नियमों पर', 'तैयारी')], '20 प्रश्न, पास के लिए 12'),
+    ('interview.png', 'मौखिक इंटरव्यू',
+     [('मौखिक इंटरव्यू', 'का अभ्यास')], 'आधिकारिक उत्तरों के साथ ज़ोर से बोलें'),
+    ('listen.png', 'सुनने का मोड',
+     [('हर प्रश्न', 'सुनें')], 'कहीं भी ऑडियो रिवीज़न'),
+    ('reading.png', 'रीडिंग व राइटिंग टेस्ट',
+     [('अंग्रेज़ी टेस्ट', 'में महारत')], 'USCIS आधिकारिक शब्दावली सूची'),
+    ('n400.png', 'N-400 इंटरव्यू',
+     [('N-400 इंटरव्यू', 'निकालें')], '47 असली प्रश्न, अधिकारी की नज़र से'),
+    ('stats.png', 'तैयारी ट्रैकर',
+     [('जानें कब', 'आप तैयार')], 'स्ट्रीक और डेली प्लान आपके फ़ोन पर'),
+    ('officials.png', 'बदलते उत्तर',
+     [('उत्तर हमेशा', 'अपडेटेड')], 'USCIS अपडेट पेजों से'),
+]
+
+# lang -> (frames, script)
+L10N_FRAMES = {
+    'es': (FRAMES_ES, 'latin'),
+    'zh': (FRAMES_ZH, 'zh'),
+    'vi': (FRAMES_VI, 'latin'),
+    'tl': (FRAMES_TL, 'latin'),
+    'hi': (FRAMES_HI, 'hi'),
+}
+
+# Creative asset text per language: (title lines, tagline).
+CREATIVE_L10N = {
+    'es': (['Examen de', 'Ciudadanía 2027'],
+           'Aprueba el examen de civismo con confianza', 'latin'),
+    'zh': (['美国入籍考试', '2027'], '自信通过公民入籍考试', 'zh'),
+    'vi': (['Thi Quốc Tịch Mỹ', '2027'], 'Tự tin đậu bài thi công dân Mỹ', 'latin'),
+    'tl': (['Citizenship Test', 'Prep 2027'],
+           'Ipasa ang USCIS civics test nang may kumpiyansa', 'latin'),
+    'hi': (['अमेरिकी नागरिकता', 'परीक्षा 2027'],
+           'आत्मविश्वास से सिविक्स टेस्ट पास करें', 'hi'),
+}
+
+# Feature graphic (1024x500) text per language: (2 title lines, 2 sub lines).
+FEATURE_L10N = {
+    'es': (['Examen de', 'Ciudadanía 2027'],
+           ['Las 128 preguntas oficiales de USCIS,',
+            'práctica inteligente y simulacro de examen'], 'latin'),
+    'zh': (['美国入籍', '考试 2027'],
+           ['USCIS 官方全部 128 题,', '智能练习与模拟考试'], 'zh'),
+    'vi': (['Thi Quốc Tịch', 'Mỹ 2027'],
+           ['Đủ 128 câu hỏi USCIS chính thức,',
+            'luyện thông minh và thi thử'], 'latin'),
+    'tl': (['Citizenship Test', 'Prep 2027'],
+           ['Lahat ng 128 opisyal na tanong ng USCIS,',
+            'smart practice at mock exam'], 'latin'),
+    'hi': (['नागरिकता परीक्षा', '2027'],
+           ['USCIS के सभी 128 आधिकारिक प्रश्न,',
+            'स्मार्ट अभ्यास और मॉक एग्ज़ाम'], 'hi'),
+}
+
+
+def creative_l10n(lang, out_path):
+    lines, tag, script = CREATIVE_L10N[lang]
+    W, H = CREATIVE_W, CREATIVE_H
+    bg = background(W, H)
+    d = ImageDraw.Draw(bg)
+    shots = os.path.join(SHOTS, lang)
+    mock = phone_mockup(os.path.join(shots, 'home.png'), screen_w=1080)
+    mock = mock.rotate(-6, expand=True, resample=Image.BICUBIC)
+    f_title = font_script(script, 210, 'Black')
+    f_tag = font_script(script, 88, 'Regular')
+    x = SAFE_X0 + 160
+    y = 980
+    for i, ln in enumerate(lines):
+        fill = WHITE if i == 0 else GOLD
+        if script == 'latin':
+            d.text((x, y + i * 260), ln, font=f_title, fill=fill)
+        else:
+            wln = mixed_ltr_width(d, ln, f_title, font_en(210, 'Black'),
+                                  script)
+            draw_mixed_ltr(d, x + wln / 2, y + i * 260, ln, f_title,
+                           font_en(210, 'Black'), fill, script)
+    if script == 'latin':
+        d.text((x, y + 2 * 260 + 120), tag, font=f_tag, fill=SUB)
+    else:
+        wtag = mixed_ltr_width(d, tag, f_tag, font_en(88), script)
+        draw_mixed_ltr(d, x + wtag / 2, y + 2 * 260 + 120, tag, f_tag,
+                       font_en(88), SUB, script)
+    mx = SAFE_X1 - mock.width - 200
+    my = (H - mock.height) // 2
+    bg.paste(mock, (mx, my), mock)
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    bg.save(out_path)
+    print('wrote', out_path)
+
+
+def feature_l10n(lang, out_path):
+    lines, subs, script = FEATURE_L10N[lang]
+    fw, fh = 1024, 500
+    bg = background(fw * 4, fh * 4).resize((fw, fh))
+    d = ImageDraw.Draw(bg)
+    f_title = font_script(script, 64, 'Black')
+    f_sub = font_script(script, 30, 'Regular')
+    shots = os.path.join(SHOTS, lang)
+    for i, ln in enumerate(lines):
+        fill = WHITE if i == 0 else GOLD
+        if script == 'latin':
+            d.text((56, 150 + i * 78), ln, font=f_title, fill=fill)
+        else:
+            draw_mixed_ltr(d, 56 + mixed_ltr_width(d, ln, f_title,
+                           font_en(64, 'Black'), script) / 2, 150 + i * 78,
+                           ln, f_title, font_en(64, 'Black'), fill, script)
+    for i, ln in enumerate(subs):
+        if script == 'latin':
+            d.text((56, 330 + i * 42), ln, font=f_sub, fill=SUB)
+        else:
+            draw_mixed_ltr(d, 56 + mixed_ltr_width(d, ln, f_sub,
+                           font_en(30), script) / 2, 330 + i * 42,
+                           ln, f_sub, font_en(30), SUB, script)
+    mock = phone_mockup(os.path.join(shots, 'home.png'), screen_w=330)
+    mock = mock.rotate(-8, expand=True, resample=Image.BICUBIC)
+    bg.paste(mock, (fw - mock.width + 40, 60), mock)
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    bg.save(out_path, quality=92)
+    print('wrote', out_path)
+
+
 # ------------------------------------------------------- creative asset
 def creative_asset(rtl, out_path):
     """Apple universal creative asset (16:9). Brand-led: app name, one
@@ -399,3 +623,20 @@ if __name__ == '__main__':
                 os.remove(p)
     creative_asset(False, f'{OUT}/creative_en.png')
     creative_asset(True, f'{OUT}/creative_ar.png')
+    # Per-language frames + creatives + feature graphics (l10n pass)
+    for lang, (frames_l, script) in L10N_FRAMES.items():
+        shots_dir = os.path.join(SHOTS, lang)
+        for i, (shot, eye, head, sub) in enumerate(frames_l, 1):
+            build_frame(shot, eye, head, sub,
+                        f'{OUT}/play/{lang}/frame_{i}.png',
+                        script=script, shots_dir=shots_dir)
+            build_frame(shot, eye, head, sub,
+                        f'{OUT}/apple/{lang}/frame_{i}.png',
+                        script=script, shots_dir=shots_dir,
+                        canvas=(APPLE_W, APPLE_H))
+        for i in (9, 10):
+            pp = f'{OUT}/play/{lang}/frame_{i}.png'
+            if os.path.exists(pp):
+                os.remove(pp)
+        creative_l10n(lang, f'{OUT}/creative_{lang}.png')
+        feature_l10n(lang, f'{OUT}/feature_{lang}.png')
