@@ -367,7 +367,9 @@ Future<void> _captureAll(
     }
     await _saveShot(tester, '${prefix}listen');
 
-    // Spoken interview: start, reveal official answers for the grading state
+    // Spoken interview: start and land on the voice-grading mic state -
+    // the flagship Pro feature. State/election questions can't be voice-
+    // graded (no mic button), so advance until a gradable question shows.
     _go(tester, '/interview');
     await _settle(tester);
     final startInterview = find.text(S.startExam);
@@ -375,9 +377,15 @@ Future<void> _captureAll(
       await tester.tap(startInterview.first);
       await _settle(tester);
     }
-    final hear = find.text(S.hearOfficialAnswers);
-    if (hear.evaluate().isNotEmpty) {
+    for (var tries = 0; tries < 3; tries++) {
+      if (find.text(S.tapToSpeak).evaluate().isNotEmpty) break;
+      final hear = find.text(S.hearOfficialAnswers);
+      if (hear.evaluate().isEmpty) break;
       await tester.tap(hear.first);
+      await _settle(tester);
+      final right = find.text(S.iAnsweredCorrectly);
+      if (right.evaluate().isEmpty) break;
+      await tester.tap(right.first);
       await _settle(tester);
     }
     if (goldens) {
