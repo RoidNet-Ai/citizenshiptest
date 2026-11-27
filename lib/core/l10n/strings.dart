@@ -226,6 +226,14 @@ class S {
   // Explanations
   static const whyThisAnswer = 'Why this is the answer';
 
+  // Listen mode
+  static const listenTitle = 'Listen mode';
+  static const listenIntro =
+      'Hands-free practice: every question and its official answers read out loud, one after another. The real interview is spoken, so training your ear matters.';
+  static const playAll = 'Play all questions';
+  static const speechSpeed = 'Speed';
+  static const listenFinished = 'Finished the whole bank. Well done!';
+
   // Misc
   static const pressBackAgainToExit = 'Press back again to exit';
 }

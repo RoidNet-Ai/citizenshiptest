@@ -29,18 +29,19 @@ class TtsService {
   Future<void> speak(String text, {void Function()? onDone}) async {
     try {
       await _tts.stop();
+      _speaking = true;
+      _tts.setCompletionHandler(() {
+        _speaking = false;
+        onDone?.call();
+      });
+      _tts.setCancelHandler(() {
+        _speaking = false;
+      });
+      await _tts.speak(text);
     } on MissingPluginException {
-      return;
+      // No TTS engine on this platform; read-aloud just no-ops.
+      _speaking = false;
     }
-    _speaking = true;
-    _tts.setCompletionHandler(() {
-      _speaking = false;
-      onDone?.call();
-    });
-    _tts.setCancelHandler(() {
-      _speaking = false;
-    });
-    await _tts.speak(text);
   }
 
   Future<void> stop() async {

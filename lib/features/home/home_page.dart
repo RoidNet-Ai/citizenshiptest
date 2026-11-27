@@ -285,6 +285,7 @@ class HomePage extends ConsumerWidget {
       (Icons.menu_book_outlined, S.readingTest, '/reading'),
       (Icons.edit_note, S.writingTest, '/writing'),
       (Icons.record_voice_over_outlined, S.n400Short, '/n400'),
+      (Icons.headphones_outlined, S.listenMode, '/listen'),
     ];
     return GridView.count(
       crossAxisCount: 2,

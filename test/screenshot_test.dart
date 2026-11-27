@@ -281,6 +281,20 @@ void main() {
       matchesGoldenFile('goldens/shot_n400.png'),
     );
     await _saveShot(tester, 'n400');
+
+    // Listen mode: start playback for the question card with controls
+    _go(tester, '/listen');
+    await _settle(tester);
+    final playAll = find.text('Play all questions');
+    if (playAll.evaluate().isNotEmpty) {
+      await tester.tap(playAll.first);
+      await _settle(tester);
+    }
+    await expectLater(
+      find.byType(RepaintBoundary).first,
+      matchesGoldenFile('goldens/shot_listen.png'),
+    );
+    await _saveShot(tester, 'listen');
   });
 
   testWidgets('store screenshots - onboarding', tags: ['screenshots'], (

@@ -9,6 +9,7 @@ import 'core/theme/app_theme.dart';
 import 'features/exam/exam_page.dart';
 import 'features/flashcards/flashcards_page.dart';
 import 'features/home/home_page.dart';
+import 'features/listen/listen_page.dart';
 import 'features/mistakes/mistakes_page.dart';
 import 'features/n400/n400_page.dart';
 import 'features/officials/officials_page.dart';
@@ -33,6 +34,7 @@ final _router = GoRouter(
     GoRoute(path: '/reading', builder: (_, _) => const ReadingPage()),
     GoRoute(path: '/writing', builder: (_, _) => const WritingPage()),
     GoRoute(path: '/n400', builder: (_, _) => const N400Page()),
+    GoRoute(path: '/listen', builder: (_, _) => const ListenPage()),
     StatefulShellRoute.indexedStack(
       builder: (context, state, shell) => _Shell(shell: shell),
       branches: [
