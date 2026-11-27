@@ -56,6 +56,7 @@ const stringsHi = <String, String>{
   'dayStreak': 'लगातार दिन',
   'examsTaken': 'दी गई परीक्षाएं',
   'passRate': 'पास दर',
+  'rulesShort': '{0} परीक्षा · पास होने के लिए {2} में से {1}',
   'quickActions': 'त्वरित कार्य',
   'answersThatChange': 'बदलने वाले उत्तर',
   'answersThatChangeSub':

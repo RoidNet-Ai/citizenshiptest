@@ -10,12 +10,13 @@ import 'strings_zh.dart';
 import 'strings_vi.dart';
 import 'strings_tl.dart';
 import 'strings_hi.dart';
+import 'strings_ko.dart';
 
 class S {
   S._();
 
   /// Supported UI languages (store listings match these).
-  static const supportedCodes = ['en', 'ar', 'es', 'zh', 'vi', 'tl', 'hi'];
+  static const supportedCodes = ['en', 'ar', 'es', 'zh', 'vi', 'tl', 'hi', 'ko'];
 
   /// Native names for the settings language picker, keyed by code.
   static const languageNames = {
@@ -26,6 +27,7 @@ class S {
     'vi': 'Tiếng Việt',
     'tl': 'Filipino',
     'hi': 'हिन्दी',
+    'ko': '한국어',
   };
 
   static const _maps = <String, Map<String, String>>{
@@ -36,6 +38,7 @@ class S {
     'vi': stringsVi,
     'tl': stringsTl,
     'hi': stringsHi,
+    'ko': stringsKo,
   };
 
   static String _locale = 'en';
@@ -98,6 +101,8 @@ class S {
   static String get dayStreak => _v('dayStreak');
   static String get examsTaken => _v('examsTaken');
   static String get passRate => _v('passRate');
+  static String rulesShort(String version, String correct, String total) =>
+      _f('rulesShort', [version, correct, total]);
   static String get quickActions => _v('quickActions');
   static String get answersThatChange => _v('answersThatChange');
   static String get answersThatChangeSub => _v('answersThatChangeSub');

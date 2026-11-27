@@ -55,6 +55,7 @@ const stringsAr = <String, String>{
   'dayStreak': 'أيام متتالية',
   'examsTaken': 'امتحانات مكتملة',
   'passRate': 'نسبة النجاح',
+  'rulesShort': 'اختبار {0} · {1} من {2} للنجاح',
   'quickActions': 'إجراءات سريعة',
   'answersThatChange': 'أجوبة تتغير',
   'answersThatChangeSub':

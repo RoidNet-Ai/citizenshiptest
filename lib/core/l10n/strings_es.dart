@@ -56,6 +56,7 @@ const stringsEs = <String, String>{
   'dayStreak': 'días seguidos',
   'examsTaken': 'exámenes hechos',
   'passRate': 'tasa de aprobado',
+  'rulesShort': 'Examen de {0} · {1} de {2} para aprobar',
   'quickActions': 'Acciones rápidas',
   'answersThatChange': 'Respuestas que cambian',
   'answersThatChangeSub':

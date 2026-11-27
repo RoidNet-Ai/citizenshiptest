@@ -57,6 +57,7 @@ const stringsTl = <String, String>{
   'dayStreak': 'araw na sunod-sunod',
   'examsTaken': 'exam na nagawa',
   'passRate': 'passing rate',
+  'rulesShort': '{0} test · {1} sa {2} para pumasa',
   'quickActions': 'Mga mabilisang aksyon',
   'answersThatChange': 'Mga sagot na nagbabago',
   'answersThatChangeSub':

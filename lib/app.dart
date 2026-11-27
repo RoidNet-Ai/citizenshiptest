@@ -101,6 +101,7 @@ class CitizenshipApp extends ConsumerWidget {
         Locale('vi'),
         Locale('fil'),
         Locale('hi'),
+        Locale('ko'),
       ],
       // GlobalMaterialLocalizations.delegates adds the Cupertino and
       // widgets delegates too, so every supported locale (ar, hi, ...) has

@@ -52,6 +52,7 @@ class AppTheme {
         'NotoSansArabic',
         'NotoSansDevanagari',
         'NotoSansSC',
+        'NotoSansKR',
       ],
       // Solid cards with a visible border: alpha-blended fills read as
       // washed-out and sink secondary text below AA.
@@ -74,7 +75,8 @@ class AppTheme {
             'NotoSansArabic',
             'NotoSansDevanagari',
             'NotoSansSC',
-          ],
+        'NotoSansKR',
+            ],
           fontWeight: FontWeight.w600,
           color: scheme.onSurface,
         ),

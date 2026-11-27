@@ -56,6 +56,7 @@ const stringsVi = <String, String>{
   'dayStreak': 'ngày liên tiếp',
   'examsTaken': 'bài thi đã làm',
   'passRate': 'tỷ lệ đậu',
+  'rulesShort': 'Bài thi {0} · đúng {1}/{2} là đậu',
   'quickActions': 'Lối tắt',
   'answersThatChange': 'Câu trả lời hay thay đổi',
   'answersThatChangeSub':

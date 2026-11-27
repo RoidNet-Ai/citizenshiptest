@@ -31,6 +31,7 @@ Future<void> _loadFonts() async {
       'NotoSansDevanagari-Bold.ttf',
     ],
     'NotoSansSC': ['NotoSansSC-Regular.ttf', 'NotoSansSC-Bold.ttf'],
+    'NotoSansKR': ['NotoSansKR.ttf'],
   }.entries) {
     final scriptLoader = FontLoader(entry.key);
     for (final file in entry.value) {
@@ -424,7 +425,7 @@ void main() {
     await _captureAll(tester, goldens: true);
   });
 
-  for (final code in const ['ar', 'es', 'zh', 'vi', 'tl', 'hi']) {
+  for (final code in const ['ar', 'es', 'zh', 'vi', 'tl', 'hi', 'ko']) {
     testWidgets('store screenshots - localized $code', tags: ['screenshots'], (
       tester,
     ) async {

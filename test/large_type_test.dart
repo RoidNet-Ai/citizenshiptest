@@ -36,6 +36,7 @@ void main() {
         'NotoSansDevanagari-Bold.ttf',
       ],
       'NotoSansSC': ['NotoSansSC-Regular.ttf', 'NotoSansSC-Bold.ttf'],
+    'NotoSansKR': ['NotoSansKR.ttf'],
     }.entries) {
       final scriptLoader = FontLoader(entry.key);
       for (final file in entry.value) {

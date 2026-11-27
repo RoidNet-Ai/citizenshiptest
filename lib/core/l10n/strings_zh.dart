@@ -50,6 +50,7 @@ const stringsZh = <String, String>{
   'dayStreak': '连续天数',
   'examsTaken': '已完成考试',
   'passRate': '通过率',
+  'rulesShort': '{0} 年考试 · {2} 题中答对 {1} 题通过',
   'quickActions': '快捷操作',
   'answersThatChange': '会变化的答案',
   'answersThatChangeSub': '官员、参议员、您的州长——面谈前请核实',

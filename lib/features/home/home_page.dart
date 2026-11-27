@@ -194,8 +194,8 @@ class _HomePageState extends ConsumerState<HomePage> {
                   const SizedBox(height: 4),
                   Text(
                     bank.version == '2025'
-                        ? '2025 test · 12 of 20 to pass'
-                        : '2008 test · 6 of 10 to pass',
+                        ? S.rulesShort('2025', '12', '20')
+                        : S.rulesShort('2008', '6', '10'),
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: Colors.white60,
                     ),

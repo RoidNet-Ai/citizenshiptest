@@ -32,6 +32,10 @@ void main() {
           ByteData.sublistView(await File('test/fonts/$f').readAsBytes())));
     }
     await ar.load();
+    final kr = FontLoader('NotoSansKR');
+    kr.addFont(Future.value(ByteData.sublistView(
+        await File('test/fonts/NotoSansKR.ttf').readAsBytes())));
+    await kr.load();
     // Warm the asset cache in real time: rootBundle responses can stop
     // reaching later tests in the same process, and the bank providers
     // then never resolve. Cached assets resolve instantly in every test.

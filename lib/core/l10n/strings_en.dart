@@ -39,6 +39,7 @@ const stringsEn = <String, String>{
   'dayStreak': 'day streak',
   'examsTaken': 'exams taken',
   'passRate': 'pass rate',
+  'rulesShort': '{0} test · {1} of {2} to pass',
   'quickActions': 'Quick actions',
   'answersThatChange': 'Answers that change',
   'answersThatChangeSub': 'Officials, senators, your governor - check before the interview',
