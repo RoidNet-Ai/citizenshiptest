@@ -9,9 +9,6 @@ filling most of the width and slightly cropped at the bottom.
 import os
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
-import arabic_reshaper
-from bidi.algorithm import get_display
-
 W, H = 1080, 1920
 NAVY = (10, 20, 40)
 NAVY_GLOW = (27, 58, 107)
@@ -45,8 +42,37 @@ def font_ar(size, weight='ExtraBold'):
     return ImageFont.truetype(os.path.join(AR_DIR, name), size)
 
 
-def ar(text):
-    return get_display(arabic_reshaper.reshape(text))
+RTL_KW = dict(direction='rtl', language='ar')
+
+
+def rtl_len(draw, text, font):
+    return draw.textlength(text, font=font, **RTL_KW)
+
+
+def draw_rtl_mixed(draw, cx, y, logical_text, ar_font, latin_font, fill):
+    """Draw an RTL-paragraph string that may contain Latin runs (Noto Sans
+    Arabic has no Latin glyphs, so Latin runs use Inter). Logical segments
+    are placed right-to-left, each drawn whole through raqm."""
+    segs = []
+    cur, cur_latin = '', None
+    for ch in logical_text:
+        latin = ch.isascii() and ch.isalpha()
+        if cur_latin is None or latin == cur_latin:
+            cur += ch
+            cur_latin = latin
+        else:
+            segs.append((cur, cur_latin))
+            cur, cur_latin = ch, latin
+    if cur:
+        segs.append((cur, cur_latin))
+    widths = [rtl_len(draw, t, latin_font if lat else ar_font)
+              for t, lat in segs]
+    x_right = cx + sum(widths) / 2
+    for (t, lat), w in zip(segs, widths):
+        kw = dict(direction='ltr') if lat else RTL_KW
+        draw.text((x_right, y), t, font=latin_font if lat else ar_font,
+                  fill=fill, anchor='ra', **kw)
+        x_right -= w
 
 
 def background():
@@ -97,29 +123,6 @@ def phone_mockup(shot_path, screen_w=900):
     return mock
 
 
-def draw_mixed(draw, cx, y, text, ar_font, latin_font, fill):
-    """Draw a reshaped RTL string that may contain Latin runs (e.g. USCIS):
-    Noto Sans Arabic lacks Latin glyphs, so Latin runs use Inter."""
-    runs = []
-    cur, cur_latin = '', None
-    for ch in text:
-        latin = ch.isascii() and ch.isalpha()
-        if cur_latin is None or latin == cur_latin:
-            cur += ch
-            cur_latin = latin
-        else:
-            runs.append((cur, cur_latin))
-            cur, cur_latin = ch, latin
-    if cur:
-        runs.append((cur, cur_latin))
-    widths = [draw.textlength(t, font=latin_font if lat else ar_font)
-              for t, lat in runs]
-    x = cx - sum(widths) / 2
-    for (t, lat), w in zip(runs, widths):
-        draw.text((x, y), t, font=latin_font if lat else ar_font, fill=fill)
-        x += w
-
-
 def build_frame(shot, eyebrow, head_lines, sub, out_path, rtl=False):
     bg = background()
     d = ImageDraw.Draw(bg)
@@ -128,39 +131,52 @@ def build_frame(shot, eyebrow, head_lines, sub, out_path, rtl=False):
     fnt_head = font_ar(96, 'ExtraBold') if rtl else font_en(96, 'ExtraBold')
     fnt_sub = font_ar(40, 'Regular') if rtl else font_en(40, 'Regular')
 
-    eyebrow = ar(eyebrow) if rtl else eyebrow
-    sub = ar(sub) if rtl else sub
-
-    draw_tracked(d, (cx, 118), eyebrow, fnt_eye, GOLD, tracking=6 if rtl else 10)
+    if rtl:
+        # Arabic: single raqm-shaped call, centered. No letter tracking
+        # (tracking breaks joining).
+        d.text((cx, 118), eyebrow, font=fnt_eye, fill=GOLD,
+               anchor='ma', **RTL_KW)
+    else:
+        draw_tracked(d, (cx, 118), eyebrow, fnt_eye, GOLD, tracking=10)
 
     y = 208
     for main, accent in head_lines:
-        if rtl:
-            main = ar(main)
-            accent = ar(accent) if accent else None
         # auto-fit: shrink the headline font until the line fits with margin
         size = 96
         while True:
             fh = font_ar(size, 'ExtraBold') if rtl else font_en(size, 'ExtraBold')
-            mw = d.textlength(main + (' ' if accent else ''), font=fh)
-            aw = d.textlength((accent + ' ') if accent else '', font=fh)
-            if mw + aw <= W - 110 or size <= 60:
+            if rtl:
+                mw = rtl_len(d, main, fh)
+                aw = rtl_len(d, accent, fh) if accent else 0
+                gap = rtl_len(d, '  ', fh)
+            else:
+                mw = d.textlength(main, font=fh)
+                aw = d.textlength(accent, font=fh) if accent else 0
+                gap = d.textlength(' ', font=fh)
+            if mw + gap + aw <= W - 110 or size <= 60:
                 break
             size -= 4
         if accent:
-            x = cx - (mw + aw) / 2
             if rtl:
-                # visual order on canvas: accent on the left, main on the right
-                d.text((x, y), accent + ' ', font=fh, fill=GOLD)
-                d.text((x + aw, y), main, font=fh, fill=WHITE)
+                # RTL: main rightmost, accent to its left. Right-anchor both.
+                x_right = cx + (mw + gap + aw) / 2
+                d.text((x_right, y), main, font=fh, fill=WHITE,
+                       anchor='ra', **RTL_KW)
+                d.text((x_right - mw - gap, y), accent, font=fh, fill=GOLD,
+                       anchor='ra', **RTL_KW)
             else:
-                d.text((x, y), main + ' ', font=fh, fill=WHITE)
-                d.text((x + mw, y), accent, font=fh, fill=GOLD)
+                x = cx - (mw + gap + aw) / 2
+                d.text((x, y), main, font=fh, fill=WHITE)
+                d.text((x + mw + gap, y), accent, font=fh, fill=GOLD)
         else:
-            d.text((cx - mw / 2, y), main, font=fh, fill=WHITE)
+            if rtl:
+                d.text((cx, y), main, font=fh, fill=WHITE,
+                       anchor='ma', **RTL_KW)
+            else:
+                d.text((cx - mw / 2, y), main, font=fh, fill=WHITE)
         y += 118
     if rtl:
-        draw_mixed(d, cx, y + 16, sub, fnt_sub, font_en(40), SUB)
+        draw_rtl_mixed(d, cx, y + 16, sub, fnt_sub, font_en(40), SUB)
     else:
         sw = d.textlength(sub, font=fnt_sub)
         d.text((cx - sw / 2, y + 16), sub, font=fnt_sub, fill=SUB)
