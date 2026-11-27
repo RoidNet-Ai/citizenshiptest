@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/strings.dart';
 import '../../core/store/app_store.dart';
+import '../../core/widgets/official_translation_block.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/pro_gate.dart';
 
@@ -102,6 +103,11 @@ class MistakesPage extends ConsumerWidget {
                                 ],
                               ),
                             ),
+                          if (bank.i18n[app.languageCode]?[q.n]
+                              case final t?) ...[
+                            const SizedBox(height: 10),
+                            OfficialTranslationBlock(translation: t),
+                          ],
                         ],
                       ),
                     ),

@@ -8,6 +8,7 @@ import '../../core/models/models.dart';
 import '../../core/services/tts_service.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/official_translation_block.dart';
 import '../../core/widgets/pro_gate.dart';
 
 /// Listen mode: hands-free playback of the whole question bank. The real
@@ -111,6 +112,8 @@ class _ListenPageState extends ConsumerState<ListenPage> {
             }
             if (!_started) return _intro(theme);
             final q = _questions[_index];
+            final translation = banks[app.testVersion]
+                ?.i18n[app.languageCode]?[q.n];
             final atEnd = !_playing && _index >= _questions.length - 1;
             return ListView(
               padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 24),
@@ -162,6 +165,10 @@ class _ListenPageState extends ConsumerState<ListenPage> {
                               ],
                             ),
                           ),
+                        if (translation != null) ...[
+                          const SizedBox(height: 12),
+                          OfficialTranslationBlock(translation: translation),
+                        ],
                       ],
                     ),
                   ),
