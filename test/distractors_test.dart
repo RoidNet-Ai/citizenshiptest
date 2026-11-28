@@ -22,6 +22,7 @@ QuestionBank _load(String path) {
 }
 
 void main() {
+  lengthBalanceTests();
   final bank2025 = _load('assets/data/civics_2025.json');
   final rnd = Random(42);
 
@@ -99,5 +100,27 @@ void main() {
         reason: 'date distractor "$d" should contain a number',
       );
     }
+  });
+}
+
+void lengthBalanceTests() {
+  group('length balance', () {
+    final bank = _load('assets/data/civics_2025.json');
+    test('correct answer is not a conspicuous length outlier', () {
+      for (final q in bank.questions) {
+        if (q.variable) continue;
+        final len = q.answers.first.length;
+        if (len < 30) continue; // short answers can't tower over distractors
+        for (var seed = 0; seed < 8; seed++) {
+          final options = buildOptions(q, bank, random: Random(seed));
+          final distractors =
+              options.where((o) => o != q.answers.first).toList();
+          final avg = distractors.fold<int>(0, (s, d) => s + d.length) /
+              distractors.length;
+          expect(avg, greaterThanOrEqualTo(len * 0.4),
+              reason: '#${q.n} seed $seed: distractors avg \${avg.toStringAsFixed(0)} vs correct $len');
+        }
+      }
+    });
   });
 }

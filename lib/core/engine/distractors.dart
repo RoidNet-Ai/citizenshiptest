@@ -63,8 +63,21 @@ List<String> buildOptions(
   if (pool.length < count - 1) {
     collect(bank.bySection(q.section), sameTypeOnly: false);
   }
-  pool.shuffle(rnd);
-  final options = <String>[correct, ...pool.take(count - 1)]..shuffle(rnd);
+  // Length balance: a correct answer that towers over its distractors is a
+  // tell ("pick the longest option"), so draw from pool entries whose length
+  // is comparable to the official answer's first, filling from the closest
+  // lengths only when that band runs short.
+  final len = correct.length;
+  final inBand = pool
+      .where((a) => a.length >= len * 0.5 && a.length <= len * 2.5)
+      .toList()
+    ..shuffle(rnd);
+  final outBand = pool
+      .where((a) => a.length < len * 0.5 || a.length > len * 2.5)
+      .toList()
+    ..sort((a, b) => (a.length - len).abs().compareTo((b.length - len).abs()));
+  final draw = <String>[...inBand, ...outBand];
+  final options = <String>[correct, ...draw.take(count - 1)]..shuffle(rnd);
   return options;
 }
 

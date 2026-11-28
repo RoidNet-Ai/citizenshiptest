@@ -109,6 +109,10 @@ Future<void> _pumpApp(
   tester.view.physicalSize = const Size(1170, 2532);
   tester.view.devicePixelRatio = 3.0;
   addTearDown(tester.view.reset);
+  // Drop cached asset futures from earlier tests in this file: a bank load
+  // left pending at a previous test's teardown would otherwise be served
+  // from the cache and never complete in this test's async zone.
+  rootBundle.clear();
   SharedPreferences.setMockInitialValues(
     _seed(onboarded: onboarded)..addAll(extra),
   );
@@ -519,6 +523,14 @@ void main() {
     );
     _go(tester, '/stats');
     await _settle(tester);
+    // In full-file runs the previous test's provider churn can leave the
+    // stats list one event-loop turn behind; wait for it before dragging.
+    for (var i = 0; i < 20 && find.byType(ListView).evaluate().isEmpty; i++) {
+      await tester.runAsync(
+        () => Future.delayed(const Duration(milliseconds: 150)),
+      );
+      await tester.pump(const Duration(milliseconds: 120));
+    }
     await tester.drag(find.byType(ListView).last, const Offset(0, -400));
     await _settle(tester);
     await _saveShot(tester, 'stats-hardest/stats');
