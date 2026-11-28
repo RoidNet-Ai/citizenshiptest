@@ -4,10 +4,11 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:citizenship_test/features/guide/guide_page.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  for (final lang in ['en', 'ar', 'es', 'zh', 'vi', 'tl', 'hi']) {
+  for (final lang in ['en', 'ar', 'es', 'zh', 'zh_hant', 'vi', 'tl', 'hi']) {
     test('guide_$lang: 10 numbered steps with uscis.gov sources', () {
       final raw = jsonDecode(
           File('assets/data/guide_$lang.json').readAsStringSync());
@@ -31,5 +32,16 @@ void main() {
       expect(en['steps'][i]['title'], isNot(ar['steps'][i]['title']),
           reason: 'step ${i + 1} untranslated');
     }
+  });
+
+  test('every shipped guide locale has its asset on disk (loader path match)', () {
+    // Regression: 'zh-Hant' must resolve to guide_zh_hant.json exactly as
+    // guideProvider builds the path, or the page shows an error at runtime.
+    for (final lang in guideLocales) {
+      final path =
+          'assets/data/guide_${lang.replaceAll('-', '_').toLowerCase()}.json';
+      expect(File(path).existsSync(), isTrue, reason: '$lang -> $path');
+    }
+    expect(File('assets/data/guide_en.json').existsSync(), isTrue);
   });
 }

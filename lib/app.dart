@@ -100,6 +100,7 @@ class CitizenshipApp extends ConsumerWidget {
         Locale('ar'),
         Locale('es'),
         Locale('zh'),
+        Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'),
         Locale('vi'),
         Locale('fil'),
         Locale('hi'),

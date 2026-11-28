@@ -59,6 +59,7 @@ flutter:
     - assets/data/guide_vi.json
     - assets/data/guide_tl.json
     - assets/data/guide_hi.json
+    - assets/data/guide_zh_hant.json
     - assets/icon/icon.png
 
 flutter_launcher_icons:

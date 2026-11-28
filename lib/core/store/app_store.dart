@@ -83,7 +83,7 @@ class AppState {
   final bool mode6520;
   final String stateCode; // '' = not chosen
   final String themeCode; // 'system' | 'light' | 'dark'
-  final String languageCode; // 'en' | 'ar' | 'es' | 'zh' | 'vi' | 'tl' | 'hi' | 'ko'
+  final String languageCode; // 'en' | 'ar' | 'es' | 'zh' | 'zh-Hant' | 'vi' | 'tl' | 'hi' | 'ko'
   final double textScale; // 0.9 / 1.0 / 1.15 / 1.3
   final double ttsRate; // speech rate 0.3 - 0.7
   final String voiceGender; // 'female' | 'male' - read-aloud voice preference

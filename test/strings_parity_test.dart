@@ -10,6 +10,7 @@ import 'package:citizenship_test/core/l10n/strings_ko.dart';
 import 'package:citizenship_test/core/l10n/strings_tl.dart';
 import 'package:citizenship_test/core/l10n/strings_vi.dart';
 import 'package:citizenship_test/core/l10n/strings_zh.dart';
+import 'package:citizenship_test/core/l10n/strings_zh_hant.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -18,6 +19,7 @@ void main() {
     'ar': stringsAr,
     'es': stringsEs,
     'zh': stringsZh,
+    'zh-Hant': stringsZhHant,
     'vi': stringsVi,
     'tl': stringsTl,
     'hi': stringsHi,

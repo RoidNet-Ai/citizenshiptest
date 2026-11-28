@@ -425,7 +425,7 @@ void main() {
     await _captureAll(tester, goldens: true);
   });
 
-  for (final code in const ['ar', 'es', 'zh', 'vi', 'tl', 'hi', 'ko']) {
+  for (final code in const ['ar', 'es', 'zh', 'zh-Hant', 'vi', 'tl', 'hi', 'ko']) {
     testWidgets('store screenshots - localized $code', tags: ['screenshots'], (
       tester,
     ) async {
@@ -472,7 +472,7 @@ void main() {
     await _saveShot(tester, 'ko2008/study');
   });
 
-  for (final code in ['en', 'ar', 'es', 'zh', 'vi', 'tl', 'hi']) {
+  for (final code in ['en', 'ar', 'es', 'zh', 'zh-Hant', 'vi', 'tl', 'hi']) {
     testWidgets('process guide - $code', tags: ['screenshots'], (tester) async {
       await _pumpApp(
         tester,

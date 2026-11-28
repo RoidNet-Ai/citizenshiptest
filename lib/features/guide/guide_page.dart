@@ -41,12 +41,12 @@ class Guide {
 /// (each step keeps its source URL). English and Arabic assets ship today;
 /// other UI languages read the English asset until their translation lands.
 /// Locales with a shipped guide translation; everything else reads English.
-const guideLocales = {'ar', 'es', 'zh', 'vi', 'tl', 'hi'};
+const guideLocales = {'ar', 'es', 'zh', 'zh-Hant', 'vi', 'tl', 'hi'};
 
 final guideProvider = FutureProvider<Guide>((ref) async {
   final lang = ref.watch(appProvider).languageCode;
   final path = guideLocales.contains(lang)
-      ? 'assets/data/guide_$lang.json'
+      ? 'assets/data/guide_${lang.replaceAll('-', '_').toLowerCase()}.json'
       : 'assets/data/guide_en.json';
   final raw = jsonDecode(await rootBundle.loadString(path));
   return Guide(

@@ -7,6 +7,7 @@ import 'strings_en.dart';
 import 'strings_ar.dart';
 import 'strings_es.dart';
 import 'strings_zh.dart';
+import 'strings_zh_hant.dart';
 import 'strings_vi.dart';
 import 'strings_tl.dart';
 import 'strings_hi.dart';
@@ -16,7 +17,7 @@ class S {
   S._();
 
   /// Supported UI languages (store listings match these).
-  static const supportedCodes = ['en', 'ar', 'es', 'zh', 'vi', 'tl', 'hi', 'ko'];
+  static const supportedCodes = ['en', 'ar', 'es', 'zh', 'zh-Hant', 'vi', 'tl', 'hi', 'ko'];
 
   /// Native names for the settings language picker, keyed by code.
   static const languageNames = {
@@ -24,6 +25,7 @@ class S {
     'ar': 'العربية',
     'es': 'Español',
     'zh': '中文（简体）',
+    'zh-Hant': '中文（繁體）',
     'vi': 'Tiếng Việt',
     'tl': 'Filipino',
     'hi': 'हिन्दी',
@@ -35,6 +37,7 @@ class S {
     'ar': stringsAr,
     'es': stringsEs,
     'zh': stringsZh,
+    'zh-Hant': stringsZhHant,
     'vi': stringsVi,
     'tl': stringsTl,
     'hi': stringsHi,
