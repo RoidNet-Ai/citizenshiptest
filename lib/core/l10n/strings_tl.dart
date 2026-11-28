@@ -174,6 +174,8 @@ const stringsTl = <String, String>{
   'textSize': 'Laki ng text',
   'speechRate': 'Bilis ng pagbasa',
   'voice': 'Boses',
+  'hardestQuestions': 'Pinakamahirap na tanong',
+  'missedTimes': '{0}x mali',
   'voiceFemale': 'Babae',
   'voiceMale': 'Lalaki',
   'dataSection': 'Ang data mo',

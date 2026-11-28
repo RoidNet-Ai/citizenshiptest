@@ -154,6 +154,8 @@ const stringsZh = <String, String>{
   'textSize': '文字大小',
   'speechRate': '朗读速度',
   'voice': '语音',
+  'hardestQuestions': '最难的题',
+  'missedTimes': '错 {0} 次',
   'voiceFemale': '女声',
   'voiceMale': '男声',
   'dataSection': '您的数据',

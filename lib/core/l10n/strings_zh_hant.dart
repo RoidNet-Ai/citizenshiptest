@@ -154,6 +154,8 @@ const stringsZhHant = <String, String>{
   'textSize': '文字大小',
   'speechRate': '朗讀速度',
   'voice': '語音',
+  'hardestQuestions': '最難的題',
+  'missedTimes': '錯 {0} 次',
   'voiceFemale': '女聲',
   'voiceMale': '男聲',
   'dataSection': '您的數據',

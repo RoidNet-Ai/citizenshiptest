@@ -510,6 +510,21 @@ void main() {
     await tester.pump(const Duration(seconds: 3)); // splash min-display timer
   });
 
+  testWidgets('stats hardest questions - en', tags: ['screenshots'], (tester) async {
+    await _pumpApp(
+      tester,
+      onboarded: true,
+      extra: const {},
+      scopeKey: const ValueKey('stats-hardest'),
+    );
+    _go(tester, '/stats');
+    await _settle(tester);
+    await tester.drag(find.byType(ListView).last, const Offset(0, -400));
+    await _settle(tester);
+    await _saveShot(tester, 'stats-hardest/stats');
+    await tester.pump(const Duration(seconds: 3)); // splash min-display timer
+  });
+
   testWidgets('store screenshots - onboarding', tags: ['screenshots'], (
     tester,
   ) async {

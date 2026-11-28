@@ -171,6 +171,8 @@ const stringsHi = <String, String>{
   'textSize': 'टेक्स्ट आकार',
   'speechRate': 'पढ़ने की गति',
   'voice': 'आवाज़',
+  'hardestQuestions': 'सबसे कठिन सवाल',
+  'missedTimes': '{0}x गलत',
   'voiceFemale': 'महिला',
   'voiceMale': 'पुरुष',
   'dataSection': 'आपका डेटा',

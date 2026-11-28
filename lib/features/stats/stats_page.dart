@@ -1,11 +1,37 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/strings.dart';
+import '../../core/models/models.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/banner_ad_widget.dart';
+
+/// The [limit] questions with the most wrong answers (ties: fewer correct,
+/// then question number), for the 'hardest questions' stats section.
+List<Question> pickHardest(
+  List<Question> pool,
+  Map<String, int> wrongCounts,
+  Map<String, int> correctCounts,
+  String version, {
+  int limit = 5,
+}) {
+  final keyed = pool
+      .where((q) => (wrongCounts['$version:${q.n}'] ?? 0) > 0)
+      .toList();
+  keyed.sort((a, b) {
+    final wa = wrongCounts['$version:${a.n}'] ?? 0;
+    final wb = wrongCounts['$version:${b.n}'] ?? 0;
+    if (wa != wb) return wb - wa;
+    final ca = correctCounts['$version:${a.n}'] ?? 0;
+    final cb = correctCounts['$version:${b.n}'] ?? 0;
+    if (ca != cb) return ca - cb;
+    return a.n - b.n;
+  });
+  return keyed.take(limit).toList();
+}
 
 class StatsPage extends ConsumerWidget {
   const StatsPage({super.key});
@@ -127,6 +153,62 @@ class StatsPage extends ConsumerWidget {
                       );
                     },
                   ),
+                ],
+                if (pickHardest(
+                  pool,
+                  app.wrongCounts,
+                  app.correctCounts,
+                  app.testVersion,
+                ).isNotEmpty) ...[
+                  const SizedBox(height: 20),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          S.hardestQuestions,
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                      TextButton(
+                        onPressed: () => context.push('/mistakes'),
+                        child: Text(S.reviewMistakes),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  for (final q in pickHardest(
+                    pool,
+                    app.wrongCounts,
+                    app.correctCounts,
+                    app.testVersion,
+                  ))
+                    Card(
+                      child: ListTile(
+                        title: Text(
+                          q.text,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        subtitle: Text(
+                          q.answers.first,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            color: AppColors.successOf(context),
+                          ),
+                        ),
+                        trailing: Text(
+                          S.missedTimes(app.wrongCounts[
+                              '${app.testVersion}:${q.n}']!),
+                          style: TextStyle(
+                            color: AppColors.accentOf(context),
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ),
+                    ),
                 ],
                 const SizedBox(height: 20),
                 Text(

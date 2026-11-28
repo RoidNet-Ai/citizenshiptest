@@ -156,6 +156,8 @@ const stringsKo = <String, String>{
   'textSize': '글자 크기',
   'speechRate': '읽기 속도',
   'voice': '음성',
+  'hardestQuestions': '가장 어려운 문제',
+  'missedTimes': '{0}회 틀림',
   'voiceFemale': '여성',
   'voiceMale': '남성',
   'dataSection': '내 데이터',

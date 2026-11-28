@@ -126,6 +126,8 @@ const stringsEn = <String, String>{
   'textSize': 'Text size',
   'speechRate': 'Reading speed',
   'voice': 'Voice',
+  'hardestQuestions': 'Hardest questions',
+  'missedTimes': '{0}x missed',
   'voiceFemale': 'Female',
   'voiceMale': 'Male',
   'dataSection': 'Your data',

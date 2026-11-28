@@ -171,6 +171,8 @@ const stringsVi = <String, String>{
   'textSize': 'Cỡ chữ',
   'speechRate': 'Tốc độ đọc',
   'voice': 'Giọng đọc',
+  'hardestQuestions': 'Câu khó nhất',
+  'missedTimes': 'Sai {0} lần',
   'voiceFemale': 'Nữ',
   'voiceMale': 'Nam',
   'dataSection': 'Dữ liệu của bạn',

@@ -169,6 +169,8 @@ const stringsAr = <String, String>{
   'textSize': 'حجم النص',
   'speechRate': 'سرعة القراءة',
   'voice': 'الصوت',
+  'hardestQuestions': 'أصعب الأسئلة',
+  'missedTimes': '{0}× خطأ',
   'voiceFemale': 'أنثى',
   'voiceMale': 'ذكر',
   'dataSection': 'بياناتك',

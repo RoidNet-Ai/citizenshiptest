@@ -192,6 +192,8 @@ class S {
   static String get textSize => _v('textSize');
   static String get speechRate => _v('speechRate');
   static String get voice => _v('voice');
+  static String get hardestQuestions => _v('hardestQuestions');
+  static String missedTimes(int n) => _f('missedTimes', [n]);
   static String get voiceFemale => _v('voiceFemale');
   static String get voiceMale => _v('voiceMale');
   static String get dataSection => _v('dataSection');

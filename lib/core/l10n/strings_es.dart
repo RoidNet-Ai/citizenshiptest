@@ -174,6 +174,8 @@ const stringsEs = <String, String>{
   'textSize': 'Tamaño del texto',
   'speechRate': 'Velocidad de lectura',
   'voice': 'Voz',
+  'hardestQuestions': 'Preguntas más difíciles',
+  'missedTimes': '{0}x fallada',
   'voiceFemale': 'Femenina',
   'voiceMale': 'Masculina',
   'dataSection': 'Tus datos',
