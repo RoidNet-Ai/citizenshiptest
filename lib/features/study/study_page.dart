@@ -206,6 +206,7 @@ class _QuestionCardState extends ConsumerState<_QuestionCard> {
             ),
             Text(
               q.text,
+              textDirection: directionOf(q.text),
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.w700,
               ),
@@ -277,6 +278,7 @@ class _QuestionCardState extends ConsumerState<_QuestionCard> {
                           if (a == preferred) const SizedBox(width: 4),
                           Expanded(
                             child: Text.rich(
+                              textDirection: directionOf(a),
                               TextSpan(
                                 text: a,
                                 style: a == preferred

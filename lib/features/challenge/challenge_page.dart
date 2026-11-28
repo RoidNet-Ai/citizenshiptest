@@ -249,6 +249,7 @@ class _ChallengePageState extends ConsumerState<ChallengePage> {
               padding: const EdgeInsets.all(20),
               child: Text(
                 q.text,
+                textDirection: directionOf(q.text),
                 style: theme.textTheme.titleLarge?.copyWith(
                   fontWeight: FontWeight.w700,
                 ),

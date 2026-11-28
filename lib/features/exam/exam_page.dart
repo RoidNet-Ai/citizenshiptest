@@ -244,6 +244,7 @@ class _ExamPageState extends ConsumerState<ExamPage> {
                           const SizedBox(height: 16),
                           Text(
                             q.text,
+                            textDirection: directionOf(q.text),
                             textAlign: TextAlign.center,
                             style: theme.textTheme.headlineSmall?.copyWith(
                               fontWeight: FontWeight.w700,
@@ -275,6 +276,7 @@ class _ExamPageState extends ConsumerState<ExamPage> {
                                 ),
                                 child: Text(
                                   a,
+                                  textDirection: directionOf(a),
                                   textAlign: TextAlign.center,
                                   style: theme.textTheme.titleMedium?.copyWith(
                                     fontWeight: FontWeight.w700,

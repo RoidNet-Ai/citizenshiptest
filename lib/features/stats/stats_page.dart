@@ -188,11 +188,13 @@ class StatsPage extends ConsumerWidget {
                       child: ListTile(
                         title: Text(
                           q.text,
+                          textDirection: directionOf(q.text),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                         ),
                         subtitle: Text(
                           q.answers.first,
+                          textDirection: directionOf(q.answers.first),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(

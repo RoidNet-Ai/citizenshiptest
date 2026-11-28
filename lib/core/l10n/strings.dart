@@ -3,6 +3,8 @@
 /// with [S.setLocale]; missing keys fall back to English.
 library;
 
+import 'dart:ui' show TextDirection;
+
 import 'strings_en.dart';
 import 'strings_ar.dart';
 import 'strings_es.dart';
@@ -327,4 +329,20 @@ class S {
   static String challengeScore(int n) => _f('challengeScore', [n]);
   static String passDaysAccess(int days) => _f('passDaysAccess', [days]);
   static String proPassUntil(String date) => _f('proPassUntil', [date]);
+}
+
+/// Paragraph direction for bank content, decided by the first
+/// strong-directional character (the same rule bidi uses for paragraph
+/// direction). The civics banks are English while the official 2008
+/// translations include RTL languages, and the UI locale is independent of
+/// both: without this, an English question in an Arabic UI inherits RTL
+/// paragraph direction and its trailing punctuation jumps to the line start.
+TextDirection directionOf(String text) {
+  for (final r in text.runes) {
+    if (r >= 0x0590 && r <= 0x08FF) return TextDirection.rtl; // Hebrew/Arabic
+    if ((r >= 0x41 && r <= 0x5A) || (r >= 0x61 && r <= 0x7A)) {
+      return TextDirection.ltr;
+    }
+  }
+  return TextDirection.ltr;
 }

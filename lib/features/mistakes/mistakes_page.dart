@@ -85,6 +85,7 @@ class MistakesPage extends ConsumerWidget {
                           const SizedBox(height: 6),
                           Text(
                             q.text,
+                            textDirection: directionOf(q.text),
                             style: theme.textTheme.titleMedium?.copyWith(
                               fontWeight: FontWeight.w700,
                             ),
@@ -99,7 +100,12 @@ class MistakesPage extends ConsumerWidget {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   const Text('•  '),
-                                  Expanded(child: Text(a)),
+                                  Expanded(
+                                    child: Text(
+                                      a,
+                                      textDirection: directionOf(a),
+                                    ),
+                                  ),
                                 ],
                               ),
                             ),

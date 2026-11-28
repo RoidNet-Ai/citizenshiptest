@@ -263,6 +263,7 @@ class _HomePageState extends ConsumerState<HomePage> {
             const SizedBox(height: 6),
             Text(
               next.text,
+              textDirection: directionOf(next.text),
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.w700,
               ),
@@ -454,7 +455,9 @@ class _DailyQuestionCardState extends ConsumerState<_DailyQuestionCard> {
               ],
             ),
             const SizedBox(height: 10),
-            Text(q.text, style: theme.textTheme.titleMedium),
+            Text(q.text,
+                textDirection: directionOf(q.text),
+                style: theme.textTheme.titleMedium),
             const SizedBox(height: 10),
             if (!_revealed)
               TextButton.icon(
@@ -473,7 +476,12 @@ class _DailyQuestionCardState extends ConsumerState<_DailyQuestionCard> {
                           size: 18,
                           color: AppColors.successOf(context)),
                       const SizedBox(width: 8),
-                      Expanded(child: Text(a)),
+                      Expanded(
+                        child: Text(
+                          a,
+                          textDirection: directionOf(a),
+                        ),
+                      ),
                     ],
                   ),
                 ),

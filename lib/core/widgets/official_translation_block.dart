@@ -32,6 +32,7 @@ class OfficialTranslationBlock extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             translation.q,
+            textDirection: directionOf(translation.q),
             style: theme.textTheme.bodyMedium?.copyWith(
               fontWeight: FontWeight.w600,
             ),
@@ -40,7 +41,11 @@ class OfficialTranslationBlock extends StatelessWidget {
           for (final a in translation.answers)
             Padding(
               padding: const EdgeInsetsDirectional.only(bottom: 2),
-              child: Text('•  $a', style: theme.textTheme.bodyMedium),
+              child: Text(
+              '•  $a',
+              textDirection: directionOf(a),
+              style: theme.textTheme.bodyMedium,
+            ),
             ),
         ],
       ),

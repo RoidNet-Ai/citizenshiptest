@@ -133,6 +133,7 @@ class _PracticePageState extends ConsumerState<PracticePage> {
                     Expanded(
                       child: Text(
                         q.text,
+                        textDirection: directionOf(q.text),
                         style: theme.textTheme.titleLarge?.copyWith(
                           fontWeight: FontWeight.w700,
                         ),
@@ -277,6 +278,7 @@ class _PracticePageState extends ConsumerState<PracticePage> {
             Expanded(
               child: Text(
                 _options[i],
+                textDirection: directionOf(_options[i]),
                 style: const TextStyle(fontWeight: FontWeight.w600),
               ),
             ),

@@ -146,6 +146,7 @@ class _ListenPageState extends ConsumerState<ListenPage> {
                                 color: theme.colorScheme.onSurfaceVariant)),
                         const SizedBox(height: 12),
                         Text(q.text,
+                            textDirection: directionOf(q.text),
                             style: theme.textTheme.titleLarge
                                 ?.copyWith(fontWeight: FontWeight.w700)),
                         const SizedBox(height: 16),
@@ -161,7 +162,12 @@ class _ListenPageState extends ConsumerState<ListenPage> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 const Text('•  '),
-                                Expanded(child: Text(a)),
+                                Expanded(
+                                child: Text(
+                                  a,
+                                  textDirection: directionOf(a),
+                                ),
+                              ),
                               ],
                             ),
                           ),

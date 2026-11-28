@@ -255,6 +255,7 @@ class _FlashcardsPageState extends ConsumerState<FlashcardsPage> {
         const SizedBox(height: 16),
         Text(
           q.text,
+          textDirection: directionOf(q.text),
           textAlign: TextAlign.center,
           style: theme.textTheme.headlineSmall?.copyWith(
             fontWeight: FontWeight.w700,
@@ -304,6 +305,7 @@ class _FlashcardsPageState extends ConsumerState<FlashcardsPage> {
                   padding: const EdgeInsetsDirectional.only(bottom: 6),
                   child: Text(
                     a == preferred ? '★ $a' : a,
+                    textDirection: directionOf(a),
                     textAlign: TextAlign.center,
                     style: theme.textTheme.titleMedium?.copyWith(
                       color: Colors.white,
@@ -325,6 +327,7 @@ class _FlashcardsPageState extends ConsumerState<FlashcardsPage> {
                 const SizedBox(height: 8),
                 Text(
                   translation.q,
+                  textDirection: directionOf(translation.q),
                   textAlign: TextAlign.center,
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: Colors.white,
@@ -337,6 +340,7 @@ class _FlashcardsPageState extends ConsumerState<FlashcardsPage> {
                     padding: const EdgeInsetsDirectional.only(bottom: 4),
                     child: Text(
                       a,
+                      textDirection: directionOf(a),
                       textAlign: TextAlign.center,
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: Colors.white70,
