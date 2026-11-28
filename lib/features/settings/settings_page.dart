@@ -209,6 +209,36 @@ class SettingsPage extends ConsumerWidget {
                       ),
                     ),
                   ),
+                  const Divider(height: 1, indent: 16, endIndent: 16),
+                  ListTile(
+                    leading: const Icon(Icons.event_outlined),
+                    title: Text(S.interviewDateTitle),
+                    subtitle: Text(app.interviewDate.isEmpty
+                        ? S.interviewDateEmpty
+                        : app.interviewDate),
+                    trailing: app.interviewDate.isEmpty
+                        ? null
+                        : IconButton(
+                            tooltip: S.interviewClear,
+                            icon: const Icon(Icons.clear),
+                            onPressed: () => store.setInterviewDate(''),
+                          ),
+                    onTap: () async {
+                      final now = DateTime.now();
+                      final picked = await showDatePicker(
+                        context: context,
+                        initialDate: app.interviewDate.isEmpty
+                            ? now
+                            : (DateTime.tryParse(app.interviewDate) ?? now),
+                        firstDate: now,
+                        lastDate: DateTime(now.year + 3),
+                      );
+                      if (picked == null) return;
+                      final iso =
+                          '${picked.year.toString().padLeft(4, '0')}-${picked.month.toString().padLeft(2, '0')}-${picked.day.toString().padLeft(2, '0')}';
+                      await store.setInterviewDate(iso);
+                    },
+                  ),
                 ],
               ),
             ),

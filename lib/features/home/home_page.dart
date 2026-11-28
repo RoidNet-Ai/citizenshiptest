@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/strings.dart';
+import '../../core/utils/dates.dart';
 import '../../core/models/models.dart';
 import '../../core/config/random_factory.dart';
 import '../../core/services/app_update_service.dart';
@@ -50,6 +51,23 @@ class _HomePageState extends ConsumerState<HomePage> {
               padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 24),
               children: [
                 _readinessCard(theme, mastered, pool.length, pct, bank),
+                if (daysUntil(app.interviewDate, DateTime.now())
+                    case final days? when days >= 0) ...[
+                  const SizedBox(height: 12),
+                  Card(
+                    child: ListTile(
+                      leading: const Icon(Icons.event_outlined),
+                      title: Text(S.interviewCountdownTitle),
+                      subtitle: Text(
+                        days == 0
+                            ? S.interviewToday
+                            : days == 1
+                                ? S.interviewTomorrow
+                                : S.interviewInDays(days),
+                      ),
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 12),
                 _DailyQuestionCard(pool: pool, bank: bank),
                 const SizedBox(height: 12),

@@ -291,6 +291,12 @@ class S {
   static String get goalSubtitle => _v('goalSubtitle');
   static String get interviewDateTitle => _v('interviewDateTitle');
   static String get interviewDateHint => _v('interviewDateHint');
+  static String get interviewCountdownTitle => _v('interviewCountdownTitle');
+  static String interviewInDays(int days) => _f('interviewInDays', [days]);
+  static String get interviewToday => _v('interviewToday');
+  static String get interviewTomorrow => _v('interviewTomorrow');
+  static String get interviewDateEmpty => _v('interviewDateEmpty');
+  static String get interviewClear => _v('interviewClear');
   static String get mockLimitTitle => _v('mockLimitTitle');
   static String get mockLimitBody => _v('mockLimitBody');
   static String get dailyQuestion => _v('dailyQuestion');
