@@ -101,6 +101,7 @@ const stringsEs = <String, String>{
       'Te harán hasta 10 preguntas de tu lista especial de 20. Apruebas con 6 respuestas correctas.',
   'startExam': 'Iniciar examen',
   'readAloud': 'Leer en voz alta',
+  'saveQuestion': 'Guardar pregunta',
   'showAnswers': 'Ver respuestas oficiales',
   'iAnsweredCorrectly': 'Respondí correctamente',
   'iWasWrong': 'Me equivoqué',

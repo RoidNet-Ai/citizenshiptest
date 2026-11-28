@@ -91,6 +91,7 @@ const stringsZhHant = <String, String>{
   'examRules6520': '將從您專屬的 20 題清單中最多提問 10 題。答對 6 題即可通過。',
   'startExam': '開始考試',
   'readAloud': '朗讀',
+  'saveQuestion': '儲存問題',
   'showAnswers': '查看官方答案',
   'iAnsweredCorrectly': '我答對了',
   'iWasWrong': '我答錯了',

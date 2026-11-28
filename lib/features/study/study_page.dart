@@ -193,6 +193,7 @@ class _QuestionCardState extends ConsumerState<_QuestionCard> {
                 ),
                 IconButton(
                   visualDensity: VisualDensity.compact,
+                  tooltip: bookmarked ? S.bookmarks : S.saveQuestion,
                   icon: Icon(
                     bookmarked ? Icons.bookmark : Icons.bookmark_outline,
                     size: 20,

@@ -92,6 +92,7 @@ const stringsKo = <String, String>{
   'examRules6520': '특별 목록 20문항 중 최대 10문항을 묻습니다. 6개 정답이면 합격입니다.',
   'startExam': '시험 시작',
   'readAloud': '소리 내어 읽기',
+  'saveQuestion': '질문 저장',
   'showAnswers': '공식 답변 보기',
   'iAnsweredCorrectly': '맞게 답했어요',
   'iWasWrong': '틀렸어요',

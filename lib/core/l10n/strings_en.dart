@@ -71,6 +71,7 @@ const stringsEn = <String, String>{
   'examRules6520': 'You will be asked up to 10 questions from your special list of 20. You pass with 6 correct answers.',
   'startExam': 'Start exam',
   'readAloud': 'Read aloud',
+  'saveQuestion': 'Save question',
   'showAnswers': 'Show official answers',
   'iAnsweredCorrectly': 'I answered correctly',
   'iWasWrong': 'I got it wrong',

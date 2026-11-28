@@ -103,6 +103,7 @@ const stringsTl = <String, String>{
       'Tatanungin ka ng hanggang 10 tanong mula sa iyong espesyal na listahan na 20 tanong. Pasado ka sa 6 tamang sagot.',
   'startExam': 'Simulan ang exam',
   'readAloud': 'Basahin nang malakas',
+  'saveQuestion': 'I-save ang tanong',
   'showAnswers': 'Ipakita ang mga opisyal na sagot',
   'iAnsweredCorrectly': 'Tama ang sagot ko',
   'iWasWrong': 'Mali ako',

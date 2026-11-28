@@ -137,6 +137,7 @@ class S {
   static String get examRules6520 => _v('examRules6520');
   static String get startExam => _v('startExam');
   static String get readAloud => _v('readAloud');
+  static String get saveQuestion => _v('saveQuestion');
   static String get showAnswers => _v('showAnswers');
   static String get iAnsweredCorrectly => _v('iAnsweredCorrectly');
   static String get iWasWrong => _v('iWasWrong');

@@ -101,6 +101,7 @@ const stringsVi = <String, String>{
       'Bạn sẽ bị hỏi tối đa 10 câu trong danh sách đặc biệt 20 câu. Đúng 6 câu là đậu.',
   'startExam': 'Bắt đầu thi',
   'readAloud': 'Đọc to',
+  'saveQuestion': 'Lưu câu hỏi',
   'showAnswers': 'Xem đáp án chính thức',
   'iAnsweredCorrectly': 'Tôi trả lời đúng',
   'iWasWrong': 'Tôi trả lời sai',

@@ -100,6 +100,7 @@ const stringsAr = <String, String>{
       'سيُسأل حتى 10 أسئلة من قائمتك الخاصة المكونة من 20 سؤالًا. تنجح بـ 6 إجابات صحيحة.',
   'startExam': 'ابدأ الامتحان',
   'readAloud': 'اقرأ بصوت عالٍ',
+  'saveQuestion': 'حفظ السؤال',
   'showAnswers': 'أظهر الأجوبة الرسمية',
   'iAnsweredCorrectly': 'أجبت إجابة صحيحة',
   'iWasWrong': 'أخطأت',

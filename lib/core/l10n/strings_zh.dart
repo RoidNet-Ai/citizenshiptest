@@ -91,6 +91,7 @@ const stringsZh = <String, String>{
   'examRules6520': '将从您专属的 20 题清单中最多提问 10 题。答对 6 题即可通过。',
   'startExam': '开始考试',
   'readAloud': '朗读',
+  'saveQuestion': '保存问题',
   'showAnswers': '查看官方答案',
   'iAnsweredCorrectly': '我答对了',
   'iWasWrong': '我答错了',
