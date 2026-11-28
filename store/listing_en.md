@@ -1,5 +1,5 @@
 # Google Play Listing - Citizenship Test Prep 2027 (EN)
-# Package: com.roidnet.citizenshiptest | Repo: RoidNet-Ai/citizenship-test
+# Package: com.roidnet.citizenshiptest | Repo: RoidNet-Ai/citizenshiptest
 # Keyword base (keywords.roidnet.com, US, Nov 2026, all LOW competition):
 # citizenship test 22.2K | citizenship exam 22.2K | american test for citizenship 40.5K
 # citizenship test questions 14.8K | civics test 9.9K | citizenship questions 6.6K
