@@ -43,6 +43,7 @@ void main() {
       'assets/data/civics_2008.json',
       'assets/data/civics_2008_i18n.json',
       'assets/data/civics_2025.json',
+      'assets/data/supplemental.json',
       'assets/data/states.json',
       'assets/data/reading_vocab.json',
       'assets/data/writing_vocab.json',

@@ -52,7 +52,9 @@ class _ExamPageState extends ConsumerState<ExamPage> {
     await MockQuota.recordStart();
     if (!mounted) return;
     final pool = List<Question>.from(
-      app.mode6520 ? bank.starred : bank.questions,
+      app.mode6520
+          ? bank.starred
+          : bank.questions.where((q) => !q.isSupplemental),
     )..shuffle(randomFactory());
     setState(() {
       _exam = pool.take(_maxQuestions).toList();

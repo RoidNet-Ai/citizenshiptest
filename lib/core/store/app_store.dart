@@ -13,7 +13,17 @@ final prefsProvider = Provider<SharedPreferences>((ref) {
 final banksProvider = FutureProvider<Map<String, QuestionBank>>((ref) async {
   final b2025 = await QuestionBank.load('2025');
   final b2008 = await QuestionBank.load('2008');
-  return {'2025': b2025, '2008': b2008};
+  final supplemental = await QuestionBank.loadSupplemental();
+  final merged2025 = QuestionBank(
+    version: b2025.version,
+    label: b2025.label,
+    source: b2025.source,
+    sourceUrl: b2025.sourceUrl,
+    updatesUrl: b2025.updatesUrl,
+    questions: [...b2025.questions, ...supplemental],
+    i18n: b2025.i18n,
+  );
+  return {'2025': merged2025, '2008': b2008};
 });
 
 final statesProvider = FutureProvider<List<UsState>>((ref) => UsState.load());

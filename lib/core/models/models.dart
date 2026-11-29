@@ -23,6 +23,12 @@ class Question {
   final bool variable; // answers change with elections/appointments/state
   final String explanation; // why this is the answer, in plain English
 
+  /// Original practice questions bundled in assets/data/supplemental.json
+  /// carry n >= 1000 so they never collide with official USCIS numbering.
+  /// They join practice, study, and flashcards but never the official-format
+  /// mock exam, which stays faithful to the real 128-question bank.
+  bool get isSupplemental => n >= 1000;
+
   factory Question.fromJson(Map<String, dynamic> j) => Question(
     n: j['n'] as int,
     text: j['q'] as String,
@@ -103,6 +109,22 @@ class QuestionBank {
           .toList(),
       i18n: i18n,
     );
+  }
+
+  /// Loads the app's own supplemental practice questions (clearly marked as
+  /// original, non-official content). Returns an empty list if the asset is
+  /// absent, so older builds keep working.
+  static Future<List<Question>> loadSupplemental() async {
+    try {
+      final raw =
+          await rootBundle.loadString('assets/data/supplemental.json');
+      final j = jsonDecode(raw) as Map<String, dynamic>;
+      return (j['questions'] as List)
+          .map((e) => Question.fromJson(e as Map<String, dynamic>))
+          .toList();
+    } catch (_) {
+      return const <Question>[];
+    }
   }
 }
 

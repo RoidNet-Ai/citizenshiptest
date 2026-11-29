@@ -1,0 +1,438 @@
+{
+ "version": "supplemental",
+ "label": "Supplemental practice questions (original content, not official USCIS items)",
+ "source": "Original questions written for this app, reviewed against uscis.gov civics materials",
+ "sourceUrl": "https://www.uscis.gov/citizenship/find-study-materials-and-resources",
+ "updatesUrl": "https://www.uscis.gov/citizenship/find-study-materials-and-resources",
+ "questions": [
+  {
+   "n": 1001,
+   "q": "What ocean is on the East Coast of the United States?",
+   "answers": [
+    "Atlantic Ocean",
+    "The Atlantic"
+   ],
+   "star": false,
+   "section": "Supplemental Practice (original)",
+   "subsection": "Extra original questions - not official USCIS items",
+   "variable": false,
+   "explanation": "The Atlantic Ocean borders the East Coast, from Maine to Florida."
+  },
+  {
+   "n": 1002,
+   "q": "What ocean is on the West Coast of the United States?",
+   "answers": [
+    "Pacific Ocean",
+    "The Pacific"
+   ],
+   "star": false,
+   "section": "Supplemental Practice (original)",
+   "subsection": "Extra original questions - not official USCIS items",
+   "variable": false,
+   "explanation": "The Pacific Ocean borders the West Coast: California, Oregon, Washington, and Alaska."
+  },
+  {
+   "n": 1003,
+   "q": "Name one U.S. territory.",
+   "answers": [
+    "Puerto Rico",
+    "Guam",
+    "U.S. Virgin Islands",
+    "American Samoa",
+    "Northern Mariana Islands"
+   ],
+   "star": false,
+   "section": "Supplemental Practice (original)",
+   "subsection": "Extra original questions - not official USCIS items",
+   "variable": false,
+   "explanation": "The United States has five permanently inhabited territories; their residents are U.S. citizens (or nationals, in American Samoa)."
+  },
+  {
+   "n": 1004,
+   "q": "Name one state that borders Canada.",
+   "answers": [
+    "Maine",
+    "New Hampshire",
+    "Vermont",
+    "New York",
+    "Michigan",
+    "Minnesota",
+    "North Dakota",
+    "Montana",
+    "Idaho",
+    "Washington",
+    "Alaska"
+   ],
+   "star": false,
+   "section": "Supplemental Practice (original)",
+   "subsection": "Extra original questions - not official USCIS items",
+   "variable": false,
+   "explanation": "Eleven states share a border with Canada, the longest international border in the world."
+  },
+  {
+   "n": 1005,
+   "q": "Name one state that borders Mexico.",
+   "answers": [
+    "California",
+    "Arizona",
+    "New Mexico",
+    "Texas"
+   ],
+   "star": false,
+   "section": "Supplemental Practice (original)",
+   "subsection": "Extra original questions - not official USCIS items",
+   "variable": false,
+   "explanation": "Four states border Mexico: California, Arizona, New Mexico, and Texas."
+  },
+  {
+   "n": 1006,
+   "q": "What is the largest U.S. state by area?",
+   "answers": [
+    "Alaska"
+   ],
+   "star": false,
+   "section": "Supplemental Practice (original)",
+   "subsection": "Extra original questions - not official USCIS items",
+   "variable": false,
+   "explanation": "Alaska is by far the largest state; it is more than twice the size of Texas."
+  },
+  {
+   "n": 1007,
+   "q": "What is the smallest U.S. state by area?",
+   "answers": [
+    "Rhode Island"
+   ],
+   "star": false,
+   "section": "Supplemental Practice (original)",
+   "subsection": "Extra original questions - not official USCIS items",
+   "variable": false,
+   "explanation": "Rhode Island is the smallest state, about 1,500 square miles."
+  },
+  {
+   "n": 1008,
+   "q": "Name one of the two longest rivers in the United States.",
+   "answers": [
+    "Missouri River",
+    "Mississippi River"
+   ],
+   "star": false,
+   "section": "Supplemental Practice (original)",
+   "subsection": "Extra original questions - not official USCIS items",
+   "variable": false,
+   "explanation": "The Missouri and the Mississippi are the two longest rivers; the Missouri is slightly longer."
+  },
+  {
+   "n": 1009,
+   "q": "What are the two major political parties in the United States today?",
+   "answers": [
+    "Democratic and Republican",
+    "The Democratic Party and the Republican Party"
+   ],
+   "star": false,
+   "section": "Supplemental Practice (original)",
+   "subsection": "Extra original questions - not official USCIS items",
+   "variable": false,
+   "explanation": "The Democratic and Republican parties have been the two major parties since the 1850s."
+  },
+  {
+   "n": 1010,
+   "q": "Who was the first president of the United States?",
+   "answers": [
+    "George Washington"
+   ],
+   "star": false,
+   "section": "Supplemental Practice (original)",
+   "subsection": "Extra original questions - not official USCIS items",
+   "variable": false,
+   "explanation": "George Washington took office in 1789 and served two terms, setting many traditions for the presidency."
+  },
+  {
+   "n": 1011,
+   "q": "What is an amendment?",
+   "answers": [
+    "A change to the Constitution",
+    "An addition to the Constitution"
+   ],
+   "star": false,
+   "section": "Supplemental Practice (original)",
+   "subsection": "Extra original questions - not official USCIS items",
+   "variable": false,
+   "explanation": "An amendment is a formal change or addition to the Constitution; 27 have been ratified so far."
+  },
+  {
+   "n": 1012,
+   "q": "How old do citizens have to be to vote for president?",
+   "answers": [
+    "18",
+    "Eighteen",
+    "18 years old"
+   ],
+   "star": false,
+   "section": "Supplemental Practice (original)",
+   "subsection": "Extra original questions - not official USCIS items",
+   "variable": false,
+   "explanation": "The 26th Amendment (1971) set the voting age at 18 for all federal, state, and local elections."
+  },
+  {
+   "n": 1013,
+   "q": "Name one right that is only for United States citizens.",
+   "answers": [
+    "Vote in a federal election",
+    "Run for federal office",
+    "Serve on a jury"
+   ],
+   "star": false,
+   "section": "Supplemental Practice (original)",
+   "subsection": "Extra original questions - not official USCIS items",
+   "variable": false,
+   "explanation": "Voting in federal elections, running for federal office, and jury service are rights reserved for citizens."
+  },
+  {
+   "n": 1014,
+   "q": "What is the Pledge of Allegiance?",
+   "answers": [
+    "A promise of loyalty to the flag and the United States",
+    "A promise of loyalty to the United States"
+   ],
+   "star": false,
+   "section": "Supplemental Practice (original)",
+   "subsection": "Extra original questions - not official USCIS items",
+   "variable": false,
+   "explanation": "The Pledge of Allegiance is a short promise of loyalty to the flag and to the republic it stands for."
+  },
+  {
+   "n": 1015,
+   "q": "Name one problem that led to the Civil War.",
+   "answers": [
+    "Slavery",
+    "Economic differences between North and South",
+    "States' rights"
+   ],
+   "star": false,
+   "section": "Supplemental Practice (original)",
+   "subsection": "Extra original questions - not official USCIS items",
+   "variable": false,
+   "explanation": "Historians point above all to slavery, along with economic differences and disputes over states' rights."
+  },
+  {
+   "n": 1016,
+   "q": "What did Susan B. Anthony do?",
+   "answers": [
+    "Fought for women's right to vote",
+    "Fought for women's rights"
+   ],
+   "star": false,
+   "section": "Supplemental Practice (original)",
+   "subsection": "Extra original questions - not official USCIS items",
+   "variable": false,
+   "explanation": "Susan B. Anthony was a leader of the women's suffrage movement; the 19th Amendment is sometimes called the Anthony Amendment."
+  },
+  {
+   "n": 1017,
+   "q": "What happened at Pearl Harbor?",
+   "answers": [
+    "Japan attacked a U.S. naval base",
+    "A surprise attack brought the United States into World War II"
+   ],
+   "star": false,
+   "section": "Supplemental Practice (original)",
+   "subsection": "Extra original questions - not official USCIS items",
+   "variable": false,
+   "explanation": "On December 7, 1941, Japan attacked the U.S. naval base at Pearl Harbor, Hawaii, and the United States entered World War II the next day."
+  },
+  {
+   "n": 1018,
+   "q": "Who was president during World War I?",
+   "answers": [
+    "Woodrow Wilson"
+   ],
+   "star": false,
+   "section": "Supplemental Practice (original)",
+   "subsection": "Extra original questions - not official USCIS items",
+   "variable": false,
+   "explanation": "Woodrow Wilson led the country through World War I and later proposed the League of Nations."
+  },
+  {
+   "n": 1019,
+   "q": "What was the Cold War?",
+   "answers": [
+    "A long rivalry between the United States and the Soviet Union without direct war",
+    "Decades of tension between the United States and the Soviet Union"
+   ],
+   "star": false,
+   "section": "Supplemental Practice (original)",
+   "subsection": "Extra original questions - not official USCIS items",
+   "variable": false,
+   "explanation": "The Cold War (roughly 1945-1991) was a global rivalry between the United States and the Soviet Union that never became a direct shooting war between them."
+  },
+  {
+   "n": 1020,
+   "q": "What is the largest U.S. city by population?",
+   "answers": [
+    "New York City",
+    "New York"
+   ],
+   "star": false,
+   "section": "Supplemental Practice (original)",
+   "subsection": "Extra original questions - not official USCIS items",
+   "variable": false,
+   "explanation": "New York City, with more than eight million residents, has been the largest U.S. city since the first census in 1790."
+  },
+  {
+   "n": 1021,
+   "q": "When must men register for the Selective Service?",
+   "answers": [
+    "Between 18 and 25",
+    "At age 18",
+    "Between their 18th and 26th birthday"
+   ],
+   "star": false,
+   "section": "Supplemental Practice (original)",
+   "subsection": "Extra original questions - not official USCIS items",
+   "variable": false,
+   "explanation": "Almost all men ages 18 through 25, including new citizens, must register with the Selective Service System."
+  },
+  {
+   "n": 1022,
+   "q": "What is the name of the president's official home?",
+   "answers": [
+    "The White House"
+   ],
+   "star": false,
+   "section": "Supplemental Practice (original)",
+   "subsection": "Extra original questions - not official USCIS items",
+   "variable": false,
+   "explanation": "The president lives and works in the White House at 1600 Pennsylvania Avenue in Washington, D.C."
+  },
+  {
+   "n": 1023,
+   "q": "How old must a person be to become president?",
+   "answers": [
+    "35",
+    "At least 35 years old",
+    "Thirty-five"
+   ],
+   "star": false,
+   "section": "Supplemental Practice (original)",
+   "subsection": "Extra original questions - not official USCIS items",
+   "variable": false,
+   "explanation": "The Constitution requires the president to be at least 35 years old."
+  },
+  {
+   "n": 1024,
+   "q": "Name one other requirement to become president besides age.",
+   "answers": [
+    "Be a natural-born citizen",
+    "Have lived in the United States for 14 years"
+   ],
+   "star": false,
+   "section": "Supplemental Practice (original)",
+   "subsection": "Extra original questions - not official USCIS items",
+   "variable": false,
+   "explanation": "The Constitution also requires the president to be a natural-born citizen and a 14-year resident of the United States."
+  },
+  {
+   "n": 1025,
+   "q": "What is the national bird of the United States?",
+   "answers": [
+    "The bald eagle"
+   ],
+   "star": false,
+   "section": "Supplemental Practice (original)",
+   "subsection": "Extra original questions - not official USCIS items",
+   "variable": false,
+   "explanation": "The bald eagle appears on the Great Seal and became the official national bird; it symbolizes strength and freedom."
+  },
+  {
+   "n": 1026,
+   "q": "When do we celebrate Independence Day?",
+   "answers": [
+    "July 4",
+    "July 4th",
+    "The Fourth of July"
+   ],
+   "star": false,
+   "section": "Supplemental Practice (original)",
+   "subsection": "Extra original questions - not official USCIS items",
+   "variable": false,
+   "explanation": "Independence Day, July 4, marks the adoption of the Declaration of Independence in 1776."
+  },
+  {
+   "n": 1027,
+   "q": "What are the colors of the U.S. flag?",
+   "answers": [
+    "Red, white, and blue"
+   ],
+   "star": false,
+   "section": "Supplemental Practice (original)",
+   "subsection": "Extra original questions - not official USCIS items",
+   "variable": false,
+   "explanation": "The flag has red and white stripes, and a blue field with 50 white stars."
+  },
+  {
+   "n": 1028,
+   "q": "What do we call the first ten amendments to the Constitution?",
+   "answers": [
+    "The Bill of Rights"
+   ],
+   "star": false,
+   "section": "Supplemental Practice (original)",
+   "subsection": "Extra original questions - not official USCIS items",
+   "variable": false,
+   "explanation": "The first ten amendments, ratified in 1791, are called the Bill of Rights and protect individual freedoms."
+  },
+  {
+   "n": 1029,
+   "q": "What was the Trail of Tears?",
+   "answers": [
+    "The forced removal of American Indian tribes to the west",
+    "The forced relocation of the Cherokee and other tribes"
+   ],
+   "star": false,
+   "section": "Supplemental Practice (original)",
+   "subsection": "Extra original questions - not official USCIS items",
+   "variable": false,
+   "explanation": "In the 1830s the U.S. government forced the Cherokee and other tribes to leave their homelands and move west; thousands died on the march."
+  },
+  {
+   "n": 1030,
+   "q": "What was Prohibition?",
+   "answers": [
+    "A constitutional ban on making and selling alcohol",
+    "The 18th Amendment ban on alcohol"
+   ],
+   "star": false,
+   "section": "Supplemental Practice (original)",
+   "subsection": "Extra original questions - not official USCIS items",
+   "variable": false,
+   "explanation": "The 18th Amendment (1920) banned making and selling alcohol; the 21st Amendment (1933) repealed it."
+  },
+  {
+   "n": 1031,
+   "q": "Name one country the United States fought against in World War II.",
+   "answers": [
+    "Germany",
+    "Japan",
+    "Italy"
+   ],
+   "star": false,
+   "section": "Supplemental Practice (original)",
+   "subsection": "Extra original questions - not official USCIS items",
+   "variable": false,
+   "explanation": "The United States fought the Axis powers: Germany, Italy, and Japan."
+  },
+  {
+   "n": 1032,
+   "q": "If no candidate wins a majority of the Electoral College, who chooses the president?",
+   "answers": [
+    "The House of Representatives",
+    "The U.S. House of Representatives"
+   ],
+   "star": false,
+   "section": "Supplemental Practice (original)",
+   "subsection": "Extra original questions - not official USCIS items",
+   "variable": false,
+   "explanation": "Under the 12th Amendment, the House of Representatives chooses the president, with each state delegation casting one vote."
+  }
+ ]
+}

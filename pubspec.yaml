@@ -46,6 +46,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/data/civics_2025.json
+    - assets/data/supplemental.json
     - assets/data/civics_2008.json
     - assets/data/civics_2008_i18n.json
     - assets/data/states.json

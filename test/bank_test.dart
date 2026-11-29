@@ -32,6 +32,26 @@ void main() {
     );
   });
 
+  test('supplemental bank: 32 original questions, marked, no official collision', () {
+    final doc = jsonDecode(File('assets/data/supplemental.json').readAsStringSync())
+        as Map<String, dynamic>;
+    final qs = doc['questions'] as List;
+    expect(qs.length, 32);
+    final officialNs =
+        (load('2025')['questions'] as List).map((q) => (q as Map)['n']).toSet();
+    for (final raw in qs) {
+      final q = raw as Map<String, dynamic>;
+      final n = q['n'] as int;
+      expect(n, greaterThanOrEqualTo(1000), reason: 'supplemental n=$n must not collide with official numbering');
+      expect(officialNs.contains(n), isFalse);
+      expect(q['section'] as String, contains('Supplemental'));
+      expect(q['star'], isFalse, reason: 'supplemental must stay out of the 65/20 bank');
+      expect(q['variable'], isFalse);
+      expect((q['answers'] as List), isNotEmpty, reason: 'question $n has no answers');
+      expect((q['explanation'] as String).length, greaterThan(20), reason: 'question $n needs a real explanation');
+    }
+  });
+
   test('2008 bank: 100 sequential questions, 20 starred (65/20)', () {
     final bank = load('2008');
     final qs = bank['questions'] as List;
