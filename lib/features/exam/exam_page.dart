@@ -7,6 +7,7 @@ import '../../core/config/random_factory.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/models.dart';
 import '../../core/services/ad_service.dart';
+import '../../core/services/exam_session.dart';
 import '../../core/services/mock_quota.dart';
 import '../../core/services/pro_service.dart';
 import '../../core/services/tts_service.dart';
@@ -32,6 +33,49 @@ class _ExamPageState extends ConsumerState<ExamPage> {
   bool _revealed = false;
   bool _started = false;
   bool? _passed;
+  SavedExamSession? _saved;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadSavedSession();
+  }
+
+  Future<void> _loadSavedSession() async {
+    final s = await ExamSessionStore.load();
+    if (!mounted) return;
+    setState(() => _saved = s);
+  }
+
+  void _resume(QuestionBank bank) {
+    final s = _saved;
+    if (s == null) return;
+    final byN = {for (final q in bank.questions) q.n: q};
+    final exam = <Question>[];
+    for (final n in s.ns) {
+      final q = byN[n];
+      if (q == null) {
+        ExamSessionStore.clear();
+        setState(() => _saved = null);
+        return;
+      }
+      exam.add(q);
+    }
+    if (exam.isEmpty || s.index >= exam.length) {
+      ExamSessionStore.clear();
+      setState(() => _saved = null);
+      return;
+    }
+    setState(() {
+      _exam = exam;
+      _index = s.index;
+      _correct = s.correct;
+      _wrong = s.wrong;
+      _revealed = false;
+      _started = true;
+      _passed = null;
+    });
+  }
 
   int get _maxQuestions => _is2025() ? 20 : 10;
   int get _passAt => _is2025() ? 12 : 6;
@@ -65,6 +109,17 @@ class _ExamPageState extends ConsumerState<ExamPage> {
       _started = true;
       _passed = null;
     });
+    final session = SavedExamSession(
+      version: bank.version,
+      mode6520: app.mode6520,
+      ns: [for (final q in _exam) q.n],
+      index: 0,
+      correct: 0,
+      wrong: 0,
+    );
+    await ExamSessionStore.save(session);
+    if (!mounted) return;
+    setState(() => _saved = session);
   }
 
   Future<void> _mark(bool correct, QuestionBank bank) async {
@@ -84,7 +139,11 @@ class _ExamPageState extends ConsumerState<ExamPage> {
         _correct >= _passAt || _wrong >= _failAt || _index + 1 >= _exam.length;
     if (done) {
       final passed = _correct >= _passAt;
-      setState(() => _passed = passed);
+      setState(() {
+        _passed = passed;
+        _saved = null;
+      });
+      await ExamSessionStore.clear();
       if (AppConfig.adsEnabled) {
         // After the result is shown, never mid-quiz. The service enforces
         // the once-per-3-minutes cap.
@@ -109,6 +168,14 @@ class _ExamPageState extends ConsumerState<ExamPage> {
         _index++;
         _revealed = false;
       });
+      await ExamSessionStore.save(SavedExamSession(
+        version: bank.version,
+        mode6520: ref.read(appProvider).mode6520,
+        ns: [for (final q in _exam) q.n],
+        index: _index,
+        correct: _correct,
+        wrong: _wrong,
+      ));
     }
   }
 
@@ -188,6 +255,24 @@ class _ExamPageState extends ConsumerState<ExamPage> {
           ),
         ),
         const SizedBox(height: 24),
+        if (_saved != null &&
+            _saved!.version == bank.version &&
+            _saved!.mode6520 == app.mode6520) ...[
+          OutlinedButton.icon(
+            onPressed: () => _resume(bank),
+            style: OutlinedButton.styleFrom(
+              minimumSize: const Size.fromHeight(52),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+              ),
+            ),
+            icon: const Icon(Icons.play_circle_outline),
+            label: Text(
+              '${S.resumeExam} - ${S.resumeExamSub(_saved!.index, _saved!.ns.length)}',
+            ),
+          ),
+          const SizedBox(height: 12),
+        ],
         FilledButton(
           onPressed: () => _start(bank, app),
           style: FilledButton.styleFrom(

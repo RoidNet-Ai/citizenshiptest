@@ -102,6 +102,9 @@ const stringsTl = <String, String>{
   'examRules6520':
       'Tatanungin ka ng hanggang 10 tanong mula sa iyong espesyal na listahan na 20 tanong. Pasado ka sa 6 tamang sagot.',
   'startExam': 'Simulan ang exam',
+  'resumeExam': 'Ipagpatuloy ang mock exam',
+  'resumeExamSub': '{0} sa {1} ang nasagutan',
+  'bankShareLine': '{0} tanong - {1}% ng bangko',
   'readAloud': 'Basahin nang malakas',
   'saveQuestion': 'I-save ang tanong',
   'showAnswers': 'Ipakita ang mga opisyal na sagot',

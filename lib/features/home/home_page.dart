@@ -1,5 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+
+import '../../core/services/exam_session.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/strings.dart';
@@ -68,6 +70,29 @@ class _HomePageState extends ConsumerState<HomePage> {
                     ),
                   ),
                 ],
+                FutureBuilder<SavedExamSession?>(
+                  future: ExamSessionStore.load(),
+                  builder: (context, snap) {
+                    final s = snap.data;
+                    if (s == null ||
+                        s.version != app.testVersion ||
+                        s.mode6520 != app.mode6520) {
+                      return const SizedBox.shrink();
+                    }
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      child: Card(
+                        child: ListTile(
+                          leading: const Icon(Icons.play_circle_outline),
+                          title: Text(S.resumeExam),
+                          subtitle: Text(S.resumeExamSub(s.index, s.ns.length)),
+                          trailing: const Icon(Icons.chevron_right),
+                          onTap: () => context.go('/exam'),
+                        ),
+                      ),
+                    );
+                  },
+                ),
                 const SizedBox(height: 12),
                 _DailyQuestionCard(pool: pool, bank: bank),
                 const SizedBox(height: 12),

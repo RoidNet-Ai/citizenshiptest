@@ -136,6 +136,18 @@ class StatsPage extends ConsumerWidget {
                                   ),
                                 ],
                               ),
+                              const SizedBox(height: 4),
+                              Text(
+                                S.bankShareLine(
+                                  qs.length,
+                                  bank.questions.isEmpty
+                                      ? 0
+                                      : (100 * qs.length /
+                                              bank.questions.length)
+                                          .round(),
+                                ),
+                                style: theme.textTheme.bodySmall,
+                              ),
                               const SizedBox(height: 8),
                               LinearProgressIndicator(
                                 value: pct,

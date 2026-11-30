@@ -100,6 +100,9 @@ const stringsVi = <String, String>{
   'examRules6520':
       'Bạn sẽ bị hỏi tối đa 10 câu trong danh sách đặc biệt 20 câu. Đúng 6 câu là đậu.',
   'startExam': 'Bắt đầu thi',
+  'resumeExam': 'Tiếp tục bài thi thử',
+  'resumeExamSub': 'Đã trả lời {0}/{1}',
+  'bankShareLine': '{0} câu - {1}% ngân hàng câu hỏi',
   'readAloud': 'Đọc to',
   'saveQuestion': 'Lưu câu hỏi',
   'showAnswers': 'Xem đáp án chính thức',

@@ -138,6 +138,11 @@ class S {
   static String get examRules2008 => _v('examRules2008');
   static String get examRules6520 => _v('examRules6520');
   static String get startExam => _v('startExam');
+  static String get resumeExam => _v('resumeExam');
+  static String resumeExamSub(Object done, Object total) =>
+      _f('resumeExamSub', [done, total]);
+  static String bankShareLine(Object count, Object pct) =>
+      _f('bankShareLine', [count, pct]);
   static String get readAloud => _v('readAloud');
   static String get saveQuestion => _v('saveQuestion');
   static String get showAnswers => _v('showAnswers');

@@ -100,6 +100,9 @@ const stringsEs = <String, String>{
   'examRules6520':
       'Te harán hasta 10 preguntas de tu lista especial de 20. Apruebas con 6 respuestas correctas.',
   'startExam': 'Iniciar examen',
+  'resumeExam': 'Continuar simulacro',
+  'resumeExamSub': '{0} de {1} respondidas',
+  'bankShareLine': '{0} preguntas - {1}% del banco',
   'readAloud': 'Leer en voz alta',
   'saveQuestion': 'Guardar pregunta',
   'showAnswers': 'Ver respuestas oficiales',
