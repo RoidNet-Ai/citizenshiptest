@@ -20,8 +20,8 @@ Future<void> main() async {
   // Strings follow the stored language; first run uses the device language.
   final storedLang = prefs.getString('languageCode');
   if (storedLang == null) {
-    final device = WidgetsBinding.instance.platformDispatcher.locale
-        .languageCode;
+    final device =
+        WidgetsBinding.instance.platformDispatcher.locale.languageCode;
     S.setLocale(S.supportedCodes.contains(device) ? device : 'en');
     await prefs.setString('languageCode', S.locale);
   } else {

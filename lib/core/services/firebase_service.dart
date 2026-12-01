@@ -29,8 +29,7 @@ class FirebaseService {
     if (!AppConfig.firebaseEnabled || _isTest) return;
     try {
       await Firebase.initializeApp();
-      FlutterError.onError =
-          FirebaseCrashlytics.instance.recordFlutterError;
+      FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterError;
       PlatformDispatcher.instance.onError = (error, stack) {
         FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
         return true;
@@ -45,8 +44,10 @@ class FirebaseService {
   }
 
   /// Logs a custom analytics event. No-op unless Firebase is live.
-  static Future<void> logEvent(String name,
-      [Map<String, Object>? params]) async {
+  static Future<void> logEvent(
+    String name, [
+    Map<String, Object>? params,
+  ]) async {
     if (!_ready) return;
     try {
       await FirebaseAnalytics.instance.logEvent(name: name, parameters: params);
