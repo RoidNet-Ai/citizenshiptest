@@ -250,7 +250,7 @@ const stringsZh = <String, String>{
   'proActive': 'Pro 已激活',
   'restoreNoneFound': '未找到可恢复的购买记录。',
   'proWelcomeTitle': '欢迎优惠：六折',
-  'proHeadline': '用 Pro 通过入籍面试',
+  'proHeadline': 'Pro 助你从容应对入籍面试',
   'proWelcomeBody': '专为您准备的一次性折扣，以最低价格获得终身 Pro 权限。',
   'proFeatureMocks': '无限次模拟考试',
   'proFeatureDrills': '薄弱环节强化练习',

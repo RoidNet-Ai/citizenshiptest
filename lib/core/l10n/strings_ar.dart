@@ -271,7 +271,7 @@ const stringsAr = <String, String>{
   'proActive': 'Pro مفعّل',
   'restoreNoneFound': 'لم يتم العثور على مشتريات لاستعادتها.',
   'proWelcomeTitle': 'عرض ترحيبي: خصم 40٪',
-  'proHeadline': 'اجتز مقابلتك مع Pro',
+  'proHeadline': 'احضر مقابلتك وأنت مستعد مع Pro',
   'proWelcomeBody': 'خصم لمرة واحدة خاص بك. وصول Pro مدى الحياة بأقل سعر لدينا.',
   'proFeatureMocks': 'اختبارات تجريبية غير محدودة',
   'proFeatureDrills': 'تدريبات على نقاط ضعفك',

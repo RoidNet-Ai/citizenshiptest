@@ -274,7 +274,7 @@ const stringsVi = <String, String>{
   'proActive': 'Pro đang hoạt động',
   'restoreNoneFound': 'Không tìm thấy giao dịch mua nào để khôi phục.',
   'proWelcomeTitle': 'Ưu đãi chào mừng: giảm 40%',
-  'proHeadline': 'Đậu buổi phỏng vấn với Pro',
+  'proHeadline': 'Bước vào buổi phỏng vấn tự tin với Pro',
   'proWelcomeBody': 'Giảm giá một lần dành riêng cho bạn. Quyền Pro trọn đời với mức giá thấp nhất.',
   'proFeatureMocks': 'Thi thử không giới hạn',
   'proFeatureDrills': 'Luyện tập điểm yếu',

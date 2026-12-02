@@ -273,7 +273,7 @@ const stringsHi = <String, String>{
   'proActive': 'Pro सक्रिय है',
   'restoreNoneFound': 'रिस्टोर करने के लिए कोई खरीद नहीं मिली।',
   'proWelcomeTitle': 'वेलकम ऑफ़र: 40% छूट',
-  'proHeadline': 'Pro के साथ अपना इंटरव्यू पास करें',
+  'proHeadline': 'Pro के साथ इंटरव्यू के लिए तैयार जाएँ',
   'proWelcomeBody': 'सिर्फ़ आपके लिए एकमुश्त छूट। हमारी सबसे कम कीमत पर लाइफ़टाइम Pro एक्सेस।',
   'proFeatureMocks': 'असीमित मॉक एग्ज़ाम',
   'proFeatureDrills': 'कमज़ोर क्षेत्रों के अभ्यास',

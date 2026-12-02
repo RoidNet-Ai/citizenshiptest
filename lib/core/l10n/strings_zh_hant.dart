@@ -250,7 +250,7 @@ const stringsZhHant = <String, String>{
   'proActive': 'Pro 已激活',
   'restoreNoneFound': '未找到可恢復的購買記錄。',
   'proWelcomeTitle': '歡迎優惠：六折',
-  'proHeadline': '用 Pro 通過入籍面試',
+  'proHeadline': 'Pro 助你從容應對入籍面試',
   'proWelcomeBody': '專為您準備的一次性折扣，以最低價格獲得終身 Pro 權限。',
   'proFeatureMocks': '無限次模擬考試',
   'proFeatureDrills': '薄弱環節強化練習',

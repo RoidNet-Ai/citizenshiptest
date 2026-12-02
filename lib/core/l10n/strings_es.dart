@@ -278,7 +278,7 @@ const stringsEs = <String, String>{
   'proActive': 'Pro está activo',
   'restoreNoneFound': 'No se encontraron compras para restaurar.',
   'proWelcomeTitle': 'Oferta de bienvenida: 40% de descuento',
-  'proHeadline': 'Aprueba tu entrevista con Pro',
+  'proHeadline': 'Entra listo a tu entrevista con Pro',
   'proWelcomeBody': 'Un descuento único, solo para ti. Acceso Pro de por vida a nuestro precio más bajo.',
   'proFeatureMocks': 'Exámenes de práctica ilimitados',
   'proFeatureDrills': 'Ejercicios de áreas débiles',

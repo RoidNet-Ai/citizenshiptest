@@ -279,7 +279,7 @@ const stringsTl = <String, String>{
   'proActive': 'Aktibo ang Pro',
   'restoreNoneFound': 'Walang nahanap na binili na maire-restore.',
   'proWelcomeTitle': 'Welcome offer: 40% off',
-  'proHeadline': 'Pumasa sa interview gamit ang Pro',
+  'proHeadline': 'Handa ka sa interview gamit ang Pro',
   'proWelcomeBody': 'Isang beses na diskwento, para lang sa iyo. Lifetime Pro access sa pinakamababang presyo.',
   'proFeatureMocks': 'Walang limitasyong mock exams',
   'proFeatureDrills': 'Mga drill sa mahihinang area',

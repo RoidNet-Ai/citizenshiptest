@@ -200,7 +200,7 @@ const stringsEn = <String, String>{
   'proActive': 'Pro is active',
   'restoreNoneFound': 'No purchases found to restore.',
   'proWelcomeTitle': 'Welcome offer: 40% off',
-  'proHeadline': 'Pass your interview with Pro',
+  'proHeadline': 'Walk in ready with Pro',
   'proWelcomeBody': 'A one-time discount, just for you. Lifetime Pro access at our lowest price.',
   'proFeatureMocks': 'Unlimited mock exams',
   'proFeatureDrills': 'Weak-area drills',

@@ -247,7 +247,7 @@ const stringsKo = <String, String>{
   'proActive': 'Pro 활성화됨',
   'restoreNoneFound': '복원할 구매 내역이 없습니다.',
   'proWelcomeTitle': '환영 혜택: 40% 할인',
-  'proHeadline': 'Pro로 인터뷰에 합격하세요',
+  'proHeadline': 'Pro로 준비하고 인터뷰에 임하세요',
   'proWelcomeBody': '당신만을 위한 일회성 할인. 최저가로 평생 Pro 이용.',
   'proFeatureMocks': '무제한 모의 시험',
   'proFeatureDrills': '취약 분야 집중 훈련',
