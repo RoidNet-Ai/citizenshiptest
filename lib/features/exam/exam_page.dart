@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -145,7 +146,15 @@ class _ExamPageState extends ConsumerState<ExamPage> {
         _saved = null;
       });
       await ExamSessionStore.clear();
-      if (AppConfig.adsEnabled) {
+      final prefs = await SharedPreferences.getInstance();
+      final paywallDone = prefs.getBool('mockResultPaywallShown') ?? false;
+      if (!ProService.isPro && !paywallDone) {
+        // Once, after the first free mock result: never mid-quiz.
+        await prefs.setBool('mockResultPaywallShown', true);
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) ensurePro(context, source: 'mock_result');
+        });
+      } else if (AppConfig.adsEnabled) {
         // After the result is shown, never mid-quiz. The service enforces
         // the once-per-3-minutes cap.
         WidgetsBinding.instance.addPostFrameCallback((_) {

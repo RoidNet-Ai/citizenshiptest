@@ -18,7 +18,7 @@ class AppConfig {
   // in debug/profile. Placements: app open on start/resume; interstitial and
   // rewarded are loaded but need placement decisions before going live.
   static const bool adsEnabled = true;
-  static const bool iapEnabled = false; // IAPConfig holds the hook points
+  static const bool iapEnabled = true;
 
   static String get privacyPolicyUrl =>
       'https://roidnet.com/links/app-privacy.html?utm_source=$packageSuffix';

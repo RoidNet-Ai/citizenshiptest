@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/strings.dart';
 import '../../core/models/models.dart';
+import '../../core/services/pro_service.dart';
 import '../../core/services/tts_service.dart';
 import '../../core/store/app_store.dart';
 import '../../core/widgets/state_capital_chip.dart';
@@ -26,9 +27,9 @@ class _FlashcardsPageState extends ConsumerState<FlashcardsPage> {
   int _known = 0;
 
   void _start(QuestionBank bank, AppState app) {
-    final pool = List<Question>.from(
+    final pool = ProService.limitFree(List<Question>.from(
       app.mode6520 ? bank.starred : bank.questions,
-    )..shuffle(Random());
+    ))..shuffle(Random());
     _deck = pool;
     _index = 0;
     _flipped = false;

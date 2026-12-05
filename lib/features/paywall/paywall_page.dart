@@ -1,35 +1,22 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/config/iap_config.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/services/pro_service.dart';
 import '../../core/theme/app_theme.dart';
 
-/// Full-screen paywall.
-///
-/// Two shapes:
-///  * default  - the standard offering: lifetime (highlighted anchor),
-///    yearly (decoy), and the non-renewing 1-week / 1-month passes.
-///  * welcome  - shown exactly once, when the first paywall is closed
-///    without a purchase: the discounted welcome lifetime product.
-///
-/// Prices come from the live store offering when reachable; a static
-/// fallback table keeps the layout complete offline. Passes are
-/// NON-RENEWING: the UI never implies auto-renewal for them.
+/// Full-screen paywall: one product, a one-time unlock of all questions,
+/// mock tests and audio. The price always comes from the store offering;
+/// no placeholder prices, no countdowns. Close (X) and restore are always
+/// visible.
 class PaywallPage extends ConsumerStatefulWidget {
-  const PaywallPage({super.key, required this.source, this.welcome = false});
+  const PaywallPage({super.key, required this.source});
 
   /// Where the paywall was opened from (onboarding, mock_limit, settings,
   /// feature gates). Kept for future analytics; never leaves the device.
   final String source;
-
-  /// Welcome-offer variant (single discounted product).
-  final bool welcome;
-
-  static const _kWelcomeShownKey = 'welcomeOfferShown';
 
   @override
   ConsumerState<PaywallPage> createState() => _PaywallPageState();
@@ -45,22 +32,6 @@ class PaywallPage extends ConsumerStatefulWidget {
     );
     if (purchased == true || ProService.isPro) return true;
 
-    // First dismissal ever -> one welcome offer, exactly once.
-    final prefs = await SharedPreferences.getInstance();
-    final already = prefs.getBool(_kWelcomeShownKey) ?? false;
-    if (!already && source != 'welcome') {
-      await prefs.setBool(_kWelcomeShownKey, true);
-      if (context.mounted) {
-        final welcomePurchase =
-            await Navigator.of(context, rootNavigator: true).push<bool>(
-          MaterialPageRoute(
-            fullscreenDialog: true,
-            builder: (_) => PaywallPage(source: 'welcome', welcome: true),
-          ),
-        );
-        if (welcomePurchase == true) return true;
-      }
-    }
     return ProService.isPro;
   }
 }
@@ -69,16 +40,7 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
   Offering? _offering;
   bool _loading = true;
   bool _purchasing = false;
-  String _selected = IAPConfig.proLifetime;
-
-  /// Static fallback prices (USD) for layout when the store is unreachable.
-  static const _fallbackPrices = {
-    IAPConfig.pass1Week: '\$4.99',
-    IAPConfig.pass1Month: '\$9.99',
-    IAPConfig.proYearly: '\$19.99',
-    IAPConfig.proLifetime: '\$29.99',
-    IAPConfig.proLifetimeWelcome: '\$17.99',
-  };
+  String _selected = IAPConfig.unlockId;
 
   @override
   void initState() {
@@ -88,13 +50,12 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
 
   Future<void> _load() async {
     final offering = await ProService.offering(
-      widget.welcome ? IAPConfig.offeringWelcome : IAPConfig.offeringDefault,
+      IAPConfig.offeringDefault,
     );
     if (!mounted) return;
     setState(() {
       _offering = offering;
       _loading = false;
-      if (widget.welcome) _selected = IAPConfig.proLifetimeWelcome;
     });
   }
 
@@ -108,9 +69,7 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
   }
 
   String _price(String productId) =>
-      _packageFor(productId)?.storeProduct.priceString ??
-      _fallbackPrices[productId] ??
-      '';
+      _packageFor(productId)?.storeProduct.priceString ?? '...';
 
   Future<void> _buy() async {
     final package = _packageFor(_selected);
@@ -169,8 +128,6 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                             padding: EdgeInsets.all(24),
                             child: Center(child: CircularProgressIndicator()),
                           )
-                        else if (widget.welcome)
-                          _welcomeProducts(theme)
                         else
                           _defaultProducts(theme),
                       ],
@@ -217,19 +174,11 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
         ),
         const SizedBox(height: 16),
         Text(
-          widget.welcome ? S.proWelcomeTitle : S.proHeadline,
+          S.proHeadline,
           textAlign: TextAlign.center,
           style: theme.textTheme.headlineSmall
               ?.copyWith(fontWeight: FontWeight.w800),
         ),
-        if (widget.welcome) ...[
-          const SizedBox(height: 8),
-          Text(
-            S.proWelcomeBody,
-            textAlign: TextAlign.center,
-            style: theme.textTheme.bodyMedium,
-          ),
-        ],
       ],
     );
   }
@@ -241,7 +190,6 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
       S.proFeatureReadAloud,
       S.proFeatureChallenge,
       S.proFeatureOffline,
-      S.proFeatureRemoveAds,
     ];
     return Column(
       children: [
@@ -373,53 +321,10 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
   }
 
   Widget _defaultProducts(ThemeData theme) {
-    return Column(
-      children: [
-        _productCard(
-          productId: IAPConfig.proLifetime,
-          title: S.proLifetime,
-          subtitle: S.payOnceKeepForever,
-          badge: S.proBestValue,
-          highlight: true,
-        ),
-        _productCard(
-          productId: IAPConfig.proYearly,
-          title: S.proYearly,
-          subtitle: S.billedYearly,
-        ),
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                S.passSectionLabel,
-                style: theme.textTheme.labelLarge,
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 6),
-        _productCard(
-          productId: IAPConfig.pass1Month,
-          title: S.pass1Month,
-          subtitle: S.passDaysAccess(30),
-        ),
-        _productCard(
-          productId: IAPConfig.pass1Week,
-          title: S.pass1Week,
-          subtitle: S.passDaysAccess(7),
-        ),
-      ],
-    );
-  }
-
-  Widget _welcomeProducts(ThemeData theme) {
     return _productCard(
-      productId: IAPConfig.proLifetimeWelcome,
+      productId: IAPConfig.unlockId,
       title: S.proLifetime,
       subtitle: S.payOnceKeepForever,
-      badge: S.proWelcomeOff,
-      struck: _fallbackPrices[IAPConfig.proLifetime],
-      highlight: true,
     );
   }
 
@@ -432,7 +337,9 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
           SizedBox(
             width: double.infinity,
             child: FilledButton(
-              onPressed: _purchasing || _loading ? null : _buy,
+              onPressed: _purchasing || _loading || _packageFor(_selected) == null
+                  ? null
+                  : _buy,
               style: FilledButton.styleFrom(
                 padding: const EdgeInsets.symmetric(vertical: 14),
               ),

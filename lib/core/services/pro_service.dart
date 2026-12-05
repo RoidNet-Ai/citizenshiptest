@@ -24,6 +24,15 @@ class ProService {
 
   static final ValueNotifier<bool> proNotifier = ValueNotifier(false);
 
+  /// Questions a free user can practise and study.
+  static const int freeQuestionLimit = 20;
+
+  /// Free users see the first [freeQuestionLimit] questions of a list.
+  static List<T> limitFree<T>(List<T> items) =>
+      isPro || items.length <= freeQuestionLimit
+          ? items
+          : items.take(freeQuestionLimit).toList();
+
   /// Configure RevenueCat. Safe to call with empty keys (purchases
   /// disabled): everything just reports "not pro".
   static Future<void> init() async {

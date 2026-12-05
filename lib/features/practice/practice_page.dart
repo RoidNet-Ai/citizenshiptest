@@ -6,6 +6,7 @@ import '../../core/engine/distractors.dart';
 import '../../core/engine/srs.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/models.dart';
+import '../../core/services/pro_service.dart';
 import '../../core/services/tts_service.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
@@ -30,9 +31,9 @@ class _PracticePageState extends ConsumerState<PracticePage> {
   bool _started = false;
 
   void _start(QuestionBank bank, AppState app) {
-    final pool = List<Question>.from(
+    final pool = ProService.limitFree(List<Question>.from(
       app.mode6520 ? bank.starred : bank.questions,
-    );
+    ));
     // Spaced repetition: missed questions come back soonest, then unseen,
     // then reviews whose interval elapsed (see engine/srs.dart).
     final ordered = orderForPractice(

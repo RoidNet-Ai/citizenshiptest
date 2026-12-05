@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/strings.dart';
 import '../../core/models/models.dart';
+import '../../core/services/pro_service.dart';
 import '../../core/services/tts_service.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
@@ -38,7 +39,7 @@ class _StudyPageState extends ConsumerState<StudyPage> {
           data: (banks) {
             final bank = banks[app.testVersion]!;
             final base = app.mode6520 ? bank.starred : bank.questions;
-            var pool = base;
+            var pool = ProService.limitFree(base);
             if (_sectionFilter != null) {
               pool = pool.where((q) => q.section == _sectionFilter).toList();
             }
