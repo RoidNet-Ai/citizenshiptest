@@ -69,8 +69,8 @@ android {
         // Profile builds inherit the release placeholder below.
         release {
             manifestPlaceholders["admobApplicationId"] = "ca-app-pub-1953373847953177~3671316849"
-            isMinifyEnabled = true
-            isShrinkResources = true
+            isMinifyEnabled = false
+            isShrinkResources = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
