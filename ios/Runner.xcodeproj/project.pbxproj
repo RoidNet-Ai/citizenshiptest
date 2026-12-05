@@ -71,6 +71,8 @@
 		41C46DEEC9456DDDD512D38D /* fil */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fil; path = fil.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		4F73EE2431BE4DF2C3BB19A5 /* hi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = hi; path = hi.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		DCFC491123DFF25CB38E2683 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		61E6771F0EFF01FB9C30E0FB /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		4BA7B23B4301392C647F5378 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = zh-Hant; path = zh-Hant.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -219,6 +221,8 @@
 				vi,
 				fil,
 				hi,
+				ko,
+				zh-Hant,
 			);
 			mainGroup = 97C146E51CF9000F007C117D;
 			packageReferences = (
@@ -348,6 +352,8 @@
 				25D2A080358F49EF1674F2E8 /* vi */,
 				41C46DEEC9456DDDD512D38D /* fil */,
 				4F73EE2431BE4DF2C3BB19A5 /* hi */,
+				61E6771F0EFF01FB9C30E0FB /* ko */,
+				4BA7B23B4301392C647F5378 /* zh-Hant */,
 			);
 			name = InfoPlist.strings;
 			sourceTree = "<group>";

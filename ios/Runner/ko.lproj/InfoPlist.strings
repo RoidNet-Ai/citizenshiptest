@@ -1,0 +1,5 @@
+/* Localized bundle display name and permission purpose strings. */
+"CFBundleDisplayName" = "시민권 시험 준비 2027";
+"NSUserTrackingUsageDescription" = "추적을 허용하면 시민권 시험 준비 2027 앱이 관심사에 맞는 배너, 전면, 보상형 및 앱 오프닝 광고를 표시할 수 있습니다. 거부해도 모든 기능을 사용할 수 있으며 개인화되지 않은 광고가 표시됩니다.";
+"NSMicrophoneUsageDescription" = "마이크로 모의 면접에서 답변을 말하면 앱이 음성 답변을 평가할 수 있습니다.";
+"NSSpeechRecognitionUsageDescription" = "음성 인식은 모의 면접 중 말한 답변을 텍스트로 변환해 자동으로 평가합니다.";

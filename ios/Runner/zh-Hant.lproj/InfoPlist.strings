@@ -1,0 +1,5 @@
+/* Localized bundle display name and permission purpose strings. */
+"CFBundleDisplayName" = "公民入籍考試準備 2027";
+"NSUserTrackingUsageDescription" = "允許追蹤,讓公民入籍考試準備 2027 顯示符合您興趣的橫幅、插頁、獎勵及開啟廣告。即使拒絕,您仍可使用所有功能並看到非個人化廣告。";
+"NSMicrophoneUsageDescription" = "麥克風讓您在模擬面試中以口說回答問題,以便應用程式評分您的口語答案。";
+"NSSpeechRecognitionUsageDescription" = "語音識別會在模擬面試中將您的口說答案轉錄成文字,以便自動評分。";
