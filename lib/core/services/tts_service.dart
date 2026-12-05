@@ -4,14 +4,33 @@ import 'package:flutter_tts/flutter_tts.dart';
 
 import '../store/app_store.dart';
 
-
 /// Pure voice selection, unit-tested headless: engine voice lists are only
 /// available on-device. [voices] are flutter_tts getVoices maps
 /// ({name, locale}). Prefers an en voice whose name marks [gender]
 /// ('female'/'male'), then well-known gendered names, then any en-US voice.
 Map<String, String>? pickVoice(List<dynamic> voices, String gender) {
-  const femaleNames = ['samantha', 'victoria', 'karen', 'moira', 'tessa', 'zira', 'susan', 'allison', 'ava'];
-  const maleNames = ['alex', 'daniel', 'fred', 'tom', 'aaron', 'arthur', 'gordon', 'david', 'james'];
+  const femaleNames = [
+    'samantha',
+    'victoria',
+    'karen',
+    'moira',
+    'tessa',
+    'zira',
+    'susan',
+    'allison',
+    'ava',
+  ];
+  const maleNames = [
+    'alex',
+    'daniel',
+    'fred',
+    'tom',
+    'aaron',
+    'arthur',
+    'gordon',
+    'david',
+    'james',
+  ];
   final en = voices
       .whereType<Map>()
       .map((v) => v.map((k, val) => MapEntry('$k', '$val')))
@@ -30,12 +49,18 @@ Map<String, String>? pickVoice(List<dynamic> voices, String gender) {
   }
   for (final v in en) {
     final name = (v['name'] ?? '').toLowerCase();
-    if (names.any(name.contains)) return {'name': v['name']!, 'locale': v['locale']!};
+    if (names.any(name.contains))
+      return {'name': v['name']!, 'locale': v['locale']!};
   }
   // Android marks gender in ids like en-us-x-sfb#female_2-local.
-  final neutral = en.where((v) => !(v['name'] ?? '').toLowerCase().contains(other)).toList();
+  final neutral = en
+      .where((v) => !(v['name'] ?? '').toLowerCase().contains(other))
+      .toList();
   final pool = neutral.isEmpty ? en : neutral;
-  pool.sort((a, b) => (a['locale'] == 'en-US' ? 0 : 1) - (b['locale'] == 'en-US' ? 0 : 1));
+  pool.sort(
+    (a, b) =>
+        (a['locale'] == 'en-US' ? 0 : 1) - (b['locale'] == 'en-US' ? 0 : 1),
+  );
   final v = pool.first;
   return {'name': v['name']!, 'locale': v['locale']!};
 }

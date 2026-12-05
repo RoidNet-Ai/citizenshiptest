@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:go_router/go_router.dart';
@@ -92,8 +94,55 @@ class _ExamPageState extends ConsumerState<ExamPage> {
     // Free tier: one full mock start per day; Pro is unlimited.
     if (!ProService.isPro && !await MockQuota.canStartFree()) {
       if (!mounted) return;
-      final upgraded = await ensurePro(context, source: 'mock_limit');
-      if (!upgraded || !mounted) return;
+      final choice = await showDialog<String>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text(S.rewardedMockTitle),
+          content: Text(S.rewardedMockBody),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: Text(S.cancel),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, 'ad'),
+              child: Text(S.rewardedWatch),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(ctx, 'pro'),
+              child: Text(S.rewardedGoPro),
+            ),
+          ],
+        ),
+      );
+      if (choice == null || !mounted) return;
+      if (choice == 'ad') {
+        final earned = Completer<bool>();
+        AdService.showRewarded(
+          onReward: () async {
+            await MockQuotaReward.grantBonus();
+            if (!earned.isCompleted) earned.complete(true);
+          },
+          onFailed: () {
+            if (!earned.isCompleted) earned.complete(false);
+          },
+          onClosed: () {
+            Future.delayed(const Duration(milliseconds: 300), () {
+              if (!earned.isCompleted) earned.complete(false);
+            });
+          },
+        );
+        final ok = await earned.future;
+        if (!mounted) return;
+        if (!ok) {
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text(S.rewardedUnavailable)));
+          return;
+        }
+      } else {
+        final upgraded = await ensurePro(context, source: 'mock_limit');
+        if (!upgraded || !mounted) return;
+      }
     }
     await MockQuota.recordStart();
     if (!mounted) return;
@@ -178,14 +227,16 @@ class _ExamPageState extends ConsumerState<ExamPage> {
         _index++;
         _revealed = false;
       });
-      await ExamSessionStore.save(SavedExamSession(
-        version: bank.version,
-        mode6520: ref.read(appProvider).mode6520,
-        ns: [for (final q in _exam) q.n],
-        index: _index,
-        correct: _correct,
-        wrong: _wrong,
-      ));
+      await ExamSessionStore.save(
+        SavedExamSession(
+          version: bank.version,
+          mode6520: ref.read(appProvider).mode6520,
+          ns: [for (final q in _exam) q.n],
+          index: _index,
+          correct: _correct,
+          wrong: _wrong,
+        ),
+      );
     }
   }
 
@@ -396,9 +447,10 @@ class _ExamPageState extends ConsumerState<ExamPage> {
                             ],
                             Builder(
                               builder: (context) {
-                                final t = bank.i18n[ref
-                                    .read(appProvider)
-                                    .languageCode]?[q.n];
+                                final t =
+                                    bank.i18n[ref
+                                        .read(appProvider)
+                                        .languageCode]?[q.n];
                                 if (t == null) {
                                   return const SizedBox.shrink();
                                 }

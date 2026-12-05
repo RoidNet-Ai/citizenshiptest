@@ -23,23 +23,22 @@ class SavedExamSession {
   final int wrong;
 
   Map<String, dynamic> toJson() => {
-        'version': version,
-        'mode6520': mode6520,
-        'ns': ns,
-        'index': index,
-        'correct': correct,
-        'wrong': wrong,
-      };
+    'version': version,
+    'mode6520': mode6520,
+    'ns': ns,
+    'index': index,
+    'correct': correct,
+    'wrong': wrong,
+  };
 
-  factory SavedExamSession.fromJson(Map<String, dynamic> j) =>
-      SavedExamSession(
-        version: j['version'] as String,
-        mode6520: j['mode6520'] as bool,
-        ns: [for (final n in j['ns'] as List) n as int],
-        index: j['index'] as int,
-        correct: j['correct'] as int,
-        wrong: j['wrong'] as int,
-      );
+  factory SavedExamSession.fromJson(Map<String, dynamic> j) => SavedExamSession(
+    version: j['version'] as String,
+    mode6520: j['mode6520'] as bool,
+    ns: [for (final n in j['ns'] as List) n as int],
+    index: j['index'] as int,
+    correct: j['correct'] as int,
+    wrong: j['wrong'] as int,
+  );
 }
 
 class ExamSessionStore {
@@ -57,8 +56,9 @@ class ExamSessionStore {
     final raw = p.getString(_kSession);
     if (raw == null || raw.isEmpty) return null;
     try {
-      final s =
-          SavedExamSession.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+      final s = SavedExamSession.fromJson(
+        jsonDecode(raw) as Map<String, dynamic>,
+      );
       if (s.ns.isEmpty || s.index >= s.ns.length) {
         await clear();
         return null;

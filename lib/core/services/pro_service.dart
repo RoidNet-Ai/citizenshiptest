@@ -30,8 +30,8 @@ class ProService {
   /// Free users see the first [freeQuestionLimit] questions of a list.
   static List<T> limitFree<T>(List<T> items) =>
       isPro || items.length <= freeQuestionLimit
-          ? items
-          : items.take(freeQuestionLimit).toList();
+      ? items
+      : items.take(freeQuestionLimit).toList();
 
   /// Configure RevenueCat. Safe to call with empty keys (purchases
   /// disabled): everything just reports "not pro".
@@ -77,8 +77,8 @@ class ProService {
         }
       }
     }
-    final entitled = info.entitlements.all[IAPConfig.entitlement]?.isActive ??
-        false;
+    final entitled =
+        info.entitlements.all[IAPConfig.entitlement]?.isActive ?? false;
     proNotifier.value = entitled || _localPassActive(prefs);
     await prefs.setBool(IAPConfig.premiumStatusKey, proNotifier.value);
   }
@@ -96,7 +96,8 @@ class ProService {
 
   static Future<void> _refreshLocalPassFlag() async {
     final prefs = await SharedPreferences.getInstance();
-    proNotifier.value = _localPassActive(prefs) ||
+    proNotifier.value =
+        _localPassActive(prefs) ||
         (prefs.getBool(IAPConfig.premiumStatusKey) ?? false);
   }
 
@@ -108,10 +109,8 @@ class ProService {
     for (final entry in IAPConfig.passDurationDays.entries) {
       final startMs = prefs.getInt('$_kPassPurchasePrefix${entry.key}');
       if (startMs == null) continue;
-      final end =
-          DateTime.fromMillisecondsSinceEpoch(
-            startMs,
-          ).add(Duration(days: entry.value));
+      final end = DateTime.fromMillisecondsSinceEpoch(startMs)
+          .add(Duration(days: entry.value));
       if (end.millisecondsSinceEpoch > nowMs &&
           (best == null || end.isAfter(best))) {
         best = end;

@@ -278,6 +278,11 @@ class S {
   static String get proFeatureChallenge => _v('proFeatureChallenge');
   static String get proFeatureOffline => _v('proFeatureOffline');
   static String get proFeatureRemoveAds => _v('proFeatureRemoveAds');
+  static String get rewardedMockTitle => _v('rewardedMockTitle');
+  static String get rewardedMockBody => _v('rewardedMockBody');
+  static String get rewardedWatch => _v('rewardedWatch');
+  static String get rewardedGoPro => _v('rewardedGoPro');
+  static String get rewardedUnavailable => _v('rewardedUnavailable');
   static String get proLifetime => _v('proLifetime');
   static String get proYearly => _v('proYearly');
   static String get pass1Week => _v('pass1Week');

@@ -44,9 +44,18 @@ class AdService {
 
   static DateTime? _appOpenLoadTime;
 
-  static int _interstitialRetryDelay = 2;
-  static int _rewardedRetryDelay = 2;
-  static int _appOpenRetryDelay = 2;
+  static int _interstitialRetryDelay = 0;
+  static int _rewardedRetryDelay = 0;
+  static int _appOpenRetryDelay = 0;
+  static final DateTime _launch = DateTime.now();
+  // Retry a failed load: 30 s, 60 s, then every 5 min, five retries max.
+  static const _backoff = [
+    Duration(seconds: 30),
+    Duration(seconds: 60),
+    Duration(minutes: 5),
+    Duration(minutes: 5),
+    Duration(minutes: 5),
+  ];
 
   /// No ads SDK exists under `flutter test` (or on web): every entry
   /// point no-ops there. The UMP plugin reports missing-channel errors as
@@ -106,30 +115,33 @@ class AdService {
   }
 
   static void _loadAndShowConsentForm(Completer<void> completer) {
-    ConsentForm.loadConsentForm((ConsentForm consentForm) async {
-      final status = await ConsentInformation.instance.getConsentStatus();
-      if (status == ConsentStatus.required) {
-        consentForm.show((FormError? formError) {
-          if (formError != null) {
-            debugPrint('Consent form error: ${formError.message}');
+    ConsentForm.loadConsentForm(
+      (ConsentForm consentForm) async {
+        final status = await ConsentInformation.instance.getConsentStatus();
+        if (status == ConsentStatus.required) {
+          consentForm.show((FormError? formError) {
+            if (formError != null) {
+              debugPrint('Consent form error: ${formError.message}');
+            }
+            _loadAndShowConsentForm(completer);
+          });
+        } else {
+          final canShow = await ConsentInformation.instance.canRequestAds();
+          if (canShow) {
+            await _initializeMobileAds();
           }
-          _loadAndShowConsentForm(completer);
-        });
-      } else {
+          completer.complete();
+        }
+      },
+      (FormError formError) async {
+        debugPrint('Consent form load failed: ${formError.message}');
         final canShow = await ConsentInformation.instance.canRequestAds();
         if (canShow) {
           await _initializeMobileAds();
         }
         completer.complete();
-      }
-    }, (FormError formError) async {
-      debugPrint('Consent form load failed: ${formError.message}');
-      final canShow = await ConsentInformation.instance.canRequestAds();
-      if (canShow) {
-        await _initializeMobileAds();
-      }
-      completer.complete();
-    });
+      },
+    );
   }
 
   /// Whether the user must be offered a privacy options entry (settings).
@@ -146,18 +158,20 @@ class AdService {
 
   /// Re-show the consent form so the user can change their choice.
   static void showConsentRevocationForm(BuildContext context) {
-    ConsentForm.loadConsentForm((ConsentForm consentForm) {
-      consentForm.show((FormError? formError) {
-        if (formError != null) {
-          debugPrint('Revocation form show error: ${formError.message}');
-        }
-      });
-    }, (FormError formError) {
-      debugPrint('Revocation form load error: ${formError.message}');
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(S.privacyOptionsFailed)),
-      );
-    });
+    ConsentForm.loadConsentForm(
+      (ConsentForm consentForm) {
+        consentForm.show((FormError? formError) {
+          if (formError != null) {
+            debugPrint('Revocation form show error: ${formError.message}');
+          }
+        });
+      },
+      (FormError formError) {
+        debugPrint('Revocation form load error: ${formError.message}');
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(S.privacyOptionsFailed)));
+      },
+    );
   }
 
   static Future<bool> isPremiumUser() async {
@@ -188,8 +202,8 @@ class AdService {
     await MobileAds.instance.initialize();
     _loadAppOpen();
     _loadInterstitial();
-    // Rewarded is intentionally not preloaded: the app has no rewarded
-    // placements. The loader and show API stay ready for future use.
+    // Rewarded backs the "one extra mock exam" option on the mock limit.
+    _loadRewarded();
 
     if (!_observerAdded) {
       WidgetsBinding.instance.addObserver(_AdLifecycleObserver());
@@ -225,16 +239,18 @@ class AdService {
         onAdLoaded: (ad) {
           _interstitial = ad;
           _isInterstitialLoading = false;
-          _interstitialRetryDelay = 2;
+          _interstitialRetryDelay = 0;
         },
         onAdFailedToLoad: (error) {
           _isInterstitialLoading = false;
           _interstitial = null;
-          debugPrint('Interstitial failed: $error');
-          Future.delayed(
-              Duration(seconds: _interstitialRetryDelay), _loadInterstitial);
-          _interstitialRetryDelay =
-              (_interstitialRetryDelay * 2).clamp(2, 64);
+          debugPrint('Interstitial failed (${error.code}): ${error.message}');
+          if (_interstitialRetryDelay < _backoff.length) {
+            Future.delayed(
+              _backoff[_interstitialRetryDelay++],
+              _loadInterstitial,
+            );
+          }
         },
       ),
     );
@@ -251,15 +267,15 @@ class AdService {
         onAdLoaded: (ad) {
           _rewarded = ad;
           _isRewardedLoading = false;
-          _rewardedRetryDelay = 2;
+          _rewardedRetryDelay = 0;
         },
         onAdFailedToLoad: (error) {
           _isRewardedLoading = false;
           _rewarded = null;
-          debugPrint('Rewarded failed: $error');
-          Future.delayed(
-              Duration(seconds: _rewardedRetryDelay), _loadRewarded);
-          _rewardedRetryDelay = (_rewardedRetryDelay * 2).clamp(2, 64);
+          debugPrint('Rewarded failed (${error.code}): ${error.message}');
+          if (_rewardedRetryDelay < _backoff.length) {
+            Future.delayed(_backoff[_rewardedRetryDelay++], _loadRewarded);
+          }
         },
       ),
     );
@@ -277,14 +293,15 @@ class AdService {
           _appOpen = ad;
           _isAppOpenLoading = false;
           _appOpenLoadTime = DateTime.now();
-          _appOpenRetryDelay = 2;
+          _appOpenRetryDelay = 0;
         },
         onAdFailedToLoad: (error) {
           _isAppOpenLoading = false;
           _appOpen = null;
-          debugPrint('AppOpen failed: $error');
-          Future.delayed(Duration(seconds: _appOpenRetryDelay), _loadAppOpen);
-          _appOpenRetryDelay = (_appOpenRetryDelay * 2).clamp(2, 64);
+          debugPrint('AppOpen failed (${error.code}): ${error.message}');
+          if (_appOpenRetryDelay < _backoff.length) {
+            Future.delayed(_backoff[_appOpenRetryDelay++], _loadAppOpen);
+          }
         },
       ),
     );
@@ -302,9 +319,9 @@ class AdService {
             const Duration(seconds: 30)) {
       return;
     }
-    final expired = _appOpenLoadTime != null &&
-        DateTime.now().difference(_appOpenLoadTime!) >
-            const Duration(hours: 4);
+    final expired =
+        _appOpenLoadTime != null &&
+        DateTime.now().difference(_appOpenLoadTime!) > const Duration(hours: 4);
     if (_appOpen != null && !expired) {
       _isAdShowing = true;
       _appOpen!.fullScreenContentCallback = FullScreenContentCallback(
@@ -347,6 +364,14 @@ class AdService {
   /// once per [interstitialMinInterval]; otherwise calls [onClosed] at once.
   static void showInterstitial({VoidCallback? onClosed}) async {
     if (await isPremiumUser() || _isAdShowing) {
+      onClosed?.call();
+      return;
+    }
+    // Quiet for the first minute, and never right after another full-screen ad.
+    if (DateTime.now().difference(_launch) < const Duration(minutes: 1) ||
+        (_lastFullScreenAdDismissedTime != null &&
+            DateTime.now().difference(_lastFullScreenAdDismissedTime!) <
+                const Duration(minutes: 1))) {
       onClosed?.call();
       return;
     }

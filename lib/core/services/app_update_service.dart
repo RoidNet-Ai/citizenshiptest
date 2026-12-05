@@ -32,8 +32,10 @@ class AppUpdateService {
   /// Checks for updates. Call once from HomePage's first frame. When
   /// [isManualCheck] is true (settings entry), a SnackBar confirms when the
   /// app is already current.
-  Future<void> checkForUpdates(BuildContext context,
-      {bool isManualCheck = false}) async {
+  Future<void> checkForUpdates(
+    BuildContext context, {
+    bool isManualCheck = false,
+  }) async {
     if (!FirebaseService.isReady || _isTest) {
       if (isManualCheck && context.mounted) _showNoUpdateSnackBar(context);
       return;
@@ -79,13 +81,15 @@ class AppUpdateService {
       dynamic getField(String key) =>
           platformConfig[key] ?? config[key] ?? data[key];
 
-      final latestVersion = (getField('latest_version') ?? '').toString().trim();
+      final latestVersion = (getField('latest_version') ?? '')
+          .toString()
+          .trim();
       final minVersion = (getField('min_version') ?? '').toString().trim();
 
       final rawForce = getField('force_update');
-      final isForceExplicitlyFalse = rawForce == false ||
-          (rawForce != null &&
-              rawForce.toString().toLowerCase() == 'false');
+      final isForceExplicitlyFalse =
+          rawForce == false ||
+          (rawForce != null && rawForce.toString().toLowerCase() == 'false');
       final isForceUpdate =
           rawForce == true || rawForce.toString().toLowerCase() == 'true';
 
@@ -101,15 +105,16 @@ class AppUpdateService {
           !isForceExplicitlyFalse && (isForceUpdate || isMinVersionMandatory);
 
       if (needsUpdate) {
-        final defaultStoreUrl =
-            Platform.isIOS ? AppConfig.appStoreUrl : AppConfig.playStoreUrl;
+        final defaultStoreUrl = Platform.isIOS
+            ? AppConfig.appStoreUrl
+            : AppConfig.playStoreUrl;
         final rawStoreUrl = Platform.isIOS
             ? (getField('store_url_ios') ??
-                getField('store_url') ??
-                defaultStoreUrl)
+                  getField('store_url') ??
+                  defaultStoreUrl)
             : (getField('store_url_android') ??
-                getField('store_url') ??
-                defaultStoreUrl);
+                  getField('store_url') ??
+                  defaultStoreUrl);
         final storeUrl = rawStoreUrl.toString();
 
         if (Platform.isAndroid && isMandatory) {
@@ -145,15 +150,21 @@ class AppUpdateService {
   bool _isVersionLower(String current, String target) {
     if (target.isEmpty) return false;
     try {
-      final cleanCurrent =
-          current.contains('+') ? current.split('+').first : current;
-      final cleanTarget =
-          target.contains('+') ? target.split('+').first : target;
+      final cleanCurrent = current.contains('+')
+          ? current.split('+').first
+          : current;
+      final cleanTarget = target.contains('+')
+          ? target.split('+').first
+          : target;
 
-      final currentParts =
-          cleanCurrent.split('.').map((e) => int.tryParse(e) ?? 0).toList();
-      final targetParts =
-          cleanTarget.split('.').map((e) => int.tryParse(e) ?? 0).toList();
+      final currentParts = cleanCurrent
+          .split('.')
+          .map((e) => int.tryParse(e) ?? 0)
+          .toList();
+      final targetParts = cleanTarget
+          .split('.')
+          .map((e) => int.tryParse(e) ?? 0)
+          .toList();
 
       final maxLength = currentParts.length > targetParts.length
           ? currentParts.length
@@ -190,18 +201,20 @@ class AppUpdateService {
       builder: (ctx) => PopScope(
         canPop: !isMandatory,
         child: AlertDialog(
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+          ),
           title: Row(
             children: [
-              const Icon(Icons.system_update_rounded,
-                  color: Color(0xFFD4AF37)),
+              const Icon(Icons.system_update_rounded, color: Color(0xFFD4AF37)),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
                   S.updateAvailableTitle,
                   style: const TextStyle(
-                      fontSize: 18, fontWeight: FontWeight.bold),
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
             ],
@@ -220,8 +233,7 @@ class AppUpdateService {
               onPressed: () async {
                 final uri = Uri.parse(storeUrl);
                 if (await canLaunchUrl(uri)) {
-                  await launchUrl(uri,
-                      mode: LaunchMode.externalApplication);
+                  await launchUrl(uri, mode: LaunchMode.externalApplication);
                 }
               },
               child: Text(
