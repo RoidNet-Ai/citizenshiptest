@@ -304,7 +304,7 @@ const stringsTl = <String, String>{
   'proWelcomeOff': '40% na diskwento',
   'continuePurchase': 'Magpatuloy',
   'restorePurchases': 'I-restore ang mga binili',
-  'purchaseLegal': 'Ang bayad ay kakaltasin sa iyong store account. Ang mga pass ay one-time purchase at hindi awtomatikong nagre-renew.',
+  'purchaseLegal': 'Ang bayad ay kakaltasin sa iyong store account. Ang taunang plan ay subscription na awtomatikong nagre-renew hanggang kanselahin mo ito sa iyong store account. Ang mga pass at ang Lifetime plan ay one-time purchase na hindi nagre-renew.',
   'proSection': 'Pro',
   'upgradeToPro': 'Mag-upgrade sa Pro',
   'proPassUntil': 'Pro hanggang {0}',

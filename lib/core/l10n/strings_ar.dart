@@ -296,7 +296,7 @@ const stringsAr = <String, String>{
   'proWelcomeOff': 'خصم 40٪',
   'continuePurchase': 'متابعة',
   'restorePurchases': 'استعادة المشتريات',
-  'purchaseLegal': 'يتم خصم الدفعة من حساب متجرك. التصاريح مشتريات لمرة واحدة ولا تتجدد تلقائيًا.',
+  'purchaseLegal': 'يُخصم الدفع من حساب متجرك. الخطة السنوية اشتراك يتجدد تلقائيًا حتى تلغيه من حساب متجرك. التصاريح وخطة مدى الحياة مشتريات لمرة واحدة لا تتجدد.',
   'proSection': 'Pro',
   'upgradeToPro': 'الترقية إلى Pro',
   'proPassUntil': 'Pro حتى {0}',

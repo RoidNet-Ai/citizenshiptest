@@ -225,7 +225,7 @@ const stringsEn = <String, String>{
   'proWelcomeOff': '40% off',
   'continuePurchase': 'Continue',
   'restorePurchases': 'Restore purchases',
-  'purchaseLegal': 'Payment is charged to your store account. Passes are one-time purchases and do not renew automatically.',
+  'purchaseLegal': 'Payment is charged to your store account. The yearly plan is a subscription that renews automatically until you cancel it in your store account. Passes and the Lifetime plan are one-time purchases that do not renew.',
   'proSection': 'Pro',
   'upgradeToPro': 'Upgrade to Pro',
   'proPassUntil': 'Pro until {0}',

@@ -7,10 +7,9 @@ import '../../core/l10n/strings.dart';
 import '../../core/services/pro_service.dart';
 import '../../core/theme/app_theme.dart';
 
-/// Full-screen paywall: one product, a one-time unlock of all questions,
-/// mock tests and audio. The price always comes from the store offering;
-/// no placeholder prices, no countdowns. Close (X) and restore are always
-/// visible.
+/// Full-screen paywall: Lifetime, Yearly and the short-term passes from
+/// the default offering. Prices always come from the store offering; no
+/// placeholder prices, no countdowns. Close (X) and restore always visible.
 class PaywallPage extends ConsumerStatefulWidget {
   const PaywallPage({super.key, required this.source});
 
@@ -40,7 +39,7 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
   Offering? _offering;
   bool _loading = true;
   bool _purchasing = false;
-  String _selected = IAPConfig.unlockId;
+  String _selected = IAPConfig.proLifetime;
 
   @override
   void initState() {
@@ -64,10 +63,11 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
     if (offering == null) return null;
     for (final p in offering.availablePackages) {
       final id = p.storeProduct.identifier;
-      if (id == productId || id.startsWith('$productId:')) return p;
-    }
-    for (final p in offering.availablePackages) {
-      if (p.identifier == IAPConfig.unlockPackageKey) return p;
+      if (id == productId ||
+          id.startsWith('$productId:') ||
+          p.identifier == productId) {
+        return p;
+      }
     }
     return null;
   }
@@ -325,10 +325,35 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
   }
 
   Widget _defaultProducts(ThemeData theme) {
-    return _productCard(
-      productId: IAPConfig.unlockId,
-      title: S.proLifetime,
-      subtitle: S.payOnceKeepForever,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _productCard(
+          productId: IAPConfig.proLifetime,
+          title: S.proLifetime,
+          subtitle: S.payOnceKeepForever,
+          badge: S.proBestValue,
+          highlight: true,
+        ),
+        _productCard(
+          productId: IAPConfig.proYearly,
+          title: S.proYearly,
+          subtitle: S.billedYearly,
+        ),
+        const SizedBox(height: 8),
+        Text(S.passSectionLabel, style: theme.textTheme.labelLarge),
+        const SizedBox(height: 8),
+        _productCard(
+          productId: IAPConfig.pass1Month,
+          title: S.pass1Month,
+          subtitle: S.passDaysAccess(30),
+        ),
+        _productCard(
+          productId: IAPConfig.pass1Week,
+          title: S.pass1Week,
+          subtitle: S.passDaysAccess(7),
+        ),
+      ],
     );
   }
 

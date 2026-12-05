@@ -275,7 +275,7 @@ const stringsZh = <String, String>{
   'proWelcomeOff': '六折',
   'continuePurchase': '继续',
   'restorePurchases': '恢复购买',
-  'purchaseLegal': '费用将从您的商店账户扣除。通行证为一次性购买，不会自动续订。',
+  'purchaseLegal': '费用将从您的商店账户扣除。年度版为自动续订订阅，可在商店账户中随时取消。通行证和终身版为一次性购买，不会续订。',
   'proSection': 'Pro',
   'upgradeToPro': '升级到 Pro',
   'proPassUntil': 'Pro 有效期至 {0}',

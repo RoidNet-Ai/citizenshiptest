@@ -272,7 +272,7 @@ const stringsKo = <String, String>{
   'proWelcomeOff': '40% 할인',
   'continuePurchase': '계속',
   'restorePurchases': '구매 복원',
-  'purchaseLegal': '결제는 스토어 계정으로 청구됩니다. 이용권은 일회성 구매이며 자동 갱신되지 않습니다.',
+  'purchaseLegal': '결제는 스토어 계정으로 청구됩니다. 연간 플랜은 스토어 계정에서 해지하기 전까지 자동 갱신되는 구독입니다. 이용권과 평생 플랜은 갱신되지 않는 일회성 구매입니다.',
   'proSection': 'Pro',
   'upgradeToPro': 'Pro로 업그레이드',
   'proPassUntil': '{0}까지 Pro',

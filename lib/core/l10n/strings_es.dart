@@ -303,7 +303,7 @@ const stringsEs = <String, String>{
   'proWelcomeOff': '40% de descuento',
   'continuePurchase': 'Continuar',
   'restorePurchases': 'Restaurar compras',
-  'purchaseLegal': 'El pago se carga a tu cuenta de la tienda. Los pases son compras únicas y no se renuevan automáticamente.',
+  'purchaseLegal': 'El pago se carga a tu cuenta de la tienda. El plan anual es una suscripción que se renueva automáticamente hasta que la canceles en tu cuenta de la tienda. Los pases y el plan de por vida son compras únicas que no se renuevan.',
   'proSection': 'Pro',
   'upgradeToPro': 'Mejorar a Pro',
   'proPassUntil': 'Pro hasta el {0}',

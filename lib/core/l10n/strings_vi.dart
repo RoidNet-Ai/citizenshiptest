@@ -299,7 +299,7 @@ const stringsVi = <String, String>{
   'proWelcomeOff': 'Giảm 40%',
   'continuePurchase': 'Tiếp tục',
   'restorePurchases': 'Khôi phục giao dịch mua',
-  'purchaseLegal': 'Khoản thanh toán được trừ vào tài khoản cửa hàng của bạn. Thẻ là giao dịch mua một lần và không tự động gia hạn.',
+  'purchaseLegal': 'Khoản thanh toán được trừ vào tài khoản cửa hàng của bạn. Gói hàng năm là gói đăng ký tự động gia hạn cho đến khi bạn hủy trong tài khoản cửa hàng. Thẻ và gói Trọn đời là giao dịch mua một lần, không gia hạn.',
   'proSection': 'Pro',
   'upgradeToPro': 'Nâng cấp lên Pro',
   'proPassUntil': 'Pro đến {0}',

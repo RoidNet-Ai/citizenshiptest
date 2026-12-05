@@ -27,9 +27,10 @@ class IAPConfig {
   static const String pass1Month = '$productPrefix.pass_1month'; // 30 days
   static const String proLifetime = '$productPrefix.pro_lifetime';
   static const String proYearly = '$productPrefix.pro_yearly';
-  /// The one product the paywall sells: one-time unlock of everything.
+  /// Legacy single-product id, not in the RevenueCat catalog. Kept for
+  /// reference only; the paywall sells the products above.
   static const String unlockId = '$productPrefix.premium_onetime';
-  /// RevenueCat package lookup key of the unlock in the default offering.
+  /// Legacy package key of the retired single-product paywall.
   static const String unlockPackageKey = 'premium_onetime';
 
   static const String proLifetimeWelcome =
