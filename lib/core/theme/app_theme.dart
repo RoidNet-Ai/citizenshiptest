@@ -43,6 +43,7 @@ class AppTheme {
     final dark = brightness == Brightness.dark;
     return ThemeData(
       useMaterial3: true,
+      fontFamily: 'Almarai',
       colorScheme: scheme,
       // Script fallbacks for the 7-language UI. On devices these names do
       // not resolve and the engine uses its own system fallback; in
@@ -70,7 +71,7 @@ class AppTheme {
         // Name the family: a null fontFamily falls back to the platform
         // default on devices, but renders as boxes in headless tests.
         labelStyle: TextStyle(
-          fontFamily: 'Roboto',
+          fontFamily: 'Almarai',
           fontFamilyFallback: const [
             'NotoSansArabic',
             'NotoSansDevanagari',
