@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/config/app_config.dart';
 import '../../core/config/random_factory.dart';
 import '../../core/l10n/strings.dart';
+import '../../core/review_prompt.dart';
 import '../../core/models/models.dart';
 import '../../core/services/ad_service.dart';
 import '../../core/services/exam_session.dart';
@@ -487,6 +488,7 @@ class _ExamPageState extends ConsumerState<ExamPage> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
+          ReviewPromptTrigger(eligible: passed),
           Icon(
             passed ? Icons.emoji_events : Icons.refresh,
             size: 72,
