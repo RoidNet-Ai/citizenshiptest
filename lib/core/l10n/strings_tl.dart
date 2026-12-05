@@ -37,19 +37,19 @@ const stringsTl = <String, String>{
   'skip': 'Laktawan muna',
 
   // Navigation
-  'navHome': 'Home',
+  'navHome': 'Bahay',
   'navStudy': 'Aral',
-  'navExam': 'Exam',
+  'navExam': 'Pagsusulit',
   'navStats': 'Progress',
-  'navSettings': 'Settings',
+  'navSettings': 'Mga Setting',
 
   // Home
   'readiness': 'Kahandaan',
   'masteredOf': 'na-master',
   'continueStudying': 'Ituloy ang pag-aaral',
-  'practice': 'Practice',
-  'flashcards': 'Flashcards',
-  'mockExam': 'Mock exam',
+  'practice': 'Pagsasanay',
+  'flashcards': 'Mga flashcard',
+  'mockExam': 'Pagsusulit na pagsasanay',
   'mistakes': 'Mga mali',
   'bookmarks': 'Naka-save',
   'listenMode': 'Pakikinig',
@@ -71,12 +71,12 @@ const stringsTl = <String, String>{
   'myAnswer': 'Ang sagot ko',
   'chooseYourAnswer': 'I-tap ang isang sagot para gawin itong sa iyo - muna itong ipapakita at muna itong babasahin ng interview.',
   'tapToReveal': 'I-tap para makita ang mga sagot',
-  'starredOnly': '65/20 list',
+  'starredOnly': 'Listahan ng 65/20',
   'variableAnswer':
       'Ang sagot na ito ay nakadepende sa iyo o nagbabago sa paglipas ng panahon',
 
   // Practice
-  'practiceTitle': 'Practice',
+  'practiceTitle': 'Pagsasanay',
   'correct': 'Tama!',
   'notQuite': 'Hindi pa tama',
   'acceptableAnswers': 'Tinatanggap ng USCIS ang mga sagot na ito:',
@@ -93,7 +93,7 @@ const stringsTl = <String, String>{
   'restartDeck': 'Simulan ulit ang deck',
 
   // Exam
-  'examTitle': 'Mock exam',
+  'examTitle': 'Pagsusulit na pagsasanay',
   'examHowItWorks': 'Kapareho ng totoong interview',
   'examRules2025':
       'Magtatanong ang officer ng hanggang {0} tanong. Pasado sa {1} tamang sagot, bagsak sa {2} maling sagot. Humihinto ang interview sa sandaling pumasa o bumagsak ka.',
@@ -132,7 +132,7 @@ const stringsTl = <String, String>{
   'byCategory': 'Ayos sa kategorya',
   'examHistory': 'History ng exam',
   'noExamsYet': 'Wala pang mock exam. Magsagawa ng isa sa Exam tab.',
-  'accuracy': 'Accuracy',
+  'accuracy': 'Katumpakan',
   'questionsSeen': 'Mga tanong na nakita',
   'passed': 'PASADO',
   'failed': 'BAGSAK',
@@ -144,10 +144,10 @@ const stringsTl = <String, String>{
   'federalNow': 'Mga pederal na opisyal (USCIS update page, Sept 2025)',
   'president': 'Pangulo',
   'vicePresident': 'Pangalawang Pangulo',
-  'speaker': 'Speaker of the House',
-  'chiefJustice': 'Chief Justice',
+  'speaker': 'Tagapagsalita ng Kapulungan',
+  'chiefJustice': 'Punong Mahistrado',
   'inYourState': 'Sa state mo',
-  'stateCapital': 'State capital',
+  'stateCapital': 'Kabisera ng estado',
   'yourSenators': 'Ang mga U.S. senator mo',
   'yourRepresentative': 'Ang kinatawan mo',
   'yourGovernor': 'Ang gobernador mo',
@@ -162,17 +162,17 @@ const stringsTl = <String, String>{
 
   // Settings
   'appLanguage': 'Wika ng app',
-  'settingsTitle': 'Settings',
+  'settingsTitle': 'Mga Setting',
   'testSection': 'Ang test mo',
   'testVersion': 'Bersyon ng test',
   'test2025': '2025 test (128 tanong)',
   'test2008': '2008 test (100 tanong)',
   'mode6520label': '65/20 na mas maikling listahan',
   'mode6520sub': 'Pag-aralan lang ang 20 may star na tanong',
-  'stateOfResidence': 'State / territory',
+  'stateOfResidence': 'Estado / teritoryo',
   'displaySection': 'Display',
   'themeLabel': 'Tema',
-  'themeSystem': 'System',
+  'themeSystem': 'Sistema',
   'themeLight': 'Maliwanag',
   'themeDark': 'Madilim',
   'textSize': 'Laki ng text',
@@ -192,9 +192,9 @@ const stringsTl = <String, String>{
   'shareApp': 'I-share ang app na ito',
   'rateApp': 'I-rate ang app na ito',
   'feedback': 'Magpadala ng feedback',
-  'privacyPolicy': 'Privacy policy',
+  'privacyPolicy': 'Patakaran sa privacy',
   'adsPrivacyOptions': 'Mga privacy option ng ads',
-  'termsOfUse': 'Terms of use',
+  'termsOfUse': 'Mga tuntunin ng paggamit',
   'disclaimerEntry': 'Legal disclaimer at mga source',
   'version': 'Bersyon',
   'shareText':
@@ -210,7 +210,7 @@ const stringsTl = <String, String>{
   'ready': 'Handa na',
 
   // Reading test
-  'readingTest': 'Reading test',
+  'readingTest': 'Pagsusulit sa pagbasa',
   'readingIntro':
       'Sa totoong interview, ipapakita ng officer sa iyo ang isang pangungusap sa tablet at ipababasa ito nang malakas. Kailangan mong basahin nang tama ang 1 sa 3 pangungusap. Mag-practice sa mga pangungusap na gawa lang sa opisyal na vocabulary list ng USCIS.',
   'readThisSentence':
@@ -219,7 +219,7 @@ const stringsTl = <String, String>{
   'needsPractice': 'Kailangan ng practice',
 
   // Writing test
-  'writingTest': 'Writing test',
+  'writingTest': 'Pagsusulit sa pagsulat',
   'writingIntro':
       'Sa totoong interview, babasahin ng officer nang malakas ang isang pangungusap at ipasusulat ito sa iyo sa tablet. Kailangan mong isulat nang tama ang 1 sa 3 pangungusap. Pakinggan ang bawat pangungusap at i-type ang naririnig mo. Lahat ng pangungusap ay gawa lang sa opisyal na vocabulary list ng USCIS.',
   'listenAndWrite': 'Pakinggan ang pangungusap at isulat ang naririnig mo.',
@@ -228,8 +228,8 @@ const stringsTl = <String, String>{
   'checkAnswer': 'I-check ang sagot',
 
   // N-400 interview practice
-  'n400Title': 'N-400 interview practice',
-  'n400Short': 'N-400 interview',
+  'n400Title': 'Pagsasanay sa interbyu ng N-400',
+  'n400Short': 'Interbyu ng N-400',
   'whyOfficerAsks': 'Bakit ito tinatanong ng officer',
   'hearQuestion': 'Pakinggan ang tanong',
   'allParts': 'Lahat ng bahagi',
@@ -241,10 +241,10 @@ const stringsTl = <String, String>{
   'whyThisAnswer': 'Bakit ito ang sagot',
 
   // Listen mode
-  'listenTitle': 'Listen mode',
+  'listenTitle': 'Paraan ng pakikinig',
 
   // Daily plan + reminders
-  'studyPlan': 'Study plan',
+  'studyPlan': 'Plano ng pag-aaral',
   'processGuide': 'Gabay sa proseso',
   'dailyGoalLabel': 'Araw-araw na goal',
   'questionsPerDay': '{0} tanong kada araw',
@@ -259,7 +259,7 @@ const stringsTl = <String, String>{
       'Mag-aral ng {0} tanong ngayon para hindi maputol ang streak mo.',
 
   // Spoken mock interview
-  'spokenInterview': 'Spoken interview',
+  'spokenInterview': 'Pasalitang interbyu',
   'spokenIntro':
       'Pinakamalapit sa totohanan: binabasa ng app nang malakas ang bawat tanong, sasagot ka gamit ang boses mo, tapos maririnig mo ang mga opisyal na sagot at ie-grade mo ang sarili nang tapat.',
   'yourTurn': 'Ikaw naman - sumagot nang malakas',
@@ -278,12 +278,12 @@ const stringsTl = <String, String>{
   'purchaseNotCompleted': 'Hindi natapos ang pagbili.',
   'proActive': 'Aktibo ang Pro',
   'restoreNoneFound': 'Walang nahanap na binili na maire-restore.',
-  'proWelcomeTitle': 'Welcome offer: 40% off',
+  'proWelcomeTitle': 'Espesyal na alok: 40% off',
   'proHeadline': 'Handa ka sa interview gamit ang Pro',
   'proWelcomeBody': 'Isang beses na diskwento, para lang sa iyo. Lifetime Pro access sa pinakamababang presyo.',
   'proFeatureMocks': 'Walang limitasyong mock exams',
   'proFeatureDrills': 'Mga drill sa mahihinang area',
-  'proFeatureReadAloud': 'Read-aloud mode',
+  'proFeatureReadAloud': 'Paraan ng pagbasa nang malakas',
   'proFeatureChallenge': 'Mahirap na challenge tier',
   'proFeatureOffline': 'Gumagana nang buo kahit offline',
   'proFeatureRemoveAds': 'Tinatanggal ang lahat ng ad',
@@ -292,16 +292,16 @@ const stringsTl = <String, String>{
   'rewardedWatch': 'Manood ng ad',
   'rewardedGoPro': 'Mag-Pro',
   'rewardedUnavailable': 'Walang available na ad ngayon. Subukan ulit mamaya.',
-  'proLifetime': 'Lifetime',
+  'proLifetime': 'Panghabambuhay',
   'proYearly': 'Taunan',
-  'pass1Week': '1-Week Pass',
-  'pass1Month': '1-Month Pass',
+  'pass1Week': 'Pass na 1 Linggo',
+  'pass1Month': 'Pass na 1 Buwan',
   'payOnceKeepForever': 'Isang beses magbayad, sa iyo na magpakailanman',
   'billedYearly': 'Sisingilin minsan sa isang taon',
   'proBestValue': 'Pinakasulit',
   'passSectionLabel': 'Mga panandaliang pass',
   'passDaysAccess': 'Isang beses na bayad · {0} araw ng Pro',
-  'proWelcomeOff': '40% off',
+  'proWelcomeOff': '40% na diskwento',
   'continuePurchase': 'Magpatuloy',
   'restorePurchases': 'I-restore ang mga binili',
   'purchaseLegal': 'Ang bayad ay kakaltasin sa iyong store account. Ang mga pass ay one-time purchase at hindi awtomatikong nagre-renew.',
@@ -321,9 +321,9 @@ const stringsTl = <String, String>{
   'mockLimitTitle': 'Nagamit na ang libreng mock exam ngayong araw',
   'mockLimitBody': 'Kasama sa libre ang isang buong mock exam bawat araw. Mag-upgrade sa Pro para sa walang limitasyong mga mock exam.',
   'dailyQuestion': 'Tanong ng araw',
-  'proLockTitle': 'Pro feature',
+  'proLockTitle': 'Feature ng Pro',
   'proLockBody': 'Bahagi ito ng Pro. Mag-upgrade sa Pro para ma-unlock.',
-  'challengeMode': 'Challenge',
+  'challengeMode': 'Hamon',
   'challengeRules': 'Isang maling sagot o timeout ang magtatapos ng run. 15 segundo bawat tanong. Hanggang saan ka aabot?',
   'challengeBest': 'Pinakamahabang streak: {0}',
   'challengeOverTitle': 'Tapos na ang run',
@@ -336,7 +336,7 @@ const stringsTl = <String, String>{
   'updateLater': 'Mamaya na lang',
   'latestVersion': 'Nasa pinakabagong bersyon ka na',
   'checkForUpdates': 'Suriin ang mga update',
-  'voiceGrading': 'Voice grading',
+  'voiceGrading': 'Pag-grado sa boses',
   'voiceGradingSub': 'Sabihin ang iyong sagot at ima-marka ito ng app (English lang)',
   'tapToSpeak': 'I-tap ang mic at sabihin ang iyong sagot',
   'listeningTapStop': 'Nakikinig... i-tap para itigil',

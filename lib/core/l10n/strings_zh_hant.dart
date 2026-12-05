@@ -99,7 +99,7 @@ const stringsZhHant = <String, String>{
   'iAnsweredCorrectly': '我答對了',
   'iWasWrong': '我答錯了',
   'youPassed': '通過了！',
-  'youFailed': '這次没有通過',
+  'youFailed': '這次沒有通過',
   'passMessage': '今天的真實公民考試您就能通過。請保持勢頭，直到面談那天。',
   'failMessage': '真實考試也會在這裡結束。複習錯題再試一次——您離目標更近了。',
   'examStoppedEarly': '面談提前結束，與真實情況完全相同。',
@@ -108,14 +108,14 @@ const stringsZhHant = <String, String>{
 
   // Mistakes
   'mistakesTitle': '待複習的錯題',
-  'noMistakes': '當前没有錯題。做得很好。',
+  'noMistakes': '當前沒有錯題。做得很好。',
   'clearWhenMastered': '一道題答對兩次後，就會從此列表中移除。',
 
   // Stats
   'statsTitle': '您的進度',
   'byCategory': '按分類',
   'examHistory': '考試記錄',
-  'noExamsYet': '還没有模擬考試。請到"考試"標簽頁開始一次。',
+  'noExamsYet': '還沒有模擬考試。請到"考試"標簽頁開始一次。',
   'accuracy': '正確率',
   'questionsSeen': '已見題目',
   'passed': '通過',
@@ -136,8 +136,8 @@ const stringsZhHant = <String, String>{
   'yourGovernor': '您州的州長',
   'checkAt': '查詢網址',
   'chooseStateFirst': '請先在"設置"中選擇您的州，這裡會顯示本地答案。',
-  'dcNote': '華盛頓特區没有聯邦參議員，也没有有投票權的眾議員。',
-  'territoryNote': '領地没有聯邦參議員；部分領地有一位無投票權的代表。',
+  'dcNote': '華盛頓特區沒有聯邦參議員，也沒有有投票權的眾議員。',
+  'territoryNote': '領地沒有聯邦參議員；部分領地有一位無投票權的代表。',
   'officialUpdates': 'USCIS：查看考試更新',
 
   // Settings

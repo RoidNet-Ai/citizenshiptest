@@ -111,7 +111,7 @@ const stringsEn = <String, String>{
   'checkAt': 'Check at',
   'chooseStateFirst': 'Choose your state in Settings to see local answers here.',
   'dcNote': 'Washington, D.C. has no U.S. senators and no voting representative.',
-  'territoryNote': '',
+  'territoryNote': 'U.S. territories have no U.S. senators; some have a nonvoting delegate.',
   'officialUpdates': 'USCIS: check for test updates',
   'appLanguage': 'App language',
   'settingsTitle': 'Settings',

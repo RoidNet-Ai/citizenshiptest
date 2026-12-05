@@ -139,7 +139,7 @@ const stringsKo = <String, String>{
   'checkAt': '확인처',
   'chooseStateFirst': '설정에서 주를 선택하면 여기에 지역 답변이 표시됩니다.',
   'dcNote': '워싱턴 D.C.에는 연방 상원의원과 표결권 있는 하원의원이 없습니다.',
-  'territoryNote': '',
+  'territoryNote': '미국령에는 연방 상원의원이 없으며, 일부에는 표결권 없는 대의원이 있습니다.',
   'officialUpdates': 'USCIS: 시험 업데이트 확인',
 
   // Settings
