@@ -3,15 +3,15 @@
 Preparing for the US citizenship test? Citizenship Test Prep 2027 gives you every official USCIS civics question, the real exam rules, and smart study tools built for the naturalization interview. Whether your citizenship test is the new 2025 civics test (128 questions) or the 2008 civics test (100 questions), this citizenship test app picks the right version for you based on your N-400 filing date.
 
 ✅ All 128 official 2025 USCIS civics questions with official answers
-✅ Spoken mock interview with speech recognition voice grading (Pro)
+✅ Spoken mock interview with speech recognition voice grading
 ✅ Real citizenship test rules: 20 questions asked, 12 to pass, early stop
 ✅ Special 65/20 mode for senior applicants (20 starred questions)
 
 🎙 Spoken mock interview with voice grading
 
-The real citizenship test is a spoken interview, and this app is the closest practice you can get. The app asks each question out loud like the officer, you answer with your voice, and on-device speech recognition grades your spoken answer against the official answers. Prefer to self-grade? Hear the official answers and mark yourself honestly.
+The real citizenship test is a spoken interview, and this app is the closest practice you can get. The app asks each question out loud like the officer, you answer with your voice, and speech recognition grades your spoken answer against the official answers. Prefer to self-grade? Hear the official answers and mark yourself honestly.
 
-✅ Speech recognition grades your spoken answers (Pro)
+✅ Speech recognition grades your spoken answers
 ✅ Official interview rules: stops early at 12 right or 9 wrong
 ✅ Practice answering out loud, not just tapping
 

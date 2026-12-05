@@ -1,7 +1,7 @@
 US Citizenship Test Prep 2027 - every official USCIS civics question, the real exam rules, and tools built for the oral naturalization interview.
 
 SPOKEN MOCK INTERVIEW WITH VOICE GRADING
-The app asks each question out loud like the officer, you answer with your voice, and on-device speech recognition grades your spoken answer against the official answers (Pro). Prefer to self-grade? Hear the official answers and mark yourself honestly.
+The app asks each question out loud like the officer, you answer with your voice, and speech recognition grades your spoken answer against the official answers. Prefer to self-grade? Hear the official answers and mark yourself honestly.
 
 Preparing for the US citizenship test? This app covers the full official question bank for the 2025 civics test (128 questions) and the 2008 civics test (100 questions), and picks the right version for you based on your N-400 filing date. Your real test is spoken, so every tool here trains you to answer out loud.
 
