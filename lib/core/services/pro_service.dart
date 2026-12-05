@@ -5,6 +5,7 @@ import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../config/iap_config.dart';
+import 'ad_service.dart';
 
 /// Pro access (RevenueCat entitlement "pro") plus LOCAL expiry handling for
 /// the non-renewing passes.
@@ -81,6 +82,8 @@ class ProService {
         info.entitlements.all[IAPConfig.entitlement]?.isActive ?? false;
     proNotifier.value = entitled || _localPassActive(prefs);
     await prefs.setBool(IAPConfig.premiumStatusKey, proNotifier.value);
+    // Keep the ad cache in sync so a fresh purchase hides ads at once.
+    AdService.setPremiumCached(proNotifier.value);
   }
 
   static bool _localPassActive(SharedPreferences prefs) {
@@ -99,6 +102,7 @@ class ProService {
     proNotifier.value =
         _localPassActive(prefs) ||
         (prefs.getBool(IAPConfig.premiumStatusKey) ?? false);
+    AdService.setPremiumCached(proNotifier.value);
   }
 
   /// Expiry instant of the currently active pass (for the 'Pro until DATE' line).
