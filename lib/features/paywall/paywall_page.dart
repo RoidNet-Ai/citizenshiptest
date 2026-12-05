@@ -63,7 +63,11 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
     final offering = _offering;
     if (offering == null) return null;
     for (final p in offering.availablePackages) {
-      if (p.storeProduct.identifier == productId) return p;
+      final id = p.storeProduct.identifier;
+      if (id == productId || id.startsWith('$productId:')) return p;
+    }
+    for (final p in offering.availablePackages) {
+      if (p.identifier == IAPConfig.unlockPackageKey) return p;
     }
     return null;
   }

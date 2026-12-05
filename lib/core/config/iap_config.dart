@@ -28,7 +28,9 @@ class IAPConfig {
   static const String proLifetime = '$productPrefix.pro_lifetime';
   static const String proYearly = '$productPrefix.pro_yearly';
   /// The one product the paywall sells: one-time unlock of everything.
-  static const String unlockId = proLifetime;
+  static const String unlockId = '$productPrefix.premium_onetime';
+  /// RevenueCat package lookup key of the unlock in the default offering.
+  static const String unlockPackageKey = 'premium_onetime';
 
   static const String proLifetimeWelcome =
       '$productPrefix.pro_lifetime_welcome';
