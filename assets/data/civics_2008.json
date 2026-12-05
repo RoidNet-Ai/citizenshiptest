@@ -1369,7 +1369,6 @@
         "Martin Luther King, Jr. Day",
         "Presidents’ Day",
         "Memorial Day",
-        "Juneteenth",
         "Independence Day",
         "Labor Day",
         "Columbus Day",
@@ -1381,7 +1380,7 @@
       "section": "Integrated Civics",
       "subsection": "C: Holidays",
       "variable": false,
-      "explanation": "Federal holidays include Independence Day, Thanksgiving, Memorial Day, Juneteenth, and others."
+      "explanation": "Federal holidays include Independence Day, Thanksgiving, Memorial Day, Veterans Day, and others."
     }
   ]
 }
