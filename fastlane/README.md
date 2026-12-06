@@ -46,3 +46,5 @@ Categories: primary Education, secondary Reference (store/appstore/categories.md
 - Play tags (EN, pick in Console): Test preparation, Education, Study guide,
   Language education, Books & reference, Personal assistant.
 - Categories (Play): Education > Reference > Books & Reference.
+
+iOS metadata: `fastlane/metadata/ios/<locale>/` is the canonical iOS source; top-level `fastlane/metadata/<locale>/` dirs are synced copies of it.
