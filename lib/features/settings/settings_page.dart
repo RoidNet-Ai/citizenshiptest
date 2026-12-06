@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:in_app_review/in_app_review.dart';
 import 'package:material_ui/material_ui.dart';
@@ -266,7 +268,7 @@ class SettingsPage extends ConsumerWidget {
                       final box = context.findRenderObject() as RenderBox?;
                       SharePlus.instance.share(
                         ShareParams(
-                          text: '${S.shareText}${AppConfig.playStoreUrl}',
+                          text: '${S.shareText}${Platform.isIOS ? AppConfig.appStoreUrl : AppConfig.playStoreUrl}',
                           sharePositionOrigin: box != null
                               ? box.localToGlobal(Offset.zero) & box.size
                               : null,
