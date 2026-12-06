@@ -44,6 +44,10 @@ class AdConfig {
       'ca-app-pub-1953373847953177/8700282249';
   static const String _appOpenIosRelease =
       'ca-app-pub-1953373847953177/8069726854';
+  // Declared from his AdMob file (6 Dec 2026). These formats are not
+  // served by this app today; the IDs are recorded so nothing is lost.
+  static const String nativeAndroid = 'ca-app-pub-1953373847953177/2605647185';
+  static const String nativeIos = 'ca-app-pub-1953373847953177/7387200573';
 
   // ── Google official test unit IDs (debug/profile) ──
   static const String _bannerAndroidDebug =
