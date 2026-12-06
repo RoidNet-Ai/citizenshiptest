@@ -9,3 +9,5 @@ Flutter app (Android; iOS-ready code) to prepare for the U.S. naturalization civ
 - Modes: study (search, filters, bookmarks, read-aloud TTS), practice (multiple choice), flashcards (self-graded), mock exam (oral-style, self-graded, official pass/fail rules), mistakes queue, per-category stats, exam history, streaks.
 - Firebase, ads and subscriptions are disabled hooks (`AppConfig` flags + `AdConfig`/`IAPConfig`); no third-party keys ship in this build.
 - Build: GitHub Actions. `ci.yml` runs analyze + tests + debug-signed APK on push; `android_release.yml` (manual) builds a signed AAB/APK and can send the APK to Telegram. Release signing needs repo secrets `KEYSTORE_BASE64`, `KEYSTORE_STORE_PASSWORD`, `KEYSTORE_KEY_PASSWORD`, `KEYSTORE_KEY_ALIAS`; Telegram needs `TELEGRAM_API_ID`, `TELEGRAM_API_HASH`, `TELEGRAM_SESSION`, `TELEGRAM_CHAT_ID`; `FIREBASE_SA_JSON` is only needed once Firebase is enabled.
+
+Versioning: `pubspec.yaml` 1.0.0+1 is a placeholder; `android_release.yml` sets version name/code from its manual workflow inputs at build time (internal builds have used vc3-vc6).
