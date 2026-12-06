@@ -328,16 +328,16 @@ class _SpokenInterviewPageState extends ConsumerState<SpokenInterviewPage> {
     return ListView(
       padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 24),
       children: [
-        Row(
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
           children: [
             _pill(
               theme,
               '${S.question} ${_index + 1}',
               AppColors.seedOf(context),
             ),
-            const SizedBox(width: 8),
             _pill(theme, '$_correct right', AppColors.successOf(context)),
-            const SizedBox(width: 8),
             _pill(theme, '$_wrong wrong', AppColors.accentOf(context)),
           ],
         ),

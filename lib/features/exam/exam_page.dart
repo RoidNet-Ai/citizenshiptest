@@ -354,16 +354,16 @@ class _ExamPageState extends ConsumerState<ExamPage> {
       padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 24),
       child: Column(
         children: [
-          Row(
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
             children: [
               _pill(
                 theme,
                 '${_index + 1}/$_maxQuestions',
                 AppColors.seedOf(context),
               ),
-              const SizedBox(width: 8),
               _pill(theme, '$_correct right', AppColors.successOf(context)),
-              const SizedBox(width: 8),
               _pill(theme, '$_wrong wrong', AppColors.accentOf(context)),
             ],
           ),

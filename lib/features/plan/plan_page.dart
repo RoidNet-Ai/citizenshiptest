@@ -93,9 +93,11 @@ class PlanPage extends ConsumerWidget {
                       ),
                     ),
                     const SizedBox(height: 12),
-                    Row(
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
                       children: [
-                        for (final g in _goals) ...[
+                        for (final g in _goals)
                           ChoiceChip(
                             label: Text('$g'),
                             selected: app.dailyGoal == g,
@@ -111,8 +113,6 @@ class PlanPage extends ConsumerWidget {
                               }
                             },
                           ),
-                          if (g != _goals.last) const SizedBox(width: 8),
-                        ],
                       ],
                     ),
                   ],
