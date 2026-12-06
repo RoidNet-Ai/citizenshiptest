@@ -147,31 +147,39 @@ class _ReadingPageState extends ConsumerState<ReadingPage> {
   }
 
   Widget _intro(ThemeData theme) {
-    return Padding(
-      padding: const EdgeInsets.all(24),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(Icons.menu_book_outlined,
-              size: 56, color: AppColors.seedOf(context)),
-          const SizedBox(height: 16),
-          Text(S.readingTest,
-              style: theme.textTheme.headlineSmall
-                  ?.copyWith(fontWeight: FontWeight.w800)),
-          const SizedBox(height: 12),
-          Text(S.readingIntro,
-              textAlign: TextAlign.center, style: theme.textTheme.bodyLarge),
-          const SizedBox(height: 28),
-          FilledButton(
-            onPressed: () => setState(() => _started = true),
-            style: FilledButton.styleFrom(
-                minimumSize: const Size.fromHeight(52),
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14))),
-            child: Text(S.getStarted),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
+          child: ConstrainedBox(
+            constraints:
+                BoxConstraints(minHeight: constraints.maxHeight - 48),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(Icons.menu_book_outlined,
+                    size: 56, color: AppColors.seedOf(context)),
+                const SizedBox(height: 16),
+                Text(S.readingTest,
+                    style: theme.textTheme.headlineSmall
+                        ?.copyWith(fontWeight: FontWeight.w800)),
+                const SizedBox(height: 12),
+                Text(S.readingIntro,
+                    textAlign: TextAlign.center, style: theme.textTheme.bodyLarge),
+                const SizedBox(height: 28),
+                FilledButton(
+                  onPressed: () => setState(() => _started = true),
+                  style: FilledButton.styleFrom(
+                      minimumSize: const Size.fromHeight(52),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14))),
+                  child: Text(S.getStarted),
+                ),
+              ],
+            ),
           ),
-        ],
-      ),
+        );
+      },
     );
   }
 

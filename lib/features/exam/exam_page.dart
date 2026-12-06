@@ -544,69 +544,77 @@ class _ExamPageState extends ConsumerState<ExamPage> {
   Widget _result(ThemeData theme) {
     final passed = _passed!;
     final earlyStop = _index + 1 < _exam.length;
-    return Padding(
-      padding: const EdgeInsets.all(24),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          ReviewPromptTrigger(eligible: passed),
-          Icon(
-            passed ? Icons.emoji_events : Icons.refresh,
-            size: 72,
-            color: passed
-                ? AppColors.successOf(context)
-                : AppColors.accentOf(context),
-          ),
-          const SizedBox(height: 16),
-          Text(
-            passed ? S.youPassed : S.youFailed,
-            style: theme.textTheme.headlineMedium?.copyWith(
-              fontWeight: FontWeight.w800,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
+          child: ConstrainedBox(
+            constraints:
+              BoxConstraints(minHeight: constraints.maxHeight - 48),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                ReviewPromptTrigger(eligible: passed),
+                Icon(
+                  passed ? Icons.emoji_events : Icons.refresh,
+                  size: 72,
+                  color: passed
+                      ? AppColors.successOf(context)
+                      : AppColors.accentOf(context),
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  passed ? S.youPassed : S.youFailed,
+                  style: theme.textTheme.headlineMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  '$_correct ${S.correct.toLowerCase()} · $_wrong wrong · ${_index + 1} of $_maxQuestions',
+                  style: theme.textTheme.titleMedium,
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  passed ? S.passMessage : S.failMessage,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+                if (earlyStop) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    S.examStoppedEarly,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+                const SizedBox(height: 28),
+                FilledButton(
+                  onPressed: () => setState(() {
+                    _started = false;
+                    _passed = null;
+                  }),
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size.fromHeight(52),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                  child: Text(S.tryAgain),
+                ),
+                const SizedBox(height: 12),
+                TextButton(
+                  onPressed: () => context.push('/mistakes'),
+                  child: Text(S.reviewMistakes),
+                ),
+              ],
             ),
           ),
-          const SizedBox(height: 8),
-          Text(
-            '$_correct ${S.correct.toLowerCase()} · $_wrong wrong · ${_index + 1} of $_maxQuestions',
-            style: theme.textTheme.titleMedium,
-          ),
-          const SizedBox(height: 12),
-          Text(
-            passed ? S.passMessage : S.failMessage,
-            textAlign: TextAlign.center,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
-          if (earlyStop) ...[
-            const SizedBox(height: 8),
-            Text(
-              S.examStoppedEarly,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-            ),
-          ],
-          const SizedBox(height: 28),
-          FilledButton(
-            onPressed: () => setState(() {
-              _started = false;
-              _passed = null;
-            }),
-            style: FilledButton.styleFrom(
-              minimumSize: const Size.fromHeight(52),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(14),
-              ),
-            ),
-            child: Text(S.tryAgain),
-          ),
-          const SizedBox(height: 12),
-          TextButton(
-            onPressed: () => context.push('/mistakes'),
-            child: Text(S.reviewMistakes),
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 }

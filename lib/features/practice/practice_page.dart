@@ -182,40 +182,48 @@ class _PracticePageState extends ConsumerState<PracticePage> {
 
   Widget _intro(ThemeData theme, QuestionBank bank, AppState app) {
     final count = app.mode6520 ? bank.starred.length : bank.questions.length;
-    return Padding(
-      padding: const EdgeInsets.all(24),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(Icons.quiz_outlined, size: 56, color: AppColors.seedOf(context)),
-          const SizedBox(height: 16),
-          Text(
-            S.practiceTitle,
-            style: theme.textTheme.headlineSmall?.copyWith(
-              fontWeight: FontWeight.w800,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
+          child: ConstrainedBox(
+            constraints:
+                BoxConstraints(minHeight: constraints.maxHeight - 48),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(Icons.quiz_outlined, size: 56, color: AppColors.seedOf(context)),
+                const SizedBox(height: 16),
+                Text(
+                  S.practiceTitle,
+                  style: theme.textTheme.headlineSmall?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  '$sessionLength questions · $count in your ${bank.version} bank${app.mode6520 ? ' (65/20 list)' : ''}',
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodyLarge?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+                const SizedBox(height: 28),
+                FilledButton(
+                  onPressed: () => setState(() => _start(bank, app)),
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size.fromHeight(52),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                  child: Text(S.getStarted),
+                ),
+              ],
             ),
           ),
-          const SizedBox(height: 8),
-          Text(
-            '$sessionLength questions · $count in your ${bank.version} bank${app.mode6520 ? ' (65/20 list)' : ''}',
-            textAlign: TextAlign.center,
-            style: theme.textTheme.bodyLarge?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
-          const SizedBox(height: 28),
-          FilledButton(
-            onPressed: () => setState(() => _start(bank, app)),
-            style: FilledButton.styleFrom(
-              minimumSize: const Size.fromHeight(52),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(14),
-              ),
-            ),
-            child: Text(S.getStarted),
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 
@@ -362,48 +370,56 @@ class _PracticePageState extends ConsumerState<PracticePage> {
   }
 
   Widget _summary(ThemeData theme) {
-    return Padding(
-      padding: const EdgeInsets.all(24),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(
-            _correct >= 8 ? Icons.emoji_events_outlined : Icons.school_outlined,
-            size: 56,
-            color: _correct >= 8
-                ? AppColors.successOf(context)
-                : AppColors.warningOf(context),
-          ),
-          const SizedBox(height: 16),
-          Text(
-            S.sessionComplete,
-            style: theme.textTheme.headlineSmall?.copyWith(
-              fontWeight: FontWeight.w800,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
+          child: ConstrainedBox(
+            constraints:
+              BoxConstraints(minHeight: constraints.maxHeight - 48),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  _correct >= 8 ? Icons.emoji_events_outlined : Icons.school_outlined,
+                  size: 56,
+                  color: _correct >= 8
+                      ? AppColors.successOf(context)
+                      : AppColors.warningOf(context),
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  S.sessionComplete,
+                  style: theme.textTheme.headlineSmall?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  '${S.youAnswered} $_correct/${_session.length}',
+                  style: theme.textTheme.titleMedium,
+                ),
+                const SizedBox(height: 28),
+                FilledButton(
+                  onPressed: () => setState(() => _started = false),
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size.fromHeight(52),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                  child: Text(S.tryAgain),
+                ),
+                const SizedBox(height: 12),
+                TextButton(
+                  onPressed: () => context.pop(),
+                  child: Text(S.finish),
+                ),
+              ],
             ),
           ),
-          const SizedBox(height: 8),
-          Text(
-            '${S.youAnswered} $_correct/${_session.length}',
-            style: theme.textTheme.titleMedium,
-          ),
-          const SizedBox(height: 28),
-          FilledButton(
-            onPressed: () => setState(() => _started = false),
-            style: FilledButton.styleFrom(
-              minimumSize: const Size.fromHeight(52),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(14),
-              ),
-            ),
-            child: Text(S.tryAgain),
-          ),
-          const SizedBox(height: 12),
-          TextButton(
-            onPressed: () => context.pop(),
-            child: Text(S.finish),
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 }

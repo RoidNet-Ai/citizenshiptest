@@ -243,75 +243,83 @@ class _SpokenInterviewPageState extends ConsumerState<SpokenInterviewPage> {
     final rules = app.mode6520
         ? S.examRules6520
         : (bank.version == '2025' ? S.examRules2025(20, 12, 9) : S.examRules2008);
-    return Padding(
-      padding: const EdgeInsets.all(24),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(Icons.mic_outlined, size: 56, color: AppColors.seedOf(context)),
-          const SizedBox(height: 16),
-          Text(
-            S.spokenInterview,
-            style: theme.textTheme.headlineSmall?.copyWith(
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            S.spokenIntro,
-            textAlign: TextAlign.center,
-            style: theme.textTheme.bodyLarge,
-          ),
-          const SizedBox(height: 8),
-          Text(
-            rules,
-            textAlign: TextAlign.center,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
-          const SizedBox(height: 20),
-          ValueListenableBuilder<bool>(
-            valueListenable: ProService.proNotifier,
-            builder: (context, isPro, _) {
-              return Card(
-                child: SwitchListTile(
-                  value: _voiceOn,
-                  onChanged: (v) {
-                    if (v && !isPro) {
-                      PaywallPage.show(context, source: 'voice');
-                      return;
-                    }
-                    setState(() => _voiceOn = v);
-                  },
-                  title: Row(
-                    children: [
-                      Flexible(child: Text(S.voiceGrading)),
-                      if (!isPro) ...[
-                        const SizedBox(width: 8),
-                        const Icon(Icons.lock_outline, size: 16),
-                      ],
-                    ],
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
+          child: ConstrainedBox(
+            constraints:
+                BoxConstraints(minHeight: constraints.maxHeight - 48),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(Icons.mic_outlined, size: 56, color: AppColors.seedOf(context)),
+                const SizedBox(height: 16),
+                Text(
+                  S.spokenInterview,
+                  style: theme.textTheme.headlineSmall?.copyWith(
+                    fontWeight: FontWeight.w800,
                   ),
-                  subtitle: Text(S.voiceGradingSub),
                 ),
-              );
-            },
-          ),
-          const SizedBox(height: 20),
-          FilledButton.icon(
-            onPressed: () => _start(bank, app),
-            style: FilledButton.styleFrom(
-              minimumSize: const Size.fromHeight(52),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(14),
-              ),
+                const SizedBox(height: 12),
+                Text(
+                  S.spokenIntro,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodyLarge,
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  rules,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+                const SizedBox(height: 20),
+                ValueListenableBuilder<bool>(
+                  valueListenable: ProService.proNotifier,
+                  builder: (context, isPro, _) {
+                    return Card(
+                      child: SwitchListTile(
+                        value: _voiceOn,
+                        onChanged: (v) {
+                          if (v && !isPro) {
+                            PaywallPage.show(context, source: 'voice');
+                            return;
+                          }
+                          setState(() => _voiceOn = v);
+                        },
+                        title: Row(
+                          children: [
+                            Flexible(child: Text(S.voiceGrading)),
+                            if (!isPro) ...[
+                              const SizedBox(width: 8),
+                              const Icon(Icons.lock_outline, size: 16),
+                            ],
+                          ],
+                        ),
+                        subtitle: Text(S.voiceGradingSub),
+                      ),
+                    );
+                  },
+                ),
+                const SizedBox(height: 20),
+                FilledButton.icon(
+                  onPressed: () => _start(bank, app),
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size.fromHeight(52),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                  icon: const Icon(Icons.play_arrow),
+                  label: Text(S.startExam),
+                ),
+              ],
             ),
-            icon: const Icon(Icons.play_arrow),
-            label: Text(S.startExam),
           ),
-        ],
-      ),
+        );
+      },
     );
   }
 
@@ -572,51 +580,59 @@ class _SpokenInterviewPageState extends ConsumerState<SpokenInterviewPage> {
 
   Widget _result(ThemeData theme) {
     final passed = _passed!;
-    return Padding(
-      padding: const EdgeInsets.all(24),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(
-            passed ? Icons.emoji_events_outlined : Icons.school_outlined,
-            size: 64,
-            color: passed
-                ? AppColors.successOf(context)
-                : AppColors.seedOf(context),
-          ),
-          const SizedBox(height: 16),
-          Text(
-            passed ? S.youPassed : S.youFailed,
-            style: theme.textTheme.headlineSmall?.copyWith(
-              fontWeight: FontWeight.w800,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
+          child: ConstrainedBox(
+            constraints:
+              BoxConstraints(minHeight: constraints.maxHeight - 48),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  passed ? Icons.emoji_events_outlined : Icons.school_outlined,
+                  size: 64,
+                  color: passed
+                      ? AppColors.successOf(context)
+                      : AppColors.seedOf(context),
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  passed ? S.youPassed : S.youFailed,
+                  style: theme.textTheme.headlineSmall?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  '$_correct / ${_index + 1}',
+                  style: theme.textTheme.titleMedium,
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  passed ? S.passMessage : S.failMessage,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+                const SizedBox(height: 28),
+                FilledButton(
+                  onPressed: () => context.pop(),
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size.fromHeight(52),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                  child: Text(S.finish),
+                ),
+              ],
             ),
           ),
-          const SizedBox(height: 8),
-          Text(
-            '$_correct / ${_index + 1}',
-            style: theme.textTheme.titleMedium,
-          ),
-          const SizedBox(height: 8),
-          Text(
-            passed ? S.passMessage : S.failMessage,
-            textAlign: TextAlign.center,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
-          const SizedBox(height: 28),
-          FilledButton(
-            onPressed: () => context.pop(),
-            style: FilledButton.styleFrom(
-              minimumSize: const Size.fromHeight(52),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(14),
-              ),
-            ),
-            child: Text(S.finish),
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 }

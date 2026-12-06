@@ -240,38 +240,46 @@ class _ListenPageState extends ConsumerState<ListenPage> {
   }
 
   Widget _intro(ThemeData theme) {
-    return Padding(
-      padding: const EdgeInsets.all(24),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(Icons.headphones_outlined,
-              size: 56, color: AppColors.seedOf(context)),
-          const SizedBox(height: 16),
-          Text(S.listenTitle,
-              style: theme.textTheme.headlineSmall
-                  ?.copyWith(fontWeight: FontWeight.w800)),
-          const SizedBox(height: 12),
-          Text(S.listenIntro,
-              textAlign: TextAlign.center, style: theme.textTheme.bodyLarge),
-          const SizedBox(height: 28),
-          FilledButton.icon(
-            onPressed: () {
-              setState(() {
-                _started = true;
-                _playing = true;
-              });
-              _playCurrent();
-            },
-            style: FilledButton.styleFrom(
-                minimumSize: const Size.fromHeight(52),
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14))),
-            icon: const Icon(Icons.play_arrow),
-            label: Text(S.playAll),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
+          child: ConstrainedBox(
+            constraints:
+                BoxConstraints(minHeight: constraints.maxHeight - 48),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(Icons.headphones_outlined,
+                    size: 56, color: AppColors.seedOf(context)),
+                const SizedBox(height: 16),
+                Text(S.listenTitle,
+                    style: theme.textTheme.headlineSmall
+                        ?.copyWith(fontWeight: FontWeight.w800)),
+                const SizedBox(height: 12),
+                Text(S.listenIntro,
+                    textAlign: TextAlign.center, style: theme.textTheme.bodyLarge),
+                const SizedBox(height: 28),
+                FilledButton.icon(
+                  onPressed: () {
+                    setState(() {
+                      _started = true;
+                      _playing = true;
+                    });
+                    _playCurrent();
+                  },
+                  style: FilledButton.styleFrom(
+                      minimumSize: const Size.fromHeight(52),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14))),
+                  icon: const Icon(Icons.play_arrow),
+                  label: Text(S.playAll),
+                ),
+              ],
+            ),
           ),
-        ],
-      ),
+        );
+      },
     );
   }
 }

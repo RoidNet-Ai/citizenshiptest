@@ -151,62 +151,70 @@ class _ChallengePageState extends ConsumerState<ChallengePage> {
   }
 
   Widget _intro(ThemeData theme) {
-    return Padding(
-      padding: const EdgeInsets.all(24),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Container(
-            width: 96,
-            height: 96,
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [AppColors.navy, AppColors.seed],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-              borderRadius: BorderRadius.circular(26),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
+          child: ConstrainedBox(
+            constraints:
+                BoxConstraints(minHeight: constraints.maxHeight - 48),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Container(
+                  width: 96,
+                  height: 96,
+                  decoration: BoxDecoration(
+                    gradient: const LinearGradient(
+                      colors: [AppColors.navy, AppColors.seed],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                    ),
+                    borderRadius: BorderRadius.circular(26),
+                  ),
+                  child: const Icon(Icons.bolt, color: Colors.white, size: 52),
+                ),
+                const SizedBox(height: 24),
+                Text(
+                  S.challengeMode,
+                  style: theme.textTheme.headlineSmall?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  S.challengeRules,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodyLarge,
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  S.challengeBest(_best),
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    color: AppColors.seedOf(context),
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 24),
+                FilledButton(
+                  onPressed: () {
+                    final app = ref.read(appProvider);
+                    final banks = ref.read(banksProvider).value;
+                    if (banks != null) _start(banks[app.testVersion]!, app);
+                  },
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size.fromHeight(52),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                  child: Text(S.getStarted),
+                ),
+              ],
             ),
-            child: const Icon(Icons.bolt, color: Colors.white, size: 52),
           ),
-          const SizedBox(height: 24),
-          Text(
-            S.challengeMode,
-            style: theme.textTheme.headlineSmall?.copyWith(
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            S.challengeRules,
-            textAlign: TextAlign.center,
-            style: theme.textTheme.bodyLarge,
-          ),
-          const SizedBox(height: 16),
-          Text(
-            S.challengeBest(_best),
-            style: theme.textTheme.titleMedium?.copyWith(
-              color: AppColors.seedOf(context),
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          const SizedBox(height: 24),
-          FilledButton(
-            onPressed: () {
-              final app = ref.read(appProvider);
-              final banks = ref.read(banksProvider).value;
-              if (banks != null) _start(banks[app.testVersion]!, app);
-            },
-            style: FilledButton.styleFrom(
-              minimumSize: const Size.fromHeight(52),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(14),
-              ),
-            ),
-            child: Text(S.getStarted),
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 
@@ -284,62 +292,70 @@ class _ChallengePageState extends ConsumerState<ChallengePage> {
   }
 
   Widget _result(ThemeData theme, QuestionBank bank, AppState app) {
-    return Padding(
-      padding: const EdgeInsets.all(24),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(
-            _newBest ? Icons.emoji_events : Icons.bolt,
-            size: 72,
-            color: _newBest
-                ? AppColors.warningOf(context)
-                : AppColors.seedOf(context),
-          ),
-          const SizedBox(height: 16),
-          Text(
-            S.challengeOverTitle,
-            style: theme.textTheme.headlineSmall?.copyWith(
-              fontWeight: FontWeight.w800,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
+          child: ConstrainedBox(
+            constraints:
+              BoxConstraints(minHeight: constraints.maxHeight - 48),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  _newBest ? Icons.emoji_events : Icons.bolt,
+                  size: 72,
+                  color: _newBest
+                      ? AppColors.warningOf(context)
+                      : AppColors.seedOf(context),
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  S.challengeOverTitle,
+                  style: theme.textTheme.headlineSmall?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  S.challengeScore(_streak),
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.titleMedium,
+                ),
+                if (_newBest) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    S.challengeNewBest,
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      color: AppColors.warningOf(context),
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ],
+                const SizedBox(height: 8),
+                Text(
+                  S.challengeBest(_best),
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.outline,
+                  ),
+                ),
+                const SizedBox(height: 24),
+                FilledButton.icon(
+                  onPressed: () => _start(bank, app),
+                  icon: const Icon(Icons.replay),
+                  label: Text(S.playAgain),
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size.fromHeight(52),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
-          const SizedBox(height: 8),
-          Text(
-            S.challengeScore(_streak),
-            textAlign: TextAlign.center,
-            style: theme.textTheme.titleMedium,
-          ),
-          if (_newBest) ...[
-            const SizedBox(height: 8),
-            Text(
-              S.challengeNewBest,
-              style: theme.textTheme.titleMedium?.copyWith(
-                color: AppColors.warningOf(context),
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-          ],
-          const SizedBox(height: 8),
-          Text(
-            S.challengeBest(_best),
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: theme.colorScheme.outline,
-            ),
-          ),
-          const SizedBox(height: 24),
-          FilledButton.icon(
-            onPressed: () => _start(bank, app),
-            icon: const Icon(Icons.replay),
-            label: Text(S.playAgain),
-            style: FilledButton.styleFrom(
-              minimumSize: const Size.fromHeight(52),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(14),
-              ),
-            ),
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 }
