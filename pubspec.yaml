@@ -63,6 +63,21 @@ flutter:
     - assets/data/guide_zh_hant.json
     - assets/icon/icon.png
   fonts:
+    - family: SourceSerif4
+      fonts:
+        - asset: assets/fonts/source_serif/SourceSerif4-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/source_serif/SourceSerif4-Bold.ttf
+          weight: 700
+    - family: SourceSans3
+      fonts:
+        - asset: assets/fonts/source_sans/SourceSans3-Regular.ttf
+        - asset: assets/fonts/source_sans/SourceSans3-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/source_sans/SourceSans3-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/source_sans/SourceSans3-Bold.ttf
+          weight: 700
     - family: Almarai
       fonts:
         - asset: assets/fonts/almarai/Almarai-Light.ttf

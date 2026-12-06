@@ -42,6 +42,21 @@ Future<void> _loadFonts() async {
   }
   // The app theme's family is Almarai (bundled asset); registering only
   // 'Roboto' left Latin text as Ahem boxes in headless captures.
+  for (final spec in {
+    'SourceSerif4': ['source_serif', ['SemiBold', 'Bold']],
+    'SourceSans3': ['source_sans', ['Regular', 'Medium', 'SemiBold', 'Bold']],
+  }.entries) {
+    final l = FontLoader(spec.key);
+    final dir = spec.value[0] as String;
+    for (final w in spec.value[1] as List<String>) {
+      l.addFont(
+        File('assets/fonts/$dir/${spec.key}-$w.ttf')
+            .readAsBytes()
+            .then(ByteData.sublistView),
+      );
+    }
+    await l.load();
+  }
   final almarai = FontLoader('Almarai');
   for (final w in ['Light', 'Regular', 'Bold', 'ExtraBold']) {
     almarai.addFont(File('assets/fonts/almarai/Almarai-$w.ttf')

@@ -52,24 +52,12 @@ class _HomePageState extends ConsumerState<HomePage> {
             return ListView(
               padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 24),
               children: [
-                _readinessCard(theme, mastered, pool.length, pct, bank),
                 if (daysUntil(app.interviewDate, DateTime.now())
                     case final days? when days >= 0) ...[
+                  _CountdownHero(days: days),
                   const SizedBox(height: 12),
-                  Card(
-                    child: ListTile(
-                      leading: const Icon(Icons.event_outlined),
-                      title: Text(S.interviewCountdownTitle),
-                      subtitle: Text(
-                        days == 0
-                            ? S.interviewToday
-                            : days == 1
-                                ? S.interviewTomorrow
-                                : S.interviewInDays(days),
-                      ),
-                    ),
-                  ),
                 ],
+                _readinessCard(theme, mastered, pool.length, pct, bank),
                 FutureBuilder<SavedExamSession?>(
                   future: ExamSessionStore.load(),
                   builder: (context, snap) {
@@ -406,37 +394,141 @@ class _HomePageState extends ConsumerState<HomePage> {
       return (app.correctCounts[k] ?? 0) > 0;
     }).length;
     final pct = qs.isEmpty ? 0.0 : seen / qs.length;
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    section,
-                    style: const TextStyle(fontWeight: FontWeight.w700),
-                  ),
+    // A stack of flash cards: two offset cards peek out behind the top one.
+    final back = theme.colorScheme.outlineVariant;
+    Widget ghost(double inset, double dy) => Positioned.fill(
+      top: dy,
+      left: inset,
+      right: inset,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: theme.colorScheme.surfaceContainerHigh,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: back),
+        ),
+      ),
+    );
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Stack(
+        children: [
+          ghost(16, 10),
+          ghost(8, 5),
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Card(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        const Icon(Icons.star, size: 14, color: AppColors.star),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            section,
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              fontFamily: 'SourceSerif4',
+                              fontFamilyFallback: const [
+                                'SourceSans3',
+                                'Almarai',
+                                'NotoSans',
+                              ],
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                        Text(
+                          '$seen/${qs.length}',
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                    LinearProgressIndicator(
+                      value: pct,
+                      minHeight: 6,
+                      borderRadius: BorderRadius.circular(4),
+                      backgroundColor:
+                          theme.colorScheme.surfaceContainerHighest,
+                    ),
+                  ],
                 ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Interview-day countdown: the big number with a small gold star.
+class _CountdownHero extends StatelessWidget {
+  const _CountdownHero({required this.days});
+  final int days;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final label = days == 0
+        ? S.interviewToday
+        : days == 1
+            ? S.interviewTomorrow
+            : S.interviewInDays(days);
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
+      decoration: BoxDecoration(
+        color: AppColors.navy,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Row(
+        children: [
+          Text(
+            '$days',
+            style: const TextStyle(
+              fontFamily: 'SourceSerif4',
+              fontWeight: FontWeight.w700,
+              fontSize: 64,
+              height: 1,
+              color: AppColors.nightText,
+            ),
+          ),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    const Icon(Icons.star, size: 14, color: AppColors.star),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        S.interviewCountdownTitle,
+                        style: theme.textTheme.labelLarge?.copyWith(
+                          color: AppColors.nightText,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 4),
                 Text(
-                  '$seen/${qs.length}',
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
+                  label,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: AppColors.nightText,
                   ),
                 ),
               ],
             ),
-            const SizedBox(height: 8),
-            LinearProgressIndicator(
-              value: pct,
-              minHeight: 6,
-              borderRadius: BorderRadius.circular(4),
-              backgroundColor: theme.colorScheme.surfaceContainerHighest,
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
