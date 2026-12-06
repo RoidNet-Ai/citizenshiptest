@@ -63,7 +63,11 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                   label: Text(S.back),
                 ),
               ),
-            Expanded(child: steps[_step]),
+            Expanded(
+              child: _step == 0
+                  ? steps[_step]
+                  : SingleChildScrollView(child: steps[_step]),
+            ),
             Padding(
               padding: const EdgeInsets.all(16),
               child: Row(
@@ -190,7 +194,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
               color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
-          const Spacer(),
+          const SizedBox(height: 24),
           FilledButton(
             onPressed: _next,
             style: FilledButton.styleFrom(
@@ -240,7 +244,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
             selected: !_mode6520,
             onTap: () => setState(() => _mode6520 = false),
           ),
-          const Spacer(),
+          const SizedBox(height: 24),
           FilledButton(
             onPressed: _next,
             style: FilledButton.styleFrom(
@@ -293,7 +297,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
               ],
             ),
           ),
-          const Spacer(),
+          const SizedBox(height: 24),
           TextButton(
             onPressed: () {
               setState(() => _stateCode = '');
@@ -378,7 +382,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
               }
             },
           ),
-          const Spacer(),
+          const SizedBox(height: 24),
           FilledButton(
             onPressed: _next,
             style: FilledButton.styleFrom(
@@ -415,7 +419,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
           ),
           const SizedBox(height: 12),
           Text(S.disclaimerBody, style: theme.textTheme.bodyLarge),
-          const Spacer(),
+          const SizedBox(height: 24),
           FilledButton(
             onPressed: _finish,
             style: FilledButton.styleFrom(
