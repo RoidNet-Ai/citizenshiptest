@@ -23,12 +23,12 @@ Images for a full upload (not included here; metadata-only):
 - Phone screenshots: `store/frames/v3/play/<lang>/frame_*.png` -> `images/phoneScreenshots/`
 - Feature graphic: `store/frames/v2/feature_graphic(_ar).png` -> `images/featureGraphic.png`
 
-## Apple App Store (deliver) - 6 locales
+## Apple App Store (deliver) - 8 locales
 
 `fastlane/metadata/<locale>/` with `name.txt`, `subtitle.txt`, `keywords.txt`,
 `promotional_text.txt`, `description.txt`, `release_notes.txt`.
 
-Locales: en-US, ar-SA, es-MX, zh-Hans, vi, hi.
+Locales: en-US, ar-SA, es-MX, zh-Hans, zh-Hant, vi, hi, ko.
 **No Filipino**: the App Store has no Filipino/Tagalog locale (verified against
 Apple's App Store localizations reference); TL users see the EN listing.
 
