@@ -50,6 +50,7 @@ class AppTheme {
       // headless tests they are registered with FontLoader so Arabic,
       // Devanagari and CJK strings render real glyphs instead of boxes.
       fontFamilyFallback: const [
+        'NotoSans',
         'NotoSansArabic',
         'NotoSansDevanagari',
         'NotoSansSC',

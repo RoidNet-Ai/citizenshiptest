@@ -40,6 +40,23 @@ Future<void> _loadFonts() async {
     }
     await scriptLoader.load();
   }
+  // The app theme's family is Almarai (bundled asset); registering only
+  // 'Roboto' left Latin text as Ahem boxes in headless captures.
+  final almarai = FontLoader('Almarai');
+  for (final w in ['Light', 'Regular', 'Bold', 'ExtraBold']) {
+    almarai.addFont(File('assets/fonts/almarai/Almarai-$w.ttf')
+        .readAsBytes()
+        .then(ByteData.sublistView));
+  }
+  await almarai.load();
+  // Vietnamese diacritics are missing from Almarai; theme falls back here.
+  final noto = FontLoader('NotoSans');
+  for (final w in ['Regular', 'Bold']) {
+    noto.addFont(File('assets/fonts/noto/NotoSans-$w.ttf')
+        .readAsBytes()
+        .then(ByteData.sublistView));
+  }
+  await noto.load();
   final icons = await File('test/fonts/MaterialIcons-Regular.otf')
       .readAsBytes();
   final iconLoader = FontLoader('MaterialIcons')
