@@ -175,6 +175,7 @@ class _WritingPageState extends ConsumerState<WritingPage> {
                                       theme.colorScheme.onSurfaceVariant)),
                           const SizedBox(height: 4),
                           Text(s,
+                              textDirection: directionOf(s),
                               style: theme.textTheme.titleMedium
                                   ?.copyWith(fontWeight: FontWeight.w700)),
                         ],

@@ -442,6 +442,7 @@ class _ExamPageState extends ConsumerState<ExamPage> {
                               const SizedBox(height: 4),
                               Text(
                                 q.explanation,
+                                textDirection: directionOf(q.explanation),
                                 style: theme.textTheme.bodyMedium,
                               ),
                             ],

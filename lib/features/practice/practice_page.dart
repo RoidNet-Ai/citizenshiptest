@@ -357,7 +357,9 @@ class _PracticePageState extends ConsumerState<PracticePage> {
                 ),
               ),
               const SizedBox(height: 4),
-              Text(q.explanation, style: theme.textTheme.bodyMedium),
+              Text(q.explanation,
+                  textDirection: directionOf(q.explanation),
+                  style: theme.textTheme.bodyMedium),
             ],
             if (_translationFor(q) != null) ...[
               const SizedBox(height: 10),

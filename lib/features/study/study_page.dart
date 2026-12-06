@@ -319,7 +319,9 @@ class _QuestionCardState extends ConsumerState<_QuestionCard> {
                   ),
                 ),
                 const SizedBox(height: 4),
-                Text(q.explanation, style: theme.textTheme.bodyMedium),
+                Text(q.explanation,
+                    textDirection: directionOf(q.explanation),
+                    style: theme.textTheme.bodyMedium),
               ],
               if (q.variable)
                 Padding(

@@ -131,6 +131,7 @@ class _N400PageState extends ConsumerState<N400Page> {
                                 color: theme.colorScheme.onSurfaceVariant)),
                         const SizedBox(height: 12),
                         Text(q.q,
+                            textDirection: directionOf(q.q),
                             style: theme.textTheme.headlineSmall
                                 ?.copyWith(fontWeight: FontWeight.w700)),
                         const SizedBox(height: 8),
@@ -188,6 +189,7 @@ class _N400PageState extends ConsumerState<N400Page> {
                           if (_noteVisible) ...[
                             const SizedBox(height: 10),
                             Text(q.note,
+                                textDirection: directionOf(q.note),
                                 style: theme.textTheme.bodyMedium),
                           ],
                         ],
@@ -228,6 +230,7 @@ class _N400PageState extends ConsumerState<N400Page> {
                 ),
                 const SizedBox(height: 16),
                 Text(d.note,
+                    textDirection: directionOf(d.note),
                     textAlign: TextAlign.center,
                     style: theme.textTheme.bodySmall?.copyWith(
                         color: theme.colorScheme.onSurfaceVariant)),

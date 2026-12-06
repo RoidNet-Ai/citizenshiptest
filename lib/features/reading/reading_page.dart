@@ -92,6 +92,7 @@ class _ReadingPageState extends ConsumerState<ReadingPage> {
                                 color: theme.colorScheme.onSurfaceVariant)),
                         const SizedBox(height: 16),
                         Text(s,
+                            textDirection: directionOf(s),
                             textAlign: TextAlign.center,
                             style: theme.textTheme.headlineSmall
                                 ?.copyWith(fontWeight: FontWeight.w700)),
