@@ -3,7 +3,7 @@
 # Needs env FIREBASE_SA_JSON (service account key). Never prints the key or the file.
 set -euo pipefail
 PROJECT="${FIREBASE_PROJECT:-roidnet-ai}"
-PKG="${ANDROID_PACKAGE:-com.roidnet.soft75}"
+PKG="${ANDROID_PACKAGE:-com.roidnet.citizenshiptest}"
 : "${FIREBASE_SA_JSON:?FIREBASE_SA_JSON secret is missing}"
 KEY="$(mktemp)"
 trap 'rm -f "$KEY"' EXIT
