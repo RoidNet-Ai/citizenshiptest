@@ -54,6 +54,8 @@ const stringsEn = <String, String>{
   'variableAnswer': 'This answer depends on you or changes over time',
   'practiceTitle': 'Practice',
   'correct': 'Correct!',
+  'rightLabel': 'right',
+  'wrongLabel': 'wrong',
   'notQuite': 'Not quite',
   'acceptableAnswers': 'USCIS accepts these answers:',
   'nextQuestion': 'Next question',

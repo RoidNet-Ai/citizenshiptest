@@ -122,6 +122,8 @@ class S {
   static String get variableAnswer => _v('variableAnswer');
   static String get practiceTitle => _v('practiceTitle');
   static String get correct => _v('correct');
+  static String get rightLabel => _v('rightLabel');
+  static String get wrongLabel => _v('wrongLabel');
   static String get notQuite => _v('notQuite');
   static String get acceptableAnswers => _v('acceptableAnswers');
   static String get nextQuestion => _v('nextQuestion');

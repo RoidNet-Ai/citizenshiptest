@@ -69,6 +69,8 @@ const stringsZhHant = <String, String>{
   // Practice
   'practiceTitle': '練習',
   'correct': '正確！',
+  'rightLabel': '正確',
+  'wrongLabel': '錯誤',
   'notQuite': '不太對',
   'acceptableAnswers': 'USCIS 接受以下答案：',
   'nextQuestion': '下一題',

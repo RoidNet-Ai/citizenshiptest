@@ -76,6 +76,8 @@ const stringsEs = <String, String>{
   // Practice
   'practiceTitle': 'Práctica',
   'correct': '¡Correcto!',
+  'rightLabel': 'correctas',
+  'wrongLabel': 'incorrectas',
   'notQuite': 'No exactamente',
   'acceptableAnswers': 'USCIS acepta estas respuestas:',
   'nextQuestion': 'Siguiente pregunta',

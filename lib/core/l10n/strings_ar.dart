@@ -75,6 +75,8 @@ const stringsAr = <String, String>{
   // Practice
   'practiceTitle': 'تدريب',
   'correct': 'صحيح!',
+  'rightLabel': 'صحيحة',
+  'wrongLabel': 'خاطئة',
   'notQuite': 'ليست الإجابة الصحيحة',
   'acceptableAnswers': 'تقبل USCIS هذه الأجوبة:',
   'nextQuestion': 'السؤال التالي',

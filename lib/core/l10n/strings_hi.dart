@@ -76,6 +76,8 @@ const stringsHi = <String, String>{
   // Practice
   'practiceTitle': 'अभ्यास',
   'correct': 'सही!',
+  'rightLabel': 'सही',
+  'wrongLabel': 'गलत',
   'notQuite': 'बिल्कुल सही नहीं',
   'acceptableAnswers': 'USCIS ये उत्तर स्वीकार करता है:',
   'nextQuestion': 'अगला प्रश्न',

@@ -76,6 +76,8 @@ const stringsVi = <String, String>{
   // Practice
   'practiceTitle': 'Luyện tập',
   'correct': 'Chính xác!',
+  'rightLabel': 'đúng',
+  'wrongLabel': 'sai',
   'notQuite': 'Chưa đúng',
   'acceptableAnswers': 'USCIS chấp nhận các đáp án sau:',
   'nextQuestion': 'Câu tiếp theo',

@@ -71,6 +71,8 @@ const stringsKo = <String, String>{
   // Practice
   'practiceTitle': '연습',
   'correct': '정답!',
+  'rightLabel': '정답',
+  'wrongLabel': '오답',
   'notQuite': '아깝네요',
   'acceptableAnswers': 'USCIS가 인정하는 답변:',
   'nextQuestion': '다음 문제',

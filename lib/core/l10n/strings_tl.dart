@@ -78,6 +78,8 @@ const stringsTl = <String, String>{
   // Practice
   'practiceTitle': 'Pagsasanay',
   'correct': 'Tama!',
+  'rightLabel': 'tama',
+  'wrongLabel': 'mali',
   'notQuite': 'Hindi pa tama',
   'acceptableAnswers': 'Tinatanggap ng USCIS ang mga sagot na ito:',
   'nextQuestion': 'Susunod na tanong',

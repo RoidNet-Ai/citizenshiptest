@@ -69,6 +69,8 @@ const stringsZh = <String, String>{
   // Practice
   'practiceTitle': '练习',
   'correct': '正确！',
+  'rightLabel': '正确',
+  'wrongLabel': '错误',
   'notQuite': '不太对',
   'acceptableAnswers': 'USCIS 接受以下答案：',
   'nextQuestion': '下一题',
