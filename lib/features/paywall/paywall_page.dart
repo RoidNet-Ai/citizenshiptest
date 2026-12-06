@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 
+import 'package:url_launcher/url_launcher.dart';
+import '../../core/config/app_config.dart';
 import '../../core/config/iap_config.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/services/pro_service.dart';
@@ -395,6 +397,21 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
             textAlign: TextAlign.center,
             style: theme.textTheme.bodySmall
                 ?.copyWith(color: theme.colorScheme.outline),
+          ),
+          Wrap(
+            alignment: WrapAlignment.center,
+            children: [
+              TextButton(
+                onPressed: () =>
+                    launchUrl(Uri.parse(AppConfig.privacyPolicyUrl)),
+                child: Text(S.privacyPolicy),
+              ),
+              TextButton(
+                onPressed: () =>
+                    launchUrl(Uri.parse(AppConfig.termsOfUseUrl)),
+                child: Text(S.termsOfUse),
+              ),
+            ],
           ),
         ],
       ),
