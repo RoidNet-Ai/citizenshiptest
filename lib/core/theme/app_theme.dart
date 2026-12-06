@@ -59,7 +59,17 @@ class AppTheme {
             onSecondary: Colors.white,
           );
     final base = ThemeData(useMaterial3: true, colorScheme: scheme);
-    const fallback = ['Almarai', 'NotoSans'];
+    // Per-style fallbacks must name the script fonts too: a style's own
+    // fontFamilyFallback replaces the theme-level list, and Latin families
+    // alone leave Arabic/Devanagari/CJK as boxes in headless captures.
+    const fallback = [
+      'Almarai',
+      'NotoSans',
+      'NotoSansArabic',
+      'NotoSansDevanagari',
+      'NotoSansSC',
+      'NotoSansKR',
+    ];
     final body = base.textTheme.apply(
       fontFamily: 'SourceSans3',
       fontFamilyFallback: fallback,
