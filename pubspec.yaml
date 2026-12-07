@@ -1,7 +1,7 @@
 name: citizenship_test
 description: "US citizenship (naturalization) civics test preparation: official 2025 and 2008 USCIS question banks, practice, flashcards, exam simulation."
 publish_to: 'none'
-version: 1.0.0+2
+version: 1.0.0+3
 
 environment:
   sdk: ^3.14.0
