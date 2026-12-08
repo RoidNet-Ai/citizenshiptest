@@ -16,6 +16,7 @@ import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
 import '../paywall/paywall_page.dart';
 
+import '../../core/widgets/roidnet_settings_section.dart';
 class SettingsPage extends ConsumerWidget {
   const SettingsPage({super.key});
 
@@ -343,7 +344,9 @@ class SettingsPage extends ConsumerWidget {
             ),
             const SizedBox(height: 16),
             const _VersionFooter(),
-          ],
+          const SizedBox(height: 12),
+          RoidnetSettingsSection(skip: {'feedback', 'privacy', 'rate', 'share', 'terms'}),
+        ],
         ),
       ),
     );
