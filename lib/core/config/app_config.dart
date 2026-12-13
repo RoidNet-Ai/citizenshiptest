@@ -2,7 +2,7 @@
 /// live here; nothing is hardcoded elsewhere (RoidNet standards).
 class AppConfig {
   static const String appNameEn = 'Citizenship Test Prep 2027';
-  static const String appNameAr = 'اختبار الجنسية الأمريكية ٢٠٢٧';
+  static const String appNameAr = 'اختبار الجنسية الأمريكية 2027';
   static const String packageName = 'com.roidnet.citizenshiptest';
 
   static String get packageSuffix =>
