@@ -12,7 +12,7 @@ change.
 | Dir | Language | Title (limit 30) |
 |---|---|---|
 | en-US | English | US Citizenship Test Prep 2027 (29) |
-| ar | العربية (RTL) | اختبار الجنسية الأمريكية 2027 (29) |
+| ar | العربية (RTL) | اختبار الجنسية الأمريكية ٢٠٢٧ (٢٩) |
 | es-US | Español | Examen de Ciudadanía 2027 (25) |
 | zh-CN | 中文（简体） | 美国入籍考试 2027 (11) |
 | vi | Tiếng Việt | Thi Quốc Tịch Mỹ 2027 (21) |
