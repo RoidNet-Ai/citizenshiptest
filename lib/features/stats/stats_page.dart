@@ -7,7 +7,6 @@ import '../../core/l10n/strings.dart';
 import '../../core/models/models.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
-import '../../core/widgets/banner_ad_widget.dart';
 
 /// The [limit] questions with the most wrong answers (ties: fewer correct,
 /// then question number), for the 'hardest questions' stats section.
@@ -44,7 +43,6 @@ class StatsPage extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(S.statsTitle)),
-      bottomNavigationBar: const BannerAdWidget(),
       body: SafeArea(
         child: banksAsync.when(
           loading: () => const Center(child: CircularProgressIndicator()),

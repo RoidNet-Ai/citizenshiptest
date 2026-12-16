@@ -11,6 +11,8 @@ import '../../core/config/random_factory.dart';
 import '../../core/services/app_update_service.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/native_ad_tile.dart';
+import '../../core/widgets/rewarded_unlock_card.dart';
 
 class HomePage extends ConsumerStatefulWidget {
   const HomePage({super.key});
@@ -58,6 +60,9 @@ class _HomePageState extends ConsumerState<HomePage> {
                   const SizedBox(height: 12),
                 ],
                 _readinessCard(theme, mastered, pool.length, pct, bank),
+                const SizedBox(height: 12),
+                RewardedUnlockCard(questions: bank.questions),
+                const NativeAdTile(),
                 FutureBuilder<SavedExamSession?>(
                   future: ExamSessionStore.load(),
                   builder: (context, snap) {

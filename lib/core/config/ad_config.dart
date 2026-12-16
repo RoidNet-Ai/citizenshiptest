@@ -6,8 +6,8 @@ import 'package:flutter/foundation.dart';
 /// Debug/profile builds always use Google's official test IDs so no real
 /// impressions are ever generated during development.
 ///
-/// Only the formats this app actually uses are wired: app open, interstitial,
-/// rewarded and banner. Native advanced is intentionally not used.
+/// All five formats are wired: banner, native (own MediaView factory),
+/// interstitial, rewarded and app open.
 class AdConfig {
   // ── Real AdMob app IDs (release only) ──
   static const String _admobAppIdAndroidRelease =
@@ -44,10 +44,10 @@ class AdConfig {
       'ca-app-pub-1953373847953177/8700282249';
   static const String _appOpenIosRelease =
       'ca-app-pub-1953373847953177/8069726854';
-  // Declared from his AdMob file (6 Dec 2026). These formats are not
-  // served by this app today; the IDs are recorded so nothing is lost.
-  static const String nativeAndroid = 'ca-app-pub-1953373847953177/2605647185';
-  static const String nativeIos = 'ca-app-pub-1953373847953177/7387200573';
+  static const String _nativeAndroidRelease =
+      'ca-app-pub-1953373847953177/2605647185';
+  static const String _nativeIosRelease =
+      'ca-app-pub-1953373847953177/7387200573';
 
   // ── Google official test unit IDs (debug/profile) ──
   static const String _bannerAndroidDebug =
@@ -67,6 +67,10 @@ class AdConfig {
       'ca-app-pub-3940256099942544/1712485313';
   static const String _appOpenIosDebug =
       'ca-app-pub-3940256099942544/5575463023';
+  static const String _nativeAndroidDebug =
+      'ca-app-pub-3940256099942544/2247696110';
+  static const String _nativeIosDebug =
+      'ca-app-pub-3940256099942544/3986624511';
 
   static String get bannerAdUnitId => kReleaseMode
       ? (defaultTargetPlatform == TargetPlatform.iOS
@@ -100,7 +104,16 @@ class AdConfig {
           ? _appOpenIosDebug
           : _appOpenAndroidDebug);
 
+  static String get nativeAdUnitId => kReleaseMode
+      ? (defaultTargetPlatform == TargetPlatform.iOS
+          ? _nativeIosRelease
+          : _nativeAndroidRelease)
+      : (defaultTargetPlatform == TargetPlatform.iOS
+          ? _nativeIosDebug
+          : _nativeAndroidDebug);
+
   // ── Age targeting / content rating ──
   static const bool tagForChildDirectedTreatment = false;
   static const String maxAdContentRating = 'G';
 }
+

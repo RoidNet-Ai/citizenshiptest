@@ -13,7 +13,7 @@ import '../l10n/strings.dart';
 /// AdMob ad service: UMP consent, app open / interstitial / rewarded
 /// preloading with exponential backoff, premium exemption, and concurrent
 /// display safety. AdMob only - this app does not support HMS devices
-/// (AppConfig.supportsHuawei = false) and uses no native ad format.
+/// (AppConfig.supportsHuawei = false) and native ads use the app's own MediaView factory.
 ///
 /// Adapted from the RoidNet flutter skill template (reference/templates/
 /// ad_service.dart), trimmed to AdMob-only.
@@ -238,13 +238,14 @@ class AdService {
       adLoadCallback: InterstitialAdLoadCallback(
         onAdLoaded: (ad) {
           _interstitial = ad;
+          debugPrint('ADS: interstitial loaded');
           _isInterstitialLoading = false;
           _interstitialRetryDelay = 0;
         },
         onAdFailedToLoad: (error) {
           _isInterstitialLoading = false;
           _interstitial = null;
-          debugPrint('Interstitial failed (${error.code}): ${error.message}');
+          debugPrint('ADS: interstitial failed (${error.code}): ${error.message}');
           if (_interstitialRetryDelay < _backoff.length) {
             Future.delayed(
               _backoff[_interstitialRetryDelay++],
@@ -266,13 +267,14 @@ class AdService {
       rewardedAdLoadCallback: RewardedAdLoadCallback(
         onAdLoaded: (ad) {
           _rewarded = ad;
+          debugPrint('ADS: rewarded loaded');
           _isRewardedLoading = false;
           _rewardedRetryDelay = 0;
         },
         onAdFailedToLoad: (error) {
           _isRewardedLoading = false;
           _rewarded = null;
-          debugPrint('Rewarded failed (${error.code}): ${error.message}');
+          debugPrint('ADS: rewarded failed (${error.code}): ${error.message}');
           if (_rewardedRetryDelay < _backoff.length) {
             Future.delayed(_backoff[_rewardedRetryDelay++], _loadRewarded);
           }
@@ -291,6 +293,7 @@ class AdService {
       adLoadCallback: AppOpenAdLoadCallback(
         onAdLoaded: (ad) {
           _appOpen = ad;
+          debugPrint('ADS: appOpen loaded');
           _isAppOpenLoading = false;
           _appOpenLoadTime = DateTime.now();
           _appOpenRetryDelay = 0;
@@ -298,7 +301,7 @@ class AdService {
         onAdFailedToLoad: (error) {
           _isAppOpenLoading = false;
           _appOpen = null;
-          debugPrint('AppOpen failed (${error.code}): ${error.message}');
+          debugPrint('ADS: appOpen failed (${error.code}): ${error.message}');
           if (_appOpenRetryDelay < _backoff.length) {
             Future.delayed(_backoff[_appOpenRetryDelay++], _loadAppOpen);
           }

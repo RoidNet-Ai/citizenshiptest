@@ -80,11 +80,12 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
               _loaded = true;
             });
           }
+          debugPrint('ADS: banner loaded');
           _retryDelay = 2;
           _retries = 0;
         },
         onAdFailedToLoad: (ad, error) {
-          debugPrint('Banner failed to load: $error');
+          debugPrint('ADS: banner failed to load: $error');
           ad.dispose();
           // Give up after 5 retries instead of retrying forever.
           if (_retries >= 5) return;

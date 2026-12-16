@@ -1,0 +1,136 @@
+name: Release proof (emulator)
+
+# Builds the exact release code for x86_64 (emulator arch; same Dart/R8/
+# keep rules as the arm64 APK sent to Telegram), installs it fresh,
+# walks onboarding -> paywall -> discount-on-close -> home -> study,
+# screenshots each step, and fails on any FATAL crash. ADS log lines
+# prove which ad formats actually loaded on the release build.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Analyze and test
+        run: |
+          flutter pub get
+          flutter analyze
+          flutter test --exclude-tags screenshots
+      - name: Build release APK (x86_64 for emulator)
+        run: >-
+          flutter build apk --release --target-platform android-x64 --no-pub
+          --dart-define=RC_ANDROID_KEY=${{ secrets.RC_ANDROID_KEY }}
+          --dart-define=RC_IOS_KEY=${{ secrets.RC_IOS_KEY }}
+      - name: Icon inside the APK
+        run: |
+          APK=build/app/outputs/flutter-apk/app-release.apk
+          unzip -l "$APK" | grep -E 'ic_launcher|mipmap' | head -20
+          unzip -p "$APK" 'res/*ic_launcher*' > /tmp/icon_in_apk.png 2>/dev/null || true
+          ls -la /tmp/icon_in_apk.png || echo "icon path differs; listing above is the evidence"
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Emulator walkthrough
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          profile: Nexus 6
+          script: |
+            cat > /tmp/tap.py <<'PY'
+            import subprocess, sys, time, xml.etree.ElementTree as ET
+            def dump():
+                subprocess.run(["adb","shell","uiautomator","dump","/sdcard/ui.xml"],capture_output=True)
+                out=subprocess.run(["adb","exec-out","cat","/sdcard/ui.xml"],capture_output=True).stdout
+                return out.decode("utf-8","replace")
+            def tap_text(text, tries=12):
+                for _ in range(tries):
+                    xml=dump()
+                    try: root=ET.fromstring(xml)
+                    except Exception: root=None
+                    if root is not None:
+                        for n in root.iter("node"):
+                            label=(n.get("text") or "")+" "+(n.get("content-desc") or "")
+                            if text.lower() in label.lower():
+                                b=n.get("bounds","").replace("][",",").strip("[]").split(",")
+                                if len(b)==4:
+                                    x=(int(b[0])+int(b[2]))//2; y=(int(b[1])+int(b[3]))//2
+                                    print(f"TAP {text!r} at {x},{y} label={label.strip()!r}")
+                                    subprocess.run(["adb","shell","input","tap",str(x),str(y)])
+                                    time.sleep(3); return True
+                    time.sleep(2)
+                print(f"TAP_MISS {text!r}"); return False
+            def shot(name):
+                subprocess.run(["adb","shell","screencap","-p",f"/sdcard/{name}.png"])
+                subprocess.run(["adb","pull",f"/sdcard/{name}.png",f"{name}.png"],capture_output=True)
+                print(f"SHOT {name}")
+            if __name__=="__main__":
+                cmd=sys.argv[1]
+                if cmd=="tap": tap_text(sys.argv[2])
+                elif cmd=="shot": shot(sys.argv[2])
+                elif cmd=="dump": print(dump()[:6000])
+            PY
+            adb install -r build/app/outputs/flutter-apk/app-release.apk
+            adb shell pm clear com.roidnet.citizenshiptest || true
+            adb shell input keyevent 3
+            sleep 3
+            python3 /tmp/tap.py shot 00_launcher
+            adb shell monkey -p com.roidnet.citizenshiptest -c android.intent.category.LAUNCHER 1
+            sleep 18
+            adb shell pidof com.roidnet.citizenshiptest || { echo "APP NOT RUNNING"; adb shell logcat -d | grep -iE 'FATAL|AndroidRuntime' | tail -30; exit 1; }
+            python3 /tmp/tap.py shot 01_onboarding
+            python3 /tmp/tap.py tap "Get started"
+            python3 /tmp/tap.py tap "Next"
+            python3 /tmp/tap.py tap "Next"
+            python3 /tmp/tap.py shot 02_onboarding_state
+            python3 /tmp/tap.py tap "Next"
+            python3 /tmp/tap.py tap "Next"
+            python3 /tmp/tap.py shot 03_disclaimer
+            python3 /tmp/tap.py tap "I understand"
+            sleep 8
+            python3 /tmp/tap.py shot 04_paywall
+            python3 /tmp/tap.py dump > paywall_ui.txt || true
+            adb shell input tap 1330 150
+            sleep 4
+            python3 /tmp/tap.py shot 05_discount_or_home
+            python3 /tmp/tap.py dump > discount_ui.txt || true
+            adb shell input tap 1330 150
+            sleep 4
+            python3 /tmp/tap.py shot 06_home
+            python3 /tmp/tap.py dump > home_ui.txt || true
+            python3 /tmp/tap.py tap "Study"
+            sleep 6
+            python3 /tmp/tap.py shot 07_study
+            python3 /tmp/tap.py tap "Home"
+            sleep 3
+            adb shell input swipe 700 1800 700 700 400
+            sleep 3
+            python3 /tmp/tap.py shot 08_home_scroll
+            adb shell logcat -d > logcat_full.txt
+            echo "== ADS lines =="; grep -E 'ADS:|banner|native|rewarded|interstitial|appOpen' logcat_full.txt | head -40 || true
+            grep -q 'FATAL EXCEPTION' logcat_full.txt && { echo "CRASH DETECTED"; grep -A25 'FATAL EXCEPTION' logcat_full.txt | tail -60; exit 1; } || echo "no fatal crash"
+            adb shell pidof com.roidnet.citizenshiptest && echo "PROOF PASS" || { echo "APP DIED"; exit 1; }
+      - name: Upload proof
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-proof
+          path: |
+            0*.png
+            *_ui.txt
+            logcat_full.txt
+          if-no-files-found: ignore
