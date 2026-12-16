@@ -347,4 +347,7 @@ const stringsVi = <String, String>{
   'n400FiledBeforeSub': 'N-400 nộp trước 20/10/2025',
   'n400FiledOnAfterSub': 'N-400 nộp vào/sau 20/10/2025',
   'privacyOptionsFailed': 'Không thể mở tùy chọn quyền riêng tư.',
+  'freeOpenCount': '{0} trong {1} câu hỏi được mở miễn phí',
+  'rewardedUnlock10': 'Xem video, mở thêm 10 câu hỏi',
+  'rewardedUnlocked': 'Xong. Đã mở thêm 10 câu hỏi.',
 };

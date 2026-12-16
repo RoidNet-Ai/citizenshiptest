@@ -323,4 +323,7 @@ const stringsZhHant = <String, String>{
   'n400FiledBeforeSub': 'N-400 於 2025 年 10 月 20 日前提交',
   'n400FiledOnAfterSub': 'N-400 於 2025 年 10 月 20 日或之後提交',
   'privacyOptionsFailed': '無法打開隱私選項。',
+  'freeOpenCount': '{1} 道題中有 {0} 道免費開放',
+  'rewardedUnlock10': '看影片，再打開 10 道題',
+  'rewardedUnlocked': '完成。又打開了 10 道題。',
 };

@@ -15,8 +15,9 @@ class AppConfig {
   // firebase_register workflow and committed; init is guarded either way.
   static const bool firebaseEnabled = true;
   // Ads: AdMob IDs wired (AdConfig). Real IDs in release, Google test IDs
-  // in debug/profile. Placements: app open on start/resume; interstitial and
-  // rewarded are loaded but need placement decisions before going live.
+  // in debug/profile. All 5 formats: banner above the bottom bar, native
+  // in lists, interstitial at natural breaks, app-open on resume,
+  // rewarded (+10 questions / +1 mock) visible before the free limit.
   static const bool adsEnabled = true;
   static const bool iapEnabled = true;
 
@@ -58,7 +59,6 @@ class AppConfig {
   static String get whatsappChannelUrl =>
       'https://roidnet.com/l/wa-channel/?utm_source=$packageSuffix';
   static const String whatsappNumber = '+963933025098';
-  static const String contactPhone = '+963 933 025 098';
   static String getWhatsappUrl(String languageCode) {
     final isArabic = languageCode == 'ar';
     final appName = isArabic ? appNameAr : appNameEn;

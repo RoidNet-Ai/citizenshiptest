@@ -5,6 +5,7 @@ import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../config/iap_config.dart';
+import '../models/models.dart';
 import 'ad_service.dart';
 
 /// Pro access (RevenueCat entitlement "pro") plus LOCAL expiry handling for
@@ -25,14 +26,65 @@ class ProService {
 
   static final ValueNotifier<bool> proNotifier = ValueNotifier(false);
 
-  /// Questions a free user can practise and study.
-  static const int freeQuestionLimit = 20;
+  /// Owner monetization rule: free tier is 35% of the questions in EACH
+  /// section, capped at 100 open questions per section. A rewarded ad
+  /// unlocks 10 more questions (persisted in [bonusUnlocked]).
+  static const double freeFraction = 0.35;
+  static const int freeCapPerSection = 100;
+  static const int rewardedUnlockCount = 10;
+  static const String _kBonusKey = 'rewardedBonusQuestions';
 
-  /// Free users see the first [freeQuestionLimit] questions of a list.
-  static List<T> limitFree<T>(List<T> items) =>
-      isPro || items.length <= freeQuestionLimit
-      ? items
-      : items.take(freeQuestionLimit).toList();
+  /// Extra questions opened by rewarded ads (loaded in [init]).
+  static final ValueNotifier<int> bonusNotifier = ValueNotifier(0);
+  static int get bonusUnlocked => bonusNotifier.value;
+
+  /// Free count for one section of [total] questions.
+  static int freeCountFor(int total) {
+    if (total <= 0) return 0;
+    final byFraction = (total * freeFraction).floor();
+    final capped =
+        byFraction > freeCapPerSection ? freeCapPerSection : byFraction;
+    // A tiny section still opens at least 1 question.
+    return capped < 1 ? 1 : capped;
+  }
+
+  /// Free questions from [items]: first 35% (cap 100) of every section,
+  /// plus the next [bonusUnlocked] locked questions in list order.
+  /// Pro sees everything. Fail-closed: no entitlement, no extra access.
+  static List<Question> limitFree(List<Question> items) {
+    if (isPro) return items;
+    final totals = <String, int>{};
+    for (final q in items) {
+      totals[q.section] = (totals[q.section] ?? 0) + 1;
+    }
+    final seen = <String, int>{};
+    final open = <Question>[];
+    final locked = <Question>[];
+    for (final q in items) {
+      final index = seen[q.section] ?? 0;
+      seen[q.section] = index + 1;
+      if (index < freeCountFor(totals[q.section]!)) {
+        open.add(q);
+      } else {
+        locked.add(q);
+      }
+    }
+    if (bonusUnlocked > 0 && locked.isNotEmpty) {
+      open.addAll(locked.take(bonusUnlocked));
+    }
+    return open;
+  }
+
+  /// How many questions stay locked for a free user in [items].
+  static int lockedCount(List<Question> items) =>
+      isPro ? 0 : items.length - limitFree(items).length;
+
+  /// Grant the rewarded-ad unlock: +10 questions, persisted.
+  static Future<void> grantRewardedUnlock() async {
+    bonusNotifier.value += rewardedUnlockCount;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setInt(_kBonusKey, bonusNotifier.value);
+  }
 
   /// Configure RevenueCat. Safe to call with empty keys (purchases
   /// disabled): everything just reports "not pro".
@@ -40,6 +92,8 @@ class ProService {
     if (_initialized) return;
     _initialized = true;
     await _refreshLocalPassFlag();
+    final prefs = await SharedPreferences.getInstance();
+    bonusNotifier.value = prefs.getInt(_kBonusKey) ?? 0;
     final key = defaultTargetPlatform == TargetPlatform.iOS
         ? IAPConfig.rcIosKey
         : IAPConfig.rcAndroidKey;

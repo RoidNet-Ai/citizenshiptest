@@ -346,4 +346,7 @@ const stringsHi = <String, String>{
   'n400FiledBeforeSub': 'N-400, 20 अक्टूबर 2025 से पहले दाखिल',
   'n400FiledOnAfterSub': 'N-400, 20 अक्टूबर 2025 को/बाद में दाखिल',
   'privacyOptionsFailed': 'गोपनीयता विकल्प नहीं खुल सके।',
+  'freeOpenCount': '{1} में से {0} प्रश्न मुफ्त खुले हैं',
+  'rewardedUnlock10': 'वीडियो देखें, 10 और प्रश्न खोलें',
+  'rewardedUnlocked': 'हो गया। 10 और प्रश्न खुल गए।',
 };

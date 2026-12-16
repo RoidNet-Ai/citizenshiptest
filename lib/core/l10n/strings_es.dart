@@ -351,4 +351,7 @@ const stringsEs = <String, String>{
   'n400FiledBeforeSub': 'N-400 presentada antes del 20 oct 2025',
   'n400FiledOnAfterSub': 'N-400 presentada el/después del 20 oct 2025',
   'privacyOptionsFailed': 'No se pudieron abrir las opciones de privacidad.',
+  'freeOpenCount': '{0} de {1} preguntas están abiertas gratis',
+  'rewardedUnlock10': 'Mira un video y abre 10 preguntas más',
+  'rewardedUnlocked': 'Listo. Se abrieron 10 preguntas más.',
 };

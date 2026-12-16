@@ -326,4 +326,7 @@ const stringsKo = <String, String>{
   'n400FiledBeforeSub': '2025년 10월 20일 이전에 N-400 제출',
   'n400FiledOnAfterSub': '2025년 10월 20일 또는 그 이후에 N-400 제출',
   'privacyOptionsFailed': '개인정보 옵션을 열 수 없습니다.',
+  'freeOpenCount': '{1}문제 중 {0}문제가 무료로 열려 있습니다',
+  'rewardedUnlock10': '동영상을 보고 10문제를 더 여세요',
+  'rewardedUnlocked': '완료. 10문제가 더 열렸습니다.',
 };

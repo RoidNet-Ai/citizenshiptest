@@ -285,6 +285,10 @@ class S {
   static String get rewardedWatch => _v('rewardedWatch');
   static String get rewardedGoPro => _v('rewardedGoPro');
   static String get rewardedUnavailable => _v('rewardedUnavailable');
+  static String freeOpenCount(int open, int total) =>
+      _f('freeOpenCount', [open, total]);
+  static String get rewardedUnlock10 => _v('rewardedUnlock10');
+  static String get rewardedUnlocked => _v('rewardedUnlocked');
   static String get proLifetime => _v('proLifetime');
   static String get proYearly => _v('proYearly');
   static String get pass1Week => _v('pass1Week');

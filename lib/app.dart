@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'core/l10n/strings.dart';
 import 'core/store/app_store.dart';
 import 'core/theme/app_theme.dart';
+import 'core/widgets/banner_ad_widget.dart';
 import 'features/challenge/challenge_page.dart';
 import 'features/exam/exam_page.dart';
 import 'features/flashcards/flashcards_page.dart';
@@ -162,7 +163,16 @@ class _ShellState extends State<_Shell> {
       },
       child: Scaffold(
         body: shell,
-        bottomNavigationBar: NavigationBar(
+        // Banner fully visible ABOVE a slim bottom bar; it collapses to
+        // nothing while loading / on no-fill / for Pro (no blank frame).
+        bottomNavigationBar: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const BannerAdWidget(),
+            NavigationBar(
+              height: 60,
+              labelBehavior:
+                  NavigationDestinationLabelBehavior.alwaysShow,
           selectedIndex: shell.currentIndex,
           onDestinationSelected: (i) =>
               shell.goBranch(i, initialLocation: i == shell.currentIndex),
@@ -187,10 +197,12 @@ class _ShellState extends State<_Shell> {
               selectedIcon: const Icon(Icons.insights),
               label: S.navStats,
             ),
-            NavigationDestination(
-              icon: const Icon(Icons.settings_outlined),
-              selectedIcon: const Icon(Icons.settings),
-              label: S.navSettings,
+              NavigationDestination(
+                icon: const Icon(Icons.settings_outlined),
+                selectedIcon: const Icon(Icons.settings),
+                label: S.navSettings,
+              ),
+            ],
             ),
           ],
         ),

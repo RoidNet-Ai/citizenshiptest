@@ -344,4 +344,7 @@ const stringsAr = <String, String>{
   'n400FiledBeforeSub': 'طلب N-400 مقدم قبل 20 أكتوبر 2025',
   'n400FiledOnAfterSub': 'طلب N-400 مقدم في/بعد 20 أكتوبر 2025',
   'privacyOptionsFailed': 'تعذر فتح خيارات الخصوصية.',
+  'freeOpenCount': '{0} من {1} سؤال مفتوح مجانًا',
+  'rewardedUnlock10': 'شاهد فيديو وافتح 10 أسئلة إضافية',
+  'rewardedUnlocked': 'تم. فُتحت 10 أسئلة إضافية.',
 };

@@ -273,4 +273,7 @@ const stringsEn = <String, String>{
   'n400FiledBeforeSub': 'N-400 filed before Oct 20, 2025',
   'n400FiledOnAfterSub': 'N-400 filed on/after Oct 20, 2025',
   'privacyOptionsFailed': 'Couldn\'t open privacy options.',
+  'freeOpenCount': '{0} of {1} questions are open for free',
+  'rewardedUnlock10': 'Watch a video, open 10 more questions',
+  'rewardedUnlocked': 'Done. 10 more questions are open.',
 };

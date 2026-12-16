@@ -39,6 +39,8 @@ class PaywallPage extends ConsumerStatefulWidget {
 
 class _PaywallPageState extends ConsumerState<PaywallPage> {
   Offering? _offering;
+  Offering? _welcomeOffering;
+  bool _showingDiscount = false;
   bool _loading = true;
   bool _purchasing = false;
   String _selected = IAPConfig.proLifetime;
@@ -53,11 +55,43 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
     final offering = await ProService.offering(
       IAPConfig.offeringDefault,
     );
+    final welcome = await ProService.offering(
+      IAPConfig.offeringWelcome,
+    );
     if (!mounted) return;
     setState(() {
       _offering = offering;
+      _welcomeOffering = welcome;
       _loading = false;
     });
+  }
+
+  Package? get _discountPackage {
+    final offering = _welcomeOffering;
+    if (offering == null) return null;
+    for (final pkg in offering.availablePackages) {
+      final id = pkg.storeProduct.identifier;
+      if (id == IAPConfig.proLifetimeWelcome ||
+          id.startsWith('${IAPConfig.proLifetimeWelcome}:') ||
+          pkg.identifier == IAPConfig.proLifetimeWelcome) {
+        return pkg;
+      }
+    }
+    return null;
+  }
+
+  /// Owner rule: closing the first paywall immediately shows the real
+  /// discount offer; closing that goes back/home. When the store has no
+  /// discount product, close normally (never invent a price).
+  void _close() {
+    if (!_showingDiscount && _discountPackage != null) {
+      setState(() {
+        _showingDiscount = true;
+        _selected = IAPConfig.proLifetimeWelcome;
+      });
+      return;
+    }
+    Navigator.of(context).pop(false);
   }
 
   Package? _packageFor(String productId) {
@@ -74,11 +108,17 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
     return null;
   }
 
-  String _price(String productId) =>
-      _packageFor(productId)?.storeProduct.priceString ?? '...';
+  String _price(String productId) {
+    if (productId == IAPConfig.proLifetimeWelcome) {
+      return _discountPackage?.storeProduct.priceString ?? '...';
+    }
+    return _packageFor(productId)?.storeProduct.priceString ?? '...';
+  }
 
   Future<void> _buy() async {
-    final package = _packageFor(_selected);
+    final package = _showingDiscount
+        ? _discountPackage
+        : _packageFor(_selected);
     if (package == null) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(S.storeUnavailable)));
@@ -126,6 +166,14 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                           20, 0, 20, 16),
                       children: [
                         _header(theme),
+                        if (_showingDiscount) ...[
+                          const SizedBox(height: 8),
+                          Text(
+                            S.proWelcomeBody,
+                            textAlign: TextAlign.center,
+                            style: theme.textTheme.bodyLarge,
+                          ),
+                        ],
                         const SizedBox(height: 20),
                         _features(theme),
                         const SizedBox(height: 20),
@@ -133,6 +181,18 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                           const Padding(
                             padding: EdgeInsets.all(24),
                             child: Center(child: CircularProgressIndicator()),
+                          )
+                        else if (_showingDiscount)
+                          _productCard(
+                            productId: IAPConfig.proLifetimeWelcome,
+                            title: S.proLifetime,
+                            subtitle: S.payOnceKeepForever,
+                            badge: S.proWelcomeOff,
+                            struck: _packageFor(IAPConfig.proLifetime) ==
+                                    null
+                                ? null
+                                : _price(IAPConfig.proLifetime),
+                            highlight: true,
                           )
                         else
                           _defaultProducts(theme),
@@ -149,9 +209,7 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                   tooltip: S.notNow,
                   iconSize: 28,
                   icon: const Icon(Icons.close),
-                  onPressed: _purchasing
-                      ? null
-                      : () => Navigator.of(context).pop(false),
+                  onPressed: _purchasing ? null : _close,
                 ),
               ),
             ],
@@ -180,7 +238,7 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
         ),
         const SizedBox(height: 16),
         Text(
-          S.proHeadline,
+          _showingDiscount ? S.proWelcomeTitle : S.proHeadline,
           textAlign: TextAlign.center,
           style: theme.textTheme.headlineSmall
               ?.copyWith(fontWeight: FontWeight.w800),
@@ -368,7 +426,11 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
           SizedBox(
             width: double.infinity,
             child: FilledButton(
-              onPressed: _purchasing || _loading || _packageFor(_selected) == null
+              onPressed: _purchasing ||
+                      _loading ||
+                      (_showingDiscount
+                          ? _discountPackage == null
+                          : _packageFor(_selected) == null)
                   ? null
                   : _buy,
               style: FilledButton.styleFrom(

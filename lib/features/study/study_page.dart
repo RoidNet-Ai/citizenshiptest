@@ -7,8 +7,9 @@ import '../../core/services/pro_service.dart';
 import '../../core/services/tts_service.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
-import '../../core/widgets/banner_ad_widget.dart';
+import '../../core/widgets/native_ad_tile.dart';
 import '../../core/widgets/official_translation_block.dart';
+import '../../core/widgets/rewarded_unlock_card.dart';
 import '../../core/widgets/state_capital_chip.dart';
 
 class StudyPage extends ConsumerStatefulWidget {
@@ -31,7 +32,6 @@ class _StudyPageState extends ConsumerState<StudyPage> {
 
     return Scaffold(
       appBar: AppBar(title: Text(S.navStudy)),
-      bottomNavigationBar: const BannerAdWidget(),
       body: SafeArea(
         child: banksAsync.when(
           loading: () => const Center(child: CircularProgressIndicator()),
@@ -59,6 +59,14 @@ class _StudyPageState extends ConsumerState<StudyPage> {
 
             return Column(
               children: [
+                Padding(
+                  padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 0),
+                  child: RewardedUnlockCard(questions: base),
+                ),
+                const Padding(
+                  padding: EdgeInsetsDirectional.fromSTEB(16, 0, 16, 0),
+                  child: NativeAdTile(),
+                ),
                 Padding(
                   padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 0),
                   child: SearchBar(

@@ -352,4 +352,7 @@ const stringsTl = <String, String>{
   'n400FiledBeforeSub': 'N-400 na-file bago ang Oct 20, 2025',
   'n400FiledOnAfterSub': 'N-400 na-file noong/pagkatapos ng Oct 20, 2025',
   'privacyOptionsFailed': 'Hindi mabuksan ang mga privacy option.',
+  'freeOpenCount': '{0} sa {1} tanong ang bukas nang libre',
+  'rewardedUnlock10': 'Manood ng video, magbukas ng 10 pang tanong',
+  'rewardedUnlocked': 'Tapos na. Bukas na ang 10 pang tanong.',
 };
