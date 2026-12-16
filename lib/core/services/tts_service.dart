@@ -49,8 +49,9 @@ Map<String, String>? pickVoice(List<dynamic> voices, String gender) {
   }
   for (final v in en) {
     final name = (v['name'] ?? '').toLowerCase();
-    if (names.any(name.contains))
+    if (names.any(name.contains)) {
       return {'name': v['name']!, 'locale': v['locale']!};
+    }
   }
   // Android marks gender in ids like en-us-x-sfb#female_2-local.
   final neutral = en
