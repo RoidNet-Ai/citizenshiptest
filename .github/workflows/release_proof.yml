@@ -36,9 +36,10 @@ jobs:
       - name: Icon inside the APK
         run: |
           APK=build/app/outputs/flutter-apk/app-release.apk
-          unzip -l "$APK" | grep -E 'ic_launcher|mipmap' | head -20
-          unzip -p "$APK" 'res/*ic_launcher*' > /tmp/icon_in_apk.png 2>/dev/null || true
-          ls -la /tmp/icon_in_apk.png || echo "icon path differs; listing above is the evidence"
+          AAPT=$(ls $ANDROID_HOME/build-tools/*/aapt2 $ANDROID_HOME/build-tools/*/aapt 2>/dev/null | head -1)
+          echo "aapt=$AAPT"
+          $AAPT dump badging "$APK" | grep -E "package:|application-label:|application-icon|launchable" || true
+          unzip -l "$APK" | grep -E 'ic_launcher|mipmap|\.png' | head -20
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -55,7 +56,11 @@ jobs:
             adb shell pm clear com.roidnet.citizenshiptest || true
             adb shell input keyevent 3
             sleep 3
+            adb shell input swipe 700 2000 700 600 400
+            sleep 3
             python3 .github/scripts/tap.py shot 00_launcher
+            adb shell input keyevent 3
+            sleep 2
             adb shell monkey -p com.roidnet.citizenshiptest -c android.intent.category.LAUNCHER 1
             sleep 18
             adb shell pidof com.roidnet.citizenshiptest

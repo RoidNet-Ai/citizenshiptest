@@ -169,7 +169,10 @@ class _ShellState extends State<_Shell> {
           mainAxisSize: MainAxisSize.min,
           children: [
             const BannerAdWidget(),
-            NavigationBar(
+            MediaQuery.removePadding(
+              context: context,
+              removeBottom: true,
+              child: NavigationBar(
               height: 60,
               labelBehavior:
                   NavigationDestinationLabelBehavior.alwaysShow,
@@ -203,6 +206,7 @@ class _ShellState extends State<_Shell> {
                 label: S.navSettings,
               ),
             ],
+              ),
             ),
           ],
         ),

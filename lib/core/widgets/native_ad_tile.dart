@@ -90,7 +90,7 @@ class _NativeAdTileState extends State<NativeAdTile> {
     }
     return Card(
       clipBehavior: Clip.antiAlias,
-      child: SizedBox(height: 300, child: AdWidget(ad: _ad!)),
+      child: SizedBox(height: 260, child: AdWidget(ad: _ad!)),
     );
   }
 }

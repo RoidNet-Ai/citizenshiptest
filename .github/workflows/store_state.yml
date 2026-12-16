@@ -1,0 +1,48 @@
+name: Store state (read only)
+
+# Read-only: Play tracks/products via the Play service account secret and
+# RevenueCat projects/offerings via the org dev key when available.
+# Prints ids, states and prices only; never secret values.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  state:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Play tracks and products
+        env:
+          PLAY_SA_JSON: ${{ secrets.FIREBASE_SA_JSON }}
+        run: |
+          printf '%s' "$PLAY_SA_JSON" > /tmp/play-sa.json
+          gcloud auth activate-service-account --key-file=/tmp/play-sa.json >/dev/null 2>&1
+          T=$(gcloud auth print-access-token --scopes=https://www.googleapis.com/auth/androidpublisher)
+          B=https://androidpublisher.googleapis.com/androidpublisher/v3/applications/com.roidnet.citizenshiptest
+          E=$(curl -s -X POST -H "Authorization: Bearer $T" -H 'Content-Length: 0' "$B/edits" | jq -r .id)
+          echo "edit=$E"
+          for track in production internal; do
+            echo "== $track"
+            curl -s -H "Authorization: Bearer $T" "$B/edits/$E/tracks/$track" | jq -c '{track, releases: [.releases[]? | {name, status, versionCodes}]}'
+          done
+          curl -s -X DELETE -H "Authorization: Bearer $T" "$B/edits/$E" >/dev/null
+          echo "== one-time products"
+          curl -s -H "Authorization: Bearer $T" "$B/oneTimeProducts?pageSize=100" | jq -c '[.oneTimeProducts[]? | {productId, purchaseOptions: [.purchaseOptions[]? | {purchaseOptionId, state, price: .regionalPricingAndAvailabilityConfigs[0].price}]}]'
+          echo "== subscriptions"
+          curl -s -H "Authorization: Bearer $T" "$B/subscriptions?pageSize=100" | jq -c '[.subscriptions[]? | {productId, basePlans: [.basePlans[]? | {basePlanId, state}]}]'
+          rm -f /tmp/play-sa.json
+      - name: RevenueCat project and offerings
+        env:
+          RC_DEV_KEY: ${{ secrets.REVENUECAT_DEV_KEY }}
+        run: |
+          if [ -z "$RC_DEV_KEY" ]; then echo "REVENUECAT_DEV_KEY not available to this repo"; exit 0; fi
+          curl -s -H "Authorization: Bearer $RC_DEV_KEY" "https://api.revenuecat.com/v2/projects?limit=100" > /tmp/rc.json
+          jq -r '.items[]? | select(.name | ascii_downcase | contains("citizen")) | "\(.id) \(.name)"' /tmp/rc.json
+          PID=$(jq -r '.items[]? | select(.name | ascii_downcase | contains("citizen")) | .id' /tmp/rc.json | head -1)
+          if [ -n "$PID" ]; then
+            echo "== offerings $PID"
+            curl -s -H "Authorization: Bearer $RC_DEV_KEY" "https://api.revenuecat.com/v2/projects/$PID/offerings?limit=100" | jq -c '[.items[]? | {id, lookup_key, is_current}]'
+            echo "== products $PID"
+            curl -s -H "Authorization: Bearer $RC_DEV_KEY" "https://api.revenuecat.com/v2/projects/$PID/products?limit=100" | jq -c '[.items[]? | {id, store_identifier, type}]'
+          fi
