@@ -30,7 +30,7 @@ jobs:
           flutter test --exclude-tags screenshots
       - name: Build release APK (x86_64 for emulator)
         run: >-
-          flutter build apk --release --target-platform android-x64 --no-pub
+          flutter pub get && flutter build apk --release --target-platform android-x64
           --dart-define=RC_ANDROID_KEY=${{ secrets.RC_ANDROID_KEY }}
           --dart-define=RC_IOS_KEY=${{ secrets.RC_IOS_KEY }}
       - name: Icon inside the APK
