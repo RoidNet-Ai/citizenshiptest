@@ -124,7 +124,7 @@ jobs:
         # RevenueCat public SDK keys come from repo secrets (set by the repo
         # owner); empty secrets build fine with purchases disabled.
         run: >
-          flutter build appbundle --release --no-pub
+          flutter build appbundle --release
           --dart-define=RC_ANDROID_KEY=${{ secrets.RC_ANDROID_KEY }}
           --dart-define=RC_IOS_KEY=${{ secrets.RC_IOS_KEY }}
 
@@ -133,7 +133,7 @@ jobs:
       - name: Build Release APK
         if: ${{ github.event.inputs.build_type == 'apk' || github.event.inputs.build_type == 'both' }}
         run: >
-          flutter build apk --release --target-platform android-arm64 --no-pub
+          flutter build apk --release --target-platform android-arm64
           --dart-define=RC_ANDROID_KEY=${{ secrets.RC_ANDROID_KEY }}
           --dart-define=RC_IOS_KEY=${{ secrets.RC_IOS_KEY }}
 
