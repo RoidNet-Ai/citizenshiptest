@@ -49,71 +49,43 @@ class AdConfig {
   static const String _nativeIosRelease =
       'ca-app-pub-1953373847953177/7387200573';
 
-  // ── Google official test unit IDs (debug/profile) ──
-  static const String _bannerAndroidDebug =
-      'ca-app-pub-3940256099942544/6300978111';
-  static const String _interstitialAndroidDebug =
-      'ca-app-pub-3940256099942544/1033173712';
-  static const String _rewardedAndroidDebug =
-      'ca-app-pub-3940256099942544/5224354917';
-  static const String _appOpenAndroidDebug =
-      'ca-app-pub-3940256099942544/9257395921';
-
-  static const String _bannerIosDebug =
-      'ca-app-pub-3940256099942544/2934735716';
-  static const String _interstitialIosDebug =
-      'ca-app-pub-3940256099942544/4411468910';
-  static const String _rewardedIosDebug =
-      'ca-app-pub-3940256099942544/1712485313';
-  static const String _appOpenIosDebug =
-      'ca-app-pub-3940256099942544/5575463023';
-  static const String _nativeAndroidDebug =
-      'ca-app-pub-3940256099942544/2247696110';
-  static const String _nativeIosDebug =
-      'ca-app-pub-3940256099942544/3986624511';
-
   static String get bannerAdUnitId => kReleaseMode
       ? (defaultTargetPlatform == TargetPlatform.iOS
           ? _bannerIosRelease
           : _bannerAndroidRelease)
-      : (defaultTargetPlatform == TargetPlatform.iOS
-          ? _bannerIosDebug
-          : _bannerAndroidDebug);
+      : (defaultTargetPlatform == _bannerIosDebug);
 
   static String get interstitialAdUnitId => kReleaseMode
       ? (defaultTargetPlatform == TargetPlatform.iOS
           ? _interstitialIosRelease
           : _interstitialAndroidRelease)
-      : (defaultTargetPlatform == TargetPlatform.iOS
-          ? _interstitialIosDebug
-          : _interstitialAndroidDebug);
+      : (defaultTargetPlatform == _interstitialIosDebug);
 
   static String get rewardedAdUnitId => kReleaseMode
       ? (defaultTargetPlatform == TargetPlatform.iOS
           ? _rewardedIosRelease
           : _rewardedAndroidRelease)
-      : (defaultTargetPlatform == TargetPlatform.iOS
-          ? _rewardedIosDebug
-          : _rewardedAndroidDebug);
+      : (defaultTargetPlatform == _rewardedIosDebug);
 
   static String get appOpenAdUnitId => kReleaseMode
       ? (defaultTargetPlatform == TargetPlatform.iOS
           ? _appOpenIosRelease
           : _appOpenAndroidRelease)
-      : (defaultTargetPlatform == TargetPlatform.iOS
-          ? _appOpenIosDebug
-          : _appOpenAndroidDebug);
+      : (defaultTargetPlatform == _appOpenIosDebug);
 
   static String get nativeAdUnitId => kReleaseMode
       ? (defaultTargetPlatform == TargetPlatform.iOS
           ? _nativeIosRelease
           : _nativeAndroidRelease)
-      : (defaultTargetPlatform == TargetPlatform.iOS
-          ? _nativeIosDebug
-          : _nativeAndroidDebug);
+      : (defaultTargetPlatform == _nativeIosDebug);
 
   // ── Age targeting / content rating ──
   static const bool tagForChildDirectedTreatment = false;
   static const String maxAdContentRating = 'G';
+
+  /// True only when a real unit id is configured for this build.
+  /// No test id is ever used as a fallback: without a real unit the app
+  /// shows no ads at all.
+  static bool get isConfigured => bannerUnitId.isNotEmpty;
 }
 

@@ -63,7 +63,7 @@ android {
     buildTypes {
         debug {
             // Google official AdMob test app ID - never real impressions in dev.
-            manifestPlaceholders["admobApplicationId"] = "ca-app-pub-3940256099942544~3347511713"
+            manifestPlaceholders["admobApplicationId"] = ""
         }
         // No `profile {}` block: AGP 9's new DSL removed that build type.
         // Profile builds inherit the release placeholder below.

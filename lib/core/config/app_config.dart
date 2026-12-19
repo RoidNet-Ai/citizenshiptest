@@ -1,3 +1,5 @@
+import 'ad_config.dart';
+
 /// Unified app configuration. All app-specific metadata and external links
 /// live here; nothing is hardcoded elsewhere (RoidNet standards).
 class AppConfig {
@@ -18,7 +20,7 @@ class AppConfig {
   // in debug/profile. All 5 formats: banner above the bottom bar, native
   // in lists, interstitial at natural breaks, app-open on resume,
   // rewarded (+10 questions / +1 mock) visible before the free limit.
-  static const bool adsEnabled = true;
+  static bool get adsEnabled => AdConfig.isConfigured;
   static const bool iapEnabled = true;
 
   static String get privacyPolicyUrl =>

@@ -66,7 +66,7 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
     final banner = BannerAd(
       adUnitId: AdConfig.bannerAdUnitId,
       size: size,
-      request: const AdRequest(),
+      request: const AdRequest(nonPersonalizedAds: true),
       listener: BannerAdListener(
         onAdLoaded: (ad) {
           // Pro may have turned on while the ad was loading.

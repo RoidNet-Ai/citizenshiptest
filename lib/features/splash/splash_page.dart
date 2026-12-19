@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:io' show Platform;
 
-import 'package:app_tracking_transparency/app_tracking_transparency.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -36,14 +35,6 @@ class _SplashPageState extends ConsumerState<SplashPage> {
   /// non-personalized ads automatically - no personalized-ads request can
   /// be made without ATT authorization.
   Future<void> _initAdsAfterAtt() async {
-    if (!kIsWeb && Platform.isIOS) {
-      try {
-        await Future.delayed(const Duration(milliseconds: 1200));
-        await AppTrackingTransparency.requestTrackingAuthorization();
-      } catch (_) {
-        // ATT unavailable (older iOS): proceed without tracking.
-      }
-    }
     try {
       await AdService.init();
       await AdService.showAppOpenAd();
