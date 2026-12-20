@@ -1,7 +1,5 @@
 import 'dart:async';
-import 'dart:io' show Platform;
 
-import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -29,12 +27,9 @@ class _SplashPageState extends ConsumerState<SplashPage> {
     _boot();
   }
 
-  /// Apple App Tracking Transparency: ask FIRST, while the app is active
-  /// (1.2s delay per review guidance), and only then touch the ads SDK.
-  /// When the user declines, AdMob cannot read the IDFA and serves
-  /// non-personalized ads automatically - no personalized-ads request can
-  /// be made without ATT authorization.
-  Future<void> _initAdsAfterAtt() async {
+  /// Ads are best-effort and start alongside content loading. UMP consent runs
+  /// inside AdService.init; nothing here blocks the boot if the SDK is absent.
+  Future<void> _startAds() async {
     try {
       await AdService.init();
       await AdService.showAppOpenAd();
@@ -46,8 +41,7 @@ class _SplashPageState extends ConsumerState<SplashPage> {
   Future<void> _boot() async {
     final started = DateTime.now();
     if (AppConfig.adsEnabled) {
-      // Runs alongside content loading; ATT strictly precedes ads init.
-      unawaited(_initAdsAfterAtt());
+      unawaited(_startAds());
     }
     try {
       await ref.read(banksProvider.future);

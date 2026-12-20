@@ -2,11 +2,12 @@ import 'package:flutter/foundation.dart';
 
 /// AdMob configuration.
 ///
-/// Release builds use the real ad unit IDs from the AdMob console.
-/// Debug/profile builds always use Google's official test IDs so no real
-/// impressions are ever generated during development.
+/// Release builds use the real ad unit IDs from the AdMob console (his
+/// account, publisher ca-app-pub-1953373847953177). Debug and profile builds
+/// serve nothing: no real impression is generated during development, and no
+/// Google test unit is used as a fallback in any build path.
 ///
-/// All five formats are wired: banner, native (own MediaView factory),
+/// Five formats are wired: banner, native (own MediaView factory),
 /// interstitial, rewarded and app open.
 class AdConfig {
   // ── Real AdMob app IDs (release only) ──
@@ -49,43 +50,35 @@ class AdConfig {
   static const String _nativeIosRelease =
       'ca-app-pub-1953373847953177/7387200573';
 
-  static String get bannerAdUnitId => kReleaseMode
-      ? (defaultTargetPlatform == TargetPlatform.iOS
-          ? _bannerIosRelease
-          : _bannerAndroidRelease)
-      : (defaultTargetPlatform == _bannerIosDebug);
+  /// A unit id is served only by a release build. Every other build gets an
+  /// empty id, which switches the format off: a real unit id is never used in
+  /// development and no Google test unit stands in for a missing one.
+  static String _releaseUnit(String ios, String android) => !kReleaseMode
+      ? ''
+      : (defaultTargetPlatform == TargetPlatform.iOS ? ios : android);
 
-  static String get interstitialAdUnitId => kReleaseMode
-      ? (defaultTargetPlatform == TargetPlatform.iOS
-          ? _interstitialIosRelease
-          : _interstitialAndroidRelease)
-      : (defaultTargetPlatform == _interstitialIosDebug);
+  static String get bannerAdUnitId =>
+      _releaseUnit(_bannerIosRelease, _bannerAndroidRelease);
 
-  static String get rewardedAdUnitId => kReleaseMode
-      ? (defaultTargetPlatform == TargetPlatform.iOS
-          ? _rewardedIosRelease
-          : _rewardedAndroidRelease)
-      : (defaultTargetPlatform == _rewardedIosDebug);
+  static String get interstitialAdUnitId =>
+      _releaseUnit(_interstitialIosRelease, _interstitialAndroidRelease);
 
-  static String get appOpenAdUnitId => kReleaseMode
-      ? (defaultTargetPlatform == TargetPlatform.iOS
-          ? _appOpenIosRelease
-          : _appOpenAndroidRelease)
-      : (defaultTargetPlatform == _appOpenIosDebug);
+  static String get rewardedAdUnitId =>
+      _releaseUnit(_rewardedIosRelease, _rewardedAndroidRelease);
 
-  static String get nativeAdUnitId => kReleaseMode
-      ? (defaultTargetPlatform == TargetPlatform.iOS
-          ? _nativeIosRelease
-          : _nativeAndroidRelease)
-      : (defaultTargetPlatform == _nativeIosDebug);
+  static String get appOpenAdUnitId =>
+      _releaseUnit(_appOpenIosRelease, _appOpenAndroidRelease);
+
+  static String get nativeAdUnitId =>
+      _releaseUnit(_nativeIosRelease, _nativeAndroidRelease);
 
   // ── Age targeting / content rating ──
   static const bool tagForChildDirectedTreatment = false;
   static const String maxAdContentRating = 'G';
 
-  /// True only when a real unit id is configured for this build.
-  /// No test id is ever used as a fallback: without a real unit the app
-  /// shows no ads at all.
-  static bool get isConfigured => _bannerAndroidRelease.isNotEmpty || _bannerIosRelease.isNotEmpty;
+  /// True only when this build has a real banner unit id to serve with.
+  /// No test id is ever used as a fallback: a build without a real unit id
+  /// runs with advertising switched off.
+  static bool get isConfigured => bannerAdUnitId.isNotEmpty;
 }
 
