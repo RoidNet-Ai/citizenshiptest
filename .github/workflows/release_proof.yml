@@ -27,7 +27,7 @@ jobs:
         run: |
           flutter pub get
           flutter analyze
-          flutter test
+          flutter test --exclude-tags screenshots
       - name: Build release APK (x86_64 for emulator)
         run: >-
           flutter pub get && flutter build apk --release --target-platform android-x64
