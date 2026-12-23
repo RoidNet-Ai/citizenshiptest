@@ -258,7 +258,7 @@ class StatsPage extends ConsumerWidget {
                           style: const TextStyle(fontWeight: FontWeight.w700),
                         ),
                         subtitle: Text(
-                          '${DateFormat.yMMMd().add_jm().format(r.date)} · ${r.version}${r.mode6520 ? ' · 65/20' : ''}',
+                          '${DateFormat.yMMMd('en').add_jm().format(r.date)} · ${r.version}${r.mode6520 ? ' · 65/20' : ''}',
                         ),
                       ),
                     ),
