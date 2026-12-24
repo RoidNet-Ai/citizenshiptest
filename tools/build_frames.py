@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build Play Store marketing frames (1080x1920) + feature graphic (1024x500)
-from the high-res app screenshots in /tmp/storeshots (1170x2532).
+from the 3x app screenshots in test/captures (1170x2532).
 
 Design language: dark navy premium (matches the top competitor), eyebrow caps,
 huge benefit-led headline (max ~5 words), one idea per frame, phone mockup
@@ -17,10 +17,15 @@ WHITE = (245, 248, 252)
 SUB = (176, 190, 214)
 BEZEL = (22, 30, 48)
 
-INTER_DIR = '/tmp/interx/extras/ttf'
-INTER_VAR = '/tmp/interx/InterVariable.ttf'
-AR_DIR = '/usr/share/fonts/truetype/noto'
-SHOTS = '/tmp/storeshots'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Everything below lives in the repo: the Inter and Noto faces were vendored on
+# 2026-12-24, and test/captures is where this repo's own screenshot test writes
+# its 3x captures. Before that the compositor read /tmp/interx and
+# /tmp/storeshots, so the frames could only be rebuilt on one machine.
+INTER_DIR = os.path.join(ROOT, 'assets', 'fonts', 'inter')
+INTER_VAR = os.path.join(INTER_DIR, 'InterVariable.ttf')
+AR_DIR = os.path.join(ROOT, 'assets', 'fonts', 'noto_arabic')
+SHOTS = os.path.join(ROOT, 'test', 'captures')
 OUT_EN = 'store/frames/v2/en'
 OUT_AR = 'store/frames/v2/ar'
 

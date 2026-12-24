@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build store assets v3 from the high-res app screenshots in /tmp/storeshots.
+"""Build store assets v3 from the 3x app screenshots in test/captures.
 
 Outputs:
   store/frames/v3/play/en|ar   8 Google Play phone screenshots (1080x1920)
@@ -25,10 +25,15 @@ WHITE = (245, 248, 252)
 SUB = (176, 190, 214)
 BEZEL = (22, 30, 48)
 
-INTER_DIR = '/tmp/interx/extras/ttf'
-INTER_VAR = '/tmp/interx/InterVariable.ttf'
-AR_DIR = '/usr/share/fonts/truetype/noto'
-SHOTS = '/tmp/storeshots'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Everything below lives in the repo: the Inter and Noto faces were vendored on
+# 2026-12-24, and test/captures is where this repo's own screenshot test writes
+# its 3x captures. Before that the compositor read /tmp/interx and
+# /tmp/storeshots, so the frames could only be rebuilt on one machine.
+INTER_DIR = os.path.join(ROOT, 'assets', 'fonts', 'inter')
+INTER_VAR = os.path.join(INTER_DIR, 'InterVariable.ttf')
+AR_DIR = os.path.join(ROOT, 'assets', 'fonts', 'noto_arabic')
+SHOTS = os.path.join(ROOT, 'test', 'captures')
 OUT = 'store/frames/v3'
 
 PLAY_W, PLAY_H = 1080, 1920
@@ -104,7 +109,7 @@ def draw_rtl_mixed(draw, cx, y, logical_text, ar_font, latin_font, fill,
         x_right -= w
 
 
-HI_DIR = '/usr/share/fonts/truetype/noto'
+HI_DIR = os.path.join(ROOT, 'assets', 'fonts', 'noto_hi')
 ZH_DIR = 'test/fonts'
 
 

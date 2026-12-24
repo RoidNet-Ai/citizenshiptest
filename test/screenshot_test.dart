@@ -183,11 +183,12 @@ Future<void> _settle(WidgetTester tester) async {
   await tester.pump();
 }
 
-/// Capture the first RepaintBoundary at 3x and write it to /tmp/storeshots
-/// for the marketing-frame pipeline (goldens stay at logical size for
-/// regression).
+/// Capture the first RepaintBoundary at 3x and write it to test/captures for
+/// the marketing-frame pipeline (goldens stay at logical size for regression).
+/// It used to write to /tmp/storeshots, which meant the pipeline could only be
+/// run on the machine that had just produced them.
 Future<void> _saveShot(WidgetTester tester, String name) async {
-  final dir = Directory('/tmp/storeshots')..createSync(recursive: true);
+  final dir = Directory('test/captures')..createSync(recursive: true);
   if (name.contains('/')) {
     Directory('${dir.path}/${name.substring(0, name.lastIndexOf('/'))}')
         .createSync(recursive: true);
