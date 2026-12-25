@@ -6,6 +6,7 @@ import '../../core/l10n/strings.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
 import '../paywall/paywall_page.dart';
+import '../../core/clock.dart';
 
 class OnboardingPage extends ConsumerStatefulWidget {
   const OnboardingPage({super.key});
@@ -370,7 +371,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
               _interviewDate.isEmpty ? S.interviewDateTitle : _interviewDate,
             ),
             onPressed: () async {
-              final now = DateTime.now();
+              final now = AppClock.now();
               final picked = await showDatePicker(
                 context: context,
                 initialDate: now.add(const Duration(days: 60)),

@@ -12,6 +12,7 @@ import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/config/random_factory.dart';
 import '../../core/widgets/official_translation_block.dart';
+import '../../core/clock.dart';
 
 class PracticePage extends ConsumerStatefulWidget {
   const PracticePage({super.key});
@@ -46,7 +47,7 @@ class _PracticePageState extends ConsumerState<PracticePage> {
           lastSeenMs: app.lastSeenAt[k] ?? 0,
         );
       },
-      now: DateTime.now(),
+      now: AppClock.now(),
       random: randomFactory(),
     );
     _session = ordered.take(sessionLength).toList();
