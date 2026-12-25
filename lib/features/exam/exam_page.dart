@@ -19,6 +19,7 @@ import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/official_translation_block.dart';
 import '../paywall/paywall_page.dart';
+import '../../core/clock.dart';
 
 /// Official-rules exam simulation. The real test is oral: the question is
 /// read, the applicant answers out loud, then marks their own result here.
@@ -214,7 +215,7 @@ class _ExamPageState extends ConsumerState<ExamPage> {
           .read(appProvider.notifier)
           .addExamResult(
             ExamResult(
-              date: DateTime.now(),
+              date: AppClock.now(),
               version: bank.version,
               asked: _index + 1,
               correct: _correct,

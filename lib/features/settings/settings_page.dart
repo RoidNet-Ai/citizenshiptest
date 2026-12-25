@@ -17,6 +17,7 @@ import '../../core/theme/app_theme.dart';
 import '../paywall/paywall_page.dart';
 
 import '../../core/widgets/roidnet_settings_section.dart';
+import '../../core/clock.dart';
 class SettingsPage extends ConsumerWidget {
   const SettingsPage({super.key});
 
@@ -227,7 +228,7 @@ class SettingsPage extends ConsumerWidget {
                             onPressed: () => store.setInterviewDate(''),
                           ),
                     onTap: () async {
-                      final now = DateTime.now();
+                      final now = AppClock.now();
                       final picked = await showDatePicker(
                         context: context,
                         initialDate: app.interviewDate.isEmpty

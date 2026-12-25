@@ -13,6 +13,7 @@ import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/native_ad_tile.dart';
 import '../../core/widgets/rewarded_unlock_card.dart';
+import '../../core/clock.dart';
 
 class HomePage extends ConsumerStatefulWidget {
   const HomePage({super.key});
@@ -54,7 +55,7 @@ class _HomePageState extends ConsumerState<HomePage> {
             return ListView(
               padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 24),
               children: [
-                if (daysUntil(app.interviewDate, DateTime.now())
+                if (daysUntil(app.interviewDate, AppClock.now())
                     case final days? when days >= 0) ...[
                   _CountdownHero(days: days),
                   const SizedBox(height: 12),

@@ -12,6 +12,7 @@ import '../../core/services/tts_service.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
 import '../paywall/paywall_page.dart';
+import '../../core/clock.dart';
 
 /// Spoken mock interview: the closest practice to the real thing. The app
 /// asks each question out loud, the user answers with their voice, then
@@ -195,7 +196,7 @@ class _SpokenInterviewPageState extends ConsumerState<SpokenInterviewPage> {
           .read(appProvider.notifier)
           .addExamResult(
             ExamResult(
-              date: DateTime.now(),
+              date: AppClock.now(),
               version: bank.version,
               asked: _index + 1,
               correct: _correct,
