@@ -7,6 +7,7 @@ import '../../core/l10n/strings.dart';
 import '../../core/models/models.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/format.dart';
 
 /// The [limit] questions with the most wrong answers (ties: fewer correct,
 /// then question number), for the 'hardest questions' stats section.
@@ -258,7 +259,7 @@ class StatsPage extends ConsumerWidget {
                           style: const TextStyle(fontWeight: FontWeight.w700),
                         ),
                         subtitle: Text(
-                          '${DateFormat.yMMMd('en').add_jm().format(r.date)} · ${r.version}${r.mode6520 ? ' · 65/20' : ''}',
+                          '${formatSkeletonWithTime(r.date, 'en', 'yMMMd', 'jm')} · ${r.version}${r.mode6520 ? ' · 65/20' : ''}',
                         ),
                       ),
                     ),
