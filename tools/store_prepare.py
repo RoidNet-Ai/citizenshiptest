@@ -26,7 +26,7 @@ EXPECTED = {
     "premium_onetime": "9.99",
 }
 # repo locale -> ASC locale
-LOC = {"ar": "ar-SA", "en": "en-US", "es": "es-MX", "hi": "hi",
+LOC = {"ar": "ar-SA", "en": "en-GB", "es": "es-MX", "hi": "hi",
        "vi": "vi", "zh": "zh-Hans"}
 
 def sha(s):
@@ -174,9 +174,18 @@ def apple_probe(asc):
     print("TERRITORIES total=", len(terr), "available=", len(avail),
           "USA=", any(t["id"].endswith("USA") or "USA" in t["id"] for t in avail),
           "ids_sample=", [t["id"] for t in terr[:3]])
+    def tcode(tid):
+        try:
+            pad = "=" * (-len(tid) % 4)
+            return json.loads(base64.urlsafe_b64decode(tid + pad)).get("t")
+        except Exception:
+            return tid
+    unavail = [tcode(t["id"]) for t in terr if not t["attributes"].get("available")]
+    print("TERRITORIES_UNAVAILABLE", unavail)
     for code in ("USA", "TUR", "CHN"):
-        row = [t for t in terr if code in t["id"]]
-        print("TERRITORY", code, [(t["id"], t["attributes"].get("available")) for t in row])
+        row = [(tcode(t["id"]), t["attributes"].get("available")) for t in terr
+               if tcode(t["id"]) == code]
+        print("TERRITORY", code, row)
 
     # products
     iaps = asc.getall(f"/v1/apps/{APP}/inAppPurchasesV2", **{"limit": 50})
@@ -479,9 +488,7 @@ def rc_probe():
                 if rp.status_code < 300:
                     for pk in rp.json().get("items", []):
                         print("RC_PACKAGE", it.get("lookup_key"), pk.get("lookup_key"),
-                              [(x.get("id"), x.get("store_identifier"))
-                               for x in (pk.get("products") or {}).get("items", [])]
-                              if isinstance(pk.get("products"), dict) else pk.get("products"))
+                              json.dumps(pk)[:600])
 
 if __name__ == "__main__":
     print("MODE", MODE, "bundle/package", BUNDLE)
