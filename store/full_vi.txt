@@ -57,3 +57,5 @@ Xem bạn đã thuộc bao nhiêu câu, độ chính xác và chuỗi ngày họ
 Ứng dụng này không liên kết với USCIS hay bất kỳ cơ quan chính phủ nào. Câu hỏi và câu trả lời là tài liệu học chính thức của USCIS, thuộc thông tin công khai. Một số câu trả lời thay đổi sau bầu cử hoặc bổ nhiệm: hãy luôn xác nhận trong buổi phỏng vấn của bạn.
 
 Hỗ trợ và thắc mắc: info@roidnet.com
+Terms of Use: https://roidnet.com/links/app-terms.html
+Privacy Policy: https://roidnet.com/links/app-privacy.html

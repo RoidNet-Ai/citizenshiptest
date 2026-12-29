@@ -1,9 +1,6 @@
-Our First Release
+What is new
 
-- All 128 official 2025 USCIS civics questions and the complete 2008 bank, with an explanation for every answer
-- Mock exam with the real 2025 and 2008 rules, plus a full exam history
-- Spoken interview practice and hands-free listen mode
-- Reading and writing test practice from the official USCIS vocabulary
-- 102 N-400 interview questions with officer-intent notes
-- Current officials with sources, daily study plan and reminders
-- If you enjoy the app, a rating on the App Store helps us keep improving.
+- Simple Arabic explanation for every question, with memory tips
+- Personal study plan built from your interview date
+- 60 reading and 60 writing practice sentences
+- A clear 4-step path on the home screen: learn, speak, read and write, plan

@@ -22,6 +22,8 @@ Preparing for the US citizenship test? This citizenship test prep app gives you 
 ✅ Real citizenship exam rules: 20 questions asked, 12 correct to pass, early stop
 ✅ Special 65/20 mode for senior applicants (20 starred questions)
 ✅ Mock exam, civics test practice quizzes, flashcards and read-aloud audio
+✅ Simple Arabic explanation for every question, written for Arabic speakers
+✅ Spoken mock interview, 60 reading + 60 writing sentences, personal plan to your interview date
 
 📚 Every official citizenship test question
 

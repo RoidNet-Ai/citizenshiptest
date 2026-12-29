@@ -11,6 +11,7 @@ import '../../core/config/random_factory.dart';
 import '../../core/services/app_update_service.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/explanation_block.dart';
 import '../../core/widgets/native_ad_tile.dart';
 import '../../core/widgets/rewarded_unlock_card.dart';
 import '../../core/clock.dart';
@@ -61,6 +62,8 @@ class _HomePageState extends ConsumerState<HomePage> {
                   const SizedBox(height: 12),
                 ],
                 _readinessCard(theme, mastered, pool.length, pct, bank),
+                const SizedBox(height: 12),
+                _journeyCard(context, theme),
                 const SizedBox(height: 12),
                 RewardedUnlockCard(questions: bank.questions),
                 const NativeAdTile(),
@@ -240,6 +243,92 @@ class _HomePageState extends ConsumerState<HomePage> {
                 ],
               ),
             ),
+          ],
+        ),
+      ),
+    );
+  }
+
+
+  /// The interview path: the four steps that make this app different from
+  /// a plain question list, in order, one tap each. Learn every answer
+  /// with a simple Arabic explanation, speak it in a mock interview,
+  /// practice reading and writing, and follow a plan to the real date.
+  Widget _journeyCard(BuildContext context, ThemeData theme) {
+    final steps = <(IconData, String, String)>[
+      (Icons.lightbulb_outline, S.journeyLearn, '/study'),
+      (Icons.mic_outlined, S.journeySpeak, '/interview'),
+      (Icons.edit_note_outlined, S.journeyReadWrite, '/reading'),
+      (Icons.route_outlined, S.journeyPlan, '/plan'),
+    ];
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                const Icon(Icons.star, color: AppColors.star, size: 22),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    S.journeyTitle,
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.seedOf(context),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            for (var i = 0; i < steps.length; i++) ...[
+              InkWell(
+                borderRadius: BorderRadius.circular(14),
+                onTap: () => steps[i].$3 == '/study'
+                    ? context.go('/study')
+                    : context.push(steps[i].$3),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 12,
+                  ),
+                  decoration: BoxDecoration(
+                    color: AppColors.star.withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Row(
+                    children: [
+                      CircleAvatar(
+                        radius: 18,
+                        backgroundColor: AppColors.navy,
+                        child: Text(
+                          '${i + 1}',
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Icon(steps[i].$1, color: AppColors.accentOf(context)),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          steps[i].$2,
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                      const Icon(Icons.chevron_right),
+                    ],
+                  ),
+                ),
+              ),
+              if (i < steps.length - 1) const SizedBox(height: 8),
+            ],
           ],
         ),
       ),
@@ -626,6 +715,8 @@ class _DailyQuestionCardState extends ConsumerState<_DailyQuestionCard> {
                     ],
                   ),
                 ),
+              const SizedBox(height: 10),
+              ExplanationBlock(question: q),
               if (_graded)
                 Padding(
                   padding: const EdgeInsets.only(top: 6),

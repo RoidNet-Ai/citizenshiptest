@@ -12,6 +12,7 @@ class Question {
     required this.subsection,
     required this.variable,
     this.explanation = '',
+    this.explanationAr = '',
   });
 
   final int n;
@@ -22,6 +23,7 @@ class Question {
   final String subsection;
   final bool variable; // answers change with elections/appointments/state
   final String explanation; // why this is the answer, in plain English
+  final String explanationAr; // original simple Arabic explanation, every question
 
   /// Original practice questions bundled in assets/data/supplemental.json
   /// carry n >= 1000 so they never collide with official USCIS numbering.
@@ -38,6 +40,7 @@ class Question {
     subsection: j['subsection'] as String,
     variable: j['variable'] as bool,
     explanation: (j['explanation'] as String?) ?? '',
+    explanationAr: (j['explanationAr'] as String?) ?? '',
   );
 }
 

@@ -45,3 +45,23 @@ Sources checked 2026-12-17 (store listings / comparison pages):
   RevenueCat and shown from the store offering only (no hard-coded price
   in the app). Discount (welcome) lifetime is shown on first paywall
   close with its real store price.
+
+## Update 2026-12-29 (Apple 4.3(a) differentiation, 1.1.0)
+Apple rejected 1.0 (3) as similar to other civics apps. Gaps rivals still
+leave, and what 1.1.0 adds with evidence in code:
+- Explanations only in English (or none): now an original simple Arabic
+  explanation with memory tips for all 260 questions, visible in Study,
+  Practice, Flashcards, Daily Question and exam review
+  (assets/data/*.json explanationAr, lib/core/widgets/explanation_block.dart,
+  bank_test counts 260).
+- Mock interview freezing / speech checker marking right answers wrong:
+  offline bundled content, tolerant answer matching with self-grade
+  fallback, exam session resume (spoken_interview_page.dart).
+- Reading/writing as an afterthought: 60 + 60 sentences built only from
+  official USCIS vocabulary, enforced by vocab_test.
+- No plan tied to the real date: personal plan from interview date with
+  per-day load, weak review and mock cadence (plan_page.dart).
+- Generic question-list home: 4-step interview path card with own
+  navy/cream/brick/gold identity (home_page.dart _journeyCard).
+Note: rival complaint summary above is from the 2026-12-17 listing study
+in this file; no new review quotes were collected for this update.
