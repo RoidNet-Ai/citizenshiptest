@@ -158,7 +158,8 @@ void main() {
   test('double-press back to exit stays wired at the shell', () {
     final app = File('lib/app.dart').readAsStringSync();
     expect(app.contains('PopScope'), isTrue);
-    expect(app.contains('pressBackAgainToExit'), isTrue);
+    expect(app.contains('Press back again to exit'), isTrue);
+    expect(app.contains('اضغط مرة ثانية للخروج'), isTrue);
     expect(app.contains('Duration(seconds: 2)'), isTrue);
     expect(app.contains('goBranch(0)'), isTrue);
   });
