@@ -6,6 +6,9 @@ name: Update goldens
 
 on:
   workflow_dispatch:
+  push:
+    branches: [feat/differentiate-1.1.0]
+    paths: ['.github/workflows/update_goldens.yml']
 
 permissions:
   contents: read
