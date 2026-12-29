@@ -96,6 +96,8 @@ jobs:
             sleep 2
             python3 .github/scripts/tap.py tap "Your path to the interview"
             python3 .github/scripts/tap.py shot 09_journey
+            adb shell input swipe 700 1700 700 1050 400
+            sleep 2
             python3 .github/scripts/tap.py tap "Plan to your interview date"
             sleep 3
             python3 .github/scripts/tap.py shot 10_plan
@@ -108,27 +110,33 @@ jobs:
             python3 .github/scripts/tap.py dump > plan_ui.txt || true
             adb shell input keyevent 4
             sleep 3
-            python3 .github/scripts/tap.py tap "Reading and writing practice"
-            sleep 3
-            python3 .github/scripts/tap.py shot 13_reading_intro
-            python3 .github/scripts/tap.py tap "Get started"
-            sleep 3
-            python3 .github/scripts/tap.py shot 14_reading
+            adb shell input swipe 700 900 700 1900 400
+            sleep 1
+            adb shell input swipe 700 900 700 1900 400
+            sleep 2
+            python3 .github/scripts/tap.py tap "Speak in a mock interview"
+            sleep 4
+            python3 .github/scripts/tap.py shot 13_interview
             adb shell input keyevent 4
             sleep 3
-            adb shell input swipe 700 1800 700 700 400
+            python3 .github/scripts/tap.py tap "Reading and writing practice"
+            sleep 3
+            python3 .github/scripts/tap.py shot 14_reading_intro
+            python3 .github/scripts/tap.py tap "Get started"
+            sleep 3
+            python3 .github/scripts/tap.py shot 15_reading
+            adb shell input keyevent 4
+            sleep 3
+            adb shell input swipe 700 1800 700 900 400
             sleep 2
             python3 .github/scripts/tap.py tap "Writing test"
             sleep 3
-            python3 .github/scripts/tap.py shot 15_writing_intro
+            python3 .github/scripts/tap.py shot 16_writing_intro
             python3 .github/scripts/tap.py tap "Get started"
             sleep 3
-            python3 .github/scripts/tap.py shot 16_writing
+            python3 .github/scripts/tap.py shot 17_writing
             adb shell input keyevent 4
             sleep 3
-            python3 .github/scripts/tap.py tap "Spoken interview"
-            sleep 4
-            python3 .github/scripts/tap.py shot 17_interview
             adb shell input keyevent 4
             sleep 3
             python3 .github/scripts/tap.py tap "Study"
@@ -140,12 +148,12 @@ jobs:
             python3 .github/scripts/tap.py tap "Home"
             sleep 3
             adb shell input keyevent 4
-            sleep 2
+            sleep 1
             python3 .github/scripts/tap.py shot 19_back_notice
-            adb shell pidof com.roidnet.citizenshiptest && echo "STILL_RUNNING_AFTER_FIRST_BACK"
             adb shell input keyevent 4
             sleep 3
             python3 .github/scripts/tap.py shot 20_after_second_back
+            adb shell pidof com.roidnet.citizenshiptest && echo "STILL_RUNNING_AFTER_SECOND_BACK" || echo "EXITED_AFTER_SECOND_BACK"
             adb shell logcat -d > logcat_full.txt
             grep -E "ADS:" logcat_full.txt | head -40 || true
             grep -q "FATAL EXCEPTION" logcat_full.txt && exit 1 || echo "no fatal crash"

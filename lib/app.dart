@@ -153,7 +153,14 @@ class _ShellState extends State<_Shell> {
             ..clearSnackBars()
             ..showSnackBar(
               SnackBar(
-                content: Text(S.pressBackAgainToExit),
+                // Floating above the banner + bottom bar so the notice is
+                // always visible; both languages, per owner rule.
+                behavior: SnackBarBehavior.floating,
+                margin: const EdgeInsets.fromLTRB(16, 0, 16, 190),
+                content: const Text(
+                  'Press back again to exit\nاضغط مرة ثانية للخروج',
+                  textAlign: TextAlign.center,
+                ),
                 duration: const Duration(seconds: 2),
               ),
             );
