@@ -495,7 +495,7 @@ def rc_probe():
                     for pk in rp.json().get("items", []):
                         print("RC_PACKAGE", it.get("lookup_key"), pk.get("lookup_key"), pk.get("id"))
                         rpp = requests.get(
-                            f"{B}/offerings/{it['id']}/packages/{pk['id']}/products?limit=100",
+                            f"{B}/packages/{pk['id']}/products?limit=100",
                             headers=H, timeout=60)
                         print("RC_PACKAGE_PRODUCTS", it.get("lookup_key"), pk.get("lookup_key"),
                               rpp.status_code,
