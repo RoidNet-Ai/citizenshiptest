@@ -493,8 +493,15 @@ def rc_probe():
                                   headers=H, timeout=60)
                 if rp.status_code < 300:
                     for pk in rp.json().get("items", []):
-                        print("RC_PACKAGE", it.get("lookup_key"), pk.get("lookup_key"),
-                              json.dumps(pk)[:600])
+                        print("RC_PACKAGE", it.get("lookup_key"), pk.get("lookup_key"), pk.get("id"))
+                        rpp = requests.get(
+                            f"{B}/offerings/{it['id']}/packages/{pk['id']}/products?limit=100",
+                            headers=H, timeout=60)
+                        print("RC_PACKAGE_PRODUCTS", it.get("lookup_key"), pk.get("lookup_key"),
+                              rpp.status_code,
+                              [(x.get("id"), x.get("store_identifier"), x.get("app_id"))
+                               for x in rpp.json().get("items", [])]
+                              if rpp.status_code < 300 else rpp.text[:300])
 
 if __name__ == "__main__":
     print("MODE", MODE, "bundle/package", BUNDLE)
