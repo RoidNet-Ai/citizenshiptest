@@ -1,0 +1,34 @@
+name: Store prepare (probe / apply-apple, no submission)
+
+# citizenshiptest ONLY (com.roidnet.citizenshiptest, Apple 6839986972).
+# probe: read-only Apple + Play (uncommitted edit discarded) + RevenueCat.
+# apply-apple: ensure editable 1.1.0 AFTER_APPROVAL, apply repo metadata
+# and review notes, read back. Never submits, never cancels the old
+# submission, never commits a Play edit, never changes prices/territories.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: probe or apply-apple
+        required: true
+        default: probe
+
+permissions:
+  contents: read
+
+jobs:
+  store:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      MODE: ${{ inputs.mode }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      ASC_KEY_ID: XNCL6YSP92
+      ASC_ISSUER_ID: b2ce6a35-e81a-49bf-8d70-71266b8ae739
+      PLAY_SA_JSON: ${{ secrets.FIREBASE_SA_JSON }}
+      RC_DEV_KEY: ${{ secrets.REVENUECAT_DEV_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pyjwt requests cryptography google-auth
+      - run: python3 tools/store_prepare.py

@@ -1,1 +1,1 @@
-preguntas,naturalizacion,civismo,entrevista,n400,respuestas,100,clases,estudio
+preguntas,naturalizacion,civismo,entrevista,n400,respuestas,100,clases,estudio,oral,lectura,historia

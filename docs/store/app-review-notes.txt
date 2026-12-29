@@ -51,6 +51,7 @@ In-app purchases (all unlock the same Pro entitlement)
 - pro_yearly: yearly subscription, same Pro.
 - pro_lifetime: one-time lifetime Pro.
 - pro_lifetime_welcome: discounted lifetime shown on first paywall close.
+- premium_onetime: one-time premium purchase, same Pro entitlement.
 Prices are read from the store offering; nothing is hard-coded.
 
 External services
