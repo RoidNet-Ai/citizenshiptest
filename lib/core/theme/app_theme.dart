@@ -40,7 +40,7 @@ class AppColors {
 }
 
 class AppTheme {
-  static ThemeData build(Brightness brightness) {
+  static ThemeData build(Brightness brightness, {String languageCode = 'en'}) {
     final dark = brightness == Brightness.dark;
     var scheme = ColorScheme.fromSeed(
       seedColor: AppColors.seed,
@@ -62,21 +62,22 @@ class AppTheme {
     // Per-style fallbacks must name the script fonts too: a style's own
     // fontFamilyFallback replaces the theme-level list, and Latin families
     // alone leave Arabic/Devanagari/CJK as boxes in headless captures.
-    const fallback = [
-      'Almarai',
-      'NotoSans',
-      'NotoSansArabic',
-      'NotoSansDevanagari',
-      'NotoSansSC',
-      'NotoSansKR',
-    ];
+    // Script subsets shipped in pubspec (assets/fonts/subset) so zh, zh-Hant,
+    // ko and hi strings draw real glyphs on every device instead of relying
+    // on system fallback. Traditional Chinese puts TC before SC so shared
+    // code points use traditional forms; every other locale puts SC first.
+    // Keep each fallback list on ONE line: the glyph-coverage guard reads
+    // family names from the fontFamilyFallback line.
+    final fallback = languageCode == 'zh-Hant'
+        ? const ['Almarai', 'NotoSans', 'NotoSansTC', 'NotoSansSC', 'NotoSansKR', 'NotoSansDevanagari', 'NotoSansSymbols2']
+        : const ['Almarai', 'NotoSans', 'NotoSansSC', 'NotoSansTC', 'NotoSansKR', 'NotoSansDevanagari', 'NotoSansSymbols2'];
     final body = base.textTheme.apply(
       fontFamily: 'SourceSans3',
       fontFamilyFallback: fallback,
     );
     TextStyle? serif(TextStyle? s) => s?.copyWith(
       fontFamily: 'SourceSerif4',
-      fontFamilyFallback: const ['SourceSans3', ...fallback],
+      fontFamilyFallback: ['SourceSans3', ...fallback],
       fontWeight: FontWeight.w700,
     );
     final text = body.copyWith(
@@ -95,17 +96,8 @@ class AppTheme {
       primaryTextTheme: text,
       scaffoldBackgroundColor: scheme.surface,
       colorScheme: scheme,
-      // Script fallbacks for the 7-language UI. On devices these names do
-      // not resolve and the engine uses its own system fallback; in
-      // headless tests they are registered with FontLoader so Arabic,
-      // Devanagari and CJK strings render real glyphs instead of boxes.
-      fontFamilyFallback: const [
-        'NotoSans',
-        'NotoSansArabic',
-        'NotoSansDevanagari',
-        'NotoSansSC',
-        'NotoSansKR',
-      ],
+      // Script fallbacks for the 9-language UI, shipped as subsets.
+      fontFamilyFallback: languageCode == 'zh-Hant' ? const ['Almarai', 'NotoSans', 'NotoSansTC', 'NotoSansSC', 'NotoSansKR', 'NotoSansDevanagari', 'NotoSansSymbols2'] : const ['Almarai', 'NotoSans', 'NotoSansSC', 'NotoSansTC', 'NotoSansKR', 'NotoSansDevanagari', 'NotoSansSymbols2'],
       // Solid cards with a visible border: alpha-blended fills read as
       // washed-out and sink secondary text below AA.
       cardTheme: CardThemeData(
@@ -123,12 +115,7 @@ class AppTheme {
         // default on devices, but renders as boxes in headless tests.
         labelStyle: TextStyle(
           fontFamily: 'Almarai',
-          fontFamilyFallback: const [
-            'NotoSansArabic',
-            'NotoSansDevanagari',
-            'NotoSansSC',
-        'NotoSansKR',
-            ],
+          fontFamilyFallback: fallback,
           fontWeight: FontWeight.w600,
           color: scheme.onSurface,
         ),

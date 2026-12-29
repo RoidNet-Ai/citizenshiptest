@@ -1,0 +1,49 @@
+name: iOS simulator proof
+
+# Launch proof on iPhone and iPad simulators. Simulator builds are debug
+# (Flutter has no release simulator build); the exact release IPA is proven
+# separately by the ios-build workflow inspection + ASC processing.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  simulator:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Build simulator app
+        run: flutter build ios --simulator --debug --no-codesign
+      - name: Launch on iPhone and iPad simulators
+        run: |
+          APP=build/ios/iphonesimulator/Runner.app
+          xcrun simctl list devices available | head -40
+          for KIND in iPhone iPad; do
+            UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin); devs=[x for v in d['devices'].values() for x in v if x.get('isAvailable') and x['name'].startswith('$KIND')]; print(devs[0]['udid'] if devs else '')")
+            echo "$KIND UDID=$UDID"
+            if [ -z "$UDID" ]; then echo "NO $KIND SIMULATOR"; continue; fi
+            xcrun simctl boot "$UDID" || true
+            xcrun simctl bootstatus "$UDID" -b || true
+            xcrun simctl install "$UDID" "$APP"
+            xcrun simctl launch "$UDID" com.roidnet.citizenshiptest
+            sleep 20
+            xcrun simctl io "$UDID" screenshot "sim_${KIND}_01_launch.png" || true
+            xcrun simctl terminate "$UDID" com.roidnet.citizenshiptest || true
+            xcrun simctl launch "$UDID" com.roidnet.citizenshiptest
+            sleep 15
+            xcrun simctl io "$UDID" screenshot "sim_${KIND}_02_relaunch.png" || true
+            echo "SIM_${KIND}_LAUNCH_OK"
+            xcrun simctl shutdown "$UDID" || true
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-simulator-proof
+          path: sim_*.png
+          if-no-files-found: ignore

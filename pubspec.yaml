@@ -1,7 +1,7 @@
 name: citizenship_test
 description: "US citizenship (naturalization) civics test preparation: official 2025 and 2008 USCIS question banks, practice, flashcards, exam simulation."
 publish_to: 'none'
-version: 1.1.0+11
+version: 1.1.0+12
 
 environment:
   sdk: ^3.14.0
@@ -93,6 +93,29 @@ flutter:
         - asset: assets/fonts/noto/NotoSans-Regular.ttf
         - asset: assets/fonts/noto/NotoSans-Bold.ttf
           weight: 700
+    - family: NotoSansSC
+      fonts:
+        - asset: assets/fonts/subset/NotoSansSC-Regular.ttf
+        - asset: assets/fonts/subset/NotoSansSC-Bold.ttf
+          weight: 700
+    - family: NotoSansTC
+      fonts:
+        - asset: assets/fonts/subset/NotoSansTC-Regular.ttf
+        - asset: assets/fonts/subset/NotoSansTC-Bold.ttf
+          weight: 700
+    - family: NotoSansKR
+      fonts:
+        - asset: assets/fonts/subset/NotoSansKR-Regular.ttf
+        - asset: assets/fonts/subset/NotoSansKR-Bold.ttf
+          weight: 700
+    - family: NotoSansDevanagari
+      fonts:
+        - asset: assets/fonts/subset/NotoSansDevanagari-Regular.ttf
+        - asset: assets/fonts/subset/NotoSansDevanagari-Bold.ttf
+          weight: 700
+    - family: NotoSansSymbols2
+      fonts:
+        - asset: assets/fonts/subset/NotoSansSymbols2-Regular.ttf
 
 flutter_launcher_icons:
   android: true

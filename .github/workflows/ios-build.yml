@@ -1,6 +1,12 @@
 name: iOS build
 on:
   workflow_dispatch:
+    inputs:
+      upload_asc:
+        description: 'Upload IPA to App Store Connect (no review submission)'
+        required: false
+        default: false
+        type: boolean
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
@@ -103,3 +109,80 @@ jobs:
           name: ipa
           path: build/ios/ipa/*.ipa
           retention-days: 3
+
+      - name: Inspect IPA (privacy, tracking, bundle, version, signing)
+        run: |
+          IPA=$(ls build/ios/ipa/*.ipa | head -1)
+          echo "ipa=$IPA"
+          rm -rf /tmp/ipa_inspect && mkdir -p /tmp/ipa_inspect
+          unzip -q "$IPA" -d /tmp/ipa_inspect
+          APP=$(ls -d /tmp/ipa_inspect/Payload/*.app | head -1)
+          echo "app=$APP"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$APP/Info.plist"
+          if grep -r -q 'NSUserTrackingUsageDescription' "$APP/Info.plist" "$APP"/*.lproj 2>/dev/null; then echo 'FAIL tracking description present'; exit 1; else echo 'OK no NSUserTrackingUsageDescription in Info.plist or any lproj'; fi
+          ls "$APP"/*.lproj 2>/dev/null || echo 'no lproj dirs'
+          python3 - <<'PY'
+          import plistlib, glob
+          app=glob.glob('/tmp/ipa_inspect/Payload/*.app')[0]
+          p=plistlib.load(open(app+'/PrivacyInfo.xcprivacy','rb'))
+          types=p.get('NSPrivacyCollectedDataTypes',[])
+          print('PrivacyInfo tracking', p.get('NSPrivacyTracking'), 'domains', p.get('NSPrivacyTrackingDomains'), 'types', len(types))
+          for x in types:
+              print(x.get('NSPrivacyCollectedDataType'), 'linked', x.get('NSPrivacyCollectedDataTypeLinked'), 'tracking', x.get('NSPrivacyCollectedDataTypeTracking'))
+          assert p.get('NSPrivacyTracking') is False
+          assert not p.get('NSPrivacyTrackingDomains')
+          assert len(types)==9
+          assert all(x.get('NSPrivacyCollectedDataTypeLinked') is False and x.get('NSPrivacyCollectedDataTypeTracking') is False for x in types)
+          print('PrivacyInfo OK: 9 types Not Linked, tracking false, empty domains')
+          PY
+          codesign -dvv "$APP" 2>&1 | grep -E 'Authority|TeamIdentifier|Identifier' || true
+          grep -r -c 'nonPersonalizedAds' lib/ || true
+      - name: Upload IPA to App Store Connect
+        if: ${{ inputs.upload_asc }}
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          IPA=$(ls build/ios/ipa/*.ipa | head -1)
+          mkdir -p ~/.appstoreconnect/private_keys
+          printf '%s' "$ASC_KEY_P8" > ~/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8
+          xcrun altool --upload-app --type ios --file "$IPA" --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"
+          echo "ALTOOL_UPLOAD_DONE"
+      - name: Poll ASC build processing state
+        if: ${{ inputs.upload_asc }}
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          pip3 install --quiet --break-system-packages cryptography
+          python3 - <<'PY'
+          import os, time, json, base64, urllib.request
+          from cryptography.hazmat.primitives import hashes, serialization
+          from cryptography.hazmat.primitives.asymmetric import ec, utils
+          def b64u(b): return base64.urlsafe_b64encode(b).rstrip(b'=').decode()
+          def token():
+              now=int(time.time())
+              header={'alg':'ES256','kid':os.environ['ASC_KEY_ID'],'typ':'JWT'}
+              payload={'iss':os.environ['ASC_ISSUER_ID'],'iat':now,'exp':now+1200,'aud':'appstoreconnect-v1'}
+              msg=(b64u(json.dumps(header).encode())+'.'+b64u(json.dumps(payload).encode())).encode()
+              key=serialization.load_pem_private_key(os.environ['ASC_KEY_P8'].encode(),password=None)
+              der=key.sign(msg,ec.ECDSA(hashes.SHA256()))
+              r,s=utils.decode_dss_signature(der)
+              sig=r.to_bytes(32,'big')+s.to_bytes(32,'big')
+              return msg.decode()+'.'+b64u(sig)
+          def get(path):
+              req=urllib.request.Request('https://api.appstoreconnect.apple.com'+path,headers={'Authorization':'Bearer '+token()})
+              with urllib.request.urlopen(req,timeout=60) as resp:
+                  return json.load(resp)
+          apps=get('/v1/apps?filter[bundleId]=com.roidnet.citizenshiptest')
+          app_id=apps['data'][0]['id']; print('ASC app id',app_id)
+          for i in range(40):
+              data=get(f'/v1/builds?filter[app]={app_id}&sort=-uploadedDate&limit=5&fields[builds]=version,processingState,uploadedDate')
+              for b in data['data']:
+                  a=b['attributes']; print('build',b['id'],'version',a.get('version'),'state',a.get('processingState'),'uploaded',a.get('uploadedDate'))
+              top=data['data'][0]['attributes'] if data['data'] else {}
+              if top.get('version')=='12' and top.get('processingState') in ('VALID','INVALID','FAILED'):
+                  print('ASC_BUILD_FINAL',data['data'][0]['id'],top.get('version'),top.get('processingState'))
+                  break
+              time.sleep(60)
+          PY
