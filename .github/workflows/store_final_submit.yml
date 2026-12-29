@@ -1,0 +1,43 @@
+name: Store final submit (citizenshiptest 1.1.0)
+
+# citizenshiptest ONLY (com.roidnet.citizenshiptest, Apple 6839986972).
+# Muhammad authorized upload 2026-12-29. Modes: apple-assets / play /
+# apple-submit / verify. No price or territory changes.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: apple-assets, play, apple-submit or verify
+        required: true
+        default: verify
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      MODE: ${{ inputs.mode }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      ASC_KEY_ID: XNCL6YSP92
+      ASC_ISSUER_ID: b2ce6a35-e81a-49bf-8d70-71266b8ae739
+      PLAY_SA_JSON: ${{ secrets.FIREBASE_SA_JSON }}
+      RC_DEV_KEY: ${{ secrets.REVENUECAT_DEV_KEY }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkout dashboard for Data Safety CSV (play mode)
+        if: inputs.mode == 'play'
+        uses: actions/checkout@v4
+        with:
+          repository: RoidNet-Ai/roidnet-dashboard
+          path: dashboard
+          sparse-checkout: apps/data-safety
+      - name: Download signed AAB code 12 from release v1.1.0-12 (play mode)
+        if: inputs.mode == 'play'
+        run: gh release download v1.1.0-12 --pattern app-release.aab --dir . && ls -l app-release.aab
+      - run: pip install --quiet pyjwt requests cryptography google-auth
+      - run: python3 tools/store_final_submit.py
