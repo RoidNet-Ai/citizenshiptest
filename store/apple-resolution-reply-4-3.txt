@@ -1,0 +1,26 @@
+Hello App Review team,
+
+Thank you for reviewing Citizenship Test Prep 2027 (version 1.1.0) and for the feedback under Guideline 4.3(a). We understand the concern: many apps simply list the official USCIS civics questions. We have rebuilt this version around original teaching content and interview training that generic question-list apps do not offer, and we would be grateful if you could take another look.
+
+What is new and different in this version:
+
+1. Original Arabic explanations for every question. All 260 questions (128 official 2025 questions, 100 official 2008 questions, and 32 original supplemental questions) now have an original simple Arabic explanation with memory tips, written by us for Arabic-speaking applicants, alongside a plain-English explanation. They appear in Study, Practice, Flashcards, the Daily Question, and exam review. To see one: open the Study tab and tap any question.
+
+2. A spoken mock interview. The app asks each question aloud, the user answers out loud, and optional on-device speech recognition grades the spoken answer using the official pass/fail rules (2025 test: 20 asked, 12 correct to pass; 2008 test: 10 asked, 6 correct). To try it: Home, then "Your path to the interview", step 2 (Speak).
+
+3. Reading and writing practice. 60 reading sentences and 60 writing dictation sentences built only from the official USCIS vocabulary lists, plus 102 N-400 interview practice questions with notes explaining why the officer asks each one. To try it: Home quick actions, Reading or Writing.
+
+4. A personal study plan. The user enters their real interview date and the app builds a day-by-day plan: questions per day to finish on time, weak-question review, reading/writing practice, and mock-interview days. The date can be edited or deleted in the Plan tab.
+
+5. A distinct design and flow. The home screen is a clear 4-step path (Learn, Speak, Read and write, Plan) with its own icon, colors, and screens, made for Arabic-speaking applicants preparing for the oral interview. It is not a copy of our other exam apps, which cover different exams (for example ASVAB, IELTS, NCLEX, PMP, and SAT) for different audiences with different content and flows.
+
+The civics questions and answers themselves are public information published by USCIS, and we link to the official sources in the app. Everything built around them - the Arabic and English explanations, memory tips, supplemental questions, reading/writing sentences, study plan, and all screens and text - is original to this app.
+
+This is an independent study app. It is not affiliated with USCIS or any government agency, and that disclaimer is shown in the app and in the listing.
+
+No account or login is needed to review the app. A generous free tier is open without payment, and the App Review Notes explain how to reach every feature and what each purchase unlocks.
+
+Thank you again for your time and for reconsidering this version. If anything is still unclear, we are happy to provide more detail.
+
+Best regards,
+The Citizenship Test Prep 2027 team
