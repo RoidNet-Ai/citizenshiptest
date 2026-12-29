@@ -139,6 +139,13 @@ void main() {
     expect(options, findsWidgets);
     await tester.tap(options.first);
     await settle(tester);
+    // Feedback card is in a lazy list; scroll it into view first.
+    await tester.scrollUntilVisible(
+      find.byType(OfficialTranslationBlock),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await settle(tester);
     expect(find.byType(OfficialTranslationBlock), findsOneWidget);
   });
 
