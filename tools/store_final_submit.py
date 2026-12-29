@@ -496,7 +496,11 @@ def play_readback(H, label):
         r = requests.get(f"{PB}/edits/{E}/details", headers=H, timeout=60)
         print(label, "DETAILS", r.status_code, r.text[:400].replace("\n", " "))
         r = requests.get(f"{PB}/edits/{E}/tracks/production", headers=H, timeout=60)
-        print(label, "PRODUCTION", r.status_code, json.dumps(r.json())[:2500])
+        for rel in r.json().get("releases", []):
+            print(label, "PRODUCTION", r.status_code, rel.get("name"),
+                  rel.get("status"), rel.get("versionCodes"),
+                  "notes_locales=", [n.get("language") for n in rel.get("releaseNotes", [])],
+                  "userFraction=", rel.get("userFraction"))
         r = requests.get(f"{PB}/edits/{E}/listings", headers=H, timeout=60)
         for l in r.json().get("listings", []):
             counts = {}
