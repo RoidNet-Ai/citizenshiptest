@@ -278,7 +278,31 @@ def apple_assets(asc):
             imgs = asc.getall(f"/v1/appAssetLibraries/{lib_id}/images",
                               **{"limit": 200, "filter[referenceName]": ref})
             img = imgs[0] if imgs else None
-            if img and mine:
+            if img and img["attributes"].get("state") == "AWAITING_UPLOAD":
+                # bytes were PUT but commit failed (401 seen 2026-12-29); retry commit
+                st, d = asc.call("PATCH", f"/v1/appAssetLibraryImages/{img['id']}",
+                                 {"data": {"type": "appAssetLibraryImages",
+                                           "id": img["id"],
+                                           "attributes": {"uploaded": True}}})
+                print("CREATIVE_RECOMMIT", ref, st)
+                for i in range(30):
+                    st, d = asc.call("GET", f"/v1/appAssetLibraryImages/{img['id']}",
+                                     quiet=True)
+                    state = (d.get("data") or {}).get("attributes", {}).get("state")
+                    if state in ("PREPARE_FOR_SUBMISSION", "APPROVED",
+                                 "READY_FOR_REVIEW", "FAILED"):
+                        break
+                    time.sleep(10)
+                print("CREATIVE_RECOMMIT_STATE", ref, state)
+                if state in ("PREPARE_FOR_SUBMISSION", "APPROVED", "READY_FOR_REVIEW"):
+                    img["attributes"]["state"] = state
+                else:
+                    for p in mine:
+                        asc.call("DELETE", f"/v1/appAssetLibraryPlacements/{p['id']}")
+                    asc.call("DELETE", f"/v1/appAssetLibraryImages/{img['id']}")
+                    img, mine = None, []
+            if img and mine and img["attributes"].get("state") in (
+                    "PREPARE_FOR_SUBMISSION", "APPROVED", "READY_FOR_REVIEW"):
                 placed = asc.getall(f"/v1/appAssetLibraryImages/{img['id']}/placements",
                                     **{"limit": 50})
                 if any(p["id"] in {m["id"] for m in mine} for p in placed):
