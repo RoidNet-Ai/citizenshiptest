@@ -25,13 +25,11 @@ a 4-step interview path shown on the home screen:
    questions per day to finish on time, daily weak-question review,
    reading/writing, and mock-interview days. The date is editable and
    deletable in the Plan tab.
-It also has both official banks with filing-date selection, the 65/20
-senior mode, state capitals and official links for answers that change,
-mistakes review, spaced practice, flashcards, listen mode, a naturalization
-process guide, and 9 UI languages. Our other exam apps cover different
-exams (for example ASVAB, IELTS, NCLEX, PMP, SAT) with different content,
-audience and flows; this app's Arabic explanations, spoken interview,
-reading/writing dictation and interview-date plan exist only here.
+It also has both official banks with filing-date selection, 65/20 senior
+mode, mistakes review, flashcards, listen mode and a process guide. Our
+other exam apps cover different exams (ASVAB, IELTS, NCLEX, PMP, SAT);
+the Arabic explanations, spoken interview, reading/writing dictation and
+interview-date plan exist only here.
 
 How to access features and paid content
 No account or login. Finish the short onboarding (filing date, state,
@@ -40,10 +38,8 @@ open (capped at 100 per section), 1 full mock, reading/writing and plan
 open; watching a rewarded video opens 10 more questions. Locked items
 show the paywall. Closing the first paywall shows the welcome discount
 offer with its real store price; closing that returns home.
-Home > Your path to the interview opens the 4 steps directly.
-Study tab: open any question to see the English and Arabic explanations.
-Exam tab: mock exam. Quick actions: Practice, Flashcards, Reading,
-Writing, N-400, Listen, Challenge, Spoken Interview, Study Plan, Guide.
+Home > Your path to the interview opens the 4 steps. Study tab: open any
+question for the English and Arabic explanations. Exam tab: mock exam.
 
 In-app purchases (all unlock the same Pro entitlement)
 - pass_1week / pass_1month: timed Pro passes (all questions, unlimited

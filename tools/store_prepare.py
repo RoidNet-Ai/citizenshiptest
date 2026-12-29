@@ -302,10 +302,16 @@ def apple_apply(asc):
     for aloc, meta in repo_meta.items():
         if aloc in live_by_locale:
             lid = live_by_locale[aloc]["id"]
+            core = {k: v for k, v in meta.items() if k != "whatsNew"}
             st, d = asc.call("PATCH", f"/v1/appStoreVersionLocalizations/{lid}",
                              {"data": {"type": "appStoreVersionLocalizations", "id": lid,
-                                       "attributes": meta}})
+                                       "attributes": core}})
             print("VER_LOC_PATCH", aloc, st)
+            st, d = asc.call("PATCH", f"/v1/appStoreVersionLocalizations/{lid}",
+                             {"data": {"type": "appStoreVersionLocalizations", "id": lid,
+                                       "attributes": {"whatsNew": meta["whatsNew"]}}})
+            print("VER_LOC_WHATSNEW_PATCH", aloc, st,
+                  "(409 expected on a never-released first version)")
         else:
             body = {"data": {"type": "appStoreVersionLocalizations",
                              "attributes": dict(meta, locale=aloc),
