@@ -20,6 +20,17 @@ if (keystorePropertiesFile.exists()) {
     keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
 }
 
+// AdMob application id: CI may inject ADMOB_APP_ID_ANDROID; otherwise the
+// real id below is the release default. It must never resolve to an empty
+// string - MobileAdsInitProvider throws at process start on an empty id.
+val admobRealId: String? =
+    (System.getenv("ADMOB_APP_ID_ANDROID")
+        ?: (project.findProperty("ADMOB_APP_ID_ANDROID") as String?))
+        ?.trim()
+        ?.takeIf { it.startsWith("ca-app-pub-") && !it.startsWith("ca-app-pub-3940256099942544") }
+val admobAppId: String = admobRealId ?: "ca-app-pub-1953373847953177~3671316849"
+val admobTestAppId: String = "ca-app-pub-3940256099942544~3347511713"
+
 android {
     namespace = "com.roidnet.citizenshiptest"
     compileSdk = 37
@@ -63,12 +74,12 @@ android {
     buildTypes {
         debug {
             // Google official AdMob test app ID - never real impressions in dev.
-            manifestPlaceholders["admobApplicationId"] = "ca-app-pub-3940256099942544~3347511713"
+            manifestPlaceholders["admobApplicationId"] = admobTestAppId
         }
         // No `profile {}` block: AGP 9's new DSL removed that build type.
         // Profile builds inherit the release placeholder below.
         release {
-            manifestPlaceholders["admobApplicationId"] = "ca-app-pub-1953373847953177~3671316849"
+            manifestPlaceholders["admobApplicationId"] = admobAppId
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))

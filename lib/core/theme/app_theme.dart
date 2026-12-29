@@ -77,7 +77,7 @@ class AppTheme {
     );
     TextStyle? serif(TextStyle? s) => s?.copyWith(
       fontFamily: 'SourceSerif4',
-      fontFamilyFallback: const ['SourceSans3', ...fallback],
+      fontFamilyFallback: ['SourceSans3', ...fallback],
       fontWeight: FontWeight.w700,
     );
     final text = body.copyWith(
