@@ -71,10 +71,8 @@ android {
             manifestPlaceholders["admobApplicationId"] = "ca-app-pub-1953373847953177~3671316849"
             isMinifyEnabled = true
             isShrinkResources = true
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
-            )
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+            proguardFile("proguard-rules.pro")
             // Release key comes from CI secrets only; falls back to debug signing for test builds.
             signingConfig = if (keystorePropertiesFile.exists()) {
                 signingConfigs.getByName("release")
