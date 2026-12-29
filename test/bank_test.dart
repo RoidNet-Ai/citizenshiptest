@@ -99,4 +99,39 @@ void main() {
     expect(b2025.where((q) => (q as Map)['variable'] == true), isNotEmpty);
     expect(b2008.where((q) => (q as Map)['variable'] == true), isNotEmpty);
   });
+  test('every question has original English and Arabic explanations', () {
+    final banks = <String, List<dynamic>>{
+      '2025': load('2025')['questions'] as List,
+      '2008': load('2008')['questions'] as List,
+      'supplemental': (jsonDecode(
+        File('assets/data/supplemental.json').readAsStringSync(),
+      ) as Map<String, dynamic>)['questions'] as List,
+    };
+    var total = 0;
+    for (final entry in banks.entries) {
+      for (final raw in entry.value) {
+        final q = raw as Map<String, dynamic>;
+        total++;
+        expect(
+          (q['explanation'] as String).length,
+          greaterThan(20),
+          reason: '${entry.key} #${q['n']} needs an English explanation',
+        );
+        final ar = q['explanationAr'] as String;
+        expect(
+          ar.length,
+          greaterThan(20),
+          reason: '${entry.key} #${q['n']} needs an Arabic explanation',
+        );
+        // Latin digits only, even inside Arabic text.
+        for (final rune in ar.runes) {
+          final eastern =
+              (rune >= 0x0660 && rune <= 0x0669) ||
+              (rune >= 0x06F0 && rune <= 0x06F9);
+          expect(eastern, isFalse, reason: '${entry.key} #${q['n']} digits');
+        }
+      }
+    }
+    expect(total, 260);
+  });
 }

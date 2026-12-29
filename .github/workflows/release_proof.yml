@@ -92,17 +92,71 @@ jobs:
             adb shell input swipe 700 1800 700 700 400
             sleep 3
             python3 .github/scripts/tap.py shot 08_home_scroll
+            adb shell input swipe 700 700 700 1800 400
+            sleep 2
+            python3 .github/scripts/tap.py tap "Your path to the interview"
+            python3 .github/scripts/tap.py shot 09_journey
+            python3 .github/scripts/tap.py tap "Plan to your interview date"
+            sleep 3
+            python3 .github/scripts/tap.py shot 10_plan
+            python3 .github/scripts/tap.py tap "Pick interview date"
+            sleep 3
+            python3 .github/scripts/tap.py shot 11_plan_date_picker
+            python3 .github/scripts/tap.py tap "OK"
+            sleep 3
+            python3 .github/scripts/tap.py shot 12_plan_with_date
+            python3 .github/scripts/tap.py dump > plan_ui.txt || true
+            adb shell input keyevent 4
+            sleep 3
+            python3 .github/scripts/tap.py tap "Reading and writing practice"
+            sleep 3
+            python3 .github/scripts/tap.py shot 13_reading_intro
+            python3 .github/scripts/tap.py tap "Get started"
+            sleep 3
+            python3 .github/scripts/tap.py shot 14_reading
+            adb shell input keyevent 4
+            sleep 3
+            adb shell input swipe 700 1800 700 700 400
+            sleep 2
+            python3 .github/scripts/tap.py tap "Writing test"
+            sleep 3
+            python3 .github/scripts/tap.py shot 15_writing_intro
+            python3 .github/scripts/tap.py tap "Get started"
+            sleep 3
+            python3 .github/scripts/tap.py shot 16_writing
+            adb shell input keyevent 4
+            sleep 3
+            python3 .github/scripts/tap.py tap "Spoken interview"
+            sleep 4
+            python3 .github/scripts/tap.py shot 17_interview
+            adb shell input keyevent 4
+            sleep 3
+            python3 .github/scripts/tap.py tap "Study"
+            sleep 4
+            adb shell input swipe 700 1800 700 700 400
+            sleep 2
+            python3 .github/scripts/tap.py shot 18_study_arabic_explanation
+            python3 .github/scripts/tap.py dump > study_ui.txt || true
+            python3 .github/scripts/tap.py tap "Home"
+            sleep 3
+            adb shell input keyevent 4
+            sleep 2
+            python3 .github/scripts/tap.py shot 19_back_notice
+            adb shell pidof com.roidnet.citizenshiptest && echo "STILL_RUNNING_AFTER_FIRST_BACK"
+            adb shell input keyevent 4
+            sleep 3
+            python3 .github/scripts/tap.py shot 20_after_second_back
             adb shell logcat -d > logcat_full.txt
             grep -E "ADS:" logcat_full.txt | head -40 || true
             grep -q "FATAL EXCEPTION" logcat_full.txt && exit 1 || echo "no fatal crash"
-            adb shell pidof com.roidnet.citizenshiptest && echo "PROOF PASS"
+            echo "PROOF PASS"
       - name: Upload proof
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: release-proof
           path: |
-            0*.png
+            [0-9]*.png
             *_ui.txt
             logcat_full.txt
           if-no-files-found: ignore

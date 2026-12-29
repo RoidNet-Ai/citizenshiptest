@@ -65,13 +65,17 @@ void main() {
     }
   });
 
-  test('WhatsApp message is the approved app-development text', () {
+  test('WhatsApp message follows contact-by-market rule', () {
     final all = files.map(read).join('\n');
+    // Arabic UI: development-services message. English/US UI: app support
+    // only, never selling development services (Muhammad, 2026-12-18).
     expect(all.contains('أرغب في الاستفسار عن خدمات تطوير التطبيقات'),
         isTrue,
         reason: 'approved Arabic WhatsApp message missing');
-    expect(all.contains('inquire about custom app development'), isTrue,
-        reason: 'approved English WhatsApp message missing');
+    expect(all.contains('I need help with the'), isTrue,
+        reason: 'English WhatsApp message must be app support');
+    expect(all.contains('inquire about custom app development'), isFalse,
+        reason: 'English UI must not sell development services');
     expect(all.contains('ملاحظات تطبيق'), isFalse,
         reason: 'app-notes WhatsApp message is forbidden');
   });
@@ -150,5 +154,41 @@ void main() {
             'no first-entry explanation/onboarding strings in ARB; '
             'non-obvious features must explain themselves on first '
             'entry with a simple example');
+  });
+  test('double-press back to exit stays wired at the shell', () {
+    final app = File('lib/app.dart').readAsStringSync();
+    expect(app.contains('PopScope'), isTrue);
+    expect(app.contains('pressBackAgainToExit'), isTrue);
+    expect(app.contains('Duration(seconds: 2)'), isTrue);
+    expect(app.contains('goBranch(0)'), isTrue);
+  });
+
+  test('Apple privacy: no tracking string, 9 types, empty domains', () {
+    final ios = Directory('ios');
+    for (final f in ios.listSync(recursive: true).whereType<File>()) {
+      if (f.path.endsWith('.strings') || f.path.endsWith('.plist')) {
+        expect(
+          f.readAsStringSync().contains('NSUserTrackingUsageDescription'),
+          isFalse,
+          reason: '${f.path} must not declare tracking',
+        );
+      }
+    }
+    final manifest =
+        File('ios/Runner/PrivacyInfo.xcprivacy').readAsStringSync();
+    expect(manifest.contains('<key>NSPrivacyTracking</key>'), isTrue);
+    final types =
+        '<key>NSPrivacyCollectedDataType</key>'.allMatches(manifest).length;
+    expect(types, 9, reason: 'exactly 9 collected types');
+    expect(manifest.contains('doubleclick'), isFalse);
+    expect(
+      manifest.contains(
+        '<key>NSPrivacyTrackingDomains</key>\n\t<array/>',
+      ),
+      isTrue,
+      reason: 'tracking domains must be an empty array',
+    );
+    final pubspec = File('pubspec.yaml').readAsStringSync();
+    expect(pubspec.contains('app_tracking_transparency'), isFalse);
   });
 }

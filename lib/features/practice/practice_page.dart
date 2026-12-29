@@ -11,6 +11,7 @@ import '../../core/services/tts_service.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/config/random_factory.dart';
+import '../../core/widgets/explanation_block.dart';
 import '../../core/widgets/official_translation_block.dart';
 import '../../core/clock.dart';
 
@@ -349,23 +350,12 @@ class _PracticePageState extends ConsumerState<PracticePage> {
                   ],
                 ),
               ),
-            if (q.explanation.isNotEmpty) ...[
-              const SizedBox(height: 10),
-              Text(
-                S.whyThisAnswer,
-                style: theme.textTheme.labelMedium?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(q.explanation,
-                  textDirection: directionOf(q.explanation),
-                  style: theme.textTheme.bodyMedium),
-            ],
             if (_translationFor(q) != null) ...[
               const SizedBox(height: 10),
               OfficialTranslationBlock(translation: _translationFor(q)!),
             ],
+            const SizedBox(height: 10),
+            ExplanationBlock(question: q),
           ],
         ),
       ),

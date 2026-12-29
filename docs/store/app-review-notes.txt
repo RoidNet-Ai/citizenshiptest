@@ -1,0 +1,73 @@
+App Review Notes - Citizenship Test Prep 2027 (com.roidnet.citizenshiptest) 1.1.0
+
+Purpose and audience
+This app helps applicants, especially Arabic speakers, prepare for the US
+naturalization civics test and interview. It is a study tool, not a game
+and not a government service.
+
+How this app is different (Guideline 4.3 response)
+Generic civics apps list the official questions. This app is built around
+a 4-step interview path shown on the home screen:
+1. Learn - every one of the 260 questions (128 official 2025, 100 official
+   2008, 32 original supplemental) has an original plain-English
+   explanation AND an original simple Arabic explanation with memory tips,
+   written for Arabic speakers. Shown in Study, Practice, Flashcards,
+   Daily Question and exam review.
+2. Speak - a spoken mock interview: the app asks each question aloud
+   (text-to-speech), the user answers out loud, optional on-device speech
+   recognition grades it, with the official pass/fail rules (2025: 20
+   asked, 12 correct to pass, stop at 9 wrong; 2008: 10 asked, 6 correct).
+3. Read and write - 60 reading sentences and 60 writing dictation
+   sentences built only from the official USCIS vocabulary lists
+   (M-1122), plus 102 N-400 interview practice questions with notes on
+   why the officer asks each one.
+4. Plan - a personal study plan from the user's real interview date:
+   questions per day to finish on time, daily weak-question review,
+   reading/writing, and mock-interview days. The date is editable and
+   deletable in the Plan tab.
+It also has both official banks with filing-date selection, the 65/20
+senior mode, state capitals and official links for answers that change,
+mistakes review, spaced practice, flashcards, listen mode, a naturalization
+process guide, and 9 UI languages. Our other exam apps cover different
+exams (for example ASVAB, IELTS, NCLEX, PMP, SAT) with different content,
+audience and flows; this app's Arabic explanations, spoken interview,
+reading/writing dictation and interview-date plan exist only here.
+
+How to access features and paid content
+No account or login. Finish the short onboarding (filing date, state,
+daily goal) or skip the optional parts. Free tier: 35% of each section
+open (capped at 100 per section), 1 full mock, reading/writing and plan
+open; watching a rewarded video opens 10 more questions. Locked items
+show the paywall. Closing the first paywall shows the welcome discount
+offer with its real store price; closing that returns home.
+Home > Your path to the interview opens the 4 steps directly.
+Study tab: open any question to see the English and Arabic explanations.
+Exam tab: mock exam. Quick actions: Practice, Flashcards, Reading,
+Writing, N-400, Listen, Challenge, Spoken Interview, Study Plan, Guide.
+
+In-app purchases (all unlock the same Pro entitlement)
+- pass_1week / pass_1month: timed Pro passes (all questions, unlimited
+  mocks, voice grading, no ads).
+- pro_yearly: yearly subscription, same Pro.
+- pro_lifetime: one-time lifetime Pro.
+- pro_lifetime_welcome: discounted lifetime shown on first paywall close.
+Prices are read from the store offering; nothing is hard-coded.
+
+External services
+RevenueCat (subscriptions), Google AdMob (non-personalized ads only, no
+tracking, no ATT prompt), Firebase Analytics/Crashlytics and a read-only
+Firestore update check. All study content is bundled and works offline.
+Speech recognition is on-device where the OS supports it; microphone and
+speech permissions are requested only inside the spoken interview.
+
+Regional differences
+None in functionality. Answers that change by state/election (senators,
+representative, governor, capital) link to senate.gov, house.gov and
+usa.gov for verification.
+
+Regulated / protected material position
+Independent study app, not affiliated with USCIS or any government agency;
+the disclaimer is in the app and listings. Civics questions and answers
+are public information published by USCIS (sources linked in the app).
+Explanations, Arabic explanations, supplemental questions, reading/writing
+sentences, guide text and all UI are original to this app.

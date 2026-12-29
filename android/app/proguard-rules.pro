@@ -35,6 +35,7 @@
 # (Class.forName); stripped/renamed by R8 without these. AdMob SDK pulls in
 # androidx.work, so this affects every app with google_mobile_ads.
 -keep class androidx.work.** { *; }
+-keep class androidx.work.impl.WorkDatabase_Impl { <init>(); }
 -keep class * extends androidx.room.RoomDatabase { <init>(); }
 -keepclasseswithmembernames class * { @androidx.room.* <methods>; }
 -dontwarn androidx.work.**

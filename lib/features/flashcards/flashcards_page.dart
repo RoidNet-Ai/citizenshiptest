@@ -315,6 +315,26 @@ class _FlashcardsPageState extends ConsumerState<FlashcardsPage> {
                   ),
                 ),
               StateCapitalChip(question: q, dark: true),
+              if (q.explanationAr.isNotEmpty) ...[
+                const SizedBox(height: 16),
+                Text(
+                  S.arabicExplanation,
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    color: Colors.white70,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  q.explanationAr,
+                  textDirection: TextDirection.rtl,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodyLarge?.copyWith(
+                    color: Colors.white,
+                    height: 1.6,
+                  ),
+                ),
+              ],
               if (translation != null) ...[
                 const SizedBox(height: 16),
                 const Divider(color: Colors.white24, height: 1),

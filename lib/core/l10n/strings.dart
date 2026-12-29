@@ -351,6 +351,26 @@ class S {
   static String challengeScore(int n) => _f('challengeScore', [n]);
   static String passDaysAccess(int days) => _f('passDaysAccess', [days]);
   static String proPassUntil(String date) => _f('proPassUntil', [date]);
+  static String get arabicExplanation => _v('arabicExplanation');
+  static String get journeyTitle => _v('journeyTitle');
+  static String get journeyLearn => _v('journeyLearn');
+  static String get journeySpeak => _v('journeySpeak');
+  static String get journeyReadWrite => _v('journeyReadWrite');
+  static String get journeyPlan => _v('journeyPlan');
+  static String get planIntro => _v('planIntro');
+  static String get planPickDate => _v('planPickDate');
+  static String get planChangeDate => _v('planChangeDate');
+  static String get planDeleteDate => _v('planDeleteDate');
+  static String get planDeleteConfirm => _v('planDeleteConfirm');
+  static String planDaysLeft(int n) => _f('planDaysLeft', [n]);
+  static String get planToday => _v('planToday');
+  static String planLearnNew(int n) => _f('planLearnNew', [n]);
+  static String planReviewWeak(int n) => _f('planReviewWeak', [n]);
+  static String get planReadWrite => _v('planReadWrite');
+  static String get planMockToday => _v('planMockToday');
+  static String planMockIn(int n) => _f('planMockIn', [n]);
+  static String get planAllMastered => _v('planAllMastered');
+  static String planPerDay(int n) => _f('planPerDay', [n]);
 }
 
 /// Paragraph direction for bank content, decided by the first

@@ -63,7 +63,7 @@ android {
     buildTypes {
         debug {
             // Google official AdMob test app ID - never real impressions in dev.
-            manifestPlaceholders["admobApplicationId"] = ""
+            manifestPlaceholders["admobApplicationId"] = "ca-app-pub-3940256099942544~3347511713"
         }
         // No `profile {}` block: AGP 9's new DSL removed that build type.
         // Profile builds inherit the release placeholder below.
@@ -71,10 +71,8 @@ android {
             manifestPlaceholders["admobApplicationId"] = "ca-app-pub-1953373847953177~3671316849"
             isMinifyEnabled = true
             isShrinkResources = true
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
-            )
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+            proguardFile("proguard-rules.pro")
             // Release key comes from CI secrets only; falls back to debug signing for test builds.
             signingConfig = if (keystorePropertiesFile.exists()) {
                 signingConfigs.getByName("release")
