@@ -26,6 +26,7 @@ jobs:
           echo "$FIREBASE_SA_JSON" > "$RUNNER_TEMP/sa.json"
           gcloud auth activate-service-account --key-file="$RUNNER_TEMP/sa.json" --quiet
           gcloud config set project "$PROJECT" --quiet
+          echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/sa.json" >> "$GITHUB_ENV"
 
       - name: Find or create Android app
         run: |
