@@ -111,8 +111,8 @@ class CitizenshipApp extends ConsumerWidget {
       // widgets delegates too, so every supported locale (ar, hi, ...) has
       // full coverage.
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      theme: AppTheme.build(Brightness.light),
-      darkTheme: AppTheme.build(Brightness.dark),
+      theme: AppTheme.build(Brightness.light, languageCode: app.languageCode),
+      darkTheme: AppTheme.build(Brightness.dark, languageCode: app.languageCode),
       themeMode: mode,
       builder: (context, child) => MediaQuery(
         data: MediaQuery.of(context)

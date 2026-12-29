@@ -108,6 +108,19 @@ jobs:
             sleep 3
             python3 .github/scripts/tap.py shot 12_plan_with_date
             python3 .github/scripts/tap.py dump > plan_ui.txt || true
+            python3 .github/scripts/tap.py tap "Change date"
+            sleep 3
+            python3 .github/scripts/tap.py shot 12b_plan_edit_picker
+            python3 .github/scripts/tap.py tap "OK"
+            sleep 3
+            python3 .github/scripts/tap.py shot 12c_plan_edited
+            python3 .github/scripts/tap.py tap "Delete date"
+            sleep 3
+            python3 .github/scripts/tap.py shot 12d_plan_delete_confirm
+            python3 .github/scripts/tap.py tap "Delete date"
+            sleep 3
+            python3 .github/scripts/tap.py shot 12e_plan_deleted
+            python3 .github/scripts/tap.py dump > plan_after_delete_ui.txt || true
             adb shell input keyevent 4
             sleep 3
             adb shell input swipe 700 900 700 1900 400
@@ -145,6 +158,10 @@ jobs:
             sleep 2
             python3 .github/scripts/tap.py shot 18_study_arabic_explanation
             python3 .github/scripts/tap.py dump > study_ui.txt || true
+            python3 .github/scripts/tap.py tap "Settings"
+            sleep 4
+            python3 .github/scripts/tap.py shot 18b_settings
+            python3 .github/scripts/tap.py dump > settings_ui.txt || true
             python3 .github/scripts/tap.py tap "Home"
             sleep 3
             adb shell input keyevent 4
@@ -168,4 +185,56 @@ jobs:
             [0-9]*.png
             *_ui.txt
             logcat_full.txt
+          if-no-files-found: ignore
+
+  tablet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Build release APK (x86_64 for emulator)
+        run: >-
+          flutter pub get && flutter build apk --release --target-platform android-x64
+          --dart-define=RC_ANDROID_KEY=${{ secrets.RC_ANDROID_KEY }}
+          --dart-define=RC_IOS_KEY=${{ secrets.RC_IOS_KEY }}
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Tablet emulator launch proof
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          profile: Nexus 9
+          script: |
+            adb install -r build/app/outputs/flutter-apk/app-release.apk
+            adb shell pm clear com.roidnet.citizenshiptest || true
+            adb shell monkey -p com.roidnet.citizenshiptest -c android.intent.category.LAUNCHER 1
+            sleep 20
+            adb shell pidof com.roidnet.citizenshiptest
+            python3 .github/scripts/tap.py shot tablet_01_launch
+            python3 .github/scripts/tap.py tap "Get started"
+            sleep 4
+            python3 .github/scripts/tap.py shot tablet_02_onboarding
+            adb shell logcat -d > tablet_logcat.txt
+            grep -q "FATAL EXCEPTION" tablet_logcat.txt && exit 1 || echo "tablet no fatal crash"
+            echo "TABLET PROOF PASS"
+      - name: Upload tablet proof
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tablet-proof
+          path: |
+            tablet_*.png
+            tablet_logcat.txt
           if-no-files-found: ignore
