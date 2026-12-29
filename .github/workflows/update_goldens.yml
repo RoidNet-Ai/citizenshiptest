@@ -1,0 +1,29 @@
+name: Update goldens
+
+# Regenerates the screenshot goldens after a UI change and uploads them
+# as an artifact. The caller commits the changed goldens after review;
+# this workflow never pushes and never touches stores.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  goldens:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter test --update-goldens test/screenshot_test.dart
+      - uses: actions/upload-artifact@v4
+        with:
+          name: goldens
+          path: test/goldens/
+          if-no-files-found: error

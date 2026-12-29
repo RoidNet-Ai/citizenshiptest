@@ -63,10 +63,6 @@ class _HomePageState extends ConsumerState<HomePage> {
                 ],
                 _readinessCard(theme, mastered, pool.length, pct, bank),
                 const SizedBox(height: 12),
-                _journeyCard(context, theme),
-                const SizedBox(height: 12),
-                RewardedUnlockCard(questions: bank.questions),
-                const NativeAdTile(),
                 FutureBuilder<SavedExamSession?>(
                   future: ExamSessionStore.load(),
                   builder: (context, snap) {
@@ -90,6 +86,10 @@ class _HomePageState extends ConsumerState<HomePage> {
                     );
                   },
                 ),
+                _journeyCard(context, theme),
+                const SizedBox(height: 12),
+                RewardedUnlockCard(questions: bank.questions),
+                const NativeAdTile(),
                 const SizedBox(height: 12),
                 _DailyQuestionCard(pool: pool, bank: bank),
                 const SizedBox(height: 12),
