@@ -287,14 +287,6 @@ class SettingsPage extends ConsumerWidget {
                   ),
                   const Divider(height: 1, indent: 16, endIndent: 16),
                   ListTile(
-                    leading: const Icon(Icons.mail_outline),
-                    title: Text(S.feedback),
-                    onTap: () => _open(
-                      'mailto:${AppConfig.supportEmail}?subject=${Uri.encodeComponent(S.feedbackSubject)}',
-                    ),
-                  ),
-                  const Divider(height: 1, indent: 16, endIndent: 16),
-                  ListTile(
                     leading: const Icon(Icons.system_update_alt),
                     title: Text(S.checkForUpdates),
                     onTap: () => AppUpdateService.instance
@@ -346,7 +338,7 @@ class SettingsPage extends ConsumerWidget {
             const SizedBox(height: 16),
             const _VersionFooter(),
           const SizedBox(height: 12),
-          RoidnetSettingsSection(skip: {'feedback', 'privacy', 'rate', 'share', 'terms'}),
+          RoidnetSettingsSection(skip: {'privacy', 'rate', 'share', 'terms'}),
         ],
         ),
       ),

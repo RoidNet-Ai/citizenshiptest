@@ -61,12 +61,27 @@ class AppConfig {
   static String get whatsappChannelUrl =>
       'https://roidnet.com/l/wa-channel/?utm_source=$packageSuffix';
   static const String whatsappNumber = '+963933025098';
-  static String getWhatsappUrl(String languageCode) {
+
+  /// Contact by market (Muhammad, 2026-12-18; skills roidnet-standards):
+  /// Arabic UI gets the development-services message; every other UI
+  /// language gets an app-support message only, never development sales.
+  /// The number lives here only and is never rendered as text.
+  static String whatsappMessage(String languageCode) {
     final isArabic = languageCode == 'ar';
     final appName = isArabic ? appNameAr : appNameEn;
-    final message = isArabic
-        ? 'السلام عليكم، أنا قادم من تطبيق ($appName) وأرغب في الاستفسار عن خدمات تطوير التطبيقات مخصصة.'
+    return isArabic
+        ? 'السلام عليكم، أنا قادم من تطبيق ($appName) وأرغب في الاستفسار عن خدمات تطوير التطبيقات المخصصة.'
         : 'Hello, I need help with the ($appName) app.';
+  }
+
+  static String getWhatsappUrl(String languageCode) {
+    final message = whatsappMessage(languageCode);
     return 'https://wa.me/${whatsappNumber.replaceAll('+', '').replaceAll(' ', '')}?text=${Uri.encodeComponent(message)}';
+  }
+
+  /// English/US UI: support email is the primary contact (2026-12-18).
+  static String getSupportEmailUrl() {
+    final subject = Uri.encodeComponent('$appNameEn support');
+    return 'mailto:$supportEmail?subject=$subject';
   }
 }

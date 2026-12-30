@@ -162,6 +162,35 @@ jobs:
             sleep 4
             python3 .github/scripts/tap.py shot 18b_settings
             python3 .github/scripts/tap.py dump > settings_ui.txt || true
+            # Contact by market, English: Email support first, WhatsApp secondary.
+            for i in 1 2 3 4 5 6 7; do adb shell input swipe 700 1400 700 500 400; sleep 1; done
+            sleep 3
+            python3 .github/scripts/tap.py shot 18c_settings_contact_en
+            adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb exec-out cat /sdcard/ui.xml > settings_contact_en_ui.txt || true
+            grep -q "Email support" settings_contact_en_ui.txt && echo "EN_EMAIL_SUPPORT_VISIBLE" || echo "EN_EMAIL_SUPPORT_MISSING"
+            grep -q "WhatsApp support" settings_contact_en_ui.txt && echo "EN_WHATSAPP_SECONDARY_VISIBLE" || echo "EN_WHATSAPP_MISSING"
+            grep -q "963933" settings_contact_en_ui.txt && echo "PHONE_NUMBER_RENDERED_BAD" || echo "PHONE_NUMBER_NOT_RENDERED_OK"
+            # Switch UI to Arabic and prove WhatsApp leads there.
+            for i in 1 2 3 4 5 6 7; do adb shell input swipe 700 500 700 1400 400; sleep 1; done
+            sleep 2
+            python3 .github/scripts/tap.py scrolltap "App language" down
+            sleep 3
+            python3 .github/scripts/tap.py tap "العربية"
+            sleep 4
+            python3 .github/scripts/tap.py shot 18d_settings_ar
+            for i in 1 2 3 4 5 6 7; do adb shell input swipe 700 1400 700 500 400; sleep 1; done
+            sleep 3
+            python3 .github/scripts/tap.py shot 18e_settings_contact_ar
+            adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb exec-out cat /sdcard/ui.xml > settings_contact_ar_ui.txt || true
+            grep -q "تواصل معنا عبر واتساب" settings_contact_ar_ui.txt && echo "AR_WHATSAPP_VISIBLE" || echo "AR_WHATSAPP_MISSING"
+            grep -q "963933" settings_contact_ar_ui.txt && echo "AR_PHONE_NUMBER_RENDERED_BAD" || echo "AR_PHONE_NUMBER_NOT_RENDERED_OK"
+            # Back to English for the remaining steps.
+            for i in 1 2 3 4 5 6 7; do adb shell input swipe 700 500 700 1400 400; sleep 1; done
+            sleep 2
+            python3 .github/scripts/tap.py scrolltap "لغة التطبيق" down
+            sleep 3
+            python3 .github/scripts/tap.py tap "English"
+            sleep 4
             python3 .github/scripts/tap.py tap "Home"
             sleep 3
             adb shell input keyevent 4
