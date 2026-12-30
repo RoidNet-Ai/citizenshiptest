@@ -16,6 +16,7 @@ import 'dart:io';
 import 'package:citizenship_test/core/config/app_config.dart';
 import 'package:citizenship_test/core/widgets/roidnet_settings_section.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
@@ -217,6 +218,8 @@ void main() {
       (tester) async {
     await tester.pumpWidget(const MaterialApp(
       locale: Locale('en'),
+      supportedLocales: [Locale('en'), Locale('ar')],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
       home: Scaffold(body: SingleChildScrollView(child: RoidnetSettingsSection())),
     ));
     await tester.pump();
@@ -235,6 +238,8 @@ void main() {
   testWidgets('Arabic settings: WhatsApp first', (tester) async {
     await tester.pumpWidget(const MaterialApp(
       locale: Locale('ar'),
+      supportedLocales: [Locale('en'), Locale('ar')],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
       home: Scaffold(body: SingleChildScrollView(child: RoidnetSettingsSection())),
     ));
     await tester.pump();
