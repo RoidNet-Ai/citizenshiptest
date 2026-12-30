@@ -22,7 +22,7 @@ SUPPORT = "https://roidnet.com"
 PHONE = "+905510185488"
 EXPECTED = {
     "pro_yearly": "19.99", "pass_1month": "9.99", "pass_1week": "4.99",
-    "pro_lifetime": "29.99", "pro_lifetime_welcome": "17.99",
+    "pro_lifetime": "29.99", "pro_lifetime_welcome": "24.99",
     "premium_onetime": "9.99",
 }
 # repo locale -> ASC locale
@@ -503,14 +503,158 @@ def rc_probe():
                                for x in rpp.json().get("items", [])]
                               if rpp.status_code < 300 else rpp.text[:300])
 
+# ---------------- Price fix (Muhammad 2026-12-30) ----------------
+def _money(p):
+    if not p: return None
+    return f"{p.get('currencyCode')} {p.get('units','0')}.{int(p.get('nanos',0))//10000000:02d}"
+
+def play_price_fix():
+    sa = os.environ.get("PLAY_SA_JSON", "")
+    assert sa, "PLAY_SECRET_MISSING"
+    from google.oauth2 import service_account
+    from google.auth.transport.requests import Request as GReq
+    creds = service_account.Credentials.from_service_account_info(
+        json.loads(sa), scopes=["https://www.googleapis.com/auth/androidpublisher"])
+    creds.refresh(GReq())
+    H = {"Authorization": "Bearer " + creds.token, "Content-Type": "application/json"}
+    B = f"https://androidpublisher.googleapis.com/androidpublisher/v3/applications/{PACKAGE}"
+    def convert(units):
+        body = {"price": {"currencyCode": "USD", "units": str(units), "nanos": 990000000}}
+        r = requests.post(B + ":convertRegionPrices", headers=H, json=body, timeout=60)
+        print("PLAY convert", units, "->", r.status_code, flush=True)
+        assert r.status_code < 300, r.text[:800]
+        return r.json()
+    conv_welcome = convert(24)
+    conv_premium = convert(9)
+    print("PLAY_CONVERTED welcome US/TR/SA",
+          _money((conv_welcome.get("convertedRegionPrices") or {}).get("US", {}).get("price")),
+          _money((conv_welcome.get("convertedRegionPrices") or {}).get("TR", {}).get("price")),
+          _money((conv_welcome.get("convertedRegionPrices") or {}).get("SA", {}).get("price")),
+          "regionVersion", conv_welcome.get("regionVersion"))
+    print("PLAY_CONVERTED premium TR",
+          _money((conv_premium.get("convertedRegionPrices") or {}).get("TR", {}).get("price")))
+    for pid, conv, only_region in (
+            ("com.roidnet.citizenshiptest.pro_lifetime_welcome", conv_welcome, None),
+            ("com.roidnet.citizenshiptest.premium_onetime", conv_premium, "TR")):
+        r = requests.get(f"{B}/oneTimeProducts/{pid}", headers=H, timeout=60)
+        print("PLAY get", pid, "->", r.status_code, flush=True)
+        assert r.status_code < 300, r.text[:800]
+        prod = r.json()
+        for po in prod.get("purchaseOptions", []):
+            for c in po.get("regionalPricingAndAvailabilityConfigs", []):
+                if c.get("regionCode") in ("US", "TR", "SA"):
+                    print("PLAY_BEFORE", pid, c.get("regionCode"), _money(c.get("price")),
+                          c.get("availability"))
+            converted = conv.get("convertedRegionPrices") or {}
+            for c in po.get("regionalPricingAndAvailabilityConfigs", []):
+                rc = c.get("regionCode")
+                if only_region and rc != only_region:
+                    continue
+                if rc in converted and converted[rc].get("price"):
+                    c["price"] = converted[rc]["price"]
+        if conv.get("regionVersion"):
+            prod["regionsVersion"] = conv["regionVersion"]
+        r = requests.patch(f"{B}/oneTimeProducts/{pid}", headers=H,
+                           params={"updateMask": "purchaseOptions,regionsVersion"},
+                           json=prod, timeout=60)
+        print("PLAY patch", pid, "->", r.status_code, flush=True)
+        if r.status_code >= 300:
+            print(r.text[:1200]); raise SystemExit(4)
+        # independent read-back
+        r = requests.get(f"{B}/oneTimeProducts/{pid}", headers=H, timeout=60)
+        assert r.status_code < 300
+        for po in r.json().get("purchaseOptions", []):
+            for c in po.get("regionalPricingAndAvailabilityConfigs", []):
+                if c.get("regionCode") in ("US", "TR", "SA"):
+                    print("PLAY_AFTER", pid, c.get("regionCode"), _money(c.get("price")),
+                          c.get("availability"), po.get("state"))
+
+def apple_price_fix(asc):
+    st, d = asc.call("GET", "/v1/apps", **{"filter[bundleId]": BUNDLE})
+    app = d["data"][0]; assert app["id"] == APPLE_ID
+    APP = app["id"]
+    # submission state before (must not disturb)
+    for rs in asc.getall(f"/v1/apps/{APP}/reviewSubmissions",
+                         **{"filter[platform]": "IOS", "limit": 5}):
+        print("APPLE_SUBMISSION_BEFORE", rs["id"], rs["attributes"].get("state"))
+    iaps = asc.getall(f"/v1/apps/{APP}/inAppPurchasesV2", **{"limit": 50})
+    target = None
+    for p in iaps:
+        if p["attributes"].get("productId") == "com.roidnet.citizenshiptest.pro_lifetime_welcome":
+            target = p
+    assert target, "welcome IAP not found"
+    print("APPLE_WELCOME", target["id"], target["attributes"].get("state"))
+    def show_prices(tag):
+        st, d = asc.call("GET", f"/v1/inAppPurchasePriceSchedules/{target['id']}/manualPrices",
+                         **{"include": "inAppPurchasePricePoint,territory", "limit": 200})
+        points = {i["id"]: i["attributes"].get("customerPrice")
+                  for i in d.get("included", []) if i["type"] == "inAppPurchasePricePoints"}
+        for pr in d.get("data", []):
+            rel = pr.get("relationships", {})
+            t = ((rel.get("territory") or {}).get("data") or {}).get("id")
+            pp = ((rel.get("inAppPurchasePricePoint") or {}).get("data") or {}).get("id")
+            if t in ("USA", "TUR", "SAU"):
+                print(tag, "manual", t, points.get(pp))
+        st, d = asc.call("GET", f"/v1/inAppPurchasePriceSchedules/{target['id']}/automaticPrices",
+                         **{"include": "inAppPurchasePricePoint,territory", "limit": 200})
+        points = {i["id"]: i["attributes"].get("customerPrice")
+                  for i in d.get("included", []) if i["type"] == "inAppPurchasePricePoints"}
+        shown = 0
+        for pr in d.get("data", []):
+            rel = pr.get("relationships", {})
+            t = ((rel.get("territory") or {}).get("data") or {}).get("id")
+            pp = ((rel.get("inAppPurchasePricePoint") or {}).get("data") or {}).get("id")
+            if t in ("USA", "TUR", "SAU"):
+                print(tag, "automatic", t, points.get(pp)); shown += 1
+        print(tag, "automatic_total", len(d.get("data", [])))
+    show_prices("APPLE_BEFORE")
+    # USA price point for 24.99
+    point_id = None
+    for pp in asc.getall(f"/v2/inAppPurchases/{target['id']}/pricePoints",
+                         **{"filter[territory]": "USA", "limit": 200}):
+        if str(pp["attributes"].get("customerPrice")) == "24.99":
+            point_id = pp["id"]
+    print("APPLE_PRICE_POINT_24.99", bool(point_id))
+    assert point_id
+    body = {"data": {"type": "inAppPurchasePriceSchedules",
+            "relationships": {
+                "inAppPurchase": {"data": {"type": "inAppPurchases", "id": target["id"]}},
+                "baseTerritory": {"data": {"type": "territories", "id": "USA"}},
+                "manualPrices": {"data": [{"type": "inAppPurchasePrices", "id": "${newPrice}"}]}}},
+            "included": [{"type": "inAppPurchasePrices", "id": "${newPrice}",
+                          "attributes": {"startDate": None},
+                          "relationships": {
+                              "inAppPurchasePricePoint": {"data": {
+                                  "type": "inAppPurchasePricePoints", "id": point_id}},
+                              "territory": {"data": {"type": "territories", "id": "USA"}}}}]}
+    st, d = asc.call("POST", "/v1/inAppPurchasePriceSchedules", body)
+    print("APPLE_PRICE_POST", st)
+    if st >= 300:
+        print("APPLE_PRICE_BLOCKED", json.dumps(d)[:1200])
+        show_prices("APPLE_AFTER_BLOCKED")
+        return False
+    show_prices("APPLE_AFTER")
+    for rs in asc.getall(f"/v1/apps/{APP}/reviewSubmissions",
+                         **{"filter[platform]": "IOS", "limit": 5}):
+        print("APPLE_SUBMISSION_AFTER", rs["id"], rs["attributes"].get("state"))
+    return True
+
+
 if __name__ == "__main__":
     print("MODE", MODE, "bundle/package", BUNDLE)
     asc = ASC()
-    if asc.ok:
-        if MODE == "apply-apple":
-            apple_apply(asc)
-        else:
-            apple_probe(asc)
-    play_probe()
-    rc_probe()
+    if MODE == "price-welcome":
+        play_price_fix()
+        ok = apple_price_fix(asc) if asc.ok else False
+        print("APPLE_PRICE_OK", ok)
+        rc_probe()
+    else:
+        if asc.ok:
+            if MODE == "apply-apple":
+                apple_apply(asc)
+            else:
+                apple_probe(asc)
+        play_probe()
+        rc_probe()
     print("DONE", MODE)
+
