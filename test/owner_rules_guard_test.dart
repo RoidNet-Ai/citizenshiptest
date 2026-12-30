@@ -13,7 +13,10 @@
 // checklist item — never fake a test for it.
 import 'dart:io';
 
+import 'package:citizenship_test/core/config/app_config.dart';
+import 'package:citizenship_test/core/widgets/roidnet_settings_section.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   final libDir = Directory('lib');
@@ -191,5 +194,56 @@ void main() {
     );
     final pubspec = File('pubspec.yaml').readAsStringSync();
     expect(pubspec.contains('app_tracking_transparency'), isFalse);
+  });
+
+  test('contact URLs follow the market rule exactly', () {
+    // English/US: app support only, never development sales.
+    final en = Uri.parse(AppConfig.getWhatsappUrl('en'));
+    expect(en.host, 'wa.me');
+    expect(en.queryParameters['text'],
+        'Hello, I need help with the (${AppConfig.appNameEn}) app.');
+    expect(AppConfig.whatsappMessage('en').toLowerCase(),
+        isNot(contains('development')));
+    // Arabic: development-services message, Arabic only.
+    expect(AppConfig.whatsappMessage('ar'),
+        contains('أرغب في الاستفسار عن خدمات تطوير التطبيقات المخصصة'));
+    // Support email is info@roidnet.com.
+    expect(AppConfig.supportEmail, 'info@roidnet.com');
+    expect(AppConfig.getSupportEmailUrl(),
+        startsWith('mailto:info@roidnet.com?subject='));
+  });
+
+  testWidgets('English settings: email first, WhatsApp secondary',
+      (tester) async {
+    await tester.pumpWidget(const MaterialApp(
+      locale: Locale('en'),
+      home: Scaffold(body: SingleChildScrollView(child: RoidnetSettingsSection())),
+    ));
+    await tester.pump();
+    expect(find.text('Email support'), findsOneWidget);
+    expect(find.text('WhatsApp support'), findsOneWidget);
+    final emailY = tester.getTopLeft(find.byKey(const Key('contact-email'))).dy;
+    final waY =
+        tester.getTopLeft(find.byKey(const Key('contact-whatsapp'))).dy;
+    expect(emailY, lessThan(waY),
+        reason: 'English UI must lead with support email');
+    // Number never rendered as text.
+    expect(find.textContaining('+963'), findsNothing);
+    expect(find.textContaining('963933'), findsNothing);
+  });
+
+  testWidgets('Arabic settings: WhatsApp first', (tester) async {
+    await tester.pumpWidget(const MaterialApp(
+      locale: Locale('ar'),
+      home: Scaffold(body: SingleChildScrollView(child: RoidnetSettingsSection())),
+    ));
+    await tester.pump();
+    expect(find.text('تواصل معنا عبر واتساب'), findsOneWidget);
+    final emailY = tester.getTopLeft(find.byKey(const Key('contact-email'))).dy;
+    final waY =
+        tester.getTopLeft(find.byKey(const Key('contact-whatsapp'))).dy;
+    expect(waY, lessThan(emailY),
+        reason: 'Arabic UI must lead with WhatsApp');
+    expect(find.textContaining('+963'), findsNothing);
   });
 }
