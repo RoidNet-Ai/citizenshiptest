@@ -520,7 +520,7 @@ def play_price_fix():
     B = f"https://androidpublisher.googleapis.com/androidpublisher/v3/applications/{PACKAGE}"
     def convert(units):
         body = {"price": {"currencyCode": "USD", "units": str(units), "nanos": 990000000}}
-        r = requests.post(B + ":convertRegionPrices", headers=H, json=body, timeout=60)
+        r = requests.post(B + "/pricing:convertRegionPrices", headers=H, json=body, timeout=60)
         print("PLAY convert", units, "->", r.status_code, flush=True)
         assert r.status_code < 300, r.text[:800]
         return r.json()
@@ -552,11 +552,15 @@ def play_price_fix():
                     continue
                 if rc in converted and converted[rc].get("price"):
                     c["price"] = converted[rc]["price"]
-        if conv.get("regionVersion"):
-            prod["regionsVersion"] = conv["regionVersion"]
-        r = requests.patch(f"{B}/oneTimeProducts/{pid}", headers=H,
-                           params={"updateMask": "purchaseOptions,regionsVersion"},
-                           json=prod, timeout=60)
+        rv = (prod.get("regionsVersion") or {}).get("version", "2026/01")
+        for po in prod.get("purchaseOptions", []):
+            po.pop("state", None)
+        r = requests.post(f"{B}/oneTimeProducts:batchUpdate", headers=H,
+                          json={"requests": [{"oneTimeProduct": prod,
+                                              "updateMask": "purchaseOptions",
+                                              "regionsVersion": {"version": rv},
+                                              "latencyTolerance": "PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT"}]},
+                          timeout=60)
         print("PLAY patch", pid, "->", r.status_code, flush=True)
         if r.status_code >= 300:
             print(r.text[:1200]); raise SystemExit(4)
