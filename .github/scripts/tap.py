@@ -48,10 +48,26 @@ def shot(name):
     print(f"SHOT {name}")
 
 
+def scroll_tap(text, direction="down", swipes=10):
+    """Swipe (above the banner ad) until text is visible, then tap it."""
+    for _ in range(swipes):
+        if tap_text(text, tries=1):
+            return True
+        if direction == "down":
+            subprocess.run(["adb", "shell", "input", "swipe", "700", "1400", "700", "500", "400"])
+        else:
+            subprocess.run(["adb", "shell", "input", "swipe", "700", "500", "700", "1400", "400"])
+        time.sleep(2)
+    print(f"SCROLLTAP_MISS {text!r}")
+    return False
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1]
     if cmd == "tap":
         tap_text(sys.argv[2])
+    elif cmd == "scrolltap":
+        scroll_tap(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else "down")
     elif cmd == "shot":
         shot(sys.argv[2])
     elif cmd == "dump":
